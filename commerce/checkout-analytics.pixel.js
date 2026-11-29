@@ -32,19 +32,36 @@ function params(checkout) {
   const attrs = attributes(checkout);
   const shipping = Number(checkout.shippingLine?.price?.amount || 0);
   const tax = Number(checkout.totalTax?.amount || 0);
+  const handoff = String(attrs["Order handoff"] || "");
+  const isPickup = /^(Edmonton pickup|LOCAL PICKUP)/i.test(handoff);
   const result = {
     send_to: measurementId,
     currency: checkout.currencyCode || "CAD",
     value: Math.max(0, Number(checkout.totalPrice?.amount || 0) - shipping - tax),
     items: items(checkout),
     page_location: "https://aqk73w-k2.myshopify.com/checkouts/",
-    page_referrer: "https://custombuildstudio.ca/shop/cart/",
-    fulfillment_method: (attrs["Order handoff"] || "").startsWith("Edmonton pickup") ? "pickup" : "delivered",
+    ignore_referrer: true,
+    fulfillment_method: isPickup ? "pickup" : "delivered",
     transport_type: "beacon",
   };
   for (const [source, target] of Object.entries(campaignFields)) {
     const value = attrs["_cbs_" + source];
     if (typeof value === "string" && /^[a-zA-Z0-9 _.,~+:/-]{1,200}$/.test(value)) result[target] = value;
+  }
+  if (!result.campaign_source) {
+    const lastSrc = typeof attrs._cbs_last_source === "string" ? attrs._cbs_last_source : "";
+    const firstSrc = typeof attrs._cbs_first_source === "string" ? attrs._cbs_first_source : "";
+    const useLast = lastSrc && lastSrc !== "direct" && /^[a-zA-Z0-9 _.,~+:/-]{1,120}$/.test(lastSrc);
+    const useFirst = !useLast && firstSrc && firstSrc !== "direct" && /^[a-zA-Z0-9 _.,~+:/-]{1,120}$/.test(firstSrc);
+    if (useLast) {
+      result.campaign_source = lastSrc;
+      if (typeof attrs._cbs_last_medium === "string" && /^[a-zA-Z0-9 _.,~+:/-]{1,120}$/.test(attrs._cbs_last_medium))
+        result.campaign_medium = attrs._cbs_last_medium;
+    } else if (useFirst) {
+      result.campaign_source = firstSrc;
+      if (typeof attrs._cbs_first_medium === "string" && /^[a-zA-Z0-9 _.,~+:/-]{1,120}$/.test(attrs._cbs_first_medium))
+        result.campaign_medium = attrs._cbs_first_medium;
+    }
   }
   if (/^\d{1,20}$/.test(attrs._cbs_ga_session_id || "")) result.session_id = attrs._cbs_ga_session_id;
   return result;

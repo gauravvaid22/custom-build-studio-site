@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { analyticsTestMode } from "../lib/analyticsPreferences";
 import { useLocation } from "react-router-dom";
 import products from "../data/catalog";
+import { captureTouchAttribution, readCheckoutTouchAttributes } from "../../commerce/attribution.mjs";
 
 type ShopEvent = "view_item" | "add_to_cart" | "begin_checkout" | "view_item_list" | "select_item" | "view_cart";
 type ShopLine = { id: string; quantity: number; priceCents?: number };
@@ -57,6 +58,13 @@ function captureCampaign() {
     }
     if (Object.keys(campaign).length)
       sessionStorage.setItem(attributionKey, JSON.stringify(campaign));
+    captureTouchAttribution({
+      local: window.localStorage,
+      session: window.sessionStorage,
+      search: window.location.search,
+      pathname: window.location.pathname,
+      referrer: document.referrer,
+    });
   } catch {
     /* Tracking must never interrupt the customer experience. */
   }
@@ -127,6 +135,8 @@ export async function checkoutAnalyticsAttributes(): Promise<{ key: string; valu
     for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"])
       if (typeof campaign[key] === "string" && /^[a-zA-Z0-9 _.,~+:/-]{1,200}$/.test(campaign[key]))
         attributes.push({ key: `_cbs_${key}`, value: campaign[key] });
+    for (const touchAttr of readCheckoutTouchAttributes({ local: window.localStorage, session: window.sessionStorage }))
+      attributes.push(touchAttr);
   } catch { /* Checkout works without attribution storage. */ }
   return attributes;
 }

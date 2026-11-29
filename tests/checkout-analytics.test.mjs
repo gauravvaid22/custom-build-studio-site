@@ -63,3 +63,25 @@ test('malformed attribution is ignored and shipping/payment events remain distin
   assert.deepEqual(events.map(call => call[1]), ['add_shipping_info', 'add_payment_info']);
   assert.equal(events[0][2].session_id, undefined);
 });
+test('v2 LOCAL PICKUP handoff logs pickup, suppresses self-referral, and falls back to first-touch source', async () => {
+  const pixel = setup();
+  const v2Checkout = checkout({
+    order: { id: 'gid://shopify/Order/1006' },
+    attributes: [
+      { key: '_cbs_ga_client_id', value: '1727224285.1795900321' },
+      { key: '_cbs_ga_session_id', value: '1795973099' },
+      { key: '_cbs_first_source', value: 'google' },
+      { key: '_cbs_first_medium', value: 'organic' },
+      { key: '_cbs_last_source', value: 'direct' },
+      { key: '_cbs_last_medium', value: 'none' },
+      { key: 'Order handoff', value: 'LOCAL PICKUP — DO NOT SHIP. Contact customer to arrange collection.' },
+    ],
+  });
+  await pixel.callbacks.checkout_completed({ data: { checkout: v2Checkout } });
+  const purchase = pixel.calls().find(call => call[1] === 'purchase')[2];
+  assert.equal(purchase.fulfillment_method, 'pickup');
+  assert.equal(purchase.ignore_referrer, true);
+  assert.equal(purchase.page_referrer, undefined);
+  assert.equal(purchase.campaign_source, 'google');
+  assert.equal(purchase.campaign_medium, 'organic');
+});

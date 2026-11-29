@@ -1,15 +1,28 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import { getSeo, getStructuredData } from "../data/seo";
 import { useShopifyCatalog } from "./ShopifyCatalog";
 import { useLiveCatalog } from "../lib/catalogAvailability";
 import discovery from "../../commerce/search-discovery.json";
-import staticCollections from "../../commerce/collections.json";
-const discoveryIds = new Set(staticCollections.filter(c => discovery.collectionIds.includes(c.id)).flatMap(c => c.products));
 export default function Seo() {
   const { pathname } = useLocation();
   const { prices,stock,inventoryEnabled } = useShopifyCatalog();
   const { products, collections } = useLiveCatalog();
+  const discoveryIds = useMemo(() => {
+    const byId = new Map(products.map(p => [p.id, p]));
+    return new Set(
+      collections
+        .filter(c => discovery.collectionIds.includes(c.id))
+        .flatMap(c => c.products)
+        .flatMap(id => {
+          const item = byId.get(id);
+          const children = item && "groupedDesigns" in item && Array.isArray(item.groupedDesigns)
+            ? item.groupedDesigns.map((d: { id: string }) => d.id)
+            : [];
+          return [id, ...children];
+        }),
+    );
+  }, [products, collections]);
   useEffect(() => {
     const seo = getSeo(pathname, products, collections);
     document.title = seo.title;

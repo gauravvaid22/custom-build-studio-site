@@ -80,6 +80,11 @@ assert(
   ),
 );
 assert((await readFile(join(root, "shop/sale/index.html"), "utf8")).includes("noindex,follow"));
+const llms = await readFile(join(root, "llms.txt"), "utf8");
+assert(llms.includes("# Custom Build Studio"), "llms.txt missing title");
+assert(llms.includes("https://custombuildstudio.ca/shop/lithophane-table-lamp/"), "llms.txt missing lithophane lamp");
+assert(llms.includes("https://custombuildstudio.ca/shop/straw-topper-charm-designs/"), "llms.txt missing straw topper group");
+assert(!/\/shop\/(admin|photo|order|cart|checkout)(?:\/|\?|\)|$)/i.test(llms), "llms.txt must never expose private/system routes");
 console.log(
-  `Verified ${htmlFiles.length} HTML pages, internal links, images, metadata, 404 and Netlify form schema.`,
+  `Verified ${htmlFiles.length} HTML pages, internal links, images, metadata, 404, llms.txt and Netlify form schema.`,
 );
