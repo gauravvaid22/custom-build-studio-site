@@ -5,6 +5,7 @@ export const business = {
   phone: "780-203-0081",
   telephone: "+17802030081",
   googleProfile: "https://share.google/r0qV4iw8FxD8SLkLL",
+  googleReviewUrl: "https://share.google/r0qV4iw8FxD8SLkLL",
   etsy: "https://www.etsy.com/shop/CustomBuildStudio",
   etsyReviews: "https://www.etsy.com/shop/CustomBuildStudio#reviews",
   instagram: "https://instagram.com/Custom_Build_Studio",

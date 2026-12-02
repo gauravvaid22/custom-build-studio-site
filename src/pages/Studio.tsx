@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   CallToAction,
@@ -10,6 +11,14 @@ import {
 import Gallery from "../components/Gallery";
 import { business, reviewSummary, verifiedReviews } from "../data/business";
 import { useSiteContent, wholeDollars } from "../components/SiteContent";
+import {
+  FALLBACK_SUMMARY,
+  fetchPublicReviews,
+  formatReviewDate,
+  type LiveReviewSummary,
+  type PublicReview,
+  reviewPhotoUrl,
+} from "../lib/reviews";
 
 export function About() {
   return (
@@ -221,43 +230,116 @@ export function Products() {
   );
 }
 export function Reviews() {
+  const [liveReviews, setLiveReviews] = useState<PublicReview[]>([]);
+  const [summary, setSummary] = useState<LiveReviewSummary>(FALLBACK_SUMMARY);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchPublicReviews("", controller.signal).then((data) => {
+      if (!data || controller.signal.aborted) return;
+      setLiveReviews(data.reviews || []);
+      if (data.summary) setSummary(data.summary);
+    });
+    return () => controller.abort();
+  }, []);
+
+  const totalPublic = summary.totalCount || reviewSummary.totalCount;
+  const googleLink = summary.googleReviewUrl || business.googleProfile;
+
   return (
     <>
       <PageIntro
         eyebrow="VERIFIED CUSTOMER FEEDBACK"
         title="Confidence starts with real work."
-        description="Rated 5.0 out of 5 across 26 public reviews on Google Business Profile and Etsy. Every testimonial below is published verbatim from verified buyers and custom-fabrication clients."
+        description={`Rated ${summary.rating} out of 5 across ${totalPublic} public reviews on Google Business Profile, Etsy, and our online shop. Every testimonial below is published verbatim from real buyers and custom-fabrication clients.`}
       />
       <section className="section">
         <div className="container">
           <div className="note-panel reviews-summary-panel">
             <div className="reviews-summary-score">
               <span className="reviews-stars" aria-hidden="true">★★★★★</span>
-              <strong>{reviewSummary.rating} / 5.0 Studio Rating</strong>
-              <span>{reviewSummary.googleCount} Google reviews · {reviewSummary.etsyCount} Etsy shop reviews</span>
+              <strong>{summary.rating} / 5.0 Studio Rating</strong>
+              <span>
+                {summary.googleCount} Google reviews · {summary.etsyCount} Etsy shop reviews
+                {liveReviews.length > 0 ? ` · ${liveReviews.length} website ${liveReviews.length === 1 ? "review" : "reviews"}` : ""}
+              </span>
             </div>
             <p>
               Read public feedback directly on Google Business Profile and our Etsy shop, or share your experience if we’ve made a gift or custom project for you.
             </p>
             <div className="button-row">
+              <Link className="button" to="/review">
+                Leave a Review →
+              </Link>
               <a
                 className="button button-dark"
-                href={business.googleProfile}
+                href={googleLink}
                 target="_blank"
                 rel="noreferrer"
               >
-                Read All {reviewSummary.googleCount} Google Reviews ↗
+                Google Reviews ({summary.googleCount}) ↗
               </a>
               <a
-                className="button"
+                className="button button-dark"
                 href={business.etsyReviews}
                 target="_blank"
                 rel="noreferrer"
               >
-                Read Etsy Shop Reviews ({reviewSummary.etsyCount}) ↗
+                Etsy Reviews ({summary.etsyCount}) ↗
               </a>
             </div>
           </div>
+          {liveReviews.length > 0 && (
+            <div style={{ marginTop: "2.5rem" }}>
+              <p className="eyebrow">RECENT SHOP &amp; STUDIO REVIEWS</p>
+              <div className="verified-reviews-grid" aria-label="Customer website reviews">
+                {liveReviews.map((r) => (
+                  <blockquote className="verified-review-card" key={r.id}>
+                    <div className="verified-review-top">
+                      <span className="reviews-stars" aria-label={`${r.rating} out of 5 stars`}>
+                        {"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}
+                      </span>
+                      <span className="verified-review-badge">
+                        {r.verifiedBuyer ? "Verified Buyer" : "Website Review"}
+                      </span>
+                    </div>
+                    <p>“{r.text}”</p>
+                    {r.photos?.length > 0 && (
+                      <div className="review-card-photos">
+                        {r.photos.map((photoKey) => (
+                          <a
+                            key={photoKey}
+                            href={reviewPhotoUrl(photoKey)}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            <img
+                              src={reviewPhotoUrl(photoKey)}
+                              alt={`Customer photo by ${r.authorName}`}
+                              loading="lazy"
+                            />
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                    <footer>
+                      <div>
+                        <strong>{r.authorName}</strong>
+                        <small>
+                          {[r.productName, r.city, formatReviewDate(r.createdAt)]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </small>
+                      </div>
+                      {r.productId && (
+                        <Link to={`/shop/${r.productId}/`}>View item →</Link>
+                      )}
+                    </footer>
+                  </blockquote>
+                ))}
+              </div>
+            </div>
+          )}
           {verifiedReviews.length > 0 && (
             <div className="verified-reviews-grid" aria-label="Verified customer testimonials">
               {verifiedReviews.map((r) => (
@@ -284,14 +366,18 @@ export function Reviews() {
             <h2>Worked with us?</h2>
             <p>
               We’d welcome your feedback.{" "}
-              <a className="inline-link" href={business.googleProfile} target="_blank" rel="noreferrer">
-                Leave a Google review ↗
+              <Link className="inline-link" to="/review">
+                Leave a product or studio review
+              </Link>
+              ,{" "}
+              <a className="inline-link" href={googleLink} target="_blank" rel="noreferrer">
+                review us on Google ↗
               </a>{" "}
               or{" "}
               <a className="inline-link" href={`mailto:${business.email}`}>
                 contact the studio
               </a>{" "}
-              to share your experience.
+              directly.
             </p>
           </div>
         </div>

@@ -1,8 +1,9 @@
 import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
-import { getSeo, getStructuredData } from "../data/seo";
+import { attachProductReviewSchema, getSeo, getStructuredData } from "../data/seo";
 import { useShopifyCatalog } from "./ShopifyCatalog";
 import { useLiveCatalog } from "../lib/catalogAvailability";
+import { fetchPublicReviews } from "../lib/reviews";
 import discovery from "../../commerce/search-discovery.json";
 export default function Seo() {
   const { pathname } = useLocation();
@@ -84,19 +85,32 @@ export default function Seo() {
     link.href = seo.url;
   }, [pathname, prices, stock, inventoryEnabled, products, collections]);
   useEffect(() => {
-    const id = pathname.split("/").filter(Boolean).pop() || "";
-    if (!discoveryIds.has(id)) return;
+    const cleanPath = pathname.replace(/\/$/, "");
+    const isProductPage = cleanPath.startsWith("/shop/") && cleanPath.split("/").filter(Boolean).length === 2;
+    const id = cleanPath.split("/").filter(Boolean).pop() || "";
+    const matchedProduct = isProductPage ? products.find((p) => p.id === id) : undefined;
+    if (!matchedProduct) return;
     const controller = new AbortController();
-    // Keep client navigation aligned with the verified offers in the initial HTML.
-    // Leave normal page metadata intact if the Shopify connection is temporarily unavailable.
-    void fetch(`/.netlify/functions/shop-discovery?id=${encodeURIComponent(id)}`, { signal: controller.signal })
-      .then(response => response.ok ? response.json() : null)
-      .then(data => {
-        if (!data?.schema || controller.signal.aborted) return;
-        const structured = document.getElementById("structured-data");
-        if (structured) structured.textContent = JSON.stringify(data.schema);
-      }).catch(() => {});
+    const fetchDiscovery = discoveryIds.has(id)
+      ? fetch(`/.netlify/functions/shop-discovery?id=${encodeURIComponent(id)}`, { signal: controller.signal })
+          .then(response => response.ok ? response.json() : null)
+          .catch(() => null)
+      : Promise.resolve(null);
+    const fetchReviews = fetchPublicReviews(id, controller.signal);
+    void Promise.all([fetchDiscovery, fetchReviews]).then(([discoveryData, reviewData]) => {
+      if (controller.signal.aborted) return;
+      const structured = document.getElementById("structured-data");
+      if (!structured) return;
+      let baseSchema = (discoveryData?.schema ||
+        getStructuredData(pathname, prices, stock, inventoryEnabled, products, collections)) as Record<string, unknown>;
+      if (reviewData?.aggregate?.count && reviewData.reviews?.length) {
+        baseSchema = attachProductReviewSchema(baseSchema, reviewData.reviews, reviewData.aggregate);
+      }
+      if (discoveryData?.schema || (reviewData?.aggregate?.count && reviewData.reviews?.length)) {
+        structured.textContent = JSON.stringify(baseSchema);
+      }
+    });
     return () => controller.abort();
-  }, [pathname, prices, stock, inventoryEnabled, products, collections]);
+  }, [pathname, prices, stock, inventoryEnabled, products, collections, discoveryIds]);
   return null;
 }

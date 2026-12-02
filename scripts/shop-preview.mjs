@@ -3,8 +3,19 @@ import { readFile, stat, mkdir } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
 import { randomBytes } from "node:crypto";
 import { sqliteStore } from "../commerce/sqlite-store.mjs";
-import { createShop } from "../commerce/core.mjs";
+import { createShop, equal } from "../commerce/core.mjs";
 import { handler } from "../commerce/http.mjs";
+import {
+  clearSessionCookie,
+  requestAdminKey,
+  sessionCookie,
+} from "../commerce/admin-session.mjs";
+import {
+  createFileReviewsAdapter,
+  createReviewsHandler,
+  createReviewsService,
+} from "../commerce/reviews-store.mjs";
+const catalog = JSON.parse(await readFile(resolve("commerce/products.json"), "utf8"));
 const root = resolve("dist"),
   privateRoot = resolve(process.env.SHOP_PREVIEW_ROOT || "../private-production/shop-preview");
 await mkdir(privateRoot, { recursive: true });
@@ -22,10 +33,82 @@ const shop = createShop({
   adminKey: key,
 });
 const api = handler(shop),
+  reviewsApi = createReviewsHandler(
+    createReviewsService({
+      adapter: createFileReviewsAdapter(resolve(privateRoot, "reviews.json")),
+      adminKey: key,
+      catalog,
+    }),
+  ),
   port = Number(process.env.PORT || 4180);
 createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://127.0.0.1:${port}`);
+    if (url.pathname === "/.netlify/functions/shop-admin-session") {
+      const headers = new Headers();
+      for (const [name, value] of Object.entries(req.headers))
+        if (value)
+          headers.set(name, Array.isArray(value) ? value.join(",") : value);
+      const reply = (body, status = 200, cookie) => {
+        res.writeHead(status, {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          ...(cookie ? { "Set-Cookie": cookie } : {}),
+        });
+        res.end(JSON.stringify(body));
+      };
+      if (req.method === "GET") {
+        const fakeReq = new Request(url, { method: "GET", headers });
+        reply({ authenticated: key.length >= 32 && equal(requestAdminKey(fakeReq, key), key) });
+        return;
+      }
+      if (req.method !== "POST") {
+        reply({ error: "Method not allowed." }, 405);
+        return;
+      }
+      if (url.searchParams.get("action") === "logout") {
+        reply({ authenticated: false }, 200, clearSessionCookie());
+        return;
+      }
+      let raw = "";
+      for await (const chunk of req) raw += chunk;
+      let body = {};
+      try { body = JSON.parse(raw || "{}"); } catch {}
+      if (!equal(body.key || "", key)) {
+        reply({ error: "Administrator key is incorrect." }, 401);
+        return;
+      }
+      reply({ authenticated: true }, 200, sessionCookie(key, Date.now(), false));
+      return;
+    }
+    if (url.pathname === "/.netlify/functions/shop-reviews") {
+      const chunks = [];
+      let total = 0;
+      for await (const chunk of req) {
+        total += chunk.length;
+        if (total > 2 * 1024 * 1024) {
+          res.writeHead(413);
+          res.end();
+          return;
+        }
+        chunks.push(chunk);
+      }
+      const headers = new Headers();
+      for (const [name, value] of Object.entries(req.headers))
+        if (value)
+          headers.set(name, Array.isArray(value) ? value.join(",") : value);
+      const bodyBuf = Buffer.concat(chunks);
+      const result = await reviewsApi(
+        new Request(url, {
+          method: req.method,
+          headers,
+          ...(!["GET", "HEAD"].includes(req.method) ? { body: bodyBuf } : {}),
+        }),
+      );
+      res.writeHead(result.status, Object.fromEntries(result.headers));
+      res.end(Buffer.from(await result.arrayBuffer()));
+      return;
+    }
     if (url.pathname === "/.netlify/functions/shop") {
       let data = "";
       for await (const chunk of req) {

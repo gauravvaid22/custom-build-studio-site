@@ -141,6 +141,10 @@ export function getSeo(
       "Customer Feedback",
       "Explore real work from Custom Build Studio and contact the Edmonton studio directly to discuss your project or share feedback.",
     ],
+    "/review": [
+      "Leave a Review",
+      "Share a quick review for your Custom Build Studio order or custom 3D printing project in Edmonton.",
+    ],
     "/contact": [
       "Request a Quote for Your Custom Project",
       "Send a sketch, photo, CAD file or idea for custom 3D printing, modeling or scanning in Edmonton. One-off projects welcome.",
@@ -491,4 +495,51 @@ export function getStructuredData(
       },
     ],
   };
+}
+
+export function attachProductReviewSchema(
+  schema: Record<string, unknown>,
+  reviews: ReadonlyArray<{
+    authorName: string;
+    rating: number;
+    text: string;
+    createdAt?: string;
+  }>,
+  aggregate: { count: number; average: number },
+) {
+  if (!aggregate || aggregate.count < 1 || !reviews.length) return schema;
+  const graph = Array.isArray(schema["@graph"]) ? [...schema["@graph"]] : null;
+  if (!graph) return schema;
+  const reviewNodes = reviews.slice(0, 10).map((r) => ({
+    "@type": "Review",
+    author: { "@type": "Person", name: r.authorName },
+    reviewRating: {
+      "@type": "Rating",
+      ratingValue: String(r.rating),
+      bestRating: "5",
+      worstRating: "1",
+    },
+    reviewBody: r.text,
+    ...(r.createdAt ? { datePublished: String(r.createdAt).slice(0, 10) } : {}),
+  }));
+  const aggregateRating = {
+    "@type": "AggregateRating",
+    ratingValue: aggregate.average.toFixed(1),
+    reviewCount: String(aggregate.count),
+    bestRating: "5",
+    worstRating: "1",
+  };
+  const updatedGraph = graph.map((node) => {
+    if (!node || typeof node !== "object") return node;
+    const typed = node as Record<string, unknown>;
+    if (typed["@type"] === "Product" || typed["@type"] === "ProductGroup") {
+      return {
+        ...typed,
+        aggregateRating,
+        review: reviewNodes,
+      };
+    }
+    return node;
+  });
+  return { ...schema, "@graph": updatedGraph };
 }

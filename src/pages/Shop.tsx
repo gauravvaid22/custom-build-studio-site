@@ -10,6 +10,15 @@ import settings from "../../commerce/settings.json";
 import headphoneSearch from "../../commerce/headphone-search.json";
 import christmasFaqs from "../../commerce/christmas-faqs.json";
 import { business, reviewSummary, verifiedReviews } from "../data/business";
+import {
+  FALLBACK_SUMMARY,
+  fetchPublicReviews,
+  formatReviewDate,
+  type LiveReviewSummary,
+  type PublicReview,
+  type ReviewAggregate,
+  reviewPhotoUrl,
+} from "../lib/reviews";
 import { ShopDisplayAdmin } from "../components/ShopDisplayAdmin";
 import { ModelDiscoveryAdmin } from "../components/ModelDiscoveryAdmin";
 import { MobilePurchaseBar } from "../components/MobilePurchaseBar";
@@ -33,6 +42,7 @@ import { SaleAdmin } from "../components/SaleAdmin";
 const Product3DAdmin=lazy(()=>import("../components/Product3DAdmin"));
 const InventoryAdmin=lazy(()=>import("../components/InventoryAdmin").then(m=>({default:m.InventoryAdmin})));
 const ProductManager=lazy(()=>import("../components/ProductManager").then(module=>({default:module.ProductManager})));
+const ReviewsAdmin=lazy(()=>import("../components/ReviewsAdmin").then(m=>({default:m.ReviewsAdmin})));
 const DeliveryAdmin=lazy(()=>import("../components/DeliveryAdmin").then(module=>({default:module.DeliveryAdmin})));
 import originalCategoryIds from "../../commerce/catalog-original-categories.json";
 import { useCatalogAvailability, useLiveCatalog, getCurrentLiveProducts } from "../lib/catalogAvailability";
@@ -732,6 +742,20 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
   const [index, setIndex] = useState(0);
   const [selectedVariantId, setSelectedVariantId] = useState("");
   const [showAllDesigns, setShowAllDesigns] = useState(true);
+  const [productReviews, setProductReviews] = useState<PublicReview[]>([]);
+  const [productAggregate, setProductAggregate] = useState<ReviewAggregate>({ count: 0, average: 0, formatted: "" });
+  const [liveSummary, setLiveSummary] = useState<LiveReviewSummary>(FALLBACK_SUMMARY);
+  useEffect(() => {
+    if (!product?.id) return;
+    const controller = new AbortController();
+    void fetchPublicReviews(product.id, controller.signal).then((data) => {
+      if (!data || controller.signal.aborted) return;
+      setProductReviews(data.reviews || []);
+      setProductAggregate(data.aggregate || { count: 0, average: 0, formatted: "" });
+      if (data.summary) setLiveSummary(data.summary);
+    });
+    return () => controller.abort();
+  }, [product?.id]);
   useEffect(() => {
     setIndex(0);
     const requested = searchParams.get("variant") || "";
@@ -866,8 +890,17 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
               {compareAtFor(selectedVariant.id) && <p className="shop-regular-price"><strong className="shop-sale-inline">{sale?.percentage}% OFF</strong> Regular {money(compareAtFor(selectedVariant.id)!)} CAD</p>}
               <a className="shop-pdp-rating-pill" href="#studio-reviews">
                 <span className="reviews-stars" aria-hidden="true">★★★★★</span>
-                <strong>{reviewSummary.rating} Studio Rating</strong>
-                <span>· {reviewSummary.totalCount} Google &amp; Etsy Reviews ↓</span>
+                {productAggregate.count > 0 ? (
+                  <>
+                    <strong>{productAggregate.formatted} ({productAggregate.count} {productAggregate.count === 1 ? "Product Review" : "Product Reviews"})</strong>
+                    <span>· {liveSummary.rating} Studio Rating ↓</span>
+                  </>
+                ) : (
+                  <>
+                    <strong>{liveSummary.rating} Studio Rating</strong>
+                    <span>· {liveSummary.totalCount} Google &amp; Etsy Reviews ↓</span>
+                  </>
+                )}
               </a>
               {product.shippingPriceMode==='per-order'&&<div className="note-panel bulk-delivery-savings"><strong>Mix & match — save on delivery</strong><p>{money(priceFor(selectedVariant.id,selectedVariant.priceCents))} CAD per item + {money(productShippingFee(product.id))} delivery once per order. Add more designs without another delivery charge.</p><div className="button-row">{[1,3,5].map(q=><span key={q}><strong>{q} {q===1?'item':'items'}</strong> · {money(q*priceFor(selectedVariant.id,selectedVariant.priceCents)+productShippingFee(product.id))} CAD</span>)}</div><small>Examples include delivery, before any applicable tax. Existing design choices stay the same.</small></div>}{!product.bundleOffers?.length && "groupedDesigns" in product && <ProductDesignPicker designs={product.groupedDesigns || []} selectedId={selectedVariant.id} onChange={chooseVariant} catalog={activeCatalog} showDropdown={Boolean(previewCatalog)} />}
               {!previewCatalog && "groupedDesigns" in product && product.groupedDesigns && (
@@ -991,17 +1024,80 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
             </div>
           </div>
           <MobilePurchaseBar name={nameFor(product.id, product.name)} priceCents={priceFor(selectedVariant.id, selectedVariant.priceCents)} compareAtCents={compareAtFor(selectedVariant.id)} targetId="product-purchase-form" chooseOptions={variants.length > 0 || "personalization" in product} />
-          {verifiedReviews.length > 0 && (
-            <section className="shop-pdp-reviews" id="studio-reviews" aria-labelledby="pdp-reviews-heading">
+          {productReviews.length > 0 && (
+            <section className="shop-pdp-reviews" id="studio-reviews" aria-labelledby="pdp-product-reviews-heading">
               <div className="shop-pdp-reviews-head">
                 <div>
-                  <p className="eyebrow">★★★★★ {reviewSummary.rating} / 5.0 STUDIO RATING · {reviewSummary.totalCount} PUBLIC REVIEWS</p>
+                  <p className="eyebrow">
+                    ★★★★★ {productAggregate.formatted} / 5.0 · {productAggregate.count}{" "}
+                    {productAggregate.count === 1 ? "PRODUCT REVIEW" : "PRODUCT REVIEWS"}
+                  </p>
+                  <h2 id="pdp-product-reviews-heading">Customer reviews for {nameFor(product.id, product.name)}</h2>
+                </div>
+                <div className="shop-pdp-reviews-links">
+                  <Link className="text-link" to={`/review?product=${encodeURIComponent(product.id)}`}>
+                    Write a review →
+                  </Link>
+                  <Link className="text-link" to="/reviews">All studio reviews →</Link>
+                </div>
+              </div>
+              <div className="shop-pdp-reviews-grid">
+                {productReviews.map((r) => (
+                  <blockquote className="verified-review-card" key={r.id}>
+                    <div className="verified-review-top">
+                      <span className="reviews-stars" aria-label={`${r.rating} out of 5 stars`}>
+                        {"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}
+                      </span>
+                      <span className="verified-review-badge">
+                        {r.verifiedBuyer ? "Verified Buyer" : "Customer Review"}
+                      </span>
+                    </div>
+                    <p>“{r.text}”</p>
+                    {r.photos?.length > 0 && (
+                      <div className="review-card-photos">
+                        {r.photos.map((photoKey) => (
+                          <a
+                            key={photoKey}
+                            href={reviewPhotoUrl(photoKey)}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            <img
+                              src={reviewPhotoUrl(photoKey)}
+                              alt={`Customer photo of ${nameFor(product.id, product.name)} by ${r.authorName}`}
+                              loading="lazy"
+                            />
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                    <footer>
+                      <div>
+                        <strong>{r.authorName}</strong>
+                        <small>
+                          {[r.city, formatReviewDate(r.createdAt)].filter(Boolean).join(" · ") || "Verified shop review"}
+                        </small>
+                      </div>
+                    </footer>
+                  </blockquote>
+                ))}
+              </div>
+            </section>
+          )}
+          {verifiedReviews.length > 0 && (
+            <section className="shop-pdp-reviews" id={productReviews.length > 0 ? "studio-proof" : "studio-reviews"} aria-labelledby="pdp-reviews-heading">
+              <div className="shop-pdp-reviews-head">
+                <div>
+                  <p className="eyebrow">★★★★★ {liveSummary.rating} / 5.0 STUDIO RATING · {liveSummary.totalCount} PUBLIC REVIEWS</p>
                   <h2 id="pdp-reviews-heading">What verified buyers say about Custom Build Studio</h2>
                 </div>
                 <div className="shop-pdp-reviews-links">
+                  <Link className="text-link" to={`/review?product=${encodeURIComponent(product.id)}`}>
+                    Ordered this? Leave a review →
+                  </Link>
                   <Link className="text-link" to="/reviews">All studio reviews →</Link>
-                  <a className="text-link" href={business.googleProfile} target="_blank" rel="noreferrer">Google ({reviewSummary.googleCount}) ↗</a>
-                  <a className="text-link" href={business.etsyReviews} target="_blank" rel="noreferrer">Etsy ({reviewSummary.etsyCount}) ↗</a>
+                  <a className="text-link" href={liveSummary.googleReviewUrl || business.googleProfile} target="_blank" rel="noreferrer">Google ({liveSummary.googleCount}) ↗</a>
+                  <a className="text-link" href={business.etsyReviews} target="_blank" rel="noreferrer">Etsy ({liveSummary.etsyCount}) ↗</a>
                 </div>
               </div>
               <div className="shop-pdp-reviews-grid">
@@ -1487,7 +1583,7 @@ export function ShopAdmin() {
     [busy, setBusy] = useState(false),
     [content, setContent] = useState<SiteContent>(publicContent),
     [productContent, setProductContent] = useState<ProductContent>(publicProductContent),
-    [tab, setTab] = useState<"orders" | "website" | "products" | "lithophane" | "sales" | "display" | "delivery" | "models" | "inventory" | "product3d">("products"),
+    [tab, setTab] = useState<"orders" | "website" | "products" | "lithophane" | "sales" | "display" | "delivery" | "models" | "inventory" | "product3d" | "reviews">("products"),
     [saved, setSaved] = useState("");
   async function load() {
     try {
@@ -1616,6 +1712,7 @@ export function ShopAdmin() {
                 <button aria-pressed={tab === "display"} className={tab === "display" ? "button" : "button button-dark"} onClick={() => setTab("display")}>Shop display</button>
                 <button aria-pressed={tab === "products"} className={tab === "products" ? "button" : "button button-dark"} onClick={() => setTab("products")}>Products & collections</button>
                 <button aria-pressed={tab === "sales"} className={tab === "sales" ? "button" : "button button-dark"} onClick={() => setTab("sales")}>Sales</button>
+                <button aria-pressed={tab === "reviews"} className={tab === "reviews" ? "button" : "button button-dark"} onClick={() => setTab("reviews")}>Reviews</button>
                 <button aria-pressed={tab === "lithophane"} className={tab === "lithophane" ? "button" : "button button-dark"} onClick={() => setTab("lithophane")}>Lithophane product</button>
                 <button
                   className="button button-dark"
@@ -1745,6 +1842,7 @@ export function ShopAdmin() {
               )}
               {tab === "delivery" && <Suspense fallback={<p>Loading pricing controls…</p>}><DeliveryAdmin /></Suspense>}
               {tab === "sales" && <SaleAdmin adminKey={key} />}
+              {tab === "reviews" && <Suspense fallback={<p>Loading reviews…</p>}><ReviewsAdmin adminKey={key} /></Suspense>}
               {tab === "display" && <ShopDisplayAdmin adminKey={key} />}</div></div>
             </>
           )}

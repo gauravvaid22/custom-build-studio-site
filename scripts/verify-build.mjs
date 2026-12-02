@@ -18,7 +18,7 @@ const htmlFiles = (await walk(root)).filter(
 );
 const sitemap = await readFile(join(root, "sitemap.xml"), "utf8");
 const indexedRoutes = (sitemap.match(/<url>/g) || []).length;
-assert.equal(htmlFiles.length, indexedRoutes + 9, "Expected indexed routes plus privacy and eight private/system pages");
+assert.equal(htmlFiles.length, indexedRoutes + 10, "Expected indexed routes plus privacy and nine private/system pages");
 const titles = new Set();
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");

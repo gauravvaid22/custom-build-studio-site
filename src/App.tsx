@@ -11,6 +11,7 @@ import { Services, ServiceDetail } from "./pages/Services";
 import { Work, ProjectDetail } from "./pages/Work";
 import Contact from "./pages/Contact";
 import FindModel from "./pages/FindModel";
+import ReviewSubmit from "./pages/ReviewSubmit";
 import { FulfillmentProvider } from "./components/Fulfillment";
 import { LiveCatalogProvider, useLiveCatalog } from "./lib/catalogAvailability";
 import { CartProvider } from "./components/Cart";
@@ -71,6 +72,7 @@ function AppRoutes({ searchKey }: { searchKey: string }) {
       <Route path="/shop/photo" element={<UploadedPhotoViewer />} />
       <Route path="/shop/:id" element={<ShopProduct />} />
       <Route path="/reviews" element={<Reviews />} />
+      <Route path="/review" element={<ReviewSubmit />} />
       <Route path="/contact" element={<Contact key={searchKey} />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/shipping-returns" element={<StorePolicy />} />
