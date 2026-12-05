@@ -1913,16 +1913,20 @@
   color: #cbd5e1;
   line-height: 1.6;
 }
-.lithophane-cross-link {
+.lithophane-page .note-panel.lithophane-cross-link {
   margin-top: 18px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #e2e8f0;
+  border-left: 3px solid #7dd3fc;
+  color: #cbd5e1;
 }
-.lithophane-cross-link strong {
+.lithophane-page .note-panel.lithophane-cross-link strong {
   color: #ffffff;
 }
-.lithophane-cross-link a {
+.lithophane-page .note-panel.lithophane-cross-link p {
+  color: #cbd5e1;
+}
+.lithophane-page .note-panel.lithophane-cross-link a {
   color: #7dd3fc;
   font-weight: 600;
 }
