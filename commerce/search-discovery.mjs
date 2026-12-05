@@ -3,6 +3,7 @@ import collections from "./collections.json" with { type: "json" };
 import config from "./search-discovery.json" with { type: "json" };
 import merchandising from "./shop-merchandising.json" with { type: "json" };
 import christmasFeedAttributes from "./christmas-feed-attributes.json" with { type: "json" };
+import lithophaneFaqs from "./lithophane-faqs.json" with { type: "json" };
 import { PURE_HALLOWEEN_PRODUCT_IDS, PURE_CHRISTMAS_PRODUCT_IDS } from "./merchandising.mjs";
 
 export function isDiscoverableInSeason(id, seasonConfig = merchandising) {
@@ -98,6 +99,14 @@ export function discoverySchema(p) {
       { "@type": "ListItem", position: 2, name: collection.name, item: config.origin + `/shop/${collection.id}/` },
       { "@type": "ListItem", position: 3, name: p.name, item: config.origin + `/shop/${p.id}/` },
     ] },
+    ...(p.id === "lithophane-table-lamp" ? [{
+      "@type": "FAQPage",
+      mainEntity: lithophaneFaqs.map(([q, a]) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    }] : []),
   ] };
 }
 
