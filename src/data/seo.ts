@@ -7,6 +7,7 @@ import collections from "../../commerce/collections.json";
 import headphoneSearch from "../../commerce/headphone-search.json";
 import maskSearch from "../../commerce/mask-search.json";
 import christmasFaqs from "../../commerce/christmas-faqs.json";
+import lithophaneFaqs from "../../commerce/lithophane-faqs.json";
 import {searchTitle,searchDescription} from "../../commerce/product-search.mjs";
 import merchandising from "../../commerce/shop-merchandising.json";
 import { PURE_HALLOWEEN_PRODUCT_IDS, PURE_CHRISTMAS_PRODUCT_IDS } from "../../commerce/merchandising.mjs";
@@ -158,9 +159,15 @@ export function getSeo(
       "Thank you for contacting Custom Build Studio about your custom project.",
     ],
   };
+  const isLithophaneLamp = product?.id === "lithophane-table-lamp";
   const headphoneSeo = product && headphoneSearch.products[product.id as keyof typeof headphoneSearch.products];
   const maskSeo = product && maskSearch[product.id as keyof typeof maskSearch];
-  const entry = product
+  const entry = isLithophaneLamp
+    ? [
+        "Personalized Photo Lamp with Wooden Base (Custom 3D Lithophane) — Canada",
+        "Turn your favourite photo into a glowing personalized photo lamp with a warm LED wooden base. Crafted in Edmonton with free tracked Canadian shipping or South Edmonton pickup.",
+      ]
+    : product
     ? [product.seoTitle || product.titleSource ? searchTitle(product) : maskSeo?.title || headphoneSeo?.title || product.name, product.seoDescription || product.titleSource ? searchDescription(product) : maskSeo?.description || headphoneSeo?.description || searchDescription(product)]
     : collection
       ? [String(('seoTitle' in collection && collection.seoTitle) || (collection.id === "gifts-under-25" ? "Gifts $25 & Under Made in Edmonton" : `${collection.name} Made in Edmonton`)), collection.seoDescription]
@@ -360,6 +367,16 @@ export function getStructuredData(
         { "@type": "ListItem", position: 2, name: "Shop", item: canonical("/shop") },
         { "@type": "ListItem", position: 3, name: product.name, item: canonical(page) },
       ] },
+      ...(product.id === "lithophane-table-lamp"
+        ? [{
+            "@type": "FAQPage",
+            mainEntity: lithophaneFaqs.map(([q, a]) => ({
+              "@type": "Question",
+              name: q,
+              acceptedAnswer: { "@type": "Answer", text: a },
+            })),
+          }]
+        : []),
     ] };
   }
   const christmasSpecial = page === "/shop/christmas-special";

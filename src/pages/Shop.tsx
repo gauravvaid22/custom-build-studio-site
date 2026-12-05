@@ -923,16 +923,37 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                   </div>
                 </nav>
               )}
-              {!previewCatalog && "listingGroup" in product && product.listingGroup && (
-                <nav className="design-direct-links" aria-label="Full collection listing">
-                  <span className="design-direct-links-title">Part of multi-design listing:</span>
-                  <div className="design-direct-links-grid">
-                    <Link to={`/shop/${product.listingGroup}/?design=${product.id}`} className="design-direct-link-chip">
-                      View all options in this set →
-                    </Link>
-                  </div>
-                </nav>
-              )}
+              {!previewCatalog && "listingGroup" in product && product.listingGroup && (() => {
+                const siblings = activeCatalog
+                  .filter(p => p.id !== product.id && "listingGroup" in p && p.listingGroup === product.listingGroup && !("variantOf" in p))
+                  .slice(0, 6);
+                return (
+                  <nav className="sibling-designs-strip" aria-label="More designs in this collection">
+                    <div className="sibling-designs-header">
+                      <span className="design-direct-links-title">More designs in this set — combine in one order:</span>
+                      <Link to={`/shop/${product.listingGroup}/?design=${product.id}`} className="text-link">
+                        View all options →
+                      </Link>
+                    </div>
+                    {siblings.length > 0 && (
+                      <div className="sibling-designs-grid">
+                        {siblings.map(sib => {
+                          const thumb = sib.images?.[0]?.thumb || sib.images?.[0]?.src;
+                          return (
+                            <Link key={sib.id} to={`/shop/${sib.id}/`} className="sibling-design-card">
+                              {thumb && <img src={thumb} alt="" width="48" height="48" loading="lazy" />}
+                              <span>
+                                <strong>{nameFor(sib.id, sib.name)}</strong>
+                                <small>{money(priceFor(sib.id, sib.priceCents))} CAD</small>
+                              </span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </nav>
+                );
+              })()}
               <p className="lead">{product.description}</p>{"groupedDesigns" in product && <p className="small"><strong>{nameFor(mediaProduct.id, mediaProduct.name)}</strong> — {mediaProduct.description}</p>}
               {product.category === "Pet hats & costumes" && <div className="note-panel"><strong>Fully assembled · Standard size</strong><p>Costume elastic, straps and the pieces listed for your chosen design are included. Fit varies by pet; <a href="mailto:custombuildstudio@gmail.com?subject=Paw%20Couture%20fit%20question">ask us about fit before ordering</a> if unsure. For short, supervised photo moments.</p></div>}
               {product.bundleOffers?.length ? <MixPackOrder product={product} onPreview={chooseVariant}/> : "personalization" in product ? <PhotoPrintOrder key={product.id} productId={selectedVariant.id} /> : <AddProduct product={product} variantId={selectedVariant.id} onVariantChange={chooseVariant} formId="product-purchase-form" />}

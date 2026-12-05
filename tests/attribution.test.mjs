@@ -102,3 +102,34 @@ test("captures ChatGPT UTM links cleanly and expires first-touch after 90 days",
   );
   assert.equal(expired._cbs_first_source, undefined);
 });
+
+test("keeps _cbs_last_landing locked to product entry page during SPA cart navigation (Order #1007 scenario)", () => {
+  const local = memoryStorage();
+  const session = memoryStorage();
+  const t0 = Date.parse("2026-12-04T22:55:00Z");
+
+  // Buyer lands on /shop/emo-bangs-cat-costume/ from Google
+  captureTouchAttribution({
+    local,
+    session,
+    pathname: "/shop/emo-bangs-cat-costume/",
+    referrer: "https://www.google.com/",
+    now: t0,
+  });
+  // React Router navigates to /shop/cart while document.referrer still reports google.com
+  captureTouchAttribution({
+    local,
+    session,
+    pathname: "/shop/cart",
+    referrer: "https://www.google.com/",
+    now: t0 + 90_000,
+  });
+
+  const attrs = Object.fromEntries(
+    readCheckoutTouchAttributes({ local, session, now: t0 + 120_000 }).map((a) => [a.key, a.value]),
+  );
+  assert.equal(attrs._cbs_first_landing, "/shop/emo-bangs-cat-costume");
+  assert.equal(attrs._cbs_last_source, "google");
+  assert.equal(attrs._cbs_last_medium, "organic");
+  assert.equal(attrs._cbs_last_landing, "/shop/emo-bangs-cat-costume");
+});

@@ -9,6 +9,7 @@ import { money, useCart } from "./Cart";
 import { useProductContent } from "./SiteContent";
 import { useShopifyCatalog } from "./ShopifyCatalog";
 import products from "../data/catalog";
+import lithophaneFaqs from "../../commerce/lithophane-faqs.json";
 
 const productId = "lithophane-table-lamp";
 const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"]);
@@ -74,7 +75,27 @@ export function LithophaneProduct() {
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
   const [added, setAdded] = useState(false);
+  const [shareStatus, setShareStatus] = useState("");
   const { mode } = useFulfillment();
+
+  const shareToPhone = async () => {
+    const shareUrl = `${window.location.origin}/shop/lithophane-table-lamp/`;
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: product.name,
+          text: "Personalized Photo Lamp from Custom Build Studio — open on your phone to upload your photo:",
+          url: shareUrl,
+        });
+        setShareStatus("Link shared!");
+        return;
+      }
+      await navigator.clipboard.writeText(shareUrl);
+      setShareStatus("Link copied — text or email it to your phone to upload your photo anytime.");
+    } catch {
+      setShareStatus("Copy this page URL to open on your phone whenever your photo is ready.");
+    }
+  };
   const displayedPrice = priceFor(productId, product.priceCents);
   const activeImage = product.images[imageIndex] || product.images[0];
   const details = useMemo(() => product.details.split("\n").filter(Boolean), [product.details]);
@@ -161,10 +182,15 @@ export function LithophaneProduct() {
             <p className="lead">{product.description}</p>
             <p className="shop-price">{money(displayedPrice)} <span>CAD</span></p>
             {compareAtFor(productId) && <p className="shop-regular-price"><strong className="shop-sale-inline">{sale?.percentage}% OFF</strong> Regular {money(compareAtFor(productId)!)} CAD</p>}
+            <Link className="shop-pdp-rating-pill" to="/reviews">
+              <span className="reviews-stars" aria-hidden="true">★★★★★</span>
+              <strong>5.0 Studio Rating</strong>
+              <span>· Edmonton Made · Verified Reviews →</span>
+            </Link>
             <ul className="shop-purchase-facts" aria-label="Purchase details">
               <li>Wooden warm-white LED base and USB inline switch included</li>
               <li>{product.leadTime}</li>
-              <li>{mode === "pickup" ? "Pickup in Southeast Edmonton by appointment" : "Free tracked shipping across Canada"}</li>
+              <li>{mode === "pickup" ? "Pickup in South Edmonton by appointment (+10% off next order)" : "Free tracked shipping across Canada (or South Edmonton pickup in cart +10% off next order)"}</li>
             </ul>
             {!product.available && <p className="lithophane-unavailable" role="status">Temporarily unavailable while new orders are prepared.</p>}
             <form id="lithophane-purchase-form" className="lithophane-order" onSubmit={submit}>
@@ -182,6 +208,13 @@ export function LithophaneProduct() {
               <div className="lithophane-photo-tools">
                 <button type="button" className="text-link" onClick={() => setTipsOpen(true)}>Best photo tips</button>
                 <span>Ideal: wide 16:9 or panoramic image</span>
+              </div>
+              <div className="lithophane-share-bar">
+                <span>Photo on your phone?</span>
+                <button type="button" className="text-link" onClick={shareToPhone}>
+                  Save / share link to phone →
+                </button>
+                {shareStatus && <small role="status">{shareStatus}</small>}
               </div>
               {preview && (
                 <div className="lithophane-customer-preview">
@@ -228,8 +261,24 @@ export function LithophaneProduct() {
           <ol>
             <li><span>01</span><div className="lithophane-step-icon"><StepIcon type="photo" /></div><div><strong>Upload your photo</strong><p>Choose a clear, high-contrast image and preview how it wraps around the cylinder.</p></div></li>
             <li><span>02</span><div className="lithophane-step-icon"><StepIcon type="make" /></div><div><strong>Precision production</strong><p>We prepare the crop, manufacture the shade at a fine 0.12 mm layer height, and assemble it with the wooden LED base.</p></div></li>
-            <li><span>03</span><div className="lithophane-step-icon"><StepIcon type="ship" /></div><div><strong>{mode === "pickup" ? "Collect your keepsake" : "Free tracked shipping"}</strong><p>{mode === "pickup" ? "We email your pickup time and private Southeast Edmonton address after ordering." : "Every lamp is hand-inspected in Edmonton, then shipped to your door anywhere in Canada at no extra charge."}</p></div></li>
+            <li><span>03</span><div className="lithophane-step-icon"><StepIcon type="ship" /></div><div><strong>{mode === "pickup" ? "Collect your keepsake" : "Free tracked shipping"}</strong><p>{mode === "pickup" ? "We email your pickup time and private South Edmonton address after ordering." : "Every lamp is hand-inspected in Edmonton, then shipped to your door anywhere in Canada at no extra charge."}</p></div></li>
           </ol>
+        </section>
+
+        <section className="lithophane-faq lithophane-scroll-in" aria-label="Personalized photo lamp questions">
+          <div className="section-heading"><div><p className="eyebrow">COMMON QUESTIONS</p><h2>Before you order your photo lamp</h2></div></div>
+          <div className="lithophane-faq-list">
+            {lithophaneFaqs.map(([question, answer]) => (
+              <details key={question} className="lithophane-faq-item">
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+          <div className="note-panel lithophane-cross-link">
+            <strong>Looking for a smaller personalized photo gift under $35 CAD?</strong>
+            <p>Explore our <Link to="/shop/personalized-photo-holder-designs/">Personalized Desk Photo Holders (print included)</Link> — crafted in Edmonton with free tracked Canadian shipping.</p>
+          </div>
         </section>
       </div>
 

@@ -162,7 +162,13 @@ export function captureTouchAttribution({ local, session, search = "", pathname 
   if (firstExpired) writeJson(local, FIRST_TOUCH_KEY, record);
 
   const existingLast = readJson(session, LAST_TOUCH_KEY);
-  const shouldUpdateLast = !existingLast || touch.explicit;
+  const isNewExplicitSource =
+    touch.explicit &&
+    (!existingLast ||
+      touch.source !== existingLast.source ||
+      touch.medium !== existingLast.medium ||
+      (Boolean(touch.campaign) && touch.campaign !== existingLast.campaign));
+  const shouldUpdateLast = !existingLast || isNewExplicitSource;
   const last = shouldUpdateLast ? record : existingLast;
   if (shouldUpdateLast) writeJson(session, LAST_TOUCH_KEY, record);
 
