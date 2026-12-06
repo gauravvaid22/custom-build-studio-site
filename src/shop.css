@@ -1913,6 +1913,48 @@
   color: #cbd5e1;
   line-height: 1.6;
 }
+.shop-pdp-faq {
+  margin-top: 48px;
+}
+.shop-pdp-faq-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.shop-pdp-faq-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 18px;
+  background: #f8fafc;
+  color: #0f172a;
+}
+.shop-pdp-faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: .98rem;
+  color: #0f172a;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.shop-pdp-faq-item summary::after {
+  content: "+";
+  color: #ea580c;
+  font-size: 1.15rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.shop-pdp-faq-item[open] summary::after {
+  content: "−";
+}
+.shop-pdp-faq-item summary::-webkit-details-marker { display: none; }
+.shop-pdp-faq-item p {
+  margin: 10px 0 0;
+  color: #334155;
+  line-height: 1.6;
+}
 .lithophane-page .note-panel.lithophane-cross-link {
   margin-top: 18px;
   background: rgba(255, 255, 255, 0.06);

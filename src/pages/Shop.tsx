@@ -9,6 +9,7 @@ import type { CatalogProduct } from "../data/catalog";
 import settings from "../../commerce/settings.json";
 import headphoneSearch from "../../commerce/headphone-search.json";
 import christmasFaqs from "../../commerce/christmas-faqs.json";
+import vialCaseFaqs from "../../commerce/vial-case-faqs.json";
 import { business, reviewSummary, verifiedReviews } from "../data/business";
 import {
   FALLBACK_SUMMARY,
@@ -1045,6 +1046,24 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
             </div>
           </div>
           <MobilePurchaseBar name={nameFor(product.id, product.name)} priceCents={priceFor(selectedVariant.id, selectedVariant.priceCents)} compareAtCents={compareAtFor(selectedVariant.id)} targetId="product-purchase-form" chooseOptions={variants.length > 0 || "personalization" in product} />
+          {product.id === "kitty-pod-vial-case" && (
+            <section className="shop-pdp-faq" aria-label="Vial storage case frequently asked questions">
+              <div className="section-heading">
+                <div>
+                  <p className="eyebrow">COMMON QUESTIONS</p>
+                  <h2>Before you order your vial storage case</h2>
+                </div>
+              </div>
+              <div className="shop-pdp-faq-list">
+                {vialCaseFaqs.map(([question, answer]) => (
+                  <details key={question} className="shop-pdp-faq-item">
+                    <summary>{question}</summary>
+                    <p>{answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
           {productReviews.length > 0 && (
             <section className="shop-pdp-reviews" id="studio-reviews" aria-labelledby="pdp-product-reviews-heading">
               <div className="shop-pdp-reviews-head">

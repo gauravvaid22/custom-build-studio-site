@@ -4,6 +4,7 @@ import config from "./search-discovery.json" with { type: "json" };
 import merchandising from "./shop-merchandising.json" with { type: "json" };
 import christmasFeedAttributes from "./christmas-feed-attributes.json" with { type: "json" };
 import lithophaneFaqs from "./lithophane-faqs.json" with { type: "json" };
+import vialCaseFaqs from "./vial-case-faqs.json" with { type: "json" };
 import { PURE_HALLOWEEN_PRODUCT_IDS, PURE_CHRISTMAS_PRODUCT_IDS } from "./merchandising.mjs";
 
 export function isDiscoverableInSeason(id, seasonConfig = merchandising) {
@@ -102,6 +103,13 @@ export function discoverySchema(p) {
     ...(p.id === "lithophane-table-lamp" ? [{
       "@type": "FAQPage",
       mainEntity: lithophaneFaqs.map(([q, a]) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    }] : p.id === "kitty-pod-vial-case" ? [{
+      "@type": "FAQPage",
+      mainEntity: vialCaseFaqs.map(([q, a]) => ({
         "@type": "Question",
         name: q,
         acceptedAnswer: { "@type": "Answer", text: a },

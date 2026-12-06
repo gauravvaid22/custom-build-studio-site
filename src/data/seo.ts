@@ -8,6 +8,7 @@ import headphoneSearch from "../../commerce/headphone-search.json";
 import maskSearch from "../../commerce/mask-search.json";
 import christmasFaqs from "../../commerce/christmas-faqs.json";
 import lithophaneFaqs from "../../commerce/lithophane-faqs.json";
+import vialCaseFaqs from "../../commerce/vial-case-faqs.json";
 import {searchTitle,searchDescription} from "../../commerce/product-search.mjs";
 import merchandising from "../../commerce/shop-merchandising.json";
 import { PURE_HALLOWEEN_PRODUCT_IDS, PURE_CHRISTMAS_PRODUCT_IDS } from "../../commerce/merchandising.mjs";
@@ -350,11 +351,20 @@ export function getStructuredData(
         variesBy: [product.variantLabel === "Design" ? "https://schema.org/pattern" : "https://schema.org/size"],
         hasVariant: variants
           .map(variant => {
-            const variantProduct = customProducts.find(p => p.id === variant.id);
-            if (!variantProduct || !isSeasonallyPublicProduct(variantProduct)) return null;
-            const variantUrl = "variantOf" in variantProduct && variantProduct.variantOf
-              ? canonical(`/shop/${variantProduct.variantOf}`) + "?variant=" + variant.id
-              : canonical(`/shop/${variantProduct.id}`);
+            const matched = customProducts.find(p => p.id === variant.id);
+            if (matched && !isSeasonallyPublicProduct(matched)) return null;
+            const variantProduct = matched || {
+              ...product,
+              id: variant.id,
+              name: `${product.name} — ${variant.label}`,
+              priceCents: variant.priceCents,
+              dimensions: variant.dimensions || product.dimensions,
+            };
+            const variantUrl = matched && "variantOf" in matched && matched.variantOf
+              ? canonical(`/shop/${matched.variantOf}`) + "?variant=" + variant.id
+              : matched
+                ? canonical(`/shop/${matched.id}`)
+                : canonical(page) + "?variant=" + variant.id;
             return {
               ...item(variantProduct, variantUrl),
               [product.variantLabel === "Design" ? "pattern" : "size"]: variant.label,
@@ -376,7 +386,16 @@ export function getStructuredData(
               acceptedAnswer: { "@type": "Answer", text: a },
             })),
           }]
-        : []),
+        : product.id === "kitty-pod-vial-case"
+          ? [{
+              "@type": "FAQPage",
+              mainEntity: vialCaseFaqs.map(([q, a]) => ({
+                "@type": "Question",
+                name: q,
+                acceptedAnswer: { "@type": "Answer", text: a },
+              })),
+            }]
+          : []),
     ] };
   }
   const christmasSpecial = page === "/shop/christmas-special";

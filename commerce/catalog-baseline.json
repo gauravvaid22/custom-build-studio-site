@@ -1,6 +1,424 @@
 {
   "products": [
     {
+      "id": "kitty-pod-vial-case",
+      "name": "Cute Cat Vial Storage Case & Travel Organizer (4, 6 & 9 Vials) — With Opener Tool",
+      "category": "Home décor",
+      "description": "Keep your glass or plastic vials safe, upright, and discreetly hidden in plain sight with this smiling Kitty Pod twist-lock vial organizer. Designed for fridge storage and everyday travel, it protects 3 mL peptide, GLP-1, B12, HRT, insulin, or skincare ampoule vials (~19 mm slots) inside a sturdy hardshell cat case that looks like cozy home décor. Choose 4, 6, or 9 vial slots with a Short Lid (compact fit for standard glass vials) or Tall Lid (extra headroom for taller plastic vials and capped ampoules). Every case includes a matching 2-in-1 vial cap & ampoule opener tool. Crafted in Edmonton, Alberta with free tracked Canadian shipping and zero US customs fees.",
+      "included": "One finished 3D-printed Kitty Pod cat vial storage case in your chosen capacity and lid height, plus one matching 2-in-1 vial cap & ampoule opener tool. Vials, medication, and display props shown in photos are for demonstration only and are not included.",
+      "dimensions": "Approx. 19 mm circular vial slots (fits standard 3 mL glass vials and slim plastic vials). Case size varies by capacity: 4-Vial (~6.8–7.2 cm wide × 6.5–7.5 cm tall), 6-Vial (~8.6–9.2 cm wide × 8.2–9.5 cm tall), 9-Vial (~10.9 cm wide × 10.8 cm tall).",
+      "notes": "Made to order in PLA in Edmonton, Alberta. Safe for refrigerator and room-temperature travel storage; keep away from dishwashers, boiling water, and high heat. Protective organizer case only—not a sterile medical device. Colours will be close to the main photos (cream-white body, pink inner ears, black face details), with slight shade variations possible. Contact us before ordering if you need a custom colour or have unusual vial dimensions.",
+      "priceCents": 2599,
+      "basePriceCents": 2099,
+      "deliveryExtraCents": 0,
+      "pricingSchemaVersion": 2,
+      "pickupPriceDifferenceCents": 0,
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included",
+      "seasonal": false,
+      "launchReady": true,
+      "productionReviewed": true,
+      "variantLabel": "Capacity & lid height",
+      "seoTitle": "Cute Cat Vial Storage Case (4, 6 & 9 Vials) — Fridge & Travel Organizer with Opener",
+      "seoDescription": "Cute twist-lock cat vial case for 4, 6, or 9 glass/plastic vials (~19 mm / 3 mL). Includes 2-in-1 vial & ampoule opener. Made in Edmonton, free Canadian shipping.",
+      "searchKeywords": [
+        "vial storage case",
+        "peptide vial case",
+        "3ml vial organizer",
+        "fridge vial holder",
+        "GLP-1 vial storage case",
+        "medication vial travel case",
+        "glass vial organizer",
+        "plastic vial case",
+        "vial cap opener",
+        "ampoule opener",
+        "cute cat vial case",
+        "3D printed vial organizer Canada",
+        "Kitty Pod vial case"
+      ],
+      "images": [
+        {
+          "src": "/media/shop/kitty-pod-vial-case/1-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/1-480.webp",
+          "alt": "Cute Cat Vial Storage Case (Kitty Pod) open on a sunlit wooden kitchen countertop holding clear glass vials beside the smiling cat lid (styled home setting)",
+          "sourceFile": "02_Kitty_Pod_Vial_Case2_370779b20a.png"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/2-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/2-480.webp",
+          "alt": "Short Lid (left, for glass vials) and Tall Lid (right, for taller plastic vials) Cute Cat Vial Storage Cases held side by side",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/3-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/3-480.webp",
+          "alt": "Closed Cute Cat Vial Storage Case held in hand showing compact palm-sized travel scale",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/4-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/4-480.webp",
+          "alt": "Placing a glass medication vial into the 4-section organizer base on a wooden tabletop",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/5-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/5-480.webp",
+          "alt": "Twisting the smiling cat-head lid onto the loaded vial organizer base",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/6-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/6-480.webp",
+          "alt": "Close-up of the interior circular vial compartments and twist-lock bayonet rim",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        }
+      ],
+      "video": "/media/shop/kitty-pod-vial-case/kitty-pod-vial-case.webm",
+      "variants": [
+        {
+          "id": "kitty-pod-vial-case-4-short",
+          "label": "4-Vial — Short Lid (Glass Vials)",
+          "dimensions": "Approx. 6.8 × 6.8 × 6.5 cm · 4 slots (~19 mm dia.) · Compact lid for shorter glass vials",
+          "priceCents": 2599,
+          "basePriceCents": 2099,
+          "deliveryExtraCents": 0,
+          "pricingSchemaVersion": 2
+        },
+        {
+          "id": "kitty-pod-vial-case-4-tall",
+          "label": "4-Vial — Tall Lid (Plastic Vials)",
+          "dimensions": "Approx. 7.2 × 7.2 × 7.5 cm · 4 slots (~19 mm dia.) · Extra headroom for taller plastic vials",
+          "priceCents": 2599,
+          "basePriceCents": 2099,
+          "deliveryExtraCents": 0,
+          "pricingSchemaVersion": 2
+        },
+        {
+          "id": "kitty-pod-vial-case-6-short",
+          "label": "6-Vial — Short Lid (Glass Vials)",
+          "dimensions": "Approx. 8.6 × 8.6 × 8.2 cm · 6 slots (~19 mm dia.) · Compact lid for shorter glass vials",
+          "priceCents": 2899,
+          "basePriceCents": 2399,
+          "deliveryExtraCents": 0,
+          "pricingSchemaVersion": 2
+        },
+        {
+          "id": "kitty-pod-vial-case-6-tall",
+          "label": "6-Vial — Tall Lid (Plastic Vials)",
+          "dimensions": "Approx. 9.2 × 9.2 × 9.5 cm · 6 slots (~19 mm dia.) · Extra headroom for taller plastic vials",
+          "priceCents": 2899,
+          "basePriceCents": 2399,
+          "deliveryExtraCents": 0,
+          "pricingSchemaVersion": 2
+        },
+        {
+          "id": "kitty-pod-vial-case-9-tall",
+          "label": "9-Vial — Tall Lid (Plastic Vials)",
+          "dimensions": "Approx. 10.9 × 10.8 × 10.8 cm · 9 slots (~19 mm dia.) · Tall lid only",
+          "priceCents": 3299,
+          "basePriceCents": 2799,
+          "deliveryExtraCents": 0,
+          "pricingSchemaVersion": 2
+        }
+      ]
+    },
+    {
+      "id": "kitty-pod-vial-case-4-short",
+      "variantOf": "kitty-pod-vial-case",
+      "name": "Cute Cat Vial Storage Case & Travel Organizer (4, 6 & 9 Vials) — With Opener Tool — 4-Vial — Short Lid (Glass Vials)",
+      "category": "Home décor",
+      "description": "Keep your glass or plastic vials safe, upright, and discreetly hidden in plain sight with this smiling Kitty Pod twist-lock vial organizer. Designed for fridge storage and everyday travel, it protects 3 mL peptide, GLP-1, B12, HRT, insulin, or skincare ampoule vials (~19 mm slots) inside a sturdy hardshell cat case that looks like cozy home décor. Choose 4, 6, or 9 vial slots with a Short Lid (compact fit for standard glass vials) or Tall Lid (extra headroom for taller plastic vials and capped ampoules). Every case includes a matching 2-in-1 vial cap & ampoule opener tool. Crafted in Edmonton, Alberta with free tracked Canadian shipping and zero US customs fees.",
+      "included": "One finished 3D-printed Kitty Pod cat vial storage case in your chosen capacity and lid height, plus one matching 2-in-1 vial cap & ampoule opener tool. Vials, medication, and display props shown in photos are for demonstration only and are not included.",
+      "dimensions": "Approx. 6.8 × 6.8 × 6.5 cm · 4 slots (~19 mm dia.) · Compact lid for shorter glass vials",
+      "notes": "Made to order in PLA in Edmonton, Alberta. Safe for refrigerator and room-temperature travel storage; keep away from dishwashers, boiling water, and high heat. Protective organizer case only—not a sterile medical device. Colours will be close to the main photos (cream-white body, pink inner ears, black face details), with slight shade variations possible. Contact us before ordering if you need a custom colour or have unusual vial dimensions.",
+      "priceCents": 2599,
+      "basePriceCents": 2099,
+      "deliveryExtraCents": 0,
+      "pricingSchemaVersion": 2,
+      "pickupPriceDifferenceCents": 0,
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included",
+      "seasonal": false,
+      "launchReady": true,
+      "productionReviewed": true,
+      "images": [
+        {
+          "src": "/media/shop/kitty-pod-vial-case/1-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/1-480.webp",
+          "alt": "Cute Cat Vial Storage Case (Kitty Pod) open on a sunlit wooden kitchen countertop holding clear glass vials beside the smiling cat lid (styled home setting)",
+          "sourceFile": "02_Kitty_Pod_Vial_Case2_370779b20a.png"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/2-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/2-480.webp",
+          "alt": "Short Lid (left, for glass vials) and Tall Lid (right, for taller plastic vials) Cute Cat Vial Storage Cases held side by side",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/3-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/3-480.webp",
+          "alt": "Closed Cute Cat Vial Storage Case held in hand showing compact palm-sized travel scale",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/4-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/4-480.webp",
+          "alt": "Placing a glass medication vial into the 4-section organizer base on a wooden tabletop",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/5-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/5-480.webp",
+          "alt": "Twisting the smiling cat-head lid onto the loaded vial organizer base",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/6-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/6-480.webp",
+          "alt": "Close-up of the interior circular vial compartments and twist-lock bayonet rim",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        }
+      ],
+      "video": "/media/shop/kitty-pod-vial-case/kitty-pod-vial-case.webm"
+    },
+    {
+      "id": "kitty-pod-vial-case-4-tall",
+      "variantOf": "kitty-pod-vial-case",
+      "name": "Cute Cat Vial Storage Case & Travel Organizer (4, 6 & 9 Vials) — With Opener Tool — 4-Vial — Tall Lid (Plastic Vials)",
+      "category": "Home décor",
+      "description": "Keep your glass or plastic vials safe, upright, and discreetly hidden in plain sight with this smiling Kitty Pod twist-lock vial organizer. Designed for fridge storage and everyday travel, it protects 3 mL peptide, GLP-1, B12, HRT, insulin, or skincare ampoule vials (~19 mm slots) inside a sturdy hardshell cat case that looks like cozy home décor. Choose 4, 6, or 9 vial slots with a Short Lid (compact fit for standard glass vials) or Tall Lid (extra headroom for taller plastic vials and capped ampoules). Every case includes a matching 2-in-1 vial cap & ampoule opener tool. Crafted in Edmonton, Alberta with free tracked Canadian shipping and zero US customs fees.",
+      "included": "One finished 3D-printed Kitty Pod cat vial storage case in your chosen capacity and lid height, plus one matching 2-in-1 vial cap & ampoule opener tool. Vials, medication, and display props shown in photos are for demonstration only and are not included.",
+      "dimensions": "Approx. 7.2 × 7.2 × 7.5 cm · 4 slots (~19 mm dia.) · Extra headroom for taller plastic vials",
+      "notes": "Made to order in PLA in Edmonton, Alberta. Safe for refrigerator and room-temperature travel storage; keep away from dishwashers, boiling water, and high heat. Protective organizer case only—not a sterile medical device. Colours will be close to the main photos (cream-white body, pink inner ears, black face details), with slight shade variations possible. Contact us before ordering if you need a custom colour or have unusual vial dimensions.",
+      "priceCents": 2599,
+      "basePriceCents": 2099,
+      "deliveryExtraCents": 0,
+      "pricingSchemaVersion": 2,
+      "pickupPriceDifferenceCents": 0,
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included",
+      "seasonal": false,
+      "launchReady": true,
+      "productionReviewed": true,
+      "images": [
+        {
+          "src": "/media/shop/kitty-pod-vial-case/1-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/1-480.webp",
+          "alt": "Cute Cat Vial Storage Case (Kitty Pod) open on a sunlit wooden kitchen countertop holding clear glass vials beside the smiling cat lid (styled home setting)",
+          "sourceFile": "02_Kitty_Pod_Vial_Case2_370779b20a.png"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/2-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/2-480.webp",
+          "alt": "Short Lid (left, for glass vials) and Tall Lid (right, for taller plastic vials) Cute Cat Vial Storage Cases held side by side",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/3-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/3-480.webp",
+          "alt": "Closed Cute Cat Vial Storage Case held in hand showing compact palm-sized travel scale",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/4-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/4-480.webp",
+          "alt": "Placing a glass medication vial into the 4-section organizer base on a wooden tabletop",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/5-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/5-480.webp",
+          "alt": "Twisting the smiling cat-head lid onto the loaded vial organizer base",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/6-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/6-480.webp",
+          "alt": "Close-up of the interior circular vial compartments and twist-lock bayonet rim",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        }
+      ],
+      "video": "/media/shop/kitty-pod-vial-case/kitty-pod-vial-case.webm"
+    },
+    {
+      "id": "kitty-pod-vial-case-6-short",
+      "variantOf": "kitty-pod-vial-case",
+      "name": "Cute Cat Vial Storage Case & Travel Organizer (4, 6 & 9 Vials) — With Opener Tool — 6-Vial — Short Lid (Glass Vials)",
+      "category": "Home décor",
+      "description": "Keep your glass or plastic vials safe, upright, and discreetly hidden in plain sight with this smiling Kitty Pod twist-lock vial organizer. Designed for fridge storage and everyday travel, it protects 3 mL peptide, GLP-1, B12, HRT, insulin, or skincare ampoule vials (~19 mm slots) inside a sturdy hardshell cat case that looks like cozy home décor. Choose 4, 6, or 9 vial slots with a Short Lid (compact fit for standard glass vials) or Tall Lid (extra headroom for taller plastic vials and capped ampoules). Every case includes a matching 2-in-1 vial cap & ampoule opener tool. Crafted in Edmonton, Alberta with free tracked Canadian shipping and zero US customs fees.",
+      "included": "One finished 3D-printed Kitty Pod cat vial storage case in your chosen capacity and lid height, plus one matching 2-in-1 vial cap & ampoule opener tool. Vials, medication, and display props shown in photos are for demonstration only and are not included.",
+      "dimensions": "Approx. 8.6 × 8.6 × 8.2 cm · 6 slots (~19 mm dia.) · Compact lid for shorter glass vials",
+      "notes": "Made to order in PLA in Edmonton, Alberta. Safe for refrigerator and room-temperature travel storage; keep away from dishwashers, boiling water, and high heat. Protective organizer case only—not a sterile medical device. Colours will be close to the main photos (cream-white body, pink inner ears, black face details), with slight shade variations possible. Contact us before ordering if you need a custom colour or have unusual vial dimensions.",
+      "priceCents": 2899,
+      "basePriceCents": 2399,
+      "deliveryExtraCents": 0,
+      "pricingSchemaVersion": 2,
+      "pickupPriceDifferenceCents": 0,
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included",
+      "seasonal": false,
+      "launchReady": true,
+      "productionReviewed": true,
+      "images": [
+        {
+          "src": "/media/shop/kitty-pod-vial-case/1-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/1-480.webp",
+          "alt": "Cute Cat Vial Storage Case (Kitty Pod) open on a sunlit wooden kitchen countertop holding clear glass vials beside the smiling cat lid (styled home setting)",
+          "sourceFile": "02_Kitty_Pod_Vial_Case2_370779b20a.png"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/2-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/2-480.webp",
+          "alt": "Short Lid (left, for glass vials) and Tall Lid (right, for taller plastic vials) Cute Cat Vial Storage Cases held side by side",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/3-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/3-480.webp",
+          "alt": "Closed Cute Cat Vial Storage Case held in hand showing compact palm-sized travel scale",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/4-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/4-480.webp",
+          "alt": "Placing a glass medication vial into the 4-section organizer base on a wooden tabletop",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/5-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/5-480.webp",
+          "alt": "Twisting the smiling cat-head lid onto the loaded vial organizer base",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/6-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/6-480.webp",
+          "alt": "Close-up of the interior circular vial compartments and twist-lock bayonet rim",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        }
+      ],
+      "video": "/media/shop/kitty-pod-vial-case/kitty-pod-vial-case.webm"
+    },
+    {
+      "id": "kitty-pod-vial-case-6-tall",
+      "variantOf": "kitty-pod-vial-case",
+      "name": "Cute Cat Vial Storage Case & Travel Organizer (4, 6 & 9 Vials) — With Opener Tool — 6-Vial — Tall Lid (Plastic Vials)",
+      "category": "Home décor",
+      "description": "Keep your glass or plastic vials safe, upright, and discreetly hidden in plain sight with this smiling Kitty Pod twist-lock vial organizer. Designed for fridge storage and everyday travel, it protects 3 mL peptide, GLP-1, B12, HRT, insulin, or skincare ampoule vials (~19 mm slots) inside a sturdy hardshell cat case that looks like cozy home décor. Choose 4, 6, or 9 vial slots with a Short Lid (compact fit for standard glass vials) or Tall Lid (extra headroom for taller plastic vials and capped ampoules). Every case includes a matching 2-in-1 vial cap & ampoule opener tool. Crafted in Edmonton, Alberta with free tracked Canadian shipping and zero US customs fees.",
+      "included": "One finished 3D-printed Kitty Pod cat vial storage case in your chosen capacity and lid height, plus one matching 2-in-1 vial cap & ampoule opener tool. Vials, medication, and display props shown in photos are for demonstration only and are not included.",
+      "dimensions": "Approx. 9.2 × 9.2 × 9.5 cm · 6 slots (~19 mm dia.) · Extra headroom for taller plastic vials",
+      "notes": "Made to order in PLA in Edmonton, Alberta. Safe for refrigerator and room-temperature travel storage; keep away from dishwashers, boiling water, and high heat. Protective organizer case only—not a sterile medical device. Colours will be close to the main photos (cream-white body, pink inner ears, black face details), with slight shade variations possible. Contact us before ordering if you need a custom colour or have unusual vial dimensions.",
+      "priceCents": 2899,
+      "basePriceCents": 2399,
+      "deliveryExtraCents": 0,
+      "pricingSchemaVersion": 2,
+      "pickupPriceDifferenceCents": 0,
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included",
+      "seasonal": false,
+      "launchReady": true,
+      "productionReviewed": true,
+      "images": [
+        {
+          "src": "/media/shop/kitty-pod-vial-case/1-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/1-480.webp",
+          "alt": "Cute Cat Vial Storage Case (Kitty Pod) open on a sunlit wooden kitchen countertop holding clear glass vials beside the smiling cat lid (styled home setting)",
+          "sourceFile": "02_Kitty_Pod_Vial_Case2_370779b20a.png"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/2-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/2-480.webp",
+          "alt": "Short Lid (left, for glass vials) and Tall Lid (right, for taller plastic vials) Cute Cat Vial Storage Cases held side by side",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/3-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/3-480.webp",
+          "alt": "Closed Cute Cat Vial Storage Case held in hand showing compact palm-sized travel scale",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/4-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/4-480.webp",
+          "alt": "Placing a glass medication vial into the 4-section organizer base on a wooden tabletop",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/5-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/5-480.webp",
+          "alt": "Twisting the smiling cat-head lid onto the loaded vial organizer base",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/6-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/6-480.webp",
+          "alt": "Close-up of the interior circular vial compartments and twist-lock bayonet rim",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        }
+      ],
+      "video": "/media/shop/kitty-pod-vial-case/kitty-pod-vial-case.webm"
+    },
+    {
+      "id": "kitty-pod-vial-case-9-tall",
+      "variantOf": "kitty-pod-vial-case",
+      "name": "Cute Cat Vial Storage Case & Travel Organizer (4, 6 & 9 Vials) — With Opener Tool — 9-Vial — Tall Lid (Plastic Vials)",
+      "category": "Home décor",
+      "description": "Keep your glass or plastic vials safe, upright, and discreetly hidden in plain sight with this smiling Kitty Pod twist-lock vial organizer. Designed for fridge storage and everyday travel, it protects 3 mL peptide, GLP-1, B12, HRT, insulin, or skincare ampoule vials (~19 mm slots) inside a sturdy hardshell cat case that looks like cozy home décor. Choose 4, 6, or 9 vial slots with a Short Lid (compact fit for standard glass vials) or Tall Lid (extra headroom for taller plastic vials and capped ampoules). Every case includes a matching 2-in-1 vial cap & ampoule opener tool. Crafted in Edmonton, Alberta with free tracked Canadian shipping and zero US customs fees.",
+      "included": "One finished 3D-printed Kitty Pod cat vial storage case in your chosen capacity and lid height, plus one matching 2-in-1 vial cap & ampoule opener tool. Vials, medication, and display props shown in photos are for demonstration only and are not included.",
+      "dimensions": "Approx. 10.9 × 10.8 × 10.8 cm · 9 slots (~19 mm dia.) · Tall lid only",
+      "notes": "Made to order in PLA in Edmonton, Alberta. Safe for refrigerator and room-temperature travel storage; keep away from dishwashers, boiling water, and high heat. Protective organizer case only—not a sterile medical device. Colours will be close to the main photos (cream-white body, pink inner ears, black face details), with slight shade variations possible. Contact us before ordering if you need a custom colour or have unusual vial dimensions.",
+      "priceCents": 3299,
+      "basePriceCents": 2799,
+      "deliveryExtraCents": 0,
+      "pricingSchemaVersion": 2,
+      "pickupPriceDifferenceCents": 0,
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included",
+      "seasonal": false,
+      "launchReady": true,
+      "productionReviewed": true,
+      "images": [
+        {
+          "src": "/media/shop/kitty-pod-vial-case/1-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/1-480.webp",
+          "alt": "Cute Cat Vial Storage Case (Kitty Pod) open on a sunlit wooden kitchen countertop holding clear glass vials beside the smiling cat lid (styled home setting)",
+          "sourceFile": "02_Kitty_Pod_Vial_Case2_370779b20a.png"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/2-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/2-480.webp",
+          "alt": "Short Lid (left, for glass vials) and Tall Lid (right, for taller plastic vials) Cute Cat Vial Storage Cases held side by side",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/3-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/3-480.webp",
+          "alt": "Closed Cute Cat Vial Storage Case held in hand showing compact palm-sized travel scale",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/4-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/4-480.webp",
+          "alt": "Placing a glass medication vial into the 4-section organizer base on a wooden tabletop",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/5-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/5-480.webp",
+          "alt": "Twisting the smiling cat-head lid onto the loaded vial organizer base",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        },
+        {
+          "src": "/media/shop/kitty-pod-vial-case/6-1200.webp",
+          "thumb": "/media/shop/kitty-pod-vial-case/6-480.webp",
+          "alt": "Close-up of the interior circular vial compartments and twist-lock bayonet rim",
+          "sourceFile": "00_Kitty_Pod_8d0787da8d.webm"
+        }
+      ],
+      "video": "/media/shop/kitty-pod-vial-case/kitty-pod-vial-case.webm"
+    },
+    {
       "id": "skeleton-chameleon",
       "name": "Skeleton Chameleon Figurine",
       "priceCents": 2500,
@@ -11645,6 +12063,7 @@
       "seoDescription": "Explore locally made home décor in Edmonton, including planters, lighting, decorative dishes, wreaths and sculptural entertaining pieces.",
       "coverProduct": "octopus-wine-bottle-holder",
       "products": [
+        "kitty-pod-vial-case",
         "night-owl-wall-light",
         "octopus-wine-bottle-holder",
         "ghost-arch-wreath",
