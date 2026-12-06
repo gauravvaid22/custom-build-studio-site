@@ -779,10 +779,15 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
   const gallery = productGallery(product, showAllDesigns ? "" : selectedVariantId, activeCatalog);
   const images = gallery.images;
   const videos = gallery.videos;
-  const showingVideo =
-    index >= images.length &&
-    index < images.length + videos.length;
-  const activeVideo = showingVideo ? videos[index - images.length] : undefined;
+  const hasOverviewCover = Boolean(gallery.overview && "galleryOverviewCover" in product && product.galleryOverviewCover && images.length > 0);
+  const galleryItems = [
+    ...(hasOverviewCover ? [{ kind: "photo" as const, photoIndex: 0, item: images[0] }] : []),
+    ...videos.map((v, vi) => ({ kind: "video" as const, videoIndex: vi, item: v })),
+    ...(hasOverviewCover ? images.slice(1) : images).map((img, ii) => ({ kind: "photo" as const, photoIndex: hasOverviewCover ? ii + 1 : ii, item: img })),
+  ];
+  const activeItem = galleryItems[index] || galleryItems[0];
+  const showingVideo = activeItem?.kind === "video";
+  const activeVideo = showingVideo ? activeItem.item : undefined;
   const isHalloweenMask = product.id === "pumpkin-head-halloween-mask" || product.id === "carved-in-fear-halloween-mask";
   const isPumpkinHeadMask = product.id === "pumpkin-head-halloween-mask";
   const maskSizeEmail = isHalloweenMask
@@ -791,10 +796,10 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
   const productionMessage = content.productionTime.replace(/ready to ship/gi, mode === "pickup" ? "ready for pickup" : "ready to ship");
   const deliveryEstimate = shippingEstimate;
   const previewOnly = "launchReady" in product && product.launchReady === false;
-  const activeImage = !showingVideo ? images[index] || images[0] : undefined;
+  const activeImage = activeItem?.kind === "photo" ? activeItem.item : undefined;
   const selectedImage = activeImage?.image;
   const selectedDesign =
-    activeImage?.label || (selectedImage && "design" in selectedImage && typeof selectedImage.design === "string"
+    (activeItem?.kind === "video" ? activeItem.item.label : activeImage?.label) || (selectedImage && "design" in selectedImage && typeof selectedImage.design === "string"
       ? selectedImage.design
       : undefined);
   const chooseVariant = (variantId: string) => {
@@ -823,7 +828,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
           </div>
           <div className="shop-detail">
             <div>
-              <MediaStage media={[...images.map(({image})=>({src:image.src,alt:image.alt})),...videos.map(v=>({src:v.src,alt:v.label+" product video",video:true,poster:v.owner.images[0]?.src}))]} index={index} onChange={setIndex}/>
+              <MediaStage media={galleryItems.map(entry => entry.kind === "video" ? {src:entry.item.src,alt:(entry.item.label ? entry.item.label + " " : "")+"product video",video:true,poster:entry.item.owner.images[0]?.src} : {src:entry.item.image.src,alt:entry.item.image.alt})} index={index} onChange={setIndex}/>
               <Managed3DViewer onlyUploaded modelId={selectedVariantId || product.id} productName={selectedVariant.name} poster={selectedVariant.images[0]?.src}/>
               {gallery.designCount > 0 && <div className="shop-gallery-scope">
                 <span>{gallery.overview ? `Explore all ${gallery.designCount} designs` : "Selected design photos"}</span>
@@ -835,15 +840,32 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                 </p>
               )}
               <div className={`shop-thumbs${gallery.overview ? " shop-thumbs-overview" : ""}`} aria-label="Product media">
-                {images.map(({ image, label }, i) => (
+                {galleryItems.map((entry, mediaIndex) => entry.kind === "video" ? (
                   <button
-                    key={image.src}
-                    aria-label={`View ${label ? `${label} ` : "design" in image ? `${image.design} ` : ""}product photo ${i + 1}`}
-                    aria-pressed={index === i}
-                    onClick={() => { setIndex(i); trackShopInteraction("product_media", { item_id: product.id, media_type: "photo", media_index: i }); }}
+                    className="shop-video-thumb"
+                    key={entry.item.src}
+                    aria-label={`View ${entry.item.label ? `${entry.item.label} ` : ""}product video ${entry.videoIndex + 1}`}
+                    aria-pressed={index === mediaIndex}
+                    onClick={() => { setIndex(mediaIndex); trackShopInteraction("product_media", { item_id: product.id, media_type: "video", media_index: mediaIndex }); }}
                   >
                     <img
-                      src={image.thumb}
+                      src={entry.item.owner.images[0].thumb}
+                      alt=""
+                      loading="lazy"
+                      width="90"
+                      height="90"
+                    />
+                    <span aria-hidden="true">▶</span>
+                  </button>
+                ) : (
+                  <button
+                    key={entry.item.image.src}
+                    aria-label={`View ${entry.item.label ? `${entry.item.label} ` : "design" in entry.item.image ? `${entry.item.image.design} ` : ""}product photo ${entry.photoIndex + 1}`}
+                    aria-pressed={index === mediaIndex}
+                    onClick={() => { setIndex(mediaIndex); trackShopInteraction("product_media", { item_id: product.id, media_type: "photo", media_index: mediaIndex }); }}
+                  >
+                    <img
+                      src={entry.item.image.thumb}
                       alt=""
                       loading="lazy"
                       width="90"
@@ -851,27 +873,6 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                     />
                   </button>
                 ))}
-                {videos.map((video, videoIndex) => {
-                  const mediaIndex = images.length + videoIndex;
-                  return (
-                    <button
-                      className="shop-video-thumb"
-                      key={video.src}
-                      aria-label={`View ${video.label ? `${video.label} ` : ""}product video ${videoIndex + 1}`}
-                      aria-pressed={index === mediaIndex}
-                      onClick={() => setIndex(mediaIndex)}
-                    >
-                      <img
-                        src={video.owner.images[0].thumb}
-                        alt=""
-                        loading="lazy"
-                        width="90"
-                        height="90"
-                      />
-                      <span aria-hidden="true">▶</span>
-                    </button>
-                  );
-                })}
               </div>
               <p className="small">
                 Colours will be similar to the main photo; shades may vary.

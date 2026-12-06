@@ -31,7 +31,10 @@ const origin = 'http://127.0.0.1:4173';
           await page.getByText('Selected design photos', { exact: true }).waitFor();
           assert.equal(await photos.count(), owner.images.length, owner.id + ' selected photos');
           assert.equal(await page.locator('.shop-video-thumb').count(), owner.videos?.length || (owner.video ? 1 : 0), 'selected videos');
-          assert((await page.locator('.shop-main-image img').last().getAttribute('src')).includes(owner.images[0].src.replace(/\.[^.]+$/, '')), owner.id + ' image');
+          const mainSrc = (await page.locator('.shop-main-image video').count())
+            ? await page.locator('.shop-main-image video').last().getAttribute('poster')
+            : await page.locator('.shop-main-image img').last().getAttribute('src');
+          assert(mainSrc && mainSrc.includes(owner.images[0].src.replace(/\.[^.]+$/, '')), owner.id + ' image/poster');
           const selectedUrl = page.url();
           await page.getByRole('button', { name: 'Show all designs', exact: true }).click();
           assert.equal(await photos.count(), count);
