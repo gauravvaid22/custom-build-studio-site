@@ -10,6 +10,7 @@ import settings from "../../commerce/settings.json";
 import headphoneSearch from "../../commerce/headphone-search.json";
 import christmasFaqs from "../../commerce/christmas-faqs.json";
 import vialCaseFaqs from "../../commerce/vial-case-faqs.json";
+import holyWallArtFaqs from "../../commerce/holy-wall-art-faqs.json";
 import { business, reviewSummary, verifiedReviews } from "../data/business";
 import {
   FALLBACK_SUMMARY,
@@ -1046,16 +1047,16 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
             </div>
           </div>
           <MobilePurchaseBar name={nameFor(product.id, product.name)} priceCents={priceFor(selectedVariant.id, selectedVariant.priceCents)} compareAtCents={compareAtFor(selectedVariant.id)} targetId="product-purchase-form" chooseOptions={variants.length > 0 || "personalization" in product} />
-          {product.id === "kitty-pod-vial-case" && (
-            <section className="shop-pdp-faq" aria-label="Vial storage case frequently asked questions">
+          {(product.id === "kitty-pod-vial-case" || product.id === "christian-wall-art-designs" || ("listingGroup" in product && product.listingGroup === "christian-wall-art-designs")) && (
+            <section className="shop-pdp-faq" aria-label={product.id === "kitty-pod-vial-case" ? "Vial storage case frequently asked questions" : "Christian wall art frequently asked questions"}>
               <div className="section-heading">
                 <div>
                   <p className="eyebrow">COMMON QUESTIONS</p>
-                  <h2>Before you order your vial storage case</h2>
+                  <h2>{product.id === "kitty-pod-vial-case" ? "Before you order your vial storage case" : "Before you order your 3D wall art plaque"}</h2>
                 </div>
               </div>
               <div className="shop-pdp-faq-list">
-                {vialCaseFaqs.map(([question, answer]) => (
+                {(product.id === "kitty-pod-vial-case" ? vialCaseFaqs : holyWallArtFaqs).map(([question, answer]) => (
                   <details key={question} className="shop-pdp-faq-item">
                     <summary>{question}</summary>
                     <p>{answer}</p>

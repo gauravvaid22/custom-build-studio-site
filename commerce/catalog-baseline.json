@@ -1,6 +1,602 @@
 {
   "products": [
     {
+      "id": "christian-wall-art-designs",
+      "name": "3D Christian Wall Art & Catholic Relief Plaques — 6 Sacred Designs (12 in)",
+      "category": "Home décor",
+      "description": "Elevate your home, prayer corner, or holiday display with sculpted 3D bas-relief Christian wall art crafted in Edmonton, Alberta. Browse all six timeless sacred designs—Holy Family, Our Lady (Virgin Mary), Reach of Faith, The Crucifixion, The Good Shepherd, and Walking on Water—then choose your design to view its matching photos, video, and exact size. Each lightweight ~30 cm (11.8 in) warm-ivory panel features fine 0.16 mm sculptural detail and a built-in 12.93 mm rear keyhole slot that hangs flush on a standard #6, #8, or #10 wall screw (screw not included). A meaningful Canadian-made gift for Christmas, Easter, Baptism, First Communion, Confirmation, weddings, or housewarmings—with free tracked Canadian shipping and zero US customs fees.",
+      "included": "One finished 3D-printed sacred wall relief panel (~30 cm / 11.8 in tall) in your chosen design, with a built-in 12.93 mm rear keyhole hanger slot. This is not a set of all six designs. Mounting screw/anchor is not included (fits standard #6–#10 pan-head wall screws).",
+      "dimensions": "Approx. 30 cm (11.8 in) tall × 16–20 cm (6.3–7.9 in) wide × 5–6 cm (2.0–2.4 in) sculptural 3D relief depth (~260–320 g). Built-in 12.93 mm rear keyhole hanger slot.",
+      "notes": "Crafted to order in matte warm-ivory PLA (0.16 mm fine layer height) in Edmonton, Alberta. Includes a built-in rear keyhole hanger slot (~12.93 mm entry opening) that fits standard #6, #8, or #10 pan-head/round-head wall screws or drywall anchor screws. Mounting screw/anchor is not included so you can match your wall surface (drywall, plaster, brick, or wood stud). For indoor display; wipe clean with a soft dry cloth and keep away from high heat. Slight shade variations are normal; contact us before ordering for custom colours.",
+      "priceCents": 4999,
+      "basePriceCents": 4499,
+      "deliveryExtraCents": 0,
+      "pricingSchemaVersion": 2,
+      "pickupPriceDifferenceCents": 0,
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included",
+      "seasonal": false,
+      "launchReady": true,
+      "productionReviewed": true,
+      "variantLabel": "Design",
+      "galleryOverviewCover": true,
+      "seoTitle": "3D Christian Wall Art & Catholic Relief Plaques — 6 Sacred Designs | Made in Canada",
+      "seoDescription": "Sculpted 3D Christian wall art & Catholic relief plaques (~30 cm / 11.8 in tall) in 6 sacred designs with built-in keyhole mount. Made in Edmonton, free Canadian shipping.",
+      "searchKeywords": [
+        "3D Christian wall art",
+        "Catholic wall relief plaque",
+        "Holy Family wall art Canada",
+        "Virgin Mary wall sculpture",
+        "Crucifixion wall plaque",
+        "Good Shepherd wall art",
+        "Jesus walking on water wall art",
+        "Reach of Faith wall plaque",
+        "Christian Christmas gift Canada",
+        "Catholic housewarming gift",
+        "First Communion wall art",
+        "Confirmation gift Canada",
+        "Made in Edmonton religious decor"
+      ],
+      "images": [
+        {
+          "src": "/media/shop/christian-wall-art-designs/cover-1200.webp",
+          "thumb": "/media/shop/christian-wall-art-designs/cover-480.webp",
+          "alt": "Six 3D Christian wall art relief plaques: Holy Family, Our Lady, Reach of Faith, The Crucifixion, The Good Shepherd, and Walking on Water",
+          "sourceFile": "cover-collage"
+        },
+        {
+          "src": "/media/shop/holy-family-wall-art-plaque/1-1200.webp",
+          "thumb": "/media/shop/holy-family-wall-art-plaque/1-480.webp",
+          "alt": "Holy Family 3D Wall Art Plaque (Jesus, Mary & Joseph) mounted on a textured wall — front view",
+          "design": "Holy Family 3D Wall Art Plaque (Jesus, Mary & Joseph)",
+          "sourceFile": "Holy_Family_Wall_Panel_1_5729e2d0ea.png"
+        },
+        {
+          "src": "/media/shop/holy-family-wall-art-plaque/2-1200.webp",
+          "thumb": "/media/shop/holy-family-wall-art-plaque/2-480.webp",
+          "alt": "Holy Family 3D Wall Art Plaque (Jesus, Mary & Joseph) — left-angle view showing sculpted 3D relief depth",
+          "design": "Holy Family 3D Wall Art Plaque (Jesus, Mary & Joseph)",
+          "sourceFile": "Holy_Family_Wall_Panel_2_02d3fcee9a.png"
+        },
+        {
+          "src": "/media/shop/holy-family-wall-art-plaque/3-1200.webp",
+          "thumb": "/media/shop/holy-family-wall-art-plaque/3-480.webp",
+          "alt": "Holy Family 3D Wall Art Plaque (Jesus, Mary & Joseph) — right-angle view showing fine sculptural detail",
+          "design": "Holy Family 3D Wall Art Plaque (Jesus, Mary & Joseph)",
+          "sourceFile": "Holy_Family_Wall_Panel_3_e97f0c07ed.png"
+        },
+        {
+          "src": "/media/shop/our-lady-mary-wall-art-plaque/1-1200.webp",
+          "thumb": "/media/shop/our-lady-mary-wall-art-plaque/1-480.webp",
+          "alt": "Our Lady Virgin Mary 3D Wall Art Plaque mounted on a textured wall — front view",
+          "design": "Our Lady Virgin Mary 3D Wall Art Plaque",
+          "sourceFile": "Our_Lady_Wall_Panel_1_e72039f055.png"
+        },
+        {
+          "src": "/media/shop/our-lady-mary-wall-art-plaque/2-1200.webp",
+          "thumb": "/media/shop/our-lady-mary-wall-art-plaque/2-480.webp",
+          "alt": "Our Lady Virgin Mary 3D Wall Art Plaque — left-angle view showing sculpted 3D relief depth",
+          "design": "Our Lady Virgin Mary 3D Wall Art Plaque",
+          "sourceFile": "Our_Lady_Wall_Panel_2_bec691ff73.png"
+        },
+        {
+          "src": "/media/shop/our-lady-mary-wall-art-plaque/3-1200.webp",
+          "thumb": "/media/shop/our-lady-mary-wall-art-plaque/3-480.webp",
+          "alt": "Our Lady Virgin Mary 3D Wall Art Plaque — right-angle view showing fine sculptural detail",
+          "design": "Our Lady Virgin Mary 3D Wall Art Plaque",
+          "sourceFile": "Our_Lady_Wall_Panel_3_22756ab0cc.png"
+        },
+        {
+          "src": "/media/shop/reach-of-faith-wall-art-plaque/1-1200.webp",
+          "thumb": "/media/shop/reach-of-faith-wall-art-plaque/1-480.webp",
+          "alt": "Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter) mounted on a textured wall — front view",
+          "design": "Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter)",
+          "sourceFile": "Reach_of_Faith_Wall_Panel2_23611e5428.png"
+        },
+        {
+          "src": "/media/shop/reach-of-faith-wall-art-plaque/2-1200.webp",
+          "thumb": "/media/shop/reach-of-faith-wall-art-plaque/2-480.webp",
+          "alt": "Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter) — left-angle view showing sculpted 3D relief depth",
+          "design": "Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter)",
+          "sourceFile": "Reach_of_Faith_Wall_Panel3_d5755a320d.png"
+        },
+        {
+          "src": "/media/shop/reach-of-faith-wall-art-plaque/3-1200.webp",
+          "thumb": "/media/shop/reach-of-faith-wall-art-plaque/3-480.webp",
+          "alt": "Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter) — right-angle view showing fine sculptural detail",
+          "design": "Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter)",
+          "sourceFile": "Reach_of_Faith_Wall_Panel4_23b7a26e8a.png"
+        },
+        {
+          "src": "/media/shop/crucifixion-wall-art-plaque/1-1200.webp",
+          "thumb": "/media/shop/crucifixion-wall-art-plaque/1-480.webp",
+          "alt": "The Crucifixion 3D Wall Art Plaque (Jesus on the Cross) mounted on a textured wall — front view",
+          "design": "The Crucifixion 3D Wall Art Plaque (Jesus on the Cross)",
+          "sourceFile": "The_Crucifixion_Wall_Panel_1_b93daa56eb.png"
+        },
+        {
+          "src": "/media/shop/crucifixion-wall-art-plaque/2-1200.webp",
+          "thumb": "/media/shop/crucifixion-wall-art-plaque/2-480.webp",
+          "alt": "The Crucifixion 3D Wall Art Plaque (Jesus on the Cross) — left-angle view showing sculpted 3D relief depth",
+          "design": "The Crucifixion 3D Wall Art Plaque (Jesus on the Cross)",
+          "sourceFile": "The_Crucifixion_Wall_Panel_2_8806620f42.png"
+        },
+        {
+          "src": "/media/shop/crucifixion-wall-art-plaque/3-1200.webp",
+          "thumb": "/media/shop/crucifixion-wall-art-plaque/3-480.webp",
+          "alt": "The Crucifixion 3D Wall Art Plaque (Jesus on the Cross) — right-angle view showing fine sculptural detail",
+          "design": "The Crucifixion 3D Wall Art Plaque (Jesus on the Cross)",
+          "sourceFile": "The_Crucifixion_Wall_Panel_3_4f2eadf1ca.png"
+        },
+        {
+          "src": "/media/shop/good-shepherd-wall-art-plaque/1-1200.webp",
+          "thumb": "/media/shop/good-shepherd-wall-art-plaque/1-480.webp",
+          "alt": "The Good Shepherd 3D Wall Art Plaque (Jesus & Flock) mounted on a textured wall — front view",
+          "design": "The Good Shepherd 3D Wall Art Plaque (Jesus & Flock)",
+          "sourceFile": "The_Good_Shepherd_Wall_Panel2_69af1adfb0.png"
+        },
+        {
+          "src": "/media/shop/good-shepherd-wall-art-plaque/2-1200.webp",
+          "thumb": "/media/shop/good-shepherd-wall-art-plaque/2-480.webp",
+          "alt": "The Good Shepherd 3D Wall Art Plaque (Jesus & Flock) — left-angle view showing sculpted 3D relief depth",
+          "design": "The Good Shepherd 3D Wall Art Plaque (Jesus & Flock)",
+          "sourceFile": "The_Good_Shepherd_Wall_Panel3_852dfb4549.png"
+        },
+        {
+          "src": "/media/shop/good-shepherd-wall-art-plaque/3-1200.webp",
+          "thumb": "/media/shop/good-shepherd-wall-art-plaque/3-480.webp",
+          "alt": "The Good Shepherd 3D Wall Art Plaque (Jesus & Flock) — right-angle view showing fine sculptural detail",
+          "design": "The Good Shepherd 3D Wall Art Plaque (Jesus & Flock)",
+          "sourceFile": "The_Good_Shepherd_Wall_Panel4_5605eee84f.png"
+        },
+        {
+          "src": "/media/shop/walking-on-water-wall-art-plaque/1-1200.webp",
+          "thumb": "/media/shop/walking-on-water-wall-art-plaque/1-480.webp",
+          "alt": "Walking on Water 3D Wall Art Plaque (Jesus on the Waves) mounted on a textured wall — front view",
+          "design": "Walking on Water 3D Wall Art Plaque (Jesus on the Waves)",
+          "sourceFile": "Walking_on_Water_Wall_Panel2_398e068d69.png"
+        },
+        {
+          "src": "/media/shop/walking-on-water-wall-art-plaque/2-1200.webp",
+          "thumb": "/media/shop/walking-on-water-wall-art-plaque/2-480.webp",
+          "alt": "Walking on Water 3D Wall Art Plaque (Jesus on the Waves) — left-angle view showing sculpted 3D relief depth",
+          "design": "Walking on Water 3D Wall Art Plaque (Jesus on the Waves)",
+          "sourceFile": "Walking_on_Water_Wall_Panel3_88932acecb.png"
+        },
+        {
+          "src": "/media/shop/walking-on-water-wall-art-plaque/3-1200.webp",
+          "thumb": "/media/shop/walking-on-water-wall-art-plaque/3-480.webp",
+          "alt": "Walking on Water 3D Wall Art Plaque (Jesus on the Waves) — right-angle view showing fine sculptural detail",
+          "design": "Walking on Water 3D Wall Art Plaque (Jesus on the Waves)",
+          "sourceFile": "Walking_on_Water_Wall_Panel4_23828512e2.png"
+        }
+      ],
+      "groupedDesigns": [
+        {
+          "id": "holy-family-wall-art-plaque",
+          "label": "Holy Family 3D Wall Art Plaque (Jesus, Mary & Joseph)",
+          "optionIds": [
+            "holy-family-wall-art-plaque"
+          ]
+        },
+        {
+          "id": "our-lady-mary-wall-art-plaque",
+          "label": "Our Lady Virgin Mary 3D Wall Art Plaque",
+          "optionIds": [
+            "our-lady-mary-wall-art-plaque"
+          ]
+        },
+        {
+          "id": "reach-of-faith-wall-art-plaque",
+          "label": "Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter)",
+          "optionIds": [
+            "reach-of-faith-wall-art-plaque"
+          ]
+        },
+        {
+          "id": "crucifixion-wall-art-plaque",
+          "label": "The Crucifixion 3D Wall Art Plaque (Jesus on the Cross)",
+          "optionIds": [
+            "crucifixion-wall-art-plaque"
+          ]
+        },
+        {
+          "id": "good-shepherd-wall-art-plaque",
+          "label": "The Good Shepherd 3D Wall Art Plaque (Jesus & Flock)",
+          "optionIds": [
+            "good-shepherd-wall-art-plaque"
+          ]
+        },
+        {
+          "id": "walking-on-water-wall-art-plaque",
+          "label": "Walking on Water 3D Wall Art Plaque (Jesus on the Waves)",
+          "optionIds": [
+            "walking-on-water-wall-art-plaque"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "holy-family-wall-art-plaque",
+          "label": "Holy Family 3D Wall Art Plaque (Jesus, Mary & Joseph)",
+          "dimensions": "Approx. 19 × 5 × 30 cm (7.5 × 2.0 × 11.8 in) · ~319 g · Rear 12.93 mm keyhole slot",
+          "priceCents": 4999,
+          "basePriceCents": 4499,
+          "deliveryExtraCents": 0,
+          "pricingSchemaVersion": 2
+        },
+        {
+          "id": "our-lady-mary-wall-art-plaque",
+          "label": "Our Lady Virgin Mary 3D Wall Art Plaque",
+          "dimensions": "Approx. 16 × 5 × 30 cm (6.3 × 2.0 × 11.8 in) · ~295 g · Rear 12.93 mm keyhole slot",
+          "priceCents": 4999,
+          "basePriceCents": 4499,
+          "deliveryExtraCents": 0,
+          "pricingSchemaVersion": 2
+        },
+        {
+          "id": "reach-of-faith-wall-art-plaque",
+          "label": "Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter)",
+          "dimensions": "Approx. 19 × 6 × 30 cm (7.5 × 2.4 × 11.8 in) · ~290 g · Rear 12.93 mm keyhole slot",
+          "priceCents": 4999,
+          "basePriceCents": 4499,
+          "deliveryExtraCents": 0,
+          "pricingSchemaVersion": 2
+        },
+        {
+          "id": "crucifixion-wall-art-plaque",
+          "label": "The Crucifixion 3D Wall Art Plaque (Jesus on the Cross)",
+          "dimensions": "Approx. 18 × 6 × 30 cm (7.1 × 2.4 × 11.8 in) · ~283 g · Rear 12.93 mm keyhole slot",
+          "priceCents": 4999,
+          "basePriceCents": 4499,
+          "deliveryExtraCents": 0,
+          "pricingSchemaVersion": 2
+        },
+        {
+          "id": "good-shepherd-wall-art-plaque",
+          "label": "The Good Shepherd 3D Wall Art Plaque (Jesus & Flock)",
+          "dimensions": "Approx. 17 × 5 × 30 cm (6.7 × 2.0 × 11.8 in) · ~259 g · Rear 12.93 mm keyhole slot",
+          "priceCents": 4999,
+          "basePriceCents": 4499,
+          "deliveryExtraCents": 0,
+          "pricingSchemaVersion": 2
+        },
+        {
+          "id": "walking-on-water-wall-art-plaque",
+          "label": "Walking on Water 3D Wall Art Plaque (Jesus on the Waves)",
+          "dimensions": "Approx. 20 × 6 × 30 cm (7.9 × 2.4 × 11.8 in) · ~305 g · Rear 12.93 mm keyhole slot",
+          "priceCents": 4999,
+          "basePriceCents": 4499,
+          "deliveryExtraCents": 0,
+          "pricingSchemaVersion": 2
+        }
+      ]
+    },
+    {
+      "id": "holy-family-wall-art-plaque",
+      "name": "Holy Family 3D Wall Art Plaque (Jesus, Mary & Joseph)",
+      "category": "Home décor",
+      "listingGroup": "christian-wall-art-designs",
+      "description": "Sculpted 3D bas-relief wall plaque depicting the Holy Family—Mary cradling Baby Jesus beside St. Joseph with sunburst halos and flowing drapery emerging in lifelike depth. A timeless ~12-inch (30 cm) Christian home décor centerpiece and meaningful gift for Christmas, Baptism, First Communion, weddings, or housewarmings. Features a built-in 12.93 mm keyhole slot on the back for flush wall mounting with a standard #6–#10 wall screw (screw not included). Crafted in Edmonton, Alberta with free tracked Canadian shipping.",
+      "included": "One finished 3D-printed Holy Family 3D Wall Art Plaque (Jesus, Mary & Joseph) wall panel in warm matte ivory PLA (~30 cm tall) with a built-in 12.93 mm rear keyhole hanging slot. Mounting screw/anchor is not included so you can match your wall type (fits standard #6, #8, or #10 pan-head wall screws).",
+      "dimensions": "Approx. 19 × 5 × 30 cm (7.5 × 2.0 × 11.8 in) · ~319 g · Rear 12.93 mm keyhole slot",
+      "notes": "Crafted to order in matte warm-ivory PLA (0.16 mm fine layer height) in Edmonton, Alberta. Includes a built-in rear keyhole hanger slot (~12.93 mm entry opening) that fits standard #6, #8, or #10 pan-head/round-head wall screws or drywall anchor screws. Mounting screw/anchor is not included so you can match your wall surface (drywall, plaster, brick, or wood stud). For indoor display; wipe clean with a soft dry cloth and keep away from high heat. Slight shade variations are normal; contact us before ordering for custom colours.",
+      "priceCents": 4999,
+      "basePriceCents": 4499,
+      "deliveryExtraCents": 0,
+      "pricingSchemaVersion": 2,
+      "pickupPriceDifferenceCents": 0,
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included",
+      "seasonal": false,
+      "launchReady": true,
+      "productionReviewed": true,
+      "seoTitle": "Holy Family 3D Wall Art Plaque (30 cm) — Catholic Relief Sculpture | Canada",
+      "seoDescription": "Sculpted 3D Holy Family wall art plaque (Jesus, Mary & Joseph, ~30 cm tall) with built-in keyhole wall mount. Made in Edmonton, free tracked Canadian shipping.",
+      "searchKeywords": [
+        "Holy Family wall art",
+        "Catholic wall plaque Canada",
+        "3D Christian wall art",
+        "Jesus Mary Joseph wall relief",
+        "Christmas nativity wall decor",
+        "Christian housewarming gift Canada"
+      ],
+      "images": [
+        {
+          "src": "/media/shop/holy-family-wall-art-plaque/1-1200.webp",
+          "thumb": "/media/shop/holy-family-wall-art-plaque/1-480.webp",
+          "alt": "Holy Family 3D Wall Art Plaque (Jesus, Mary & Joseph) mounted on a textured wall — front view",
+          "design": "Holy Family 3D Wall Art Plaque (Jesus, Mary & Joseph)",
+          "sourceFile": "Holy_Family_Wall_Panel_1_5729e2d0ea.png"
+        },
+        {
+          "src": "/media/shop/holy-family-wall-art-plaque/2-1200.webp",
+          "thumb": "/media/shop/holy-family-wall-art-plaque/2-480.webp",
+          "alt": "Holy Family 3D Wall Art Plaque (Jesus, Mary & Joseph) — left-angle view showing sculpted 3D relief depth",
+          "design": "Holy Family 3D Wall Art Plaque (Jesus, Mary & Joseph)",
+          "sourceFile": "Holy_Family_Wall_Panel_2_02d3fcee9a.png"
+        },
+        {
+          "src": "/media/shop/holy-family-wall-art-plaque/3-1200.webp",
+          "thumb": "/media/shop/holy-family-wall-art-plaque/3-480.webp",
+          "alt": "Holy Family 3D Wall Art Plaque (Jesus, Mary & Joseph) — right-angle view showing fine sculptural detail",
+          "design": "Holy Family 3D Wall Art Plaque (Jesus, Mary & Joseph)",
+          "sourceFile": "Holy_Family_Wall_Panel_3_e97f0c07ed.png"
+        }
+      ],
+      "video": "/media/shop/holy-family-wall-art-plaque/holy-family-wall-art-plaque.webm"
+    },
+    {
+      "id": "our-lady-mary-wall-art-plaque",
+      "name": "Our Lady Virgin Mary 3D Wall Art Plaque",
+      "category": "Home décor",
+      "listingGroup": "christian-wall-art-designs",
+      "description": "Serene sculpted 3D bas-relief wall plaque of Our Lady (Virgin Mary) with outstretched hands of grace rising above sculpted clouds beneath a radiant sunburst halo. Standing ~30 cm (11.8 in) tall in warm matte ivory, it brings quiet reverence to a prayer corner, bedroom, entryway, or Catholic home—and makes a cherished gift for Confirmation, First Communion, Baptism, or Mother’s Day. Built-in 12.93 mm rear keyhole slot hangs flush on a standard #6–#10 wall screw (screw not included). Made in Edmonton with free tracked Canadian shipping.",
+      "included": "One finished 3D-printed Our Lady Virgin Mary 3D Wall Art Plaque wall panel in warm matte ivory PLA (~30 cm tall) with a built-in 12.93 mm rear keyhole hanging slot. Mounting screw/anchor is not included so you can match your wall type (fits standard #6, #8, or #10 pan-head wall screws).",
+      "dimensions": "Approx. 16 × 5 × 30 cm (6.3 × 2.0 × 11.8 in) · ~295 g · Rear 12.93 mm keyhole slot",
+      "notes": "Crafted to order in matte warm-ivory PLA (0.16 mm fine layer height) in Edmonton, Alberta. Includes a built-in rear keyhole hanger slot (~12.93 mm entry opening) that fits standard #6, #8, or #10 pan-head/round-head wall screws or drywall anchor screws. Mounting screw/anchor is not included so you can match your wall surface (drywall, plaster, brick, or wood stud). For indoor display; wipe clean with a soft dry cloth and keep away from high heat. Slight shade variations are normal; contact us before ordering for custom colours.",
+      "priceCents": 4999,
+      "basePriceCents": 4499,
+      "deliveryExtraCents": 0,
+      "pricingSchemaVersion": 2,
+      "pickupPriceDifferenceCents": 0,
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included",
+      "seasonal": false,
+      "launchReady": true,
+      "productionReviewed": true,
+      "seoTitle": "Our Lady Virgin Mary 3D Wall Art Plaque (30 cm) — Catholic Wall Relief | Canada",
+      "seoDescription": "Sculpted 3D Our Lady Virgin Mary wall relief plaque (~30 cm tall) on sculpted clouds with built-in keyhole mount. Made in Edmonton, free tracked Canadian shipping.",
+      "searchKeywords": [
+        "Our Lady wall art",
+        "Virgin Mary wall plaque Canada",
+        "Catholic wall sculpture",
+        "Mother Mary 3D relief",
+        "Confirmation gift Canada",
+        "First Communion wall decor"
+      ],
+      "images": [
+        {
+          "src": "/media/shop/our-lady-mary-wall-art-plaque/1-1200.webp",
+          "thumb": "/media/shop/our-lady-mary-wall-art-plaque/1-480.webp",
+          "alt": "Our Lady Virgin Mary 3D Wall Art Plaque mounted on a textured wall — front view",
+          "design": "Our Lady Virgin Mary 3D Wall Art Plaque",
+          "sourceFile": "Our_Lady_Wall_Panel_1_e72039f055.png"
+        },
+        {
+          "src": "/media/shop/our-lady-mary-wall-art-plaque/2-1200.webp",
+          "thumb": "/media/shop/our-lady-mary-wall-art-plaque/2-480.webp",
+          "alt": "Our Lady Virgin Mary 3D Wall Art Plaque — left-angle view showing sculpted 3D relief depth",
+          "design": "Our Lady Virgin Mary 3D Wall Art Plaque",
+          "sourceFile": "Our_Lady_Wall_Panel_2_bec691ff73.png"
+        },
+        {
+          "src": "/media/shop/our-lady-mary-wall-art-plaque/3-1200.webp",
+          "thumb": "/media/shop/our-lady-mary-wall-art-plaque/3-480.webp",
+          "alt": "Our Lady Virgin Mary 3D Wall Art Plaque — right-angle view showing fine sculptural detail",
+          "design": "Our Lady Virgin Mary 3D Wall Art Plaque",
+          "sourceFile": "Our_Lady_Wall_Panel_3_22756ab0cc.png"
+        }
+      ],
+      "video": "/media/shop/our-lady-mary-wall-art-plaque/our-lady-mary-wall-art-plaque.webm"
+    },
+    {
+      "id": "reach-of-faith-wall-art-plaque",
+      "name": "Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter)",
+      "category": "Home décor",
+      "listingGroup": "christian-wall-art-designs",
+      "description": "Dramatic 3D bas-relief Christian wall sculpture capturing the Gospel moment of trust—Jesus reaching down to lift Peter from the stormy waves (Matthew 14:29–31). Detailed churning waves and clouds project ~6 cm off the panel in warm matte ivory (~30 cm / 11.8 in tall), making an inspiring focal point for living rooms, studies, or prayer spaces and a heartfelt Baptism, Confirmation, or encouragement gift. Built-in 12.93 mm rear keyhole slot fits standard #6–#10 wall screws (screw not included). Crafted in Edmonton with free tracked Canadian shipping.",
+      "included": "One finished 3D-printed Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter) wall panel in warm matte ivory PLA (~30 cm tall) with a built-in 12.93 mm rear keyhole hanging slot. Mounting screw/anchor is not included so you can match your wall type (fits standard #6, #8, or #10 pan-head wall screws).",
+      "dimensions": "Approx. 19 × 6 × 30 cm (7.5 × 2.4 × 11.8 in) · ~290 g · Rear 12.93 mm keyhole slot",
+      "notes": "Crafted to order in matte warm-ivory PLA (0.16 mm fine layer height) in Edmonton, Alberta. Includes a built-in rear keyhole hanger slot (~12.93 mm entry opening) that fits standard #6, #8, or #10 pan-head/round-head wall screws or drywall anchor screws. Mounting screw/anchor is not included so you can match your wall surface (drywall, plaster, brick, or wood stud). For indoor display; wipe clean with a soft dry cloth and keep away from high heat. Slight shade variations are normal; contact us before ordering for custom colours.",
+      "priceCents": 4999,
+      "basePriceCents": 4499,
+      "deliveryExtraCents": 0,
+      "pricingSchemaVersion": 2,
+      "pickupPriceDifferenceCents": 0,
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included",
+      "seasonal": false,
+      "launchReady": true,
+      "productionReviewed": true,
+      "seoTitle": "Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter, 30 cm) | Canada",
+      "seoDescription": "Sculpted 3D Reach of Faith wall plaque showing Jesus lifting Peter from the waves (~30 cm tall) with keyhole mount. Made in Edmonton, free Canadian shipping.",
+      "searchKeywords": [
+        "Jesus saving Peter wall art",
+        "Reach of Faith wall plaque",
+        "Christian 3D wall sculpture Canada",
+        "Matthew 14 wall decor",
+        "Catholic faith gift Canada",
+        "biblical relief wall panel"
+      ],
+      "images": [
+        {
+          "src": "/media/shop/reach-of-faith-wall-art-plaque/1-1200.webp",
+          "thumb": "/media/shop/reach-of-faith-wall-art-plaque/1-480.webp",
+          "alt": "Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter) mounted on a textured wall — front view",
+          "design": "Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter)",
+          "sourceFile": "Reach_of_Faith_Wall_Panel2_23611e5428.png"
+        },
+        {
+          "src": "/media/shop/reach-of-faith-wall-art-plaque/2-1200.webp",
+          "thumb": "/media/shop/reach-of-faith-wall-art-plaque/2-480.webp",
+          "alt": "Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter) — left-angle view showing sculpted 3D relief depth",
+          "design": "Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter)",
+          "sourceFile": "Reach_of_Faith_Wall_Panel3_d5755a320d.png"
+        },
+        {
+          "src": "/media/shop/reach-of-faith-wall-art-plaque/3-1200.webp",
+          "thumb": "/media/shop/reach-of-faith-wall-art-plaque/3-480.webp",
+          "alt": "Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter) — right-angle view showing fine sculptural detail",
+          "design": "Reach of Faith 3D Wall Art Plaque (Jesus Saving Peter)",
+          "sourceFile": "Reach_of_Faith_Wall_Panel4_23b7a26e8a.png"
+        }
+      ],
+      "video": "/media/shop/reach-of-faith-wall-art-plaque/reach-of-faith-wall-art-plaque.webm"
+    },
+    {
+      "id": "crucifixion-wall-art-plaque",
+      "name": "The Crucifixion 3D Wall Art Plaque (Jesus on the Cross)",
+      "category": "Home décor",
+      "listingGroup": "christian-wall-art-designs",
+      "description": "Reverent 3D bas-relief wall crucifix sculpture showing Jesus on the Cross rising above the sculpted rocky mount of Calvary with distant Jerusalem hills in fine relief. Measuring ~30 cm (11.8 in) tall in matte warm ivory, this devotional wall piece brings quiet dignity to Catholic and Christian homes—ideal for Easter, Lent, housewarmings, Confirmation, or home altars. Built-in 12.93 mm rear keyhole slot hangs flush on a standard #6–#10 wall screw (screw not included). Crafted in Edmonton, Alberta with free tracked Canadian shipping.",
+      "included": "One finished 3D-printed The Crucifixion 3D Wall Art Plaque (Jesus on the Cross) wall panel in warm matte ivory PLA (~30 cm tall) with a built-in 12.93 mm rear keyhole hanging slot. Mounting screw/anchor is not included so you can match your wall type (fits standard #6, #8, or #10 pan-head wall screws).",
+      "dimensions": "Approx. 18 × 6 × 30 cm (7.1 × 2.4 × 11.8 in) · ~283 g · Rear 12.93 mm keyhole slot",
+      "notes": "Crafted to order in matte warm-ivory PLA (0.16 mm fine layer height) in Edmonton, Alberta. Includes a built-in rear keyhole hanger slot (~12.93 mm entry opening) that fits standard #6, #8, or #10 pan-head/round-head wall screws or drywall anchor screws. Mounting screw/anchor is not included so you can match your wall surface (drywall, plaster, brick, or wood stud). For indoor display; wipe clean with a soft dry cloth and keep away from high heat. Slight shade variations are normal; contact us before ordering for custom colours.",
+      "priceCents": 4999,
+      "basePriceCents": 4499,
+      "deliveryExtraCents": 0,
+      "pricingSchemaVersion": 2,
+      "pickupPriceDifferenceCents": 0,
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included",
+      "seasonal": false,
+      "launchReady": true,
+      "productionReviewed": true,
+      "seoTitle": "The Crucifixion 3D Wall Art Plaque (30 cm) — Sculpted Wall Crucifix | Canada",
+      "seoDescription": "Sculpted 3D Crucifixion wall plaque of Jesus on the Cross above Calvary (~30 cm tall) with built-in keyhole mount. Made in Edmonton, free Canadian shipping.",
+      "searchKeywords": [
+        "3D wall crucifix Canada",
+        "Crucifixion wall art plaque",
+        "Jesus on the cross sculpture",
+        "Catholic Easter gift Canada",
+        "devotional wall cross relief",
+        "Christian home altar decor"
+      ],
+      "images": [
+        {
+          "src": "/media/shop/crucifixion-wall-art-plaque/1-1200.webp",
+          "thumb": "/media/shop/crucifixion-wall-art-plaque/1-480.webp",
+          "alt": "The Crucifixion 3D Wall Art Plaque (Jesus on the Cross) mounted on a textured wall — front view",
+          "design": "The Crucifixion 3D Wall Art Plaque (Jesus on the Cross)",
+          "sourceFile": "The_Crucifixion_Wall_Panel_1_b93daa56eb.png"
+        },
+        {
+          "src": "/media/shop/crucifixion-wall-art-plaque/2-1200.webp",
+          "thumb": "/media/shop/crucifixion-wall-art-plaque/2-480.webp",
+          "alt": "The Crucifixion 3D Wall Art Plaque (Jesus on the Cross) — left-angle view showing sculpted 3D relief depth",
+          "design": "The Crucifixion 3D Wall Art Plaque (Jesus on the Cross)",
+          "sourceFile": "The_Crucifixion_Wall_Panel_2_8806620f42.png"
+        },
+        {
+          "src": "/media/shop/crucifixion-wall-art-plaque/3-1200.webp",
+          "thumb": "/media/shop/crucifixion-wall-art-plaque/3-480.webp",
+          "alt": "The Crucifixion 3D Wall Art Plaque (Jesus on the Cross) — right-angle view showing fine sculptural detail",
+          "design": "The Crucifixion 3D Wall Art Plaque (Jesus on the Cross)",
+          "sourceFile": "The_Crucifixion_Wall_Panel_3_4f2eadf1ca.png"
+        }
+      ],
+      "video": "/media/shop/crucifixion-wall-art-plaque/crucifixion-wall-art-plaque.webm"
+    },
+    {
+      "id": "good-shepherd-wall-art-plaque",
+      "name": "The Good Shepherd 3D Wall Art Plaque (Jesus & Flock)",
+      "category": "Home décor",
+      "listingGroup": "christian-wall-art-designs",
+      "description": "Peaceful 3D bas-relief wall sculpture of The Good Shepherd—Jesus holding his shepherd’s staff beside his flock beneath a sculpted tree overlooking rolling hills (Psalm 23 / John 10). Standing ~30 cm (11.8 in) tall in warm matte ivory, it brings a calm message of guidance and protection to bedrooms, nurseries, hallways, or prayer corners—and makes a thoughtful Baptism, dedication, pastor appreciation, or housewarming gift. Built-in 12.93 mm rear keyhole slot fits standard #6–#10 wall screws (screw not included). Made in Edmonton with free tracked Canadian shipping.",
+      "included": "One finished 3D-printed The Good Shepherd 3D Wall Art Plaque (Jesus & Flock) wall panel in warm matte ivory PLA (~30 cm tall) with a built-in 12.93 mm rear keyhole hanging slot. Mounting screw/anchor is not included so you can match your wall type (fits standard #6, #8, or #10 pan-head wall screws).",
+      "dimensions": "Approx. 17 × 5 × 30 cm (6.7 × 2.0 × 11.8 in) · ~259 g · Rear 12.93 mm keyhole slot",
+      "notes": "Crafted to order in matte warm-ivory PLA (0.16 mm fine layer height) in Edmonton, Alberta. Includes a built-in rear keyhole hanger slot (~12.93 mm entry opening) that fits standard #6, #8, or #10 pan-head/round-head wall screws or drywall anchor screws. Mounting screw/anchor is not included so you can match your wall surface (drywall, plaster, brick, or wood stud). For indoor display; wipe clean with a soft dry cloth and keep away from high heat. Slight shade variations are normal; contact us before ordering for custom colours.",
+      "priceCents": 4999,
+      "basePriceCents": 4499,
+      "deliveryExtraCents": 0,
+      "pricingSchemaVersion": 2,
+      "pickupPriceDifferenceCents": 0,
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included",
+      "seasonal": false,
+      "launchReady": true,
+      "productionReviewed": true,
+      "seoTitle": "The Good Shepherd 3D Wall Art Plaque (30 cm) — Psalm 23 Relief | Canada",
+      "seoDescription": "Sculpted 3D Good Shepherd wall art plaque (Jesus & flock, ~30 cm tall) with built-in keyhole mount. Made in Edmonton, free tracked Canadian shipping.",
+      "searchKeywords": [
+        "Good Shepherd wall art",
+        "Psalm 23 wall plaque Canada",
+        "Jesus and sheep 3D relief",
+        "Christian nursery wall art",
+        "Baptism gift plaque Canada",
+        "pastor appreciation gift"
+      ],
+      "images": [
+        {
+          "src": "/media/shop/good-shepherd-wall-art-plaque/1-1200.webp",
+          "thumb": "/media/shop/good-shepherd-wall-art-plaque/1-480.webp",
+          "alt": "The Good Shepherd 3D Wall Art Plaque (Jesus & Flock) mounted on a textured wall — front view",
+          "design": "The Good Shepherd 3D Wall Art Plaque (Jesus & Flock)",
+          "sourceFile": "The_Good_Shepherd_Wall_Panel2_69af1adfb0.png"
+        },
+        {
+          "src": "/media/shop/good-shepherd-wall-art-plaque/2-1200.webp",
+          "thumb": "/media/shop/good-shepherd-wall-art-plaque/2-480.webp",
+          "alt": "The Good Shepherd 3D Wall Art Plaque (Jesus & Flock) — left-angle view showing sculpted 3D relief depth",
+          "design": "The Good Shepherd 3D Wall Art Plaque (Jesus & Flock)",
+          "sourceFile": "The_Good_Shepherd_Wall_Panel3_852dfb4549.png"
+        },
+        {
+          "src": "/media/shop/good-shepherd-wall-art-plaque/3-1200.webp",
+          "thumb": "/media/shop/good-shepherd-wall-art-plaque/3-480.webp",
+          "alt": "The Good Shepherd 3D Wall Art Plaque (Jesus & Flock) — right-angle view showing fine sculptural detail",
+          "design": "The Good Shepherd 3D Wall Art Plaque (Jesus & Flock)",
+          "sourceFile": "The_Good_Shepherd_Wall_Panel4_5605eee84f.png"
+        }
+      ],
+      "video": "/media/shop/good-shepherd-wall-art-plaque/good-shepherd-wall-art-plaque.webm"
+    },
+    {
+      "id": "walking-on-water-wall-art-plaque",
+      "name": "Walking on Water 3D Wall Art Plaque (Jesus on the Waves)",
+      "category": "Home décor",
+      "listingGroup": "christian-wall-art-designs",
+      "description": "Commanding 3D bas-relief Christian wall panel depicting Jesus walking calmly across sculpted ocean waves beneath parting clouds. At ~20 × 30 cm (7.9 × 11.8 in) with 6 cm of flowing wave relief in warm matte ivory, it anchors living rooms, home offices, and faith spaces with a reminder of calm in the storm—and makes an unforgettable gift for Confirmation, graduations, weddings, or Christmas. Built-in 12.93 mm rear keyhole slot fits standard #6–#10 wall screws (screw not included). Crafted in Edmonton with free tracked Canadian shipping.",
+      "included": "One finished 3D-printed Walking on Water 3D Wall Art Plaque (Jesus on the Waves) wall panel in warm matte ivory PLA (~30 cm tall) with a built-in 12.93 mm rear keyhole hanging slot. Mounting screw/anchor is not included so you can match your wall type (fits standard #6, #8, or #10 pan-head wall screws).",
+      "dimensions": "Approx. 20 × 6 × 30 cm (7.9 × 2.4 × 11.8 in) · ~305 g · Rear 12.93 mm keyhole slot",
+      "notes": "Crafted to order in matte warm-ivory PLA (0.16 mm fine layer height) in Edmonton, Alberta. Includes a built-in rear keyhole hanger slot (~12.93 mm entry opening) that fits standard #6, #8, or #10 pan-head/round-head wall screws or drywall anchor screws. Mounting screw/anchor is not included so you can match your wall surface (drywall, plaster, brick, or wood stud). For indoor display; wipe clean with a soft dry cloth and keep away from high heat. Slight shade variations are normal; contact us before ordering for custom colours.",
+      "priceCents": 4999,
+      "basePriceCents": 4499,
+      "deliveryExtraCents": 0,
+      "pricingSchemaVersion": 2,
+      "pickupPriceDifferenceCents": 0,
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included",
+      "seasonal": false,
+      "launchReady": true,
+      "productionReviewed": true,
+      "seoTitle": "Jesus Walking on Water 3D Wall Art Plaque (30 cm) — Christian Relief | Canada",
+      "seoDescription": "Sculpted 3D Jesus Walking on Water wall relief plaque (~30 cm tall) with built-in keyhole mount. Made in Edmonton, free tracked Canadian shipping.",
+      "searchKeywords": [
+        "Jesus walking on water wall art",
+        "3D Christian wall plaque Canada",
+        "faith wall relief sculpture",
+        "Catholic home decor Canada",
+        "Confirmation gift for teen",
+        "inspirational Jesus wall decor"
+      ],
+      "images": [
+        {
+          "src": "/media/shop/walking-on-water-wall-art-plaque/1-1200.webp",
+          "thumb": "/media/shop/walking-on-water-wall-art-plaque/1-480.webp",
+          "alt": "Walking on Water 3D Wall Art Plaque (Jesus on the Waves) mounted on a textured wall — front view",
+          "design": "Walking on Water 3D Wall Art Plaque (Jesus on the Waves)",
+          "sourceFile": "Walking_on_Water_Wall_Panel2_398e068d69.png"
+        },
+        {
+          "src": "/media/shop/walking-on-water-wall-art-plaque/2-1200.webp",
+          "thumb": "/media/shop/walking-on-water-wall-art-plaque/2-480.webp",
+          "alt": "Walking on Water 3D Wall Art Plaque (Jesus on the Waves) — left-angle view showing sculpted 3D relief depth",
+          "design": "Walking on Water 3D Wall Art Plaque (Jesus on the Waves)",
+          "sourceFile": "Walking_on_Water_Wall_Panel3_88932acecb.png"
+        },
+        {
+          "src": "/media/shop/walking-on-water-wall-art-plaque/3-1200.webp",
+          "thumb": "/media/shop/walking-on-water-wall-art-plaque/3-480.webp",
+          "alt": "Walking on Water 3D Wall Art Plaque (Jesus on the Waves) — right-angle view showing fine sculptural detail",
+          "design": "Walking on Water 3D Wall Art Plaque (Jesus on the Waves)",
+          "sourceFile": "Walking_on_Water_Wall_Panel4_23828512e2.png"
+        }
+      ],
+      "video": "/media/shop/walking-on-water-wall-art-plaque/walking-on-water-wall-art-plaque.webm"
+    },
+    {
       "id": "kitty-pod-vial-case",
       "name": "Cute Cat Vial Storage Case & Travel Organizer (4, 6 & 9 Vials) — With Opener Tool",
       "category": "Home décor",
@@ -12207,6 +12803,7 @@
       "seoDescription": "Explore locally made home décor in Edmonton, including planters, lighting, decorative dishes, wreaths and sculptural entertaining pieces.",
       "coverProduct": "octopus-wine-bottle-holder",
       "products": [
+        "christian-wall-art-designs",
         "kitty-pod-vial-case",
         "night-owl-wall-light",
         "octopus-wine-bottle-holder",
@@ -12247,6 +12844,7 @@
       "seoDescription": "Shop Canadian-made Christmas gifts and holiday décor crafted in Edmonton, including illuminated table lamps, kinetic spiral trees, nativity scenes and festive ornaments with free tracked shipping.",
       "coverProduct": "endless-swirling-tree",
       "products": [
+        "christian-wall-art-designs",
         "endless-swirling-tree",
         "christmas-angel",
         "meowy-christmas-tree-topper",
@@ -12438,6 +13036,7 @@
       "seoDescription": "Shop Canadian-made Christmas gifts, illuminated holiday table lamps, nativity sculptures, ornaments and festive home décor crafted in Edmonton with free tracked shipping.",
       "coverProduct": "endless-swirling-tree",
       "products": [
+        "christian-wall-art-designs",
         "endless-swirling-tree",
         "christmas-angel",
         "meowy-christmas-tree-topper",

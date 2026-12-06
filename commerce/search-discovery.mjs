@@ -5,6 +5,7 @@ import merchandising from "./shop-merchandising.json" with { type: "json" };
 import christmasFeedAttributes from "./christmas-feed-attributes.json" with { type: "json" };
 import lithophaneFaqs from "./lithophane-faqs.json" with { type: "json" };
 import vialCaseFaqs from "./vial-case-faqs.json" with { type: "json" };
+import holyWallArtFaqs from "./holy-wall-art-faqs.json" with { type: "json" };
 import { PURE_HALLOWEEN_PRODUCT_IDS, PURE_CHRISTMAS_PRODUCT_IDS } from "./merchandising.mjs";
 
 export function isDiscoverableInSeason(id, seasonConfig = merchandising) {
@@ -114,6 +115,13 @@ export function discoverySchema(p) {
         name: q,
         acceptedAnswer: { "@type": "Answer", text: a },
       })),
+    }] : (p.id === "christian-wall-art-designs" || p.listingGroup === "christian-wall-art-designs") ? [{
+      "@type": "FAQPage",
+      mainEntity: holyWallArtFaqs.map(([q, a]) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
     }] : []),
   ] };
 }
@@ -165,8 +173,12 @@ export function merchantFeed(catalog, seasonConfig = merchandising) {
   const field = (name, value) => `<g:${name}>${xmlEscape(value)}</g:${name}>`;
   return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Custom Build Studio Products</title><link>${config.origin}/shop/</link><description>${xmlEscape(feedDescription)}</description>${catalog.flatMap(parent => (parent.liveVariants || [parent]).map(p => {
     const customLabel0 = getCustomLabel0(parent, p);
-    const googleCategory = customLabel0 !== "core_catalog" ? field("google_product_category", "Home & Garden > Decor > Seasonal & Holiday Decorations") : "";
     const extra = christmasFeedAttributes[p.id];
+    const googleCategory = extra?.googleProductCategory
+      ? field("google_product_category", extra.googleProductCategory)
+      : customLabel0 !== "core_catalog"
+        ? field("google_product_category", "Home & Garden > Decor > Seasonal & Holiday Decorations")
+        : "";
     const richAttributes = extra
       ? `${extra.color ? field("color", extra.color) : ""}${extra.material ? field("material", extra.material) : ""}${(extra.highlights || []).map(h => field("product_highlight", h.slice(0, 150))).join("")}`
       : "";

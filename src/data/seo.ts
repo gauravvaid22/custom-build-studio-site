@@ -9,6 +9,7 @@ import maskSearch from "../../commerce/mask-search.json";
 import christmasFaqs from "../../commerce/christmas-faqs.json";
 import lithophaneFaqs from "../../commerce/lithophane-faqs.json";
 import vialCaseFaqs from "../../commerce/vial-case-faqs.json";
+import holyWallArtFaqs from "../../commerce/holy-wall-art-faqs.json";
 import {searchTitle,searchDescription} from "../../commerce/product-search.mjs";
 import merchandising from "../../commerce/shop-merchandising.json";
 import { PURE_HALLOWEEN_PRODUCT_IDS, PURE_CHRISTMAS_PRODUCT_IDS } from "../../commerce/merchandising.mjs";
@@ -395,7 +396,16 @@ export function getStructuredData(
                 acceptedAnswer: { "@type": "Answer", text: a },
               })),
             }]
-          : []),
+          : (product.id === "christian-wall-art-designs" || ("listingGroup" in product && product.listingGroup === "christian-wall-art-designs"))
+            ? [{
+                "@type": "FAQPage",
+                mainEntity: holyWallArtFaqs.map(([q, a]) => ({
+                  "@type": "Question",
+                  name: q,
+                  acceptedAnswer: { "@type": "Answer", text: a },
+                })),
+              }]
+            : []),
     ] };
   }
   const christmasSpecial = page === "/shop/christmas-special";
