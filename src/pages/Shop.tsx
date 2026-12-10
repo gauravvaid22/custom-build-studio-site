@@ -961,7 +961,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
               {product.category === "Pet hats & costumes" && <div className="note-panel"><strong>Fully assembled · Standard size</strong><p>Costume elastic, straps and the pieces listed for your chosen design are included. Fit varies by pet; <a href="mailto:custombuildstudio@gmail.com?subject=Paw%20Couture%20fit%20question">ask us about fit before ordering</a> if unsure. For short, supervised photo moments.</p></div>}
               {product.bundleOffers?.length ? <MixPackOrder product={product} onPreview={chooseVariant}/> : "personalization" in product ? <PhotoPrintOrder key={product.id} productId={selectedVariant.id} /> : <AddProduct product={product} variantId={selectedVariant.id} onVariantChange={chooseVariant} formId="product-purchase-form" />}
               <ul className="shop-purchase-facts" aria-label="Purchase details">
-                <li>{previewOnly ? previewCatalog ? "Proposed price includes Canadian delivery" : "$5 shipping extra for this collection — checkout setup pending" : mode === "pickup" ? "Pickup in Southeast Edmonton by appointment" : productShippingFee(product.id) ? `${money(productShippingFee(product.id))} tracked shipping once per order across Canada` : "Free tracked shipping in Canada (or South Edmonton pickup in cart)"}</li>
+                <li>{previewOnly ? previewCatalog ? "Proposed price includes Canadian delivery" : "$5 shipping extra for this collection — checkout setup pending" : mode === "pickup" ? "Pickup in Southeast Edmonton by appointment" : productShippingFee(product.id) ? `${money(productShippingFee(product.id))} tracked shipping once per order across Canada (street addresses only — no free PO Box shipping)` : "Free tracked shipping to Canadian street addresses (PO Boxes excluded; or South Edmonton pickup in cart)"}</li>
                 <li>{previewCatalog ? "Preparation and delivery timing to confirm before launch" : mode === "pickup" ? productionMessage : deliveryEstimate}</li>
                 <li>{previewCatalog ? "Checkout stays closed during review" : "Secure payment through Shopify · 30-day standard returns"}</li>
               </ul>
@@ -1213,6 +1213,8 @@ export function ShopCart() {
   const viewedCart = useRef("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [poBoxAddress, setPoBoxAddress] = useState(false);
+  const isLocalPickup = (policy.active && pickupRequested) || mode === "pickup";
   const fulfillmentFee = shippingFee(items, mode);
   const subtotal = items.reduce(
     (sum, item) =>
@@ -1231,6 +1233,10 @@ export function ShopCart() {
   }, [cartSignature, mode, catalogLoaded, priceFor]);
   async function beginCheckout() {
     if (busy || !items.length || !catalogLoaded) return;
+    if (!isLocalPickup && poBoxAddress) {
+      setError("Free shipping is not available for PO Box addresses. Please enter a Canadian street address or request a PO Box shipping quote below.");
+      return;
+    }
     setBusy(true);
     setError("");
     lock(true);
@@ -1327,16 +1333,55 @@ export function ShopCart() {
                 Need a different colour or another change? Contact us before checkout.
               </p>
               <PickupPreference />
+              {!isLocalPickup && (
+                <div className="po-box-notice" role="region" aria-label="PO Box shipping policy">
+                  <label className="po-box-toggle">
+                    <input
+                      type="checkbox"
+                      checked={poBoxAddress}
+                      disabled={busy}
+                      onChange={(e) => {
+                        setPoBoxAddress(e.target.checked);
+                        setError("");
+                      }}
+                    />
+                    <span>
+                      <strong>Shipping to a PO Box?</strong>
+                      <small>No free shipping for PO Box addresses — Canada Post shipping is calculated separately by postal code.</small>
+                    </span>
+                  </label>
+                  {poBoxAddress ? (
+                    <div className="po-box-quote-box">
+                      <p>Online free-shipping checkout is for <strong>Canadian street addresses only</strong>. Email us your PO Box postal code and we will send you an exact Canada Post shipping quote &amp; invoice:</p>
+                      <a
+                        className="button"
+                        href={`mailto:${business.email}?subject=${encodeURIComponent("PO Box Shipping Quote Request")}&body=${encodeURIComponent(
+                          `Hi Custom Build Studio,\n\nI would like a Canada Post shipping quote for a PO Box address.\n\nItems in my cart:\n${items
+                            .map((item) => {
+                              const product = products.find((p) => p.id === item.id);
+                              return `- ${item.quantity}x ${product ? nameFor(product.id, product.name) : item.id}`;
+                            })
+                            .join("\n")}\n\nMy PO Box Postal Code: \nCity / Province: \n\nThanks!`,
+                        )}`}
+                      >
+                        Request PO Box Shipping Quote →
+                      </a>
+                    </div>
+                  ) : (
+                    <p className="small">Free tracked shipping applies to <strong>Canadian street addresses only</strong> (no PO Boxes). Orders entered with a PO Box at checkout will be held for a Canada Post shipping balance or a street address.</p>
+                  )}
+                </div>
+              )}
               {error && <p className="shop-checkout-error" role="alert">{error}</p>}
               {!catalogLoaded && <p role="status">{catalogError ? "Live prices could not load. Please retry before checkout." : "Checking current prices…"}</p>}
               {!catalogLoaded && catalogError && <button type="button" className="text-link" onClick={() => void refresh().catch(() => setError("Prices are temporarily unavailable. Please try again shortly."))}>Retry prices</button>}
               <button
                 className="button shopify-checkout-button"
                 type="button"
-                disabled={busy || !shopifyConfigured || !catalogLoaded}
+                disabled={busy || !shopifyConfigured || !catalogLoaded || (!isLocalPickup && poBoxAddress)}
                 onClick={beginCheckout}
               >
-                {busy ? "Opening secure checkout…" : "Secure checkout ↗"}
+                {busy ? "Opening secure checkout…" : !isLocalPickup && poBoxAddress ? "PO Box requires shipping quote" : "Secure checkout ↗"}
               </button>
               <p className="small">{mode === "pickup" ? "Choose Edmonton pickup at Shopify checkout. Your contact address does not request delivery. We’ll email your pickup arrangements after ordering." : `${policy.active && pickupRequested ? "Pickup requested. We’ll contact you after ordering." : fulfillmentFee ? "Delivered to your Canadian address. One flat delivery charge is shown above." : "Delivered to your Canadian address. Shipping included."}`}</p>
               <p className="shop-secure-note">Shop Pay · Credit card · PayPal · Google Pay</p>

@@ -190,7 +190,7 @@ export function LithophaneProduct() {
             <ul className="shop-purchase-facts" aria-label="Purchase details">
               <li>Wooden warm-white LED base and USB inline switch included</li>
               <li>{product.leadTime}</li>
-              <li>{mode === "pickup" ? "Pickup in South Edmonton by appointment (+10% off next order)" : "Free tracked shipping across Canada (or South Edmonton pickup in cart +10% off next order)"}</li>
+              <li>{mode === "pickup" ? "Pickup in South Edmonton by appointment (+10% off next order)" : "Free tracked shipping to Canadian street addresses (no free shipping to PO Boxes; South Edmonton pickup in cart +10% off next order)"}</li>
             </ul>
             {!product.available && <p className="lithophane-unavailable" role="status">Temporarily unavailable while new orders are prepared.</p>}
             <form id="lithophane-purchase-form" className="lithophane-order" onSubmit={submit}>

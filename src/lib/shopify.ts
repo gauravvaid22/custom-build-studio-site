@@ -224,7 +224,7 @@ export async function createShopifyCheckout(items: CartItem[], mode: Fulfillment
       input: {
         lines,
         buyerIdentity: { countryCode: "CA" },
-        attributes: [{ key: "Storefront", value: "custombuildstudio.ca" }, { key: "Order handoff", value: mode === "pickup" ? "LOCAL PICKUP — DO NOT SHIP. Contact customer to arrange collection." : `Delivered — Canadian tracked shipping ${shippingFee(items, mode) ? "CAD " + (shippingFee(items, mode) / 100).toFixed(2) : "included"}` }, ...(mode === "pickup" && deliveryPolicy.active ? [{key:"Pickup reward",value:`${deliveryPolicy.pickupRewardPercent}% off next order; package code after collection`}] : []), ...analyticsAttributes],
+        attributes: [{ key: "Storefront", value: "custombuildstudio.ca" }, { key: "Order handoff", value: mode === "pickup" ? "LOCAL PICKUP — DO NOT SHIP. Contact customer to arrange collection." : `Delivered — Canadian street address tracked shipping ${shippingFee(items, mode) ? "CAD " + (shippingFee(items, mode) / 100).toFixed(2) : "included (no PO Boxes)"}` }, ...(mode === "pickup" && deliveryPolicy.active ? [{key:"Pickup reward",value:`${deliveryPolicy.pickupRewardPercent}% off next order; package code after collection`}] : []), ...analyticsAttributes],
         ...(mode === "pickup" ? { note: pickupNote } : {}),
       },
     },

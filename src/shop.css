@@ -1972,3 +1972,44 @@
   color: #7dd3fc;
   font-weight: 600;
 }
+
+
+/* PO Box Free-Shipping Exclusion Notice in Cart */
+.po-box-notice {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line, #cbd5e1);
+  background: var(--surface-soft, #f8fafc);
+  display: grid;
+  gap: 8px;
+}
+.po-box-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+.po-box-toggle input {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.po-box-toggle span {
+  display: grid;
+  gap: 2px;
+}
+.po-box-toggle small {
+  color: var(--muted, #475569);
+  font-size: .82rem;
+  line-height: 1.4;
+}
+.po-box-quote-box {
+  padding-top: 6px;
+  border-top: 1px solid var(--line, #e2e8f0);
+  display: grid;
+  gap: 10px;
+  font-size: .88rem;
+}
+.po-box-quote-box p {
+  margin: 0;
+}
