@@ -1976,40 +1976,53 @@
 
 /* PO Box Free-Shipping Exclusion Notice in Cart */
 .po-box-notice {
-  margin: 12px 0;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--line, #cbd5e1);
-  background: var(--surface-soft, #f8fafc);
+  margin: 16px 0;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #153b4c;
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 .po-box-toggle {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
   cursor: pointer;
 }
-.po-box-toggle input {
-  margin-top: 3px;
-  flex-shrink: 0;
+.po-box-toggle input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  flex: none;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: #087dac;
 }
 .po-box-toggle span {
-  display: grid;
-  gap: 2px;
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+.po-box-toggle strong {
+  display: block;
+  margin-bottom: 2px;
 }
 .po-box-toggle small {
-  color: var(--muted, #475569);
-  font-size: .82rem;
-  line-height: 1.4;
+  display: block;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.po-box-notice p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
 }
 .po-box-quote-box {
-  padding-top: 6px;
-  border-top: 1px solid var(--line, #e2e8f0);
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
   display: grid;
   gap: 10px;
-  font-size: .88rem;
-}
-.po-box-quote-box p {
-  margin: 0;
 }
