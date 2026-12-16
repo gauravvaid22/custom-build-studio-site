@@ -195,7 +195,7 @@ export function createShop({
   }
   async function getMerchandising() {
     const found = await store.get("config/shop-merchandising");
-    if (!found?.data || (found.data.schemaVersion || 1) < 2) return merchandisingDefaults;
+    if (!found?.data || (found.data.schemaVersion || 1) < (merchandisingDefaults.schemaVersion || 3)) return merchandisingDefaults;
     try { return validateMerchandising(found.data); }
     catch { return merchandisingDefaults; }
   }

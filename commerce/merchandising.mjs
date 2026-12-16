@@ -130,21 +130,21 @@ export const SEASONAL_PRESETS = {
       enabled: false,
       startDate: "2026-01-01",
       endDate: "2026-12-31",
-      eyebrow: "PERSONAL GIFTS / MADE IN EDMONTON",
-      title: "A little more personal.",
-      description: "Photo keepsakes, useful desk pieces and gifts with character. Find something that feels like them.",
+      eyebrow: "CLEVER, FUNCTIONAL & PERSONALIZED · MADE IN EDMONTON",
+      title: "Thoughtful pieces for home, pets & your desk.",
+      description: "Illuminated photo keepsakes, cat & pet favourites, clever functional home décor, and fitted console & headphone docks—crafted to order in Edmonton with free tracked Canadian shipping.",
       coverProduct: "lithophane-table-lamp",
       imageIndex: 0,
       destination: "personalized-gifts",
-      buttonLabel: "Explore personalized gifts",
-      featuredTitle: "Find your next favourite.",
+      buttonLabel: "Explore lamps & photo gifts",
+      featuredTitle: "Studio favourites across our 4 core collections.",
       featuredIds: [
         "lithophane-table-lamp",
-        "daisy-duo-photo-frame",
-        "flow-stand-headphone-and-phone-holder",
-        "dinosaur-skeleton-collection",
-        "octopus-wine-bottle-holder",
-        "night-owl-wall-light"
+        "personalized-photo-holder-designs",
+        "headphone-stand-designs",
+        "ps5-console-stand-designs",
+        "kitty-pod-vial-case",
+        "paw-couture-pet-costume-designs"
       ]
     }
   }
@@ -193,13 +193,13 @@ export function validateMerchandising(input) {
 
   const activeSeason = input.activeSeason && ["christmas", "halloween", "everyday"].includes(input.activeSeason)
     ? input.activeSeason
-    : defaults.activeSeason || "christmas";
+    : defaults.activeSeason || "everyday";
   const hideOffSeasonProducts = typeof input.hideOffSeasonProducts === "boolean"
     ? input.hideOffSeasonProducts
     : defaults.hideOffSeasonProducts ?? true;
 
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     activeSeason,
     hideOffSeasonProducts,
     departments: [...input.departments],

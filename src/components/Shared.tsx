@@ -287,7 +287,7 @@ export function Header() {
                 <Link to="/shop/halloween-special" style={{ color: "#f97316", fontWeight: 700 }}>🎃 Halloween Special</Link>
               ) : null}
               <Link to="/shop/all">Shop all products</Link>
-              {departments.filter(c => merchandising.hideOffSeasonProducts !== true || (merchandising.activeSeason === "christmas" ? !["halloween", "masks-costumes"].includes(c.id) : true)).map((collection) => <Link key={collection.id} to={`/shop/${collection.id}`}>{collection.name}</Link>)}
+              {departments.filter(c => merchandising.hideOffSeasonProducts !== true || (merchandising.activeSeason === "christmas" ? !["halloween", "masks-costumes"].includes(c.id) : merchandising.activeSeason === "halloween" ? c.id !== "christmas" : !["halloween", "masks-costumes", "christmas", "seasonal"].includes(c.id))).map((collection) => <Link key={collection.id} to={`/shop/${collection.id}`}>{collection.name}</Link>)}
               <Link to="/shop/gifts-under-25">Gifts $25 &amp; under</Link>
             </div>
           </div>
@@ -337,7 +337,8 @@ export function Footer() {
           <Link to="/shop">Shop all products</Link>
           {merchandising.activeSeason === "christmas" && <Link to="/shop/christmas-special" style={{ color: "#d4af37", fontWeight: 600 }}>Christmas collection</Link>}
           {merchandising.activeSeason === "halloween" && <Link to="/shop/halloween-special" style={{ color: "#f97316", fontWeight: 600 }}>Halloween collection</Link>}
-          <Link to="/shop/personalized-gifts">Personalized gifts</Link>
+          <Link to="/shop/personalized-gifts">Lamps &amp; personalized gifts</Link>
+          <Link to="/shop/pet-accessories">Cat &amp; pet gifts</Link>
           <Link to="/about">The studio</Link>
           <Link to="/pricing">Pricing</Link>
           <Link to="/reviews">Customer feedback</Link>

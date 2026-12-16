@@ -59,10 +59,15 @@ function AppRoutes({ searchKey }: { searchKey: string }) {
       <Route path="/shop/all" element={<ShopCollection id="all" />} />
       <Route path="/shop/sale" element={<ShopSale />} />
       <Route path="/shop/halloween-special" element={<HalloweenSpecial />} />
-      {CHRISTMAS_PUBLIC_ENABLED && (
+      {CHRISTMAS_PUBLIC_ENABLED ? (
         <Route
           path="/shop/christmas-special/:id?"
           element={<ChristmasPreview publicMode />}
+        />
+      ) : (
+        <Route
+          path="/shop/christmas-special/:id?"
+          element={<Navigate to="/shop" replace />}
         />
       )}
       <Route path="/shop/cart" element={<ShopCart />} />

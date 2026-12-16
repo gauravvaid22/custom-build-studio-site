@@ -30,8 +30,8 @@ function isSeasonallyPublicProduct(product: (typeof products)[number]) {
   return !checkIds.some((id) => PURE_HALLOWEEN_PRODUCT_IDS.includes(id) || PURE_CHRISTMAS_PRODUCT_IDS.includes(id));
 }
 
-const publicProducts = products.filter((product) => !("variantOf" in product) && !product.purchaseOnly && isSeasonallyPublicProduct(product));
-const browsingProducts = publicProducts.filter(product => !("listingGroup" in product));
+const publicProducts = products.filter((product) => !("variantOf" in product) && !product.purchaseOnly && product.launchReady !== false);
+const browsingProducts = publicProducts.filter(product => !("listingGroup" in product) && isSeasonallyPublicProduct(product));
 const halloweenSpecialIds = collections.find((collection) => collection.id === "halloween")?.products || [];
 const canonical = (path: string) => business.origin + (path === "/" ? "/" : path.replace(/\/$/, "") + "/");
 export const publicRoutes = [
@@ -49,7 +49,7 @@ export const publicRoutes = [
   ...(HALLOWEEN_PUBLIC_ENABLED ? ["/shop/halloween-special"] : []),
   ...(CHRISTMAS_PUBLIC_ENABLED ? ["/shop/christmas-special"] : []),
   ...collections
-    .filter(c => merchandising.hideOffSeasonProducts !== true || (CHRISTMAS_PUBLIC_ENABLED ? !["halloween", "masks-costumes"].includes(c.id) : HALLOWEEN_PUBLIC_ENABLED ? c.id !== "christmas" : !["halloween", "masks-costumes", "christmas"].includes(c.id)))
+    .filter(c => merchandising.hideOffSeasonProducts !== true || (CHRISTMAS_PUBLIC_ENABLED ? !["halloween", "masks-costumes"].includes(c.id) : HALLOWEEN_PUBLIC_ENABLED ? c.id !== "christmas" : !["halloween", "masks-costumes", "christmas", "seasonal"].includes(c.id)))
     .map((collection) => `/shop/${collection.id}`),
   ...publicProducts.map((product) => `/shop/${product.id}`),
   "/reviews",
@@ -74,16 +74,16 @@ export function getSeo(
     "/find-a-3d-model": ["Find a 3D Model to Print | Edmonton Printing Quotes", "Explore MakerWorld, Printables, Thingiverse and Cults3D, then send a model link to Custom Build Studio for a custom 3D printing quote in Edmonton."],
     "/shipping-returns": ["Shipping & Returns", "Canadian shipping rates shown before checkout, Edmonton pickup by appointment and 30-day unused standard-product returns. Read Custom Build Studio shop policies."],
     "/shop": [
-      "Unique Gifts & Décor, Made in Edmonton",
-      "Shop personalized photo gifts, collectible figurines, headphone stands, gaming accessories and seasonal décor made in Edmonton. Secure checkout and Canadian shipping.",
+      "Clever Home, Cat & Pet Gifts, Photo Lamps & Desk Docks — Edmonton",
+      "Shop personalized photo lamps, cat & pet lover gifts, clever functional home décor, and fitted headphone & PS5 console docks crafted in Edmonton with free tracked Canadian shipping.",
     ],
     "/shop/all": [
-      "Shop All Gifts, Décor & Accessories Made in Edmonton",
+      "Shop All Lamps, Cat & Pet Gifts, Home Décor & Desk Docks — Edmonton",
       CHRISTMAS_PUBLIC_ENABLED
         ? "Browse every finished product from Custom Build Studio, including personalized photo gifts, holiday table lamps, Christmas décor, figurines and gaming accessories. Made in Edmonton."
         : HALLOWEEN_PUBLIC_ENABLED
           ? "Browse every finished product from Custom Build Studio, including personalized gifts, figurines, gaming accessories, home décor and wearable masks. Made in Edmonton."
-          : "Browse every finished product from Custom Build Studio, including personalized photo gifts, figurines, gaming accessories and home décor. Made in Edmonton.",
+          : "Browse every finished product from Custom Build Studio: personalized photo lamps, cat & pet lover gifts, functional home décor, and headphone & PS5 console docks made in Edmonton.",
     ],
     "/shop/sale": [
       "Current Shop Sale",
@@ -187,8 +187,8 @@ export function getSeo(
       customProducts.find((item) => item.id === collection.coverProduct)
     : undefined;
   const isDynamicallyPublic = Boolean(
-    (product && isSeasonallyPublicProduct(product)) ||
-    (collection && (merchandising.hideOffSeasonProducts !== true || (CHRISTMAS_PUBLIC_ENABLED ? !["halloween", "masks-costumes"].includes(collection.id) : HALLOWEEN_PUBLIC_ENABLED ? collection.id !== "christmas" : !["halloween", "masks-costumes", "christmas"].includes(collection.id)))),
+    (product && product.launchReady !== false && !product.purchaseOnly && !("variantOf" in product)) ||
+    (collection && (merchandising.hideOffSeasonProducts !== true || (CHRISTMAS_PUBLIC_ENABLED ? !["halloween", "masks-costumes"].includes(collection.id) : HALLOWEEN_PUBLIC_ENABLED ? collection.id !== "christmas" : !["halloween", "masks-costumes", "christmas", "seasonal"].includes(collection.id)))),
   );
   return {
     title: `${entry[0]} | Custom Build Studio`,
@@ -206,7 +206,7 @@ export const localBusiness = {
   name: business.name,
   url: business.origin,
   description:
-    "Custom FDM and resin 3D printing, CAD design, 3D scanning, personalized photo lamps, Christmas gifts and finished home décor crafted in Edmonton, Alberta.",
+    "Custom FDM and resin 3D printing, CAD design, 3D scanning, personalized photo lamps, cat & pet lover gifts, functional home décor and console/desk docks crafted in Edmonton, Alberta.",
   telephone: business.telephone,
   email: business.email,
   image: business.origin + "/og-image.jpg",

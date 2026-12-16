@@ -1,6 +1,6 @@
 import { useLiveCatalog } from "../lib/catalogAvailability";
 import { ModelDiscoveryTeaser } from "../components/ModelDiscovery";
-import { useShopFeature } from "../components/SiteContent";
+import { useShopFeature, useShopMerchandising } from "../components/SiteContent";
 import { Link } from "react-router-dom";
 import {
   Arrow,
@@ -21,6 +21,7 @@ export default function Home() {
   const { products } = useLiveCatalog();
   const { sale, nameFor } = useShopifyCatalog();
   const feature = useShopFeature();
+  const merchandising = useShopMerchandising();
   const coverProduct = products.find(product => product.id === feature.coverProduct) || products.find(product=>!('variantOf' in product) && !('listingGroup' in product))!;
   const shopTiles = [coverProduct, ...feature.featuredIds.filter(id => id !== coverProduct?.id).map(id => products.find(product => product.id === id)!).filter(Boolean)].filter((product): product is (typeof products)[number]=>Boolean(product)).slice(0, 3);
 
@@ -132,7 +133,7 @@ export default function Home() {
           <p className="eyebrow">LIMITED-TIME OFFER · {sale.percentage}% OFF</p>
           <h2>{sale.title}</h2>
           <p>Explore {sale.productIds.length} selected {sale.productIds.length === 1 ? "product" : "products"} at sale prices, with Edmonton pickup or free tracked shipping across Canada.</p>
-          <Link className="button" to={sale.collectionId === "christmas" ? "/shop/christmas-special/" : "/shop/sale"}>Shop {sale.percentage}% off <Arrow /></Link>
+          <Link className="button" to={merchandising.activeSeason === "christmas" && sale.collectionId === "christmas" ? "/shop/christmas-special/" : "/shop/sale"}>Shop {sale.percentage}% off <Arrow /></Link>
         </div>
       </section>}
       <section id="capabilities" className="section">

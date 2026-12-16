@@ -15,13 +15,13 @@ export const parentProducts = staticProducts.filter(product => !("variantOf" in 
 export const subcollections: Record<string, string[]> = {
   "gaming-desk": ["headphone-stands", "console-stands"],
   "personalized-gifts": ["photo-frames"],
-  "home-decor": ["can-holders", "tumbler-accessories"],
-  "pet-accessories": ["pet-hats-costumes"],
-  seasonal: defaults.activeSeason === "halloween" ? ["halloween", "masks-costumes"] : ["christmas"],
+  "collectibles": ["can-holders", "tumbler-accessories"],
+  "pet-accessories": ["pet-hats-costumes", "photo-frames"],
+  seasonal: defaults.activeSeason === "halloween" ? ["halloween", "masks-costumes"] : defaults.activeSeason === "christmas" ? ["christmas"] : [],
 };
 
 export function isProductVisibleInSeason(productId: string, merchandising?: Merchandising): boolean {
-  const activeSeason = merchandising?.activeSeason || defaults.activeSeason || "christmas";
+  const activeSeason = merchandising?.activeSeason || defaults.activeSeason || "everyday";
   const hideOffSeason = merchandising?.hideOffSeasonProducts ?? defaults.hideOffSeasonProducts ?? true;
   if (!hideOffSeason) return true;
   if (activeSeason === "christmas") {

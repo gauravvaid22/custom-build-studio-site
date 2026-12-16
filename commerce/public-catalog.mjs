@@ -63,11 +63,23 @@ export function finalizePublicCatalog(rawSnapshot, baseline = defaultBaseline, a
   }
 
   const baselineColls = new Map((baseline.collections || []).map(c => [c.id, c]));
+  const movedOutOfHomeDecor = new Set(["can-holder-designs", "can-holder-designs-ii", "straw-topper-charm-designs"]);
   for (const c of snapshot.collections) {
     const base = baselineColls.get(c.id);
     if (base) {
-      if (base.seoTitle && !c.seoEdited) c.seoTitle = base.seoTitle;
-      if (base.seoDescription && !c.seoEdited) c.seoDescription = base.seoDescription;
+      if (!c.seoEdited) {
+        if (base.name) c.name = base.name;
+        if (base.shortName) c.shortName = base.shortName;
+        if (base.eyebrow) c.eyebrow = base.eyebrow;
+        if (base.heading) c.heading = base.heading;
+        if (base.description) c.description = base.description;
+        if (base.coverProduct) c.coverProduct = base.coverProduct;
+        if (base.seoTitle) c.seoTitle = base.seoTitle;
+        if (base.seoDescription) c.seoDescription = base.seoDescription;
+      }
+    }
+    if (c.id === "home-decor" && Array.isArray(c.products)) {
+      c.products = c.products.filter(id => !movedOutOfHomeDecor.has(id));
     }
   }
 

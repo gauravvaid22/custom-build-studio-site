@@ -12729,53 +12729,58 @@
     {
       "id": "personalized-gifts",
       "kind": "department",
-      "name": "Personalized gifts",
-      "shortName": "Personalized gifts",
-      "eyebrow": "YOUR PHOTOS / PERSONAL KEEPSAKES",
-      "heading": "Personalized Photo Gifts",
-      "description": "Personal photo lamps and small photo holders, made in Edmonton. Upload your favourite image and we turn it into a keepsake, ready to gift.",
-      "seoDescription": "Shop custom photo lamps and personalized picture frames with your printed photo included. Made in Edmonton with free tracked shipping across Canada.",
+      "name": "Lamps & Personalized Gifts",
+      "shortName": "Lamps & Photo",
+      "eyebrow": "ILLUMINATED & CUSTOM PHOTO KEEPSAKES",
+      "heading": "Warm light. Real memories.",
+      "description": "Custom 3D lithophane photo lamps, personalized desk photo holders with your printed photo fitted for you, and warm ambient wall lighting crafted in Edmonton.",
+      "seoDescription": "Shop custom 3D photo lithophane table lamps, personalized picture holders with your printed photo included, and sculptural LED lighting crafted in Edmonton with free tracked Canadian shipping.",
       "coverProduct": "lithophane-table-lamp",
       "products": [
         "lithophane-table-lamp",
-        "personalized-photo-holder-designs"
+        "personalized-photo-holder-designs",
+        "night-owl-wall-light"
       ],
-      "seoTitle": "Personalized Photo Lamps & Custom Picture Frame Gifts — Made in Edmonton"
+      "seoTitle": "Personalized Photo Lamps, Custom Picture Holders & Ambient Lighting — Canada"
     },
     {
       "id": "collectibles",
       "kind": "department",
-      "name": "Figurines & fidgets",
-      "shortName": "Figures & fidgets",
-      "eyebrow": "CHARACTERS WITH PERSONALITY",
-      "heading": "Little characters. Big personality.",
-      "description": "Explore articulated creatures, collectible sets, character figurines and fidget gifts made in Edmonton.",
-      "seoDescription": "Shop figurines, articulated creatures, collectible sets and fidget gifts made in Edmonton, Alberta.",
+      "name": "More Gift Finds",
+      "shortName": "More finds",
+      "eyebrow": "PARTY PICKS, TUMBLER CHARMS & MINI SETS",
+      "heading": "Playful extras & party gifts.",
+      "description": "Browse character drink can holders, tumbler straw topper sets, articulated creatures and small gift packs crafted in Edmonton.",
+      "seoDescription": "Shop playful gift extras crafted in Edmonton, including character drink can holders, tumbler straw toppers, collectible sets and articulated figurines.",
       "coverProduct": "figurine-fidget-designs",
       "products": [
-        "mini-safari-animal-figurines",
         "figurine-fidget-designs",
+        "mini-safari-animal-figurines",
+        "can-holder-designs",
+        "can-holder-designs-ii",
+        "straw-topper-charm-designs",
         "mood-ghost",
         "christmas-character-figurines",
         "christmas-gnome-set"
-      ]
+      ],
+      "seoTitle": "Fun Gift Finds, Drink Can Holders, Tumbler Charms & Mini Figurines — Edmonton"
     },
     {
       "id": "gaming-desk",
       "kind": "department",
-      "name": "Gaming & desk accessories",
-      "shortName": "Gaming & desk",
-      "eyebrow": "FOR GAME NIGHT AND YOUR SETUP",
-      "heading": "Make the desk more interesting.",
-      "description": "Sculptural gaming accessories and conversation-starting desk pieces, printed to order in Edmonton.",
-      "seoDescription": "Level up your gaming setup with headphone stands, controller holders and fitted PS5 console stands. Made in Edmonton with free Canadian shipping.",
-      "coverProduct": "6-finger-alien-hand-controller-holder",
+      "name": "Desk & Console Docks",
+      "shortName": "Desk & Gaming",
+      "eyebrow": "ARCHITECTURAL WORKSPACE & CONSOLE DOCKS",
+      "heading": "Purpose-built for your desk and console.",
+      "description": "Sculptural headphone and smartphone docks, fitted Original PS5 and PS5 Slim stands, and controller holders printed to order in Edmonton.",
+      "seoDescription": "Upgrade your desk and gaming setup with sculptural headphone and phone stands, fitted Original PS5 and PS5 Slim console docks, and controller holders crafted in Edmonton with free Canadian shipping.",
+      "coverProduct": "headphone-stand-designs",
       "products": [
-        "6-finger-alien-hand-controller-holder",
+        "headphone-stand-designs",
         "ps5-console-stand-designs",
-        "headphone-stand-designs"
+        "6-finger-alien-hand-controller-holder"
       ],
-      "seoTitle": "Gaming Controller Holders, Headphone Stands & PS5 Console Stands"
+      "seoTitle": "Desk Headphone & Phone Docks, Fitted PS5 Console Stands & Gaming Holders"
     },
     {
       "id": "headphone-stands",
@@ -12795,35 +12800,32 @@
     {
       "id": "home-decor",
       "kind": "department",
-      "name": "Home Décor & Accessories",
-      "shortName": "Home décor",
-      "eyebrow": "SCULPTURAL DETAILS FOR HOME",
+      "name": "Clever Home & Décor",
+      "shortName": "Clever Home",
+      "eyebrow": "FUNCTIONAL & SCULPTURAL HOME PIECES",
       "heading": "Useful objects with more character.",
-      "description": "Discover lighting, planters, sculptural accessories and decorative pieces for your home.",
-      "seoDescription": "Explore locally made home décor in Edmonton, including planters, lighting, decorative dishes, wreaths and sculptural entertaining pieces.",
+      "description": "Functional travel and tabletop organizers, sculptural wall relief art, ambient wall lighting and conversation-starting entertaining pieces crafted in Edmonton.",
+      "seoDescription": "Explore functional and sculptural home décor crafted in Edmonton, including precision storage cases, ambient wall lights, relief wall plaques and entertaining pieces with free tracked Canadian shipping.",
       "coverProduct": "octopus-wine-bottle-holder",
       "products": [
-        "christian-wall-art-designs",
         "kitty-pod-vial-case",
         "night-owl-wall-light",
         "octopus-wine-bottle-holder",
+        "christian-wall-art-designs",
+        "lithophane-table-lamp",
         "ghost-arch-wreath",
         "ghost-on-a-swing",
         "candlelight-pumpkins-table-lamp",
-        "lithophane-table-lamp",
-        "can-holder-designs",
-        "can-holder-designs-ii",
-        "straw-topper-charm-designs",
         "halloween-candy-holder-designs",
+        "endless-swirling-tree",
         "christmas-angel",
         "bright-nativity-table-lamp",
         "village-on-the-moon-table-lamp",
         "santa-s-bonfire-table-lamp",
+        "evergreen-wreath",
         "luminous-tree",
         "village-lights",
-        "endless-swirling-tree",
         "christmas-trinket-trays",
-        "evergreen-wreath",
         "kitten-ornament-table-lamp",
         "snowy-branch-table-lamp",
         "olive-branch-nativity-table-lamp",
@@ -12831,15 +12833,15 @@
         "glowing-gift-bag-table-lamp",
         "snowman-shine-table-lamp"
       ],
-      "seoTitle": "Home Décor & Accessories Made in Edmonton"
+      "seoTitle": "Clever Functional Home Décor, Organizers & Lighting — Made in Edmonton"
     },
     {
       "id": "seasonal",
       "kind": "department",
       "name": "Seasonal gifts & décor",
       "shortName": "Seasonal",
-      "eyebrow": "HOLIDAY SEASON / CRAFTED IN EDMONTON",
-      "heading": "Holiday warmth, crafted locally.",
+      "eyebrow": "FOR YOUR NEXT CELEBRATION",
+      "heading": "Make the season your own.",
       "description": "Explore illuminated table lamps, kinetic trees, nativity pieces, character figurines and festive home accents made in Edmonton.",
       "seoDescription": "Shop Canadian-made Christmas gifts and holiday décor crafted in Edmonton, including illuminated table lamps, kinetic spiral trees, nativity scenes and festive ornaments with free tracked shipping.",
       "coverProduct": "endless-swirling-tree",
@@ -12904,7 +12906,7 @@
       "heading": "Halloween masks & décor, made here.",
       "description": "Finished wearable masks, atmospheric lamps, swinging ghosts, skeleton characters and sculptural décor for Halloween.",
       "seoDescription": "Shop finished Halloween masks and locally made Halloween décor in Edmonton, including pumpkin costumes, ghost decorations, seasonal lamps and trinket dishes.",
-      "coverProduct": "pumpkin-head-halloween-mask",
+      "coverProduct": "paw-couture-pet-costume-designs",
       "products": [
         "paw-couture-pet-costume-designs",
         "figurine-fidget-designs",
@@ -13000,16 +13002,19 @@
     {
       "id": "pet-accessories",
       "kind": "department",
-      "name": "Pet accessories",
-      "shortName": "Pets",
-      "eyebrow": "LITTLE COSTUMES / BIG PERSONALITY",
-      "heading": "A little character for your companion.",
-      "description": "Fully assembled pet hats, headpieces and costume sets for birthdays, Halloween and supervised photo moments. Explore nine standard-size designs, made in Edmonton.",
-      "seoDescription": "Shop pet hats and cat and dog costumes made in Edmonton. Assembled party hats, propeller caps, angel wings and devil costumes with free tracked Canadian shipping or local pickup.",
+      "name": "Cat & Pet Gifts",
+      "shortName": "Cat & Pet",
+      "eyebrow": "FOR CATS, DOGS & PET PARENTS",
+      "heading": "Thoughtful pieces for pet lovers.",
+      "description": "Cat-inspired organizers, custom pet photo holders with your printed photo included, and fully assembled Paw Couture hats and costumes—crafted to order in Edmonton.",
+      "seoDescription": "Shop cat and dog lover gifts made in Edmonton: cat-silhouette travel organizers, custom pet photo holders with printed photo included, and Paw Couture pet hats with free tracked Canadian shipping.",
       "coverProduct": "paw-couture-pet-costume-designs",
       "products": [
-        "paw-couture-pet-costume-designs"
-      ]
+        "paw-couture-pet-costume-designs",
+        "kitty-pod-vial-case",
+        "personalized-photo-holder-designs"
+      ],
+      "seoTitle": "Cat & Pet Lover Gifts, Organizers & Custom Pet Keepsakes — Made in Edmonton"
     },
     {
       "id": "pet-hats-costumes",

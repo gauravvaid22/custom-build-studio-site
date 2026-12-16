@@ -17,7 +17,7 @@ test("only configured products with verified CAD delivery variants enter the fee
   const items = await fetchDiscoveryCatalog("public-test-token", async () => Response.json({ data }));
   assert.equal(items.length, 4);
   assert.equal(items[0].livePrice, "39.99");
-  const xml = merchantFeed(items);
+  const xml = merchantFeed(items, { activeSeason: "christmas", hideOffSeasonProducts: true });
   assert.match(xml, /&amp; updated/);
   assert.match(xml, /<g:availability>out_of_stock<\/g:availability>/);
   assert.match(xml, /<g:price>49.99 CAD<\/g:price>/);
@@ -59,19 +59,20 @@ test("mask sizes and ghost designs keep their own Shopify prices, links and phot
   assert.doesNotMatch(feed, /-pickup/);
 });
 
-test("active Christmas season filters off-season Halloween products out of discoveryProducts and merchantFeed", () => {
-  for (const offSeasonId of ["skull-web-trinket-dish", "pumpkin-head-halloween-mask", "carved-in-fear-halloween-mask", "mood-ghost", "candlelight-pumpkins-table-lamp"]) {
-    assert.equal(isDiscoverableInSeason(offSeasonId, { activeSeason: "christmas", hideOffSeasonProducts: true }), false, `${offSeasonId} should be hidden in Christmas`);
-    assert.ok(!discoveryProducts.some(p => p.id === offSeasonId), `${offSeasonId} must not enter active Christmas discoveryProducts`);
+test("active everyday season filters off-season Christmas and Halloween products out of discoveryProducts while Christmas season preset keeps all Christmas SKUs", () => {
+  for (const offSeasonId of ["skull-web-trinket-dish", "pumpkin-head-halloween-mask", "carved-in-fear-halloween-mask", "mood-ghost", "candlelight-pumpkins-table-lamp", "endless-swirling-tree", "christmas-angel", "santa-s-bonfire-table-lamp"]) {
+    assert.equal(isDiscoverableInSeason(offSeasonId, { activeSeason: "everyday", hideOffSeasonProducts: true }), false, `${offSeasonId} should be hidden in everyday season`);
+    assert.ok(!discoveryProducts.some(p => p.id === offSeasonId), `${offSeasonId} must not enter active everyday discoveryProducts`);
   }
-  const christmasItems = discoveryProducts.filter(p => getCustomLabel0(p, p) !== "core_catalog");
-  assert.ok(christmasItems.length >= 25, "All root/individual Christmas discovery products are included");
+  const christmasSeasonProducts = allDiscoveryProducts.filter(p => isDiscoverableInSeason(p.id, { activeSeason: "christmas", hideOffSeasonProducts: true }));
+  const christmasItems = christmasSeasonProducts.filter(p => getCustomLabel0(p, p) !== "core_catalog");
+  assert.ok(christmasItems.length >= 25, "All root/individual Christmas discovery products are included when Christmas season is active");
   const xmasSample = [{
-    ...discoveryProducts.find(p => p.id === "endless-swirling-tree"),
+    ...christmasSeasonProducts.find(p => p.id === "endless-swirling-tree"),
     livePrice: "29.99",
     available: true,
   }];
-  const xml = merchantFeed(xmasSample);
+  const xml = merchantFeed(xmasSample, { activeSeason: "christmas", hideOffSeasonProducts: true });
   assert.match(xml, /<g:brand>Custom Build Studio<\/g:brand>/);
   assert.match(xml, /<g:google_product_category>Home &amp; Garden &gt; Decor &gt; Seasonal &amp; Holiday Decorations<\/g:google_product_category>/);
   assert.match(xml, /<g:custom_label_0>christmas_tree_hero<\/g:custom_label_0>/);
@@ -109,12 +110,12 @@ test("google shopping custom labels correctly segment christmas hero items, gene
 });
 
 test("all 42 Christmas SKUs emit enriched feed titles, color, material, product highlights, shipping handling/transit times, and descriptive image alts", () => {
-  const christmasItems = discoveryProducts
-    .filter(p => getCustomLabel0(p, p) !== "core_catalog")
+  const christmasItems = allDiscoveryProducts
+    .filter(p => isDiscoverableInSeason(p.id, { activeSeason: "christmas", hideOffSeasonProducts: true }) && getCustomLabel0(p, p) !== "core_catalog")
     .map(p => ({ ...p, livePrice: (p.priceCents / 100).toFixed(2), available: true }));
-  assert.equal(christmasItems.length, 42, "All 42 Christmas SKUs must enter the active Merchant feed");
+  assert.equal(christmasItems.length, 42, "All 42 Christmas SKUs must enter the active Merchant feed when Christmas season is active");
 
-  const xml = merchantFeed(christmasItems);
+  const xml = merchantFeed(christmasItems, { activeSeason: "christmas", hideOffSeasonProducts: true });
   const itemBlocks = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]);
   assert.equal(itemBlocks.length, 42);
 
@@ -177,8 +178,8 @@ test("all 42 Christmas SKUs emit enriched feed titles, color, material, product 
 });
 
 test("merchantFeed emits <g:price> regular + <g:sale_price> active price during a verified Shopify sale while keeping JSON-LD offers.price on checkout price", async () => {
-  const tree = discoveryProducts.find(p => p.id === "endless-swirling-tree");
-  const lamp = discoveryProducts.find(p => p.id === "snowy-branch-table-lamp");
+  const tree = allDiscoveryProducts.find(p => p.id === "endless-swirling-tree");
+  const lamp = allDiscoveryProducts.find(p => p.id === "snowy-branch-table-lamp");
   const regularItem = discoveryProducts.find(p => p.category === "Headphone stands");
   const subset = [tree, lamp, regularItem];
   const data = {
@@ -201,7 +202,7 @@ test("merchantFeed emits <g:price> regular + <g:sale_price> active price during 
   assert.equal(items[0].liveCompareAtPrice, "29.99");
   assert.equal(items[2].liveCompareAtPrice, undefined);
 
-  const xml = merchantFeed(items);
+  const xml = merchantFeed(items, { activeSeason: "christmas", hideOffSeasonProducts: true });
   const blocks = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]);
   assert.match(blocks[0], /<g:price>29\.99 CAD<\/g:price><g:sale_price>22\.49 CAD<\/g:sale_price>/);
   assert.match(blocks[1], /<g:price>49\.99 CAD<\/g:price><g:sale_price>37\.49 CAD<\/g:sale_price>/);

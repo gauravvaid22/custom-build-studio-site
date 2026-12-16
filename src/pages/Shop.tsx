@@ -134,7 +134,7 @@ export function ShopNav({ showFulfillment = true }: { showFulfillment?: boolean 
   const { sale } = useShopifyCatalog();
   const { collections } = useLiveCatalog();
   const merchandising = useShopMerchandising();
-  const departmentCollections = collections.filter((collection) => collection.kind === "department");
+  const departmentCollections = collections.filter((collection) => collection.kind === "department" && (merchandising.hideOffSeasonProducts !== true || merchandising.activeSeason !== "everyday" || collection.id !== "seasonal"));
   const departments = merchandising.departments.map(id => departmentCollections.find(collection => collection.id === id)).filter(Boolean);
   return (
     <>
@@ -144,12 +144,12 @@ export function ShopNav({ showFulfillment = true }: { showFulfillment?: boolean 
         ...(merchandising.activeSeason === "christmas" ? [{ id: "christmas-special", label: "🎄 Christmas Special" }] : []),
         ...(merchandising.activeSeason === "halloween" ? [{ id: "halloween-special", label: "🎃 Halloween Special" }] : []),
         { id: "all", label: "Shop all" },
-        ...departments.filter(c => merchandising.hideOffSeasonProducts !== true || (merchandising.activeSeason === "christmas" ? !["halloween", "masks-costumes"].includes(c!.id) : true)).map(collection => ({ id: collection!.id, label: collection!.shortName })),
+        ...departments.filter(c => merchandising.hideOffSeasonProducts !== true || (merchandising.activeSeason === "christmas" ? !["halloween", "masks-costumes"].includes(c!.id) : merchandising.activeSeason === "halloween" ? c!.id !== "christmas" : !["halloween", "masks-costumes", "christmas", "seasonal"].includes(c!.id))).map(collection => ({ id: collection!.id, label: collection!.shortName })),
         ...(sale ? [{ id: "sale", label: `${sale.percentage}% off`, sale: true }] : []),
         { id: "gifts-under-25", label: "$25 & under" },
       ]} />
     </nav>
-    {sale && <Link className="shop-sale-ribbon" to={sale.collectionId === "christmas" ? "/shop/christmas-special/" : "/shop/sale"}><strong>{sale.percentage}% off · {sale.title}</strong><span>{sale.endAt ? `${sale.collectionId === "christmas" ? "Early Christmas savings · ends " : "Shop before "}${new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date(sale.endAt))} ↗` : "Shop sale products ↗"}</span></Link>}
+    {sale && <Link className="shop-sale-ribbon" to={merchandising.activeSeason === "christmas" && sale.collectionId === "christmas" ? "/shop/christmas-special/" : "/shop/sale"}><strong>{sale.percentage}% off · {sale.title}</strong><span>{sale.endAt ? `${merchandising.activeSeason === "christmas" && sale.collectionId === "christmas" ? "Early Christmas savings · ends " : "Shop before "}${new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date(sale.endAt))} ↗` : "Shop sale products ↗"}</span></Link>}
     {showFulfillment && <FulfillmentSelector />}
     </>
   );
@@ -463,10 +463,30 @@ export function Shop() {
       <div className="shop-campaign-copy"><p className="eyebrow">{feature.eyebrow}</p><h1 id="shop-campaign-title">{feature.title}</h1><p className="lead">{feature.description}</p><Link className="button" to={`/shop/${feature.destination}/`}>{feature.buttonLabel} ↗</Link><p className="shop-campaign-assurance"><BenefitIcon type={mode === "pickup" ? "local" : "shipping"} />{mode === "pickup" ? "Edmonton pickup by appointment" : content.shippingMessage}</p></div>
       {cover && <Link to={`/shop/${cover.id}/`} className="shop-hero-photo" onClick={() => trackShop("select_item", [{ id: cover.id, quantity: 1, priceCents: lowestProductPrice(cover, priceFor) }], mode, "shop_campaign")}><ProductImage product={cover} index={feature.imageIndex} large /><span><strong>{nameFor(cover.id, cover.name)}</strong><small>Explore this product ↗</small></span></Link>}
     </div></section>
+    <div className="shop-above-fold-trust" aria-label="Studio craftsmanship and review highlights">
+      <div className="container shop-above-fold-trust-inner">
+        <Link to="/reviews" className="shop-trust-pill shop-trust-pill-reviews">
+          <strong>★★★★★ {reviewSummary.rating} Rated Studio</strong>
+          <span>{reviewSummary.totalCount} Google &amp; Etsy reviews →</span>
+        </Link>
+        <div className="shop-trust-pill">
+          <strong>Finished Physical Pieces</strong>
+          <span>Crafted to order in Edmonton (2–3 days)</span>
+        </div>
+        <div className="shop-trust-pill">
+          <strong>{mode === "pickup" ? "Edmonton Scheduled Pickup" : "Free Tracked CA Shipping"}</strong>
+          <span>{mode === "pickup" ? "-$10 CAD per item · private pickup" : "Included in displayed price · -$10 local pickup"}</span>
+        </div>
+        <Link to="/shipping-returns" className="shop-trust-pill">
+          <strong>Secure Shopify Checkout</strong>
+          <span>30-day standard returns →</span>
+        </Link>
+      </div>
+    </div>
     <FulfillmentSelector compact />
     <section className="section shop-featured-section" id="featured"><div className="container"><div className="section-heading"><div><p className="eyebrow">FEATURED RIGHT NOW</p><h2>{feature.featuredTitle}</h2></div><Link className="text-link" to="/shop/all">See all products →</Link></div><ProductGrid listed={featured} listId="shop_featured" /></div></section>
-    {sale && <section className="container shop-sale-feature shop-sale-feature-compact" aria-label="Current shop sale"><div><p className="eyebrow">{sale.percentage}% OFF · LIMITED TIME</p><h2>{sale.title}</h2><Link className="button" to={sale.collectionId === "christmas" ? "/shop/christmas-special/" : "/shop/sale"}>{sale.collectionId === "christmas" ? `Shop ${sale.percentage}% off Christmas ↗` : "Explore sale products ↗"}</Link></div></section>}
-    <section className="section shop-collections-section" id="collections"><div className="container"><div className="section-heading"><div><p className="eyebrow">SHOP BY CATEGORY</p><h2>Find your kind of gift.</h2></div><p>Choose a collection. See what catches your eye.</p></div><CollectionTiles ids={collections.filter(c=>merchandising.departments.includes(c.id)||(c.kind==="department"&&!originalCategoryIds.includes(c.id))).map(c=>c.id)} /><div className="shop-collection-shortcuts"><Link to="/shop/all">Browse all {visibleEvergreenCount} products ↗</Link><Link to="/shop/headphone-stands">Headphone stands ↗</Link><Link to="/shop/photo-frames">Photo holders ↗</Link></div></div></section>
+    {sale && <section className="container shop-sale-feature shop-sale-feature-compact" aria-label="Current shop sale"><div><p className="eyebrow">{sale.percentage}% OFF · LIMITED TIME</p><h2>{sale.title}</h2><Link className="button" to={merchandising.activeSeason === "christmas" && sale.collectionId === "christmas" ? "/shop/christmas-special/" : "/shop/sale"}>{merchandising.activeSeason === "christmas" && sale.collectionId === "christmas" ? `Shop ${sale.percentage}% off Christmas ↗` : "Explore sale products ↗"}</Link></div></section>}
+    <section className="section shop-collections-section" id="collections"><div className="container"><div className="section-heading"><div><p className="eyebrow">SHOP OUR 4 CORE COLLECTIONS</p><h2>Clever, functional &amp; personal.</h2></div><p>Explore lamps &amp; photo keepsakes, cat &amp; pet gifts, clever home décor and workspace docks.</p></div><CollectionTiles ids={[...merchandising.departments, ...collections.filter(c=>c.kind==="department"&&!merchandising.departments.includes(c.id)&&!originalCategoryIds.includes(c.id)&&(merchandising.activeSeason!=="everyday"||c.id!=="seasonal")).map(c=>c.id)]} /><div className="shop-collection-shortcuts"><Link to="/shop/all">Browse all {visibleEvergreenCount} products ↗</Link><Link to="/shop/pet-accessories">Cat &amp; Pet gifts ↗</Link><Link to="/shop/headphone-stands">Headphone &amp; phone docks ↗</Link><Link to="/shop/photo-frames">Personalized photo holders ↗</Link></div></div></section>
     {merchandising.showBudgetGifts && budget.length > 0 && <section className="section shop-under-section"><div className="container"><div className="section-heading"><div><p className="eyebrow">LITTLE GIFTS / $25 & UNDER</p><h2>Small gifts. Easy choices.</h2></div><Link className="text-link" to="/shop/gifts-under-25">Explore gifts $25 & under →</Link></div><ProductGrid listed={budget} listId="shop_budget_gifts" /></div></section>}
     {adminRows.filter(row=>row.enabled&&(!row.startAt||Date.now()>=Date.parse(row.startAt))&&(!row.endAt||Date.now()<Date.parse(row.endAt))).map(row=><section className="section" key={row.id}><div className="container"><div className="section-heading"><div><h2>{row.title}</h2><p>{row.description}</p></div></div>{row.kind!=="information"&&<ProductGrid listed={row.productIds.map(id => catalogProduct(id, products)).filter((p):p is Product=>Boolean(p))} listId={`admin_row_${row.id}`}/>}</div></section>)}
     {merchandising.showStudioProof && <StudioProof />}
@@ -478,11 +498,12 @@ export function Shop() {
 export function ShopSale() {
   const { sale } = useShopifyCatalog();
   const { products } = useLiveCatalog();
+  const merchandising = useShopMerchandising();
   if (!sale) return <><ShopNav/><section className="section"><div className="container note-panel"><h1>No sale is active right now.</h1><p>Explore the full collection and check back for new promotions.</p><Link className="button" to="/shop">Shop all products ↗</Link></div></section></>;
   const featured = groupListings(sale.productIds.map((id) => catalogProduct(id, products)).filter((product): product is Product => Boolean(product)), products);
   return <>
     <ShopNav showFulfillment={false}/>
-    <section className="shop-sale-hero"><div className="container"><p className="eyebrow">CUSTOM BUILD STUDIO / LIMITED PROMOTION</p><div className="shop-sale-hero-percent">{sale.percentage}% OFF</div><h1>{sale.title}</h1><p>Explore selected pieces at sale prices. Every item is a finished physical product made in Edmonton.</p>{sale.endAt && <p className="shop-sale-deadline">Ends {new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(sale.endAt))}</p>}<a className="button" href="#sale-products">Shop the sale ↘</a>{sale.collectionId === "christmas" && <Link className="button button-dark shop-sale-showcase-btn" to="/shop/christmas-special/">Explore 3D Christmas Showcase ↗</Link>}</div></section>
+    <section className="shop-sale-hero"><div className="container"><p className="eyebrow">CUSTOM BUILD STUDIO / LIMITED PROMOTION</p><div className="shop-sale-hero-percent">{sale.percentage}% OFF</div><h1>{sale.title}</h1><p>Explore selected pieces at sale prices. Every item is a finished physical product made in Edmonton.</p>{sale.endAt && <p className="shop-sale-deadline">Ends {new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(sale.endAt))}</p>}<a className="button" href="#sale-products">Shop the sale ↘</a>{merchandising.activeSeason === "christmas" && sale.collectionId === "christmas" && <Link className="button button-dark shop-sale-showcase-btn" to="/shop/christmas-special/">Explore 3D Christmas Showcase ↗</Link>}</div></section>
     <FulfillmentSelector/><ShopNotice/>
     <section className="section" id="sale-products"><div className="container"><div className="section-heading"><div><p className="eyebrow">ON SALE NOW</p><h2>{featured.length} {featured.length === 1 ? "product" : "products"} to explore.</h2></div><p>The price shown includes shipping. Sale prices carry through to secure Shopify checkout.</p></div><div className="shop-grid">{featured.map((product) => <ShopProductCard key={product.id} product={product}/>)}</div></div></section>
     <section className="container"><ShopBenefits/></section>
@@ -493,7 +514,7 @@ export function HalloweenSpecial() {
   const merchandising = useShopMerchandising();
   const { products, collections } = useLiveCatalog();
   if (merchandising.activeSeason !== "halloween" && merchandising.hideOffSeasonProducts) {
-    return <Navigate to="/shop/christmas-special" replace />;
+    return <Navigate to={merchandising.activeSeason === "christmas" ? "/shop/christmas-special" : "/shop"} replace />;
   }
   const { mode } = useFulfillment();
   const halloweenSpecialIds = collections.find((collection) => collection.id === "halloween")?.products || [];
@@ -605,9 +626,12 @@ export function ShopCollection({ id }: { id: string }) {
   const merchandising = useShopMerchandising();
   const { products, collections } = useLiveCatalog();
   if ((id === "halloween" || id === "masks-costumes") && merchandising.activeSeason !== "halloween" && merchandising.hideOffSeasonProducts) {
-    return <Navigate to="/shop/christmas-special" replace />;
+    return <Navigate to={merchandising.activeSeason === "christmas" ? "/shop/christmas-special" : "/shop"} replace />;
   }
-  const departmentCollections = collections.filter((collection) => collection.kind === "department");
+  if ((id === "christmas" || (id === "seasonal" && merchandising.activeSeason === "everyday")) && merchandising.activeSeason !== "christmas" && merchandising.hideOffSeasonProducts) {
+    return <Navigate to="/shop" replace />;
+  }
+  const departmentCollections = collections.filter((collection) => collection.kind === "department" && (merchandising.hideOffSeasonProducts !== true || merchandising.activeSeason !== "everyday" || collection.id !== "seasonal"));
   const evergreenProducts = products.filter((product) => !("variantOf" in product) && !("listingGroup" in product));
   const collection = id === "all" ? {
     id: "all",
@@ -713,7 +737,7 @@ export function ShopCollection({ id }: { id: string }) {
             Explore our full interactive holiday showcase or jump straight to any individual ornament, tree topper, or illuminated lamp below.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "0.75rem" }}>
-            <Link className="text-link" to="/shop/christmas-special/">Explore Christmas Special Showcase ↗</Link>
+            {merchandising.activeSeason === "christmas" && <Link className="text-link" to="/shop/christmas-special/">Explore Christmas Special Showcase ↗</Link>}
             <Link className="text-link" to="/shipping-returns/">Shipping &amp; 30-day returns ↗</Link>
           </div>
         </div>
@@ -823,8 +847,8 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
       <section className="section shop-detail-section">
         <div className="container">
           <div className="shop-pdp-topbar">
-            <nav className="breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link> <span aria-hidden="true">/</span> <Link to="/shop/">Gifts &amp; Décor</Link> <span aria-hidden="true">/</span> {isChristmasProduct && <><Link to="/shop/christmas-special/">Christmas Special</Link> <span aria-hidden="true">/</span> <Link to="/shop/christmas/">Christmas</Link> <span aria-hidden="true">/</span> </>}{"personalization" in product && <><Link to="/shop/personalized-gifts/">Personalized Gifts</Link> <span aria-hidden="true">/</span> <Link to="/shop/photo-frames/">Photo Holders</Link> <span aria-hidden="true">/</span> </>}{product.category === "PS5 console stands" && <><Link to="/shop/console-stands/">PS5 Console Stands</Link> <span aria-hidden="true">/</span> </>}{product.category === "Headphone stands" && <><Link to="/shop/headphone-stands/">Headphone Stands</Link> <span aria-hidden="true">/</span> </>}<span>{nameFor(product.id, product.name)}</span></nav>
-            {isChristmasProduct && !previewCatalog && <Link className="shop-back-xmas-pill" to="/shop/christmas-special/">🎄 Explore All Christmas 3D Showcase ↗</Link>}
+            <nav className="breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link> <span aria-hidden="true">/</span> <Link to="/shop/">Gifts &amp; Décor</Link> <span aria-hidden="true">/</span> {isChristmasProduct && merchandising.activeSeason === "christmas" && <><Link to="/shop/christmas-special/">Christmas Special</Link> <span aria-hidden="true">/</span> <Link to="/shop/christmas/">Christmas</Link> <span aria-hidden="true">/</span> </>}{"personalization" in product && <><Link to="/shop/personalized-gifts/">Lamps &amp; Personalized Gifts</Link> <span aria-hidden="true">/</span> <Link to="/shop/photo-frames/">Photo Holders</Link> <span aria-hidden="true">/</span> </>}{product.category === "PS5 console stands" && <><Link to="/shop/console-stands/">PS5 Console Stands</Link> <span aria-hidden="true">/</span> </>}{product.category === "Headphone stands" && <><Link to="/shop/headphone-stands/">Headphone Stands</Link> <span aria-hidden="true">/</span> </>}<span>{nameFor(product.id, product.name)}</span></nav>
+            {isChristmasProduct && merchandising.activeSeason === "christmas" && !previewCatalog && <Link className="shop-back-xmas-pill" to="/shop/christmas-special/">🎄 Explore All Christmas 3D Showcase ↗</Link>}
           </div>
           <div className="shop-detail">
             <div>

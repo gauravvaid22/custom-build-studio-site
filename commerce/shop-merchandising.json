@@ -1,38 +1,37 @@
 {
-  "schemaVersion": 2,
-  "activeSeason": "christmas",
+  "schemaVersion": 3,
+  "activeSeason": "everyday",
   "hideOffSeasonProducts": true,
   "departments": [
     "personalized-gifts",
-    "gaming-desk",
-    "collectibles",
+    "pet-accessories",
     "home-decor",
-    "seasonal",
-    "pet-accessories"
+    "gaming-desk",
+    "collectibles"
   ],
   "showBudgetGifts": true,
   "showStudioProof": true,
   "decorativeMotion": true,
   "fallback": {
-    "eyebrow": "PERSONAL GIFTS / MADE IN EDMONTON",
-    "title": "A little more personal.",
-    "description": "Photo keepsakes, useful desk pieces and gifts with character. Find something that feels like them.",
+    "eyebrow": "CLEVER, FUNCTIONAL & PERSONALIZED · MADE IN EDMONTON",
+    "title": "Thoughtful pieces for home, pets & your desk.",
+    "description": "Illuminated photo keepsakes, cat & pet favourites, clever functional home décor, and fitted console & headphone docks—crafted to order in Edmonton with free tracked Canadian shipping.",
     "coverProduct": "lithophane-table-lamp",
     "imageIndex": 0,
     "destination": "personalized-gifts",
-    "buttonLabel": "Explore personalized gifts",
-    "featuredTitle": "Find your next favourite.",
+    "buttonLabel": "Explore lamps & photo gifts",
+    "featuredTitle": "Studio favourites across our 4 core collections.",
     "featuredIds": [
       "lithophane-table-lamp",
-      "daisy-duo-photo-frame",
-      "flow-stand-headphone-and-phone-holder",
-      "dinosaur-skeleton-collection",
-      "octopus-wine-bottle-holder",
-      "night-owl-wall-light"
+      "personalized-photo-holder-designs",
+      "headphone-stand-designs",
+      "ps5-console-stand-designs",
+      "kitty-pod-vial-case",
+      "paw-couture-pet-costume-designs"
     ]
   },
   "campaign": {
-    "enabled": true,
+    "enabled": false,
     "startDate": "2026-10-31",
     "endDate": "2026-12-31",
     "eyebrow": "CHRISTMAS COLLECTION · CRAFTED IN EDMONTON",
