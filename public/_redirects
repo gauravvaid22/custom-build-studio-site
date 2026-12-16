@@ -4,5 +4,19 @@
 /shop/bright-nativity- /shop/bright-nativity-table-lamp/ 301
 /google-headphones.xml /.netlify/functions/shop-discovery?format=xml 200
 /google-products.xml /.netlify/functions/shop-discovery?format=xml 200
+# Non-forced (no !) 302 fallbacks redirect archived seasonal hubs to /shop/ off-season,
+# while automatically serving prerendered seasonal pages whenever that season is active.
+/shop/christmas-special /shop/ 302
+/shop/christmas-special/* /shop/ 302
+/shop/christmas /shop/ 302
+/shop/christmas/ /shop/ 302
+/shop/halloween-special /shop/ 302
+/shop/halloween-special/* /shop/ 302
+/shop/halloween /shop/ 302
+/shop/halloween/ /shop/ 302
+/shop/masks-costumes /shop/ 302
+/shop/masks-costumes/ /shop/ 302
+/shop/seasonal /shop/ 302
+/shop/seasonal/ /shop/ 302
 # All known routes are generated as HTML. Unknown URLs return a real 404.
 /* /404.html 404
