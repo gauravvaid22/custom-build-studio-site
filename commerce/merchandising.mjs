@@ -132,7 +132,7 @@ export const SEASONAL_PRESETS = {
       endDate: "2026-12-31",
       eyebrow: "CLEVER, FUNCTIONAL & PERSONALIZED · MADE IN EDMONTON",
       title: "Thoughtful pieces for home, pets & your desk.",
-      description: "Illuminated photo keepsakes, cat & pet favourites, clever functional home décor, and fitted console & headphone docks—crafted to order in Edmonton with free tracked Canadian shipping.",
+      description: "Illuminated photo keepsakes, cat & pet favourites, clever functional home décor, and fitted PS5 console stands—crafted to order in Edmonton with free tracked Canadian shipping.",
       coverProduct: "lithophane-table-lamp",
       imageIndex: 0,
       destination: "personalized-gifts",
@@ -141,10 +141,10 @@ export const SEASONAL_PRESETS = {
       featuredIds: [
         "lithophane-table-lamp",
         "personalized-photo-holder-designs",
-        "headphone-stand-designs",
         "ps5-console-stand-designs",
         "kitty-pod-vial-case",
-        "paw-couture-pet-costume-designs"
+        "paw-couture-pet-costume-designs",
+        "octopus-wine-bottle-holder"
       ]
     }
   }
@@ -199,7 +199,7 @@ export function validateMerchandising(input) {
     : defaults.hideOffSeasonProducts ?? true;
 
   return {
-    schemaVersion: 3,
+    schemaVersion: 4,
     activeSeason,
     hideOffSeasonProducts,
     departments: [...input.departments],

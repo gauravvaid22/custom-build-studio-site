@@ -6,7 +6,6 @@ import { discoveryProducts } from '../commerce/search-discovery.mjs';
 
 test('grouped listings retain every real design, fit and production SKU', () => {
   const expected = {
-    'headphone-stand-designs': [6, 6],
     'can-holder-designs': [6, 6],
     'halloween-candy-holder-designs': [6, 6],
     'ps5-console-stand-designs': [6, 12],
@@ -30,11 +29,6 @@ test('grouped listings retain every real design, fit and production SKU', () => 
       assert.ok(!collections.some(c => c.products.includes(design.id)), 'Only the grouped card is listed');
     }
   }
-  const headphones = products.find(p => p.id === 'headphone-stand-designs');
-  assert.equal(headphones.priceCents, 3499);
-  assert.deepEqual(headphones.variants.map(v => v.priceCents), [3499, 3999, 4499, 4499, 4499, 5499]);
-  for (const option of headphones.variants) assert.equal(option.priceCents, products.find(p => p.id === option.id).priceCents);
-  assert.equal(discoveryProducts.filter(p => p.category === 'Headphone stands').length, 6);
   const canGroup = products.find(p => p.id === 'can-holder-designs');
   assert.equal(canGroup.priceCents, 2499);
   assert.deepEqual(canGroup.variants.map(v => v.priceCents), [2499, 2799, 2999, 3499, 2999, 2499]);

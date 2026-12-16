@@ -104,11 +104,26 @@ export function finalizePublicCatalog(rawSnapshot, baseline = defaultBaseline, a
     }
   }
 
-  // Unfinished previews never enter production products, routes or merchant feeds.
-  const blocked = new Set(snapshot.products.filter(p => p.launchReady === false).map(p => p.id));
+  // Unfinished previews and retired listings never enter production products, routes or merchant feeds.
+  const retiredIds = new Set([
+    "headphone-stand-designs",
+    "flow-stand-headphone-and-phone-holder",
+    "curve-caddy-headphone-holder",
+    "ring-dock-headphone-holder",
+    "block-hub-headphone-and-phone-holder",
+    "tower-trio-headphone-and-phone-holder",
+    "arch-stand-headphone-holder",
+  ]);
+  const blocked = new Set([
+    ...snapshot.products.filter(p => p.launchReady === false).map(p => p.id),
+    ...retiredIds,
+  ]);
   const products = snapshot.products.filter(p => !blocked.has(p.id) && !blocked.has(p.listingGroup) && !blocked.has(p.variantOf));
   const liveIds = new Set(products.map(p => p.id));
-  const collections = snapshot.collections.map(c => ({ ...c, products: c.products.filter(id => liveIds.has(id)) })).filter(c => c.products.length);
+  const collections = snapshot.collections
+    .filter(c => c.id !== "headphone-stands")
+    .map(c => ({ ...c, products: c.products.filter(id => liveIds.has(id)) }))
+    .filter(c => c.products.length);
 
   return {
     revision: snapshot.revision ?? 0,

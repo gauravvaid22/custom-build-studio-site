@@ -13,7 +13,7 @@ type Collection = (typeof staticCollections)[number];
 export const shopDepartments = staticCollections.filter(collection => collection.kind === "department");
 export const parentProducts = staticProducts.filter(product => !("variantOf" in product) && !("listingGroup" in product));
 export const subcollections: Record<string, string[]> = {
-  "gaming-desk": ["headphone-stands", "console-stands"],
+  "gaming-desk": ["console-stands"],
   "personalized-gifts": ["photo-frames"],
   "collectibles": ["can-holders", "tumbler-accessories"],
   "pet-accessories": ["pet-hats-costumes", "photo-frames"],

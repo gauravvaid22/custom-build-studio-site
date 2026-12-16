@@ -74,16 +74,16 @@ export function getSeo(
     "/find-a-3d-model": ["Find a 3D Model to Print | Edmonton Printing Quotes", "Explore MakerWorld, Printables, Thingiverse and Cults3D, then send a model link to Custom Build Studio for a custom 3D printing quote in Edmonton."],
     "/shipping-returns": ["Shipping & Returns", "Canadian shipping rates shown before checkout, Edmonton pickup by appointment and 30-day unused standard-product returns. Read Custom Build Studio shop policies."],
     "/shop": [
-      "Clever Home, Cat & Pet Gifts, Photo Lamps & Desk Docks — Edmonton",
-      "Shop personalized photo lamps, cat & pet lover gifts, clever functional home décor, and fitted headphone & PS5 console docks crafted in Edmonton with free tracked Canadian shipping.",
+      "Clever Home, Cat & Pet Gifts, Photo Lamps & Console Docks — Edmonton",
+      "Shop personalized photo lamps, cat & pet lover gifts, clever functional home décor, and fitted PS5 console stands & controller holders crafted in Edmonton with free tracked Canadian shipping.",
     ],
     "/shop/all": [
-      "Shop All Lamps, Cat & Pet Gifts, Home Décor & Desk Docks — Edmonton",
+      "Shop All Lamps, Cat & Pet Gifts, Home Décor & Gaming Docks — Edmonton",
       CHRISTMAS_PUBLIC_ENABLED
         ? "Browse every finished product from Custom Build Studio, including personalized photo gifts, holiday table lamps, Christmas décor, figurines and gaming accessories. Made in Edmonton."
         : HALLOWEEN_PUBLIC_ENABLED
           ? "Browse every finished product from Custom Build Studio, including personalized gifts, figurines, gaming accessories, home décor and wearable masks. Made in Edmonton."
-          : "Browse every finished product from Custom Build Studio: personalized photo lamps, cat & pet lover gifts, functional home décor, and headphone & PS5 console docks made in Edmonton.",
+          : "Browse every finished product from Custom Build Studio: personalized photo lamps, cat & pet lover gifts, functional home décor, and fitted PS5 console stands made in Edmonton.",
     ],
     "/shop/sale": [
       "Current Shop Sale",

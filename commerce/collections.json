@@ -45,30 +45,14 @@
     "shortName": "Desk & Gaming",
     "eyebrow": "ARCHITECTURAL WORKSPACE & CONSOLE DOCKS",
     "heading": "Purpose-built for your desk and console.",
-    "description": "Sculptural headphone and smartphone docks, fitted Original PS5 and PS5 Slim stands, and controller holders printed to order in Edmonton.",
-    "seoDescription": "Upgrade your desk and gaming setup with sculptural headphone and phone stands, fitted Original PS5 and PS5 Slim console docks, and controller holders crafted in Edmonton with free Canadian shipping.",
-    "coverProduct": "headphone-stand-designs",
+    "description": "Fitted Original PS5 and PS5 Slim console stands and sculptural gaming controller holders printed to order in Edmonton.",
+    "seoDescription": "Upgrade your desk and gaming setup with fitted Original PS5 and PS5 Slim console stands and sculptural controller holders crafted in Edmonton with free Canadian shipping.",
+    "coverProduct": "ps5-console-stand-designs",
     "products": [
-      "headphone-stand-designs",
       "ps5-console-stand-designs",
       "6-finger-alien-hand-controller-holder"
     ],
-    "seoTitle": "Desk Headphone & Phone Docks, Fitted PS5 Console Stands & Gaming Holders"
-  },
-  {
-    "id": "headphone-stands",
-    "kind": "collection",
-    "name": "Headphone stands",
-    "shortName": "Headphone stands",
-    "eyebrow": "A BETTER HOME FOR YOUR HEADPHONES",
-    "heading": "Clear the desk. Keep the character.",
-    "description": "Six sculptural stands for headphones, including designs with a place for your phone or pens. Choose a shape that suits your setup. Finished physical products made to order in Edmonton.",
-    "seoDescription": "Tabletop headphone stands and gaming headset holders with phone slots and pen organizer trays. Made in Edmonton with free tracked Canadian shipping.",
-    "coverProduct": "headphone-stand-designs",
-    "products": [
-      "headphone-stand-designs"
-    ],
-    "seoTitle": "Desk Headphone Stands & Gaming Headset Holders — Phone & Pen Docks"
+    "seoTitle": "Fitted PS5 Console Stands & Gaming Controller Holders — Made in Edmonton"
   },
   {
     "id": "home-decor",

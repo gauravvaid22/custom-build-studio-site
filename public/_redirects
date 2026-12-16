@@ -2,6 +2,22 @@
 /services/cnc-woodworking/ /services 302
 /thank-you.html /thank-you 301
 /shop/bright-nativity- /shop/bright-nativity-table-lamp/ 301
+/shop/headphone-stands /shop/gaming-desk/ 301
+/shop/headphone-stands/ /shop/gaming-desk/ 301
+/shop/headphone-stand-designs /shop/gaming-desk/ 301
+/shop/headphone-stand-designs/ /shop/gaming-desk/ 301
+/shop/flow-stand-headphone-and-phone-holder /shop/gaming-desk/ 301
+/shop/flow-stand-headphone-and-phone-holder/ /shop/gaming-desk/ 301
+/shop/curve-caddy-headphone-holder /shop/gaming-desk/ 301
+/shop/curve-caddy-headphone-holder/ /shop/gaming-desk/ 301
+/shop/ring-dock-headphone-holder /shop/gaming-desk/ 301
+/shop/ring-dock-headphone-holder/ /shop/gaming-desk/ 301
+/shop/block-hub-headphone-and-phone-holder /shop/gaming-desk/ 301
+/shop/block-hub-headphone-and-phone-holder/ /shop/gaming-desk/ 301
+/shop/tower-trio-headphone-and-phone-holder /shop/gaming-desk/ 301
+/shop/tower-trio-headphone-and-phone-holder/ /shop/gaming-desk/ 301
+/shop/arch-stand-headphone-holder /shop/gaming-desk/ 301
+/shop/arch-stand-headphone-holder/ /shop/gaming-desk/ 301
 /google-headphones.xml /.netlify/functions/shop-discovery?format=xml 200
 /google-products.xml /.netlify/functions/shop-discovery?format=xml 200
 # Non-forced (no !) 302 fallbacks redirect archived seasonal hubs to /shop/ off-season,

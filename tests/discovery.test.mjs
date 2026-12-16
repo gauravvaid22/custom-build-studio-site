@@ -6,7 +6,7 @@ import christmasFeedAttributes from "../commerce/christmas-feed-attributes.json"
 import { allDiscoveryProducts, discoveryProducts, isDiscoverableInSeason, fetchDiscoveryCatalog, merchantFeed, discoverySchema, getCustomLabel0, getCustomLabel1 } from "../commerce/search-discovery.mjs";
 
 test("only configured products with verified CAD delivery variants enter the feed", async () => {
-  const simple = discoveryProducts.filter(p => p.category === "Headphone stands");
+  const simple = discoveryProducts.filter(p => p.category === "Can holders").slice(0, 6);
   const data = Object.fromEntries(simple.map((p, i) => [`p${discoveryProducts.indexOf(p)}`, {
     title: `${p.name} & updated`, variants: { nodes: [
       { sku: p.id + "-pickup", price: { amount: "29.99", currencyCode: "CAD" }, availableForSale: true },
@@ -180,7 +180,7 @@ test("all 42 Christmas SKUs emit enriched feed titles, color, material, product 
 test("merchantFeed emits <g:price> regular + <g:sale_price> active price during a verified Shopify sale while keeping JSON-LD offers.price on checkout price", async () => {
   const tree = allDiscoveryProducts.find(p => p.id === "endless-swirling-tree");
   const lamp = allDiscoveryProducts.find(p => p.id === "snowy-branch-table-lamp");
-  const regularItem = discoveryProducts.find(p => p.category === "Headphone stands");
+  const regularItem = discoveryProducts.find(p => p.category === "Can holders");
   const subset = [tree, lamp, regularItem];
   const data = {
     p0: {
