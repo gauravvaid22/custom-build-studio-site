@@ -35,6 +35,21 @@ export function finalizePublicCatalog(rawSnapshot, baseline = defaultBaseline, a
     const base = baselineMap.get(p.id);
     if (base) {
       if (base.name && !p.name) p.name = base.name;
+      if (p.id === 'straw-topper-charm-designs' && base.bundleOffers?.length) {
+        p.bundleOffers = structuredClone(base.bundleOffers);
+        p.mixPackConfig = structuredClone(base.mixPackConfig);
+        p.priceCents = base.priceCents;
+        p.basePriceCents = base.basePriceCents;
+        p.shippingPriceMode = base.shippingPriceMode;
+        p.shippingFeeCents = base.shippingFeeCents;
+        p.pickupPriceDifferenceCents = base.pickupPriceDifferenceCents;
+        if (!p.seoEdited) {
+          p.description = base.description;
+          p.included = base.included;
+          p.seoTitle = base.seoTitle;
+          p.seoDescription = base.seoDescription;
+        }
+      }
       if (!p.seoEdited) {
         if (base.seoTitle && (!p.seoTitle || p.seoTitle === p.name || p.seoTitle.startsWith('Luminous Christmas Tree LED Lantern —') || p.seoTitle.includes('Green & White Holiday Mantel'))) {
           p.seoTitle = base.seoTitle;

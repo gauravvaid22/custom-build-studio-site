@@ -7302,10 +7302,10 @@
       "name": "Straw Topper & Cup Charm Sets — Choose Your Design",
       "category": "Tumbler accessories",
       "seasonal": false,
-      "priceCents": 1499,
+      "priceCents": 1999,
       "launchReady": true,
-      "description": "Dress up your tumbler with a matching straw topper and handle charm set. Explore six designs: reaper, cat, octopus, cow, panda and dragon. Select one design to see its photos, video and price. Cup and straw not included.",
-      "included": "One finished straw topper and matching assembled handle charm set, including its chain and rings. Cup, straw, drink and display props are not included. Choose one design, not all six.",
+      "description": "Mix & match any 2 straw topper & cup-handle charm sets for $19.99 CAD with free tracked shipping across Canada. Choose from Cat, Panda, Cow, Octopus, Dragon and Reaper—repeats welcome. Cups and straws are not included.",
+      "included": "Any 2 finished straw topper & cup-handle charm sets of your choice (mix & match or repeats). Cups and straws are not included.",
       "dimensions": "Original design reference: approximately 30 mm high. This is the accessory height, not the straw diameter.",
       "notes": "Decorative accessories in colours similar to the photos; shades may vary. Straw compatibility is being checked: contact Custom Build Studio with your straw diameter before ordering. No universal cup or straw fit is claimed. Hand-wipe gently; keep away from high heat. Small parts; not a toy. Ask us before ordering for a custom colour.",
       "images": [
@@ -7437,10 +7437,10 @@
         }
       ],
       "pickupPriceDifferenceCents": 0,
-      "shippingFeeCents": 500,
+      "shippingFeeCents": 0,
       "galleryOverviewCover": true,
-      "seoTitle": "Straw Topper & Cup Charm Sets — Choose Your Design — Custom Gift & Home Decor",
-      "seoDescription": "Dress up your tumbler with a matching straw topper and handle charm set. Explore six designs: reaper, cat, octopus, cow, panda and dragon.. Made in Edmonton with Canadian shipping.",
+      "seoTitle": "Straw Topper & Tumbler Charm Sets (2 for $19.99 CAD) — Mix & Match",
+      "seoDescription": "Pick any 2 matching straw topper & tumbler handle charm sets for $19.99 CAD with free tracked Canadian shipping. Cat, panda, cow, octopus, dragon & reaper designs crafted in Edmonton.",
       "searchKeywords": [
         "gifts and decor",
         "home decor",
@@ -7456,7 +7456,22 @@
         "stanley cup straw cover",
         "cute straw charm",
         "stocking stuffer"
-      ]
+      ],
+      "basePriceCents": 1999,
+      "shippingPriceMode": "included",
+      "bundleOffers": [
+        {
+          "quantity": 2,
+          "sku": "final-drink-straw-topper-and-charm",
+          "label": "Any 2 sets"
+        }
+      ],
+      "mixPackConfig": {
+        "allowSingle": false,
+        "unitSingular": "set",
+        "unitPlural": "sets",
+        "attributeKey": "Design choices (2 for $19.99)"
+      }
     },
     {
       "id": "figurine-fidget-designs",
@@ -12364,8 +12379,8 @@
       "shortName": "Tumbler accessories",
       "eyebrow": "SMALL DETAILS / BIG PERSONALITY",
       "heading": "Make your tumbler your own.",
-      "description": "Explore matching straw toppers and cup-handle charm sets in six playful designs. One finished accessory set per item; cups and straws are not included.",
-      "seoDescription": "Shop decorative straw toppers and tumbler handle charm sets made in Edmonton. Cat, panda, cow, octopus, dragon and reaper designs. Choose your design online.",
+      "description": "Mix & match any 2 straw topper and cup-handle charm sets for $19.99 CAD with free tracked Canadian shipping. Choose from six playful designs—repeats welcome. Cups and straws are not included.",
+      "seoDescription": "Shop decorative straw toppers and tumbler handle charm sets (2 for $19.99 CAD Mix & Match) made in Edmonton. Cat, panda, cow, octopus, dragon and reaper designs with free tracked Canadian shipping.",
       "coverProduct": "straw-topper-charm-designs",
       "products": [
         "straw-topper-charm-designs"
