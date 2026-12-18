@@ -352,7 +352,7 @@ function ShopProductCard({ product, listId }: { product: Product; listId?: strin
         <h3><Link to={`/shop/${product.id}`}>{displayName}</Link></h3>
         <p className="shop-price">
           {fixedPackOffer ? `${fixedPackOffer.quantity} for ` : hasPriceRange ? "From " : ""}{money(cardPrice)}{" "}
-          {multiPackOffer && multiPackSku && "personalization" in product ? `· ${multiPackOffer.quantity} for ${money(priceFor(multiPackSku.id, multiPackSku.priceCents))} ` : ""}
+          {multiPackOffer && multiPackSku && product.id !== "mini-safari-animal-figurines" ? `· ${multiPackOffer.quantity} for ${money(priceFor(multiPackSku.id, multiPackSku.priceCents))} ` : ""}
           <span>CAD</span>
         </p>
         {regularPrice && <p className="shop-regular-price">Regular {money(regularPrice)} CAD</p>}{product.shippingPriceMode==='per-order'&&<p className="small"><strong>Mix & match</strong> · {money(productShippingFee(product.id))} delivery once per order</p>}
@@ -362,6 +362,8 @@ function ShopProductCard({ product, listId }: { product: Product; listId?: strin
           <Link className="button" to={`/shop/${product.id}`}>{managed.available ? "Personalize yours ↗" : "View details ↗"}</Link>
         ) : fixedPackOffer ? (
           <><p className="small">Mix &amp; match any {fixedPackOffer.quantity} designs · free shipping $80+</p><Link className="button" to={`/shop/${product.id}`}>Pick any {fixedPackOffer.quantity} for {money(cardPrice)} ↗</Link></>
+        ) : multiPackOffer && multiPackSku && product.id !== "mini-safari-animal-figurines" ? (
+          <><p className="small">Pick &amp; choose 1 or {multiPackOffer.quantity} designs</p><Link className="button" to={`/shop/${product.id}`}>Choose designs ↗</Link></>
         ) : variantsFor(product).length ? (
           <Link className="button" to={`/shop/${product.id}`}>
             {"variantLabel" in product && product.variantLabel === "Design"
@@ -944,7 +946,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                 {(() => {
                   const bundleOffer = product.bundleOffers?.[0];
                   const bundleSku = bundleOffer ? catalogProduct(bundleOffer.sku) : null;
-                  if (bundleOffer && bundleSku && "personalization" in product) {
+                  if (bundleOffer && bundleSku && product.id !== "mini-safari-animal-figurines" && product.mixPackConfig?.allowSingle !== false) {
                     return (
                       <>
                         {money(priceFor(selectedVariant.id, selectedVariant.priceCents))} · {bundleOffer.quantity} for {money(priceFor(bundleSku.id, bundleSku.priceCents))}{" "}
@@ -996,7 +998,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
               )}
               {!previewCatalog && "listingGroup" in product && product.listingGroup && (() => {
                 const siblings = activeCatalog
-                  .filter(p => p.id !== product.id && "listingGroup" in p && p.listingGroup === product.listingGroup && !("variantOf" in p))
+                  .filter(p => p.id !== product.id && "listingGroup" in p && p.listingGroup === product.listingGroup && !("variantOf" in p) && !p.purchaseOnly)
                   .slice(0, 6);
                 return (
                   <nav className="sibling-designs-strip" aria-label="More designs in this collection">
@@ -1036,7 +1038,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
               {(() => {
                 const parentPack = "listingGroup" in product && product.listingGroup ? catalogProduct(product.listingGroup) : null;
                 const useParentPhotoPack = Boolean(parentPack?.bundleOffers?.length && "personalization" in parentPack);
-                const useParentPack = Boolean(parentPack?.bundleOffers?.length && parentPack?.mixPackConfig?.allowSingle === false);
+                const useParentPack = Boolean(parentPack?.bundleOffers?.length && (parentPack?.mixPackConfig?.allowSingle === false || parentPack?.id === "can-holder-designs-ii"));
                 if (product.bundleOffers?.length && "personalization" in product) return <PhotoMixPackOrder product={product} onPreview={chooseVariant} />;
                 if (useParentPhotoPack && parentPack) return <PhotoMixPackOrder product={parentPack} initialDesignId={product.id} onPreview={chooseVariant} />;
                 if (product.bundleOffers?.length) return <MixPackOrder product={product} onPreview={chooseVariant} />;
@@ -1077,7 +1079,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                 <li>{previewCatalog ? "Preparation and delivery timing to confirm before launch" : mode === "pickup" ? productionMessage : deliveryEstimate}</li>
                 <li>{previewCatalog ? "Checkout stays closed during review" : "Secure payment through Shopify · 30-day standard returns"}</li>
               </ul>
-              <dl className="shop-core-details"><dt>Included</dt><dd>{product.bundleOffers?.length ? (product.mixPackConfig?.allowSingle === false || "personalization" in product ? product.included : "Your chosen single animal, five-animal pack or ten-animal pack. Select the animals below.") : selectedVariant.included}</dd>{!selectedVariant.dimensions.startsWith("Final dimensions") && <><dt>{isHalloweenMask ? "Ear-to-ear size" : "Approximate size"}</dt><dd>{selectedVariant.dimensions.replace("Source model: approximately", "Approximately").replace("Finished size: approximately", "Approximately").replace("Final printed dimensions require production review.", "Finished size may vary slightly.")}</dd></>}</dl>
+              <dl className="shop-core-details"><dt>Included</dt><dd>{product.bundleOffers?.length ? (product.id !== "mini-safari-animal-figurines" ? product.included : "Your chosen single animal, five-animal pack or ten-animal pack. Select the animals below.") : selectedVariant.included}</dd>{!selectedVariant.dimensions.startsWith("Final dimensions") && <><dt>{isHalloweenMask ? "Ear-to-ear size" : "Approximate size"}</dt><dd>{selectedVariant.dimensions.replace("Source model: approximately", "Approximately").replace("Finished size: approximately", "Approximately").replace("Final printed dimensions require production review.", "Finished size may vary slightly.")}</dd></>}</dl>
               <div className="shop-trust-links">
                 <Link to="/shop/cart">View cart &amp; checkout ↗</Link>
                 <a href={business.googleProfile} target="_blank" rel="noreferrer">
@@ -1278,7 +1280,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
             <h2>More to explore</h2>
             <div className="shop-filters">
               {("listingGroup" in product && product.listingGroup
-                ? activeCatalog.filter(p => p.id !== product.id && "listingGroup" in p && p.listingGroup === product.listingGroup && !isVariant(p) && isProductVisibleInSeason(p.id, merchandising)).slice(0, 4)
+                ? activeCatalog.filter(p => p.id !== product.id && "listingGroup" in p && p.listingGroup === product.listingGroup && !isVariant(p) && !p.purchaseOnly && isProductVisibleInSeason(p.id, merchandising)).slice(0, 4)
                 : []
               ).map(p => (
                 <Link key={p.id} className="text-link" to={`/shop/${p.id}/`}>{nameFor(p.id, p.name)} · {money(priceFor(p.id, p.priceCents))} CAD →</Link>
