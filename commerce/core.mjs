@@ -178,6 +178,8 @@ export function createShop({
     // Keep all other administrator edits intact.
     if (content.productionTime === "2–3 business days after payment is verified")
       content.productionTime = defaultSiteContent.productionTime;
+    if (content.shippingMessage === "Free tracked shipping across Canada")
+      content.shippingMessage = defaultSiteContent.shippingMessage;
     return content;
   }
   async function saveSiteContent(input) {

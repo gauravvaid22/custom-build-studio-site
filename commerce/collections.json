@@ -7,12 +7,15 @@
     "eyebrow": "ILLUMINATED & CUSTOM PHOTO KEEPSAKES",
     "heading": "Warm light. Real memories.",
     "description": "Custom 3D lithophane photo lamps, personalized desk photo holders with your printed photo fitted for you, and warm ambient wall lighting crafted in Edmonton.",
-    "seoDescription": "Shop custom 3D photo lithophane table lamps, personalized picture holders with your printed photo included, and sculptural LED lighting crafted in Edmonton with free tracked Canadian shipping.",
+    "seoDescription": "Shop custom 3D photo lithophane table lamps, personalized picture holders with your printed photo included, and sculptural LED lighting crafted in Edmonton with $8.99 flat-rate Canadian shipping (free $100+).",
     "coverProduct": "lithophane-table-lamp",
     "products": [
       "lithophane-table-lamp",
       "personalized-photo-holder-designs",
-      "night-owl-wall-light"
+      "night-owl-wall-light",
+      "rose-garden-photo-holder",
+      "love-letters-photo-holder",
+      "bloom-glow-tealight-holder"
     ],
     "seoTitle": "Personalized Photo Lamps, Custom Picture Holders & Ambient Lighting — Canada"
   },
@@ -46,7 +49,7 @@
     "eyebrow": "ARCHITECTURAL WORKSPACE & CONSOLE DOCKS",
     "heading": "Purpose-built for your desk and console.",
     "description": "Fitted Original PS5 and PS5 Slim console stands and sculptural gaming controller holders printed to order in Edmonton.",
-    "seoDescription": "Upgrade your desk and gaming setup with fitted Original PS5 and PS5 Slim console stands and sculptural controller holders crafted in Edmonton with free Canadian shipping.",
+    "seoDescription": "Upgrade your desk and gaming setup with fitted Original PS5 and PS5 Slim console stands and sculptural controller holders crafted in Edmonton with $8.99 flat-rate Canadian shipping (free $100+).",
     "coverProduct": "ps5-console-stand-designs",
     "products": [
       "ps5-console-stand-designs",
@@ -62,7 +65,7 @@
     "eyebrow": "FUNCTIONAL & SCULPTURAL HOME PIECES",
     "heading": "Useful objects with more character.",
     "description": "Functional travel and tabletop organizers, sculptural wall relief art, ambient wall lighting and conversation-starting entertaining pieces crafted in Edmonton.",
-    "seoDescription": "Explore functional and sculptural home décor crafted in Edmonton, including precision storage cases, ambient wall lights, relief wall plaques and entertaining pieces with free tracked Canadian shipping.",
+    "seoDescription": "Explore functional and sculptural home décor crafted in Edmonton, including precision storage cases, ambient wall lights, relief wall plaques and entertaining pieces with $8.99 flat-rate Canadian shipping (free $100+).",
     "coverProduct": "octopus-wine-bottle-holder",
     "products": [
       "kitty-pod-vial-case",
@@ -88,7 +91,20 @@
       "olive-branch-nativity-table-lamp",
       "guardian-angel-table-lamp",
       "glowing-gift-bag-table-lamp",
-      "snowman-shine-table-lamp"
+      "snowman-shine-table-lamp",
+      "house-number-stash",
+      "lovebirds-secret",
+      "sneaky-cat-plaque",
+      "secret-doorway",
+      "barrel-set-cork-holders",
+      "sign-and-sip-wine-cork-holder",
+      "double-arc-wine-holder",
+      "spiral-stand-wine-holder",
+      "rosy-heart-wine-holder",
+      "stacked-hearts-planter",
+      "bloom-glow-tealight-holder",
+      "attitude-check-planter",
+      "the-eyes-swap-planter"
     ],
     "seoTitle": "Clever Functional Home Décor, Organizers & Lighting — Made in Edmonton"
   },
@@ -100,7 +116,7 @@
     "eyebrow": "FOR YOUR NEXT CELEBRATION",
     "heading": "Make the season your own.",
     "description": "Explore illuminated table lamps, kinetic trees, nativity pieces, character figurines and festive home accents made in Edmonton.",
-    "seoDescription": "Shop Canadian-made Christmas gifts and holiday décor crafted in Edmonton, including illuminated table lamps, kinetic spiral trees, nativity scenes and festive ornaments with free tracked shipping.",
+    "seoDescription": "Shop Canadian-made Christmas gifts and holiday décor crafted in Edmonton, including illuminated table lamps, kinetic spiral trees, nativity scenes and festive ornaments with $8.99 flat-rate Canadian shipping (free $100+).",
     "coverProduct": "endless-swirling-tree",
     "products": [
       "christian-wall-art-designs",
@@ -192,7 +208,15 @@
       "mini-safari-animal-figurines",
       "figurine-fidget-designs",
       "ghost-on-a-swing",
-      "halloween-candy-holder-designs"
+      "halloween-candy-holder-designs",
+      "secret-doorway",
+      "barrel-set-cork-holders",
+      "sign-and-sip-wine-cork-holder",
+      "spiral-stand-wine-holder",
+      "rose-garden-photo-holder",
+      "love-letters-photo-holder",
+      "stacked-hearts-planter",
+      "bloom-glow-tealight-holder"
     ],
     "seoTitle": "Cute Gifts & Stocking Stuffers Under $25 CAD — Animals, Keychains & Toppers"
   },
@@ -203,11 +227,13 @@
     "shortName": "Photo holders",
     "eyebrow": "SMALL FRAMES / REAL MEMORIES",
     "heading": "A little home for your favourite photo.",
-    "description": "Choose a floral, dinosaur, camera or travel-inspired desk holder. Upload one photo and we print, trim and fit it for you. Small personalized gifts made in Edmonton, with Canadian shipping included.",
+    "description": "Choose a floral, dinosaur, camera or travel-inspired desk holder. Upload one photo and we print, trim and fit it for you. Small personalized gifts made in Edmonton, with $8.99 flat-rate Canadian shipping (free $100+).",
     "seoDescription": "Personalized desk and tabletop photo holders for couples, babies, pets and memorials—your printed photograph is included and fitted before shipping.",
     "coverProduct": "personalized-photo-holder-designs",
     "products": [
-      "personalized-photo-holder-designs"
+      "personalized-photo-holder-designs",
+      "rose-garden-photo-holder",
+      "love-letters-photo-holder"
     ],
     "seoTitle": "Cute Personalized Desk Photo Frames & Picture Holders — Print Included"
   },
@@ -218,8 +244,8 @@
     "shortName": "Console stands",
     "eyebrow": "YOUR CONSOLE / YOUR STYLE",
     "heading": "Give your PS5 a stand with character.",
-    "description": "Explore six sculptural PS5 console stands, from crescent moons to retro cityscapes. Choose your design and console model. Made in Edmonton, with free tracked Canadian shipping or local pickup.",
-    "seoDescription": "Themed horizontal and vertical display stands fitted for Original PS5 and PS5 Slim consoles. Made in Edmonton with free tracked Canadian shipping.",
+    "description": "Explore six sculptural PS5 console stands, from crescent moons to retro cityscapes. Choose your design and console model. Made in Edmonton, with $8.99 flat-rate Canadian shipping (free $100+ CAD) or local Edmonton pickup.",
+    "seoDescription": "Themed horizontal and vertical display stands fitted for Original PS5 and PS5 Slim consoles. Made in Edmonton with $8.99 flat-rate Canadian shipping (free $100+).",
     "coverProduct": "ps5-console-stand-designs",
     "products": [
       "ps5-console-stand-designs"
@@ -249,8 +275,8 @@
     "shortName": "Tumbler accessories",
     "eyebrow": "SMALL DETAILS / BIG PERSONALITY",
     "heading": "Make your tumbler your own.",
-    "description": "Mix & match any 2 straw topper and cup-handle charm sets for $19.99 CAD with free tracked Canadian shipping. Choose from six playful designs—repeats welcome. Cups and straws are not included.",
-    "seoDescription": "Shop decorative straw toppers and tumbler handle charm sets (2 for $19.99 CAD Mix & Match) made in Edmonton. Cat, panda, cow, octopus, dragon and reaper designs with free tracked Canadian shipping.",
+    "description": "Mix & match any 2 straw topper and cup-handle charm sets for $14.99 CAD with $8.99 flat-rate Canadian shipping (free $100+). Choose from six playful designs—repeats welcome. Cups and straws are not included.",
+    "seoDescription": "Shop decorative straw toppers and tumbler handle charm sets (2 for $14.99 CAD Mix & Match) made in Edmonton. Cat, panda, cow, octopus, dragon and reaper designs with $8.99 flat-rate Canadian shipping (free $100+).",
     "coverProduct": "straw-topper-charm-designs",
     "products": [
       "straw-topper-charm-designs"
@@ -264,12 +290,14 @@
     "eyebrow": "FOR CATS, DOGS & PET PARENTS",
     "heading": "Thoughtful pieces for pet lovers.",
     "description": "Cat-inspired organizers, custom pet photo holders with your printed photo included, and fully assembled Paw Couture hats and costumes—crafted to order in Edmonton.",
-    "seoDescription": "Shop cat and dog lover gifts made in Edmonton: cat-silhouette travel organizers, custom pet photo holders with printed photo included, and Paw Couture pet hats with free tracked Canadian shipping.",
+    "seoDescription": "Shop cat and dog lover gifts made in Edmonton: cat-silhouette travel organizers, custom pet photo holders with printed photo included, and Paw Couture pet hats with $8.99 flat-rate Canadian shipping (free $100+).",
     "coverProduct": "paw-couture-pet-costume-designs",
     "products": [
       "paw-couture-pet-costume-designs",
       "kitty-pod-vial-case",
-      "personalized-photo-holder-designs"
+      "personalized-photo-holder-designs",
+      "sneaky-cat-plaque",
+      "the-eyes-swap-planter"
     ],
     "seoTitle": "Cat & Pet Lover Gifts, Organizers & Custom Pet Keepsakes — Made in Edmonton"
   },
@@ -295,7 +323,7 @@
     "eyebrow": "CHRISTMAS COLLECTION · EDMONTON STUDIO",
     "heading": "Holiday warmth, crafted in small batches.",
     "description": "Illuminated table lamps, sculptural nativity pieces, kinetic trees, ornaments and festive table accents crafted in Edmonton.",
-    "seoDescription": "Shop Canadian-made Christmas gifts, illuminated holiday table lamps, nativity sculptures, ornaments and festive home décor crafted in Edmonton with free tracked shipping.",
+    "seoDescription": "Shop Canadian-made Christmas gifts, illuminated holiday table lamps, nativity sculptures, ornaments and festive home décor crafted in Edmonton with $8.99 flat-rate Canadian shipping (free $100+).",
     "coverProduct": "endless-swirling-tree",
     "products": [
       "christian-wall-art-designs",
@@ -324,5 +352,79 @@
       "snowman-shine-table-lamp"
     ],
     "seoTitle": "Christmas Gifts, Holiday Décor & Illuminated Table Lamps — Made in Edmonton"
+  },
+  {
+    "id": "planters",
+    "kind": "department",
+    "name": "Planters & Pots",
+    "shortName": "Planters",
+    "eyebrow": "SELF-WATERING & CHARACTER PLANT POTS",
+    "heading": "Playful planters with real personality.",
+    "description": "Cute self-watering succulent pots with water-level arms, swappable animal eyes, and sculpted petite bud vases—crafted to order in Edmonton with $8.99 flat-rate Canadian shipping (free $100+ CAD).",
+    "seoDescription": "Shop cute self-watering planters, funny succulent pots with water-level indicators, cat/dog/bear animal planters, and petite bud vases crafted in Edmonton. $8.99 flat-rate Canadian shipping, free on orders $100+.",
+    "seoTitle": "Cute Self-Watering Planters, Funny Succulent Pots & Animal Planters — Canada",
+    "coverProduct": "the-eyes-swap-planter",
+    "products": [
+      "the-eyes-swap-planter",
+      "attitude-check-planter",
+      "stacked-hearts-planter"
+    ]
+  },
+  {
+    "id": "hidden-stash-decor",
+    "kind": "collection",
+    "name": "Outdoor Hidden Key Holders (ASA)",
+    "shortName": "Hidden Key Holders",
+    "eyebrow": "UV-RESISTANT OUTDOOR ASA · NOT PLA/PETG",
+    "heading": "Outdoor décor with a secret spare-key safe.",
+    "description": "Weatherproof outdoor house number signs, cat welcome plaques, birdhouse branches, and miniature fairy doors crafted in UV-resistant outdoor ASA (not indoor PLA or PETG) to discreetly hide spare house keys.",
+    "seoDescription": "Shop weatherproof UV-resistant ASA outdoor spare key hiders crafted in Edmonton: house number key safes, cat welcome plaques, birdhouse key holders, and fairy doors.",
+    "seoTitle": "Outdoor Hidden Spare Key Holders & Secret Key Safes (UV-Resistant ASA) — Canada",
+    "coverProduct": "house-number-stash",
+    "products": [
+      "house-number-stash",
+      "lovebirds-secret",
+      "sneaky-cat-plaque",
+      "secret-doorway"
+    ]
+  },
+  {
+    "id": "wine-holders",
+    "kind": "collection",
+    "name": "Wine Holders & Bar Décor",
+    "shortName": "Wine & Bar",
+    "eyebrow": "COUNTERTOP BOTTLE STANDS & CORK COLLECTORS",
+    "heading": "Sculptural pieces for your home bar.",
+    "description": "Decorative wine barrel and wine glass cork holders, WINE cutout cork boxes, sculptural countertop bottle stands, and dramatic octopus and sculpted-rose wine holders crafted in Edmonton.",
+    "seoDescription": "Shop countertop wine bottle holders, wine barrel and glass cork collectors, WINE letter cork displays, and unique bar cart gifts crafted in Edmonton, Alberta.",
+    "seoTitle": "Countertop Wine Bottle Holders, Wine Cork Collectors & Home Bar Gifts — Canada",
+    "coverProduct": "double-arc-wine-holder",
+    "products": [
+      "double-arc-wine-holder",
+      "barrel-set-cork-holders",
+      "sign-and-sip-wine-cork-holder",
+      "spiral-stand-wine-holder",
+      "rosy-heart-wine-holder",
+      "octopus-wine-bottle-holder"
+    ]
+  },
+  {
+    "id": "roses-hearts-gifts",
+    "kind": "collection",
+    "name": "Roses & Hearts Gifts",
+    "shortName": "Roses & Hearts",
+    "eyebrow": "SCULPTED CRIMSON ROSES · 5 DESIGNS",
+    "heading": "Romantic keepsakes in sculpted crimson.",
+    "description": "Deep crimson sculpted-rose gifts for anniversaries, weddings, date nights, and thoughtful moments: personalized photo frames with your printed photo fitted, glowing LED rose tealight holders, a heart bud vase, and a rose heart wine stand.",
+    "seoDescription": "Shop sculpted crimson rose gifts crafted in Edmonton: personalized LOVE and Rose Garden photo frames (printed photo included), LED rose tealight holders, and heart wine holders.",
+    "seoTitle": "Sculpted Red Rose Gifts, Personalized LOVE Photo Frames & Heart Décor — Canada",
+    "coverProduct": "rosy-heart-wine-holder",
+    "products": [
+      "rosy-heart-wine-holder",
+      "rose-garden-photo-holder",
+      "love-letters-photo-holder",
+      "stacked-hearts-planter",
+      "bloom-glow-tealight-holder"
+    ]
   }
 ]

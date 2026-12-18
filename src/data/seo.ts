@@ -74,16 +74,16 @@ export function getSeo(
     "/find-a-3d-model": ["Find a 3D Model to Print | Edmonton Printing Quotes", "Explore MakerWorld, Printables, Thingiverse and Cults3D, then send a model link to Custom Build Studio for a custom 3D printing quote in Edmonton."],
     "/shipping-returns": ["Shipping & Returns", "Canadian shipping rates shown before checkout, Edmonton pickup by appointment and 30-day unused standard-product returns. Read Custom Build Studio shop policies."],
     "/shop": [
-      "Clever Home, Cat & Pet Gifts, Photo Lamps & Console Docks — Edmonton",
-      "Shop personalized photo lamps, cat & pet lover gifts, clever functional home décor, and fitted PS5 console stands & controller holders crafted in Edmonton with free tracked Canadian shipping.",
+      "Clever Home, Planters, Cat & Pet Gifts, Photo Lamps & Console Docks — Edmonton",
+      "Shop personalized photo lamps, cute self-watering planters, cat & pet gifts, outdoor ASA hidden key holders, wine holders, and PS5 stands crafted in Edmonton. $8.99 flat-rate Canadian shipping · Free $100+.",
     ],
     "/shop/all": [
-      "Shop All Lamps, Cat & Pet Gifts, Home Décor & Gaming Docks — Edmonton",
+      "Shop All Lamps, Planters, Cat & Pet Gifts, Home Décor & Gaming Docks — Edmonton",
       CHRISTMAS_PUBLIC_ENABLED
-        ? "Browse every finished product from Custom Build Studio, including personalized photo gifts, holiday table lamps, Christmas décor, figurines and gaming accessories. Made in Edmonton."
+        ? "Browse every finished product from Custom Build Studio, including personalized photo gifts, holiday table lamps, Christmas décor, planters, figurines and gaming accessories. Made in Edmonton."
         : HALLOWEEN_PUBLIC_ENABLED
-          ? "Browse every finished product from Custom Build Studio, including personalized gifts, figurines, gaming accessories, home décor and wearable masks. Made in Edmonton."
-          : "Browse every finished product from Custom Build Studio: personalized photo lamps, cat & pet lover gifts, functional home décor, and fitted PS5 console stands made in Edmonton.",
+          ? "Browse every finished product from Custom Build Studio, including personalized gifts, planters, figurines, gaming accessories, home décor and wearable masks. Made in Edmonton."
+          : "Browse every finished product from Custom Build Studio: personalized photo lamps, cute self-watering planters, cat & pet lover gifts, outdoor ASA key hiders, wine holders, and PS5 console stands made in Edmonton.",
     ],
     "/shop/sale": [
       "Current Shop Sale",
@@ -167,7 +167,7 @@ export function getSeo(
   const entry = isLithophaneLamp
     ? [
         "Personalized Photo Lamp with Wooden Base (Custom 3D Lithophane) — Canada",
-        "Turn your favourite photo into a glowing personalized photo lamp with a warm LED wooden base. Crafted in Edmonton with free tracked Canadian shipping or South Edmonton pickup.",
+        "Turn your favourite photo into a glowing personalized photo lamp with a warm LED wooden base. Crafted in Edmonton — $8.99 flat-rate Canadian shipping (free $100+) or free South Edmonton pickup.",
       ]
     : product
     ? [product.seoTitle || product.titleSource ? searchTitle(product) : maskSeo?.title || headphoneSeo?.title || product.name, product.seoDescription || product.titleSource ? searchDescription(product) : maskSeo?.description || headphoneSeo?.description || searchDescription(product)]
@@ -190,11 +190,17 @@ export function getSeo(
     (product && product.launchReady !== false && !product.purchaseOnly && !("variantOf" in product)) ||
     (collection && (merchandising.hideOffSeasonProducts !== true || (CHRISTMAS_PUBLIC_ENABLED ? !["halloween", "masks-costumes"].includes(collection.id) : HALLOWEEN_PUBLIC_ENABLED ? collection.id !== "christmas" : !["halloween", "masks-costumes", "christmas", "seasonal"].includes(collection.id)))),
   );
+  const customCollectionOg: Record<string, string> = {
+    "hidden-stash-decor": "/media/shop/_collections/hidden-stash-decor-4x3-1440.webp",
+    "wine-holders": "/media/shop/_collections/wine-holders-4x3-1440.webp",
+    "roses-hearts-gifts": "/media/shop/_collections/roses-hearts-gifts-4x3-1440.webp",
+    "planters": "/media/shop/_collections/planters-4x3-1440.webp",
+  };
   return {
     title: `${entry[0]} | Custom Build Studio`,
     description: entry[1],
     url: canonical(page),
-    image: new URL((product?.images[0]?.src || collectionCoverProduct?.images[0]?.src || (page === "/shop/christmas-special" ? "/media/shop/endless-swirling-tree/owner-green-v3-0-1200.webp" : page === "/shop/halloween-special" ? "/media/shop/candlelight-pumpkins-table-lamp/1-1200.webp" : "/og-image.jpg")), business.origin).href,
+    image: new URL((product?.images[0]?.src || (collection && customCollectionOg[collection.id]) || collectionCoverProduct?.images[0]?.src || (page === "/shop/christmas-special" ? "/media/shop/endless-swirling-tree/owner-green-v3-0-1200.webp" : page === "/shop/halloween-special" ? "/media/shop/candlelight-pumpkins-table-lamp/1-1200.webp" : "/og-image.jpg")), business.origin).href,
     imageAlt: product?.images[0]?.alt || (collection ? `${collection.name} from Custom Build Studio` : page === "/shop/christmas-special" ? "Spiral Tabletop Christmas Tree from the Christmas Collection" : page === "/shop/halloween-special" ? "Candlelight Pumpkins Table Lamp from the Halloween Special" : "Custom Build Studio design and fabrication project"),
     noindex: (!publicRoutes.includes(page) && !isDynamicallyPublic) || page === "/privacy",
   };
@@ -302,7 +308,7 @@ export function getStructuredData(
               },
               shippingRate: {
                 "@type": "MonetaryAmount",
-                value: p.shippingPriceMode === "per-order" ? "5.00" : "0.00",
+                value: p.priceCents >= 10000 ? "0.00" : "8.99",
                 currency: "CAD",
               },
               deliveryTime: {
@@ -341,6 +347,7 @@ export function getStructuredData(
         },
         image: p.images.map(image => new URL(image.src, business.origin).href),
         url,
+        ...("material" in p && p.material ? { material: p.material } : {}),
         ...(p.searchKeywords?.length ? { keywords: p.searchKeywords.join(", ") } : {}),
         ...(offers ? { offers } : {}),
       };
@@ -405,7 +412,44 @@ export function getStructuredData(
                   acceptedAnswer: { "@type": "Answer", text: a },
                 })),
               }]
-            : []),
+            : ["house-number-stash", "lovebirds-secret", "sneaky-cat-plaque", "secret-doorway"].includes(product.id)
+              ? [{
+                  "@type": "FAQPage",
+                  mainEntity: [
+                    {
+                      "@type": "Question",
+                      name: "Is this hidden key holder weatherproof for outdoor Canadian use?",
+                      acceptedAnswer: { "@type": "Answer", text: "Yes. Unlike standard indoor PLA or PETG 3D prints, this hidden key holder is specially crafted in UV-resistant outdoor ASA plastic engineered to withstand sun, rain, and outdoor temperatures." },
+                    },
+                    {
+                      "@type": "Question",
+                      name: "Will the colours match the photos identically?",
+                      acceptedAnswer: { "@type": "Answer", text: "Exact colours will not match the reference photos identically — slight shade variations are normal with outdoor UV-resistant ASA filaments." },
+                    },
+                    {
+                      "@type": "Question",
+                      name: "How much is shipping across Canada?",
+                      acceptedAnswer: { "@type": "Answer", text: "Tracked Canadian shipping is a $8.99 CAD flat rate across Canadian provinces ($19.99 YT/NT/NU), and FREE on orders $100+ CAD. Local South Edmonton pickup by appointment is free." },
+                    },
+                  ],
+                }]
+              : ["attitude-check-planter", "the-eyes-swap-planter"].includes(product.id)
+                ? [{
+                    "@type": "FAQPage",
+                    mainEntity: [
+                      {
+                        "@type": "Question",
+                        name: "Does this self-watering planter include the cotton wick?",
+                        acceptedAnswer: { "@type": "Answer", text: "Yes! Every self-watering planter ships complete with its outer reservoir pot, removable inner planter pot, and cotton self-watering wick. Plants and potting soil are not included." },
+                      },
+                      {
+                        "@type": "Question",
+                        name: "How much is shipping across Canada?",
+                        acceptedAnswer: { "@type": "Answer", text: "Tracked Canadian shipping is a $8.99 CAD flat rate across Canadian provinces ($19.99 YT/NT/NU), and FREE on orders $100+ CAD. Local South Edmonton pickup by appointment is free." },
+                      },
+                    ],
+                  }]
+                : []),
     ] };
   }
   const christmasSpecial = page === "/shop/christmas-special";

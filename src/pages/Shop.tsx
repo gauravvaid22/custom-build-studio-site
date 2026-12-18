@@ -163,7 +163,7 @@ function ShopNotice() {
         ? "Collection preview — prices and production details are being reviewed. "
         : ""}
       Finished physical products <span aria-hidden="true">·</span> No digital files{" "}
-      <span aria-hidden="true">·</span> {mode === "pickup" ? "Edmonton pickup by appointment" : "Free tracked shipping on most Canadian orders · details in cart"}{" "}
+      <span aria-hidden="true">·</span> {mode === "pickup" ? "Free Edmonton pickup by appointment" : "$8.99 flat-rate Canadian shipping · Free on orders $100+ CAD"}{" "}
       <span aria-hidden="true">·</span> Secure Shopify checkout
     </div>
   );
@@ -363,7 +363,11 @@ function ShopProductCard({ product, listId }: { product: Product; listId?: strin
           <Link className="button" to={`/shop/${product.id}`}>
             {"variantLabel" in product && product.variantLabel === "Design"
               ? "Choose design ↗"
-              : "variantLabel" in product && product.variantLabel === "Console model" ? "Choose console model ↗" : "Choose size ↗"}
+              : "variantLabel" in product && product.variantLabel === "Console model"
+                ? "Choose console model ↗"
+                : "variantLabel" in product && typeof product.variantLabel === "string" && !/size|diameter/i.test(product.variantLabel)
+                  ? "Choose option ↗"
+                  : "Choose size ↗"}
           </Link>
         ) : <AddProduct product={product} showStock={false} />}
       </div>
@@ -440,14 +444,34 @@ function CollectionTiles({ ids, compact = false }: { ids: string[]; compact?: bo
     })}
   </div>;
 }
+const CUSTOM_COLLECTION_COVERS: Record<string, { src: string; alt: string }> = {
+  "hidden-stash-decor": {
+    src: "/media/shop/_collections/hidden-stash-decor-4x3-1440.webp",
+    alt: "Outdoor Hidden Key Holders crafted in UV-resistant outdoor ASA — house number key safes, cat welcome plaques, lovebirds and miniature fairy doors",
+  },
+  "wine-holders": {
+    src: "/media/shop/_collections/wine-holders-4x3-1440.webp",
+    alt: "Wine Holders & Bar Décor collection on a warm dining sideboard — sculptural bottle stands and decorative wine cork collectors",
+  },
+  "roses-hearts-gifts": {
+    src: "/media/shop/_collections/roses-hearts-gifts-4x3-1440.webp",
+    alt: "Roses & Hearts Gifts collection in rich crimson — sculpted rose wine holder, personalized photo frames and glowing LED tealight holders",
+  },
+  "planters": {
+    src: "/media/shop/_collections/planters-4x3-1440.webp",
+    alt: "Planters & Pots collection on a sunlit windowsill — cute self-watering animal and funny water-level character planters",
+  },
+};
 function CollectionCover({ collectionId, product, large = false }: { collectionId: string; product: Product; large?: boolean }) {
   if (collectionId === "photo-frames") return <img className="photo-frame-collection-cover" src="/media/shop/personalized-photo-holder-designs/cover-photo.png" alt="Four personalized photo holder styles with sample photos" loading={large ? "eager" : "lazy"} decoding="async" width="565" height="753" />;
+  const customCover = CUSTOM_COLLECTION_COVERS[collectionId];
+  if (customCover) return <img src={customCover.src} alt={customCover.alt} loading={large ? "eager" : "lazy"} decoding="async" width="1440" height="1080" />;
   return <ProductImage product={product} large={large} />;
 }
 function StudioProof() {
   return <section className="container shop-studio-proof" aria-labelledby="shop-studio-proof-title">
     <div className="shop-studio-proof-copy"><p className="eyebrow">★★★★★ {reviewSummary.rating} RATED EDMONTON STUDIO · {reviewSummary.totalCount} PUBLIC REVIEWS</p><h2 id="shop-studio-proof-title">Made in Edmonton. Trusted by real buyers.</h2><p>Custom Build Studio designs and crafts finished gifts and custom parts in Edmonton, rated 5.0★ across Google Business Profile and Etsy.</p><div className="button-row"><Link className="text-link" to="/reviews">Read verified customer reviews →</Link><a className="text-link" href={business.googleProfile} target="_blank" rel="noreferrer">Google reviews ({reviewSummary.googleCount}) ↗</a><Link className="text-link" to="/work">See our studio work ↗</Link></div></div>
-    <div className="shop-studio-assurances"><Link to="/shipping-returns"><BenefitIcon type="shipping"/><span><strong>Clear shipping & returns</strong><small>Free tracked Canadian shipping & 30-day returns →</small></span></Link><Link to="/contact"><BenefitIcon type="local"/><span><strong>A question before you buy?</strong><small>Ask us about size, colour or custom work →</small></span></Link></div>
+    <div className="shop-studio-assurances"><Link to="/shipping-returns"><BenefitIcon type="shipping"/><span><strong>Clear shipping & returns</strong><small>$8.99 flat-rate CA shipping · Free $100+ &amp; 30-day returns →</small></span></Link><Link to="/contact"><BenefitIcon type="local"/><span><strong>A question before you buy?</strong><small>Ask us about size, colour or custom work →</small></span></Link></div>
   </section>;
 }
 export function Shop() {
@@ -457,7 +481,7 @@ export function Shop() {
   const content = useSiteContent();
   const merchandising = useShopMerchandising();
   const feature = useShopFeature();
-  const evergreenProducts = products.filter((product) => !("variantOf" in product) && !("listingGroup" in product));
+  const evergreenProducts = products.filter((product) => !("variantOf" in product) && !("listingGroup" in product) && !product.purchaseOnly);
   const cover = catalogProduct(feature.coverProduct, products) || evergreenProducts[0];
   const featured = groupListings(feature.featuredIds.map(id => catalogProduct(id, products)).filter((product): product is Product => Boolean(product)), products);
   const visibleEvergreenCount = evergreenProducts.filter(product => isProductVisibleInSeason(product.id, merchandising)).length;
@@ -480,8 +504,8 @@ export function Shop() {
           <span>Crafted to order in Edmonton (2–3 days)</span>
         </div>
         <div className="shop-trust-pill">
-          <strong>{mode === "pickup" ? "Edmonton Scheduled Pickup" : "Free Tracked CA Shipping"}</strong>
-          <span>{mode === "pickup" ? "-$10 CAD per item · private pickup" : "Included in displayed price · -$10 local pickup"}</span>
+          <strong>{mode === "pickup" ? "Free Edmonton Pickup" : "$8.99 Flat-Rate CA Shipping"}</strong>
+          <span>{mode === "pickup" ? "$0 shipping · private pickup" : "FREE on orders $100+ CAD · Free Edmonton pickup"}</span>
         </div>
         <Link to="/shipping-returns" className="shop-trust-pill">
           <strong>Secure Shopify Checkout</strong>
@@ -492,12 +516,12 @@ export function Shop() {
     <FulfillmentSelector compact />
     <section className="section shop-featured-section" id="featured"><div className="container"><div className="section-heading"><div><p className="eyebrow">FEATURED RIGHT NOW</p><h2>{feature.featuredTitle}</h2></div><Link className="text-link" to="/shop/all">See all products →</Link></div><ProductGrid listed={featured} listId="shop_featured" /></div></section>
     {sale && <section className="container shop-sale-feature shop-sale-feature-compact" aria-label="Current shop sale"><div><p className="eyebrow">{sale.percentage}% OFF · LIMITED TIME</p><h2>{sale.title}</h2><Link className="button" to={merchandising.activeSeason === "christmas" && sale.collectionId === "christmas" ? "/shop/christmas-special/" : "/shop/sale"}>{merchandising.activeSeason === "christmas" && sale.collectionId === "christmas" ? `Shop ${sale.percentage}% off Christmas ↗` : "Explore sale products ↗"}</Link></div></section>}
-    <section className="section shop-collections-section" id="collections"><div className="container"><div className="section-heading"><div><p className="eyebrow">SHOP OUR 4 CORE COLLECTIONS</p><h2>Clever, functional &amp; personal.</h2></div><p>Explore lamps &amp; photo keepsakes, cat &amp; pet gifts, clever home décor and workspace docks.</p></div><CollectionTiles ids={[...merchandising.departments, ...collections.filter(c=>c.kind==="department"&&!merchandising.departments.includes(c.id)&&!originalCategoryIds.includes(c.id)&&(merchandising.activeSeason!=="everyday"||c.id!=="seasonal")).map(c=>c.id)]} /><div className="shop-collection-shortcuts"><Link to="/shop/all">Browse all {visibleEvergreenCount} products ↗</Link><Link to="/shop/pet-accessories">Cat &amp; Pet gifts ↗</Link><Link to="/shop/console-stands">PS5 console stands ↗</Link><Link to="/shop/photo-frames">Personalized photo holders ↗</Link></div></div></section>
+    <section className="section shop-collections-section" id="collections"><div className="container"><div className="section-heading"><div><p className="eyebrow">SHOP BY DEPARTMENT</p><h2>Clever home, planters, pets &amp; gifts.</h2></div><p>Explore lamps &amp; photo keepsakes, cute planters, cat &amp; pet gifts, outdoor ASA key hiders, wine holders and workspace docks.</p></div><CollectionTiles ids={[...merchandising.departments, ...collections.filter(c=>c.kind==="department"&&!merchandising.departments.includes(c.id)&&!originalCategoryIds.includes(c.id)&&(merchandising.activeSeason!=="everyday"||c.id!=="seasonal")).map(c=>c.id)]} /><div className="shop-collection-shortcuts"><Link to="/shop/all">Browse all {visibleEvergreenCount} products ↗</Link><Link to="/shop/planters">Planters &amp; pots ↗</Link><Link to="/shop/hidden-stash-decor">Outdoor ASA key holders ↗</Link><Link to="/shop/wine-holders">Wine holders &amp; bar ↗</Link><Link to="/shop/roses-hearts-gifts">Roses &amp; hearts gifts ↗</Link><Link to="/shop/console-stands">PS5 console stands ↗</Link><Link to="/shop/photo-frames">Personalized photo holders ↗</Link></div></div></section>
     {merchandising.showBudgetGifts && budget.length > 0 && <section className="section shop-under-section"><div className="container"><div className="section-heading"><div><p className="eyebrow">LITTLE GIFTS / $25 & UNDER</p><h2>Small gifts. Easy choices.</h2></div><Link className="text-link" to="/shop/gifts-under-25">Explore gifts $25 & under →</Link></div><ProductGrid listed={budget} listId="shop_budget_gifts" /></div></section>}
     {adminRows.filter(row=>row.enabled&&(!row.startAt||Date.now()>=Date.parse(row.startAt))&&(!row.endAt||Date.now()<Date.parse(row.endAt))).map(row=><section className="section" key={row.id}><div className="container"><div className="section-heading"><div><h2>{row.title}</h2><p>{row.description}</p></div></div>{row.kind!=="information"&&<ProductGrid listed={row.productIds.map(id => catalogProduct(id, products)).filter((p):p is Product=>Boolean(p))} listId={`admin_row_${row.id}`}/>}</div></section>)}
     {merchandising.showStudioProof && <StudioProof />}
     <section className="container"><ShopBenefits /></section>
-    <section className="shop-how section"><div className="container detail-columns"><div><p className="eyebrow">FROM YOUR CART TO YOUR DOOR</p><h2>Simple from the first click.</h2><p>Choose your product and options, add to cart, then pay securely through Shopify. Your order goes directly to the studio.</p><Link className="text-link" to="/shipping-returns">Shipping & returns →</Link></div><div><h3>{mode === "pickup" ? "Pickup to suit your schedule." : "Tracked shipping across Canada."}</h3><p>{mode === "pickup" ? "Collect in Southeast Edmonton by appointment. We email the private address after ordering." : "Tracked Canadian shipping is included in the displayed price. Your product page explains delivery estimates. You can request South Edmonton pickup in your cart."}</p><p>{content.productionTime.replace(/ready to ship/gi, mode === "pickup" ? "ready for pickup" : "ready to ship")}.</p><Link className="text-link" to="/contact">Need a custom colour or size? Ask us →</Link></div></div></section>
+    <section className="shop-how section"><div className="container detail-columns"><div><p className="eyebrow">FROM YOUR CART TO YOUR DOOR</p><h2>Simple from the first click.</h2><p>Choose your product and options, add to cart, then pay securely through Shopify. Your order goes directly to the studio.</p><Link className="text-link" to="/shipping-returns">Shipping & returns →</Link></div><div><h3>{mode === "pickup" ? "Pickup to suit your schedule." : "$8.99 flat-rate shipping · Free $100+."}</h3><p>{mode === "pickup" ? "Collect free in Southeast Edmonton by appointment. We email the private address after ordering." : "Tracked shipping across Canadian provinces is a flat $8.99 CAD ($19.99 YT/NT/NU) — and completely FREE on orders $100+ CAD. Local South Edmonton pickup is free in your cart."}</p><p>{content.productionTime.replace(/ready to ship/gi, mode === "pickup" ? "ready for pickup" : "ready to ship")}.</p><Link className="text-link" to="/contact">Need a custom colour or size? Ask us →</Link></div></div></section>
   </>;
 }
 
@@ -638,7 +662,7 @@ export function ShopCollection({ id }: { id: string }) {
     return <Navigate to="/shop" replace />;
   }
   const departmentCollections = collections.filter((collection) => collection.kind === "department" && (merchandising.hideOffSeasonProducts !== true || merchandising.activeSeason !== "everyday" || collection.id !== "seasonal"));
-  const evergreenProducts = products.filter((product) => !("variantOf" in product) && !("listingGroup" in product));
+  const evergreenProducts = products.filter((product) => !("variantOf" in product) && !("listingGroup" in product) && !product.purchaseOnly);
   const collection = id === "all" ? {
     id: "all",
     name: "Shop All Products",
@@ -666,7 +690,7 @@ export function ShopCollection({ id }: { id: string }) {
   const listed = !collection
     ? []
     : id === "gifts-under-25"
-      ? products.filter(p => !isVariant(p) && isProductVisibleInSeason(p.id, merchandising) && lowestProductPrice(p, priceFor) <= 2500)
+      ? products.filter(p => !isVariant(p) && !p.purchaseOnly && isProductVisibleInSeason(p.id, merchandising) && lowestProductPrice(p, priceFor) <= 2500)
       : id === "all" && query.trim()
         ? products.filter(p => !isVariant(p) && !p.purchaseOnly && p.launchReady !== false && isProductVisibleInSeason(p.id, merchandising))
         : groupListings(collection.products.map(productId => catalogProduct(productId, products)!).filter(Boolean).filter(p => isProductVisibleInSeason(p.id, merchandising)), products);
@@ -988,17 +1012,51 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                 );
               })()}
               <p className="lead">{product.description}</p>{"groupedDesigns" in product && <p className="small"><strong>{nameFor(mediaProduct.id, mediaProduct.name)}</strong> — {mediaProduct.description}</p>}
+              {"material" in product && typeof product.material === "string" && product.material.includes("ASA") && (
+                <div className="note-panel asa-material-callout" role="note">
+                  <strong>UV-Resistant Outdoor ASA Material (Not PLA or PETG)</strong>
+                  <p>Specially crafted in weather-resistant ASA plastic designed for outdoor sun, rain, and frost. <em>Note: Exact colours will not match sample photos identically — slight shade variations are normal.</em></p>
+                </div>
+              )}
               {product.category === "Pet hats & costumes" && <div className="note-panel"><strong>Fully assembled · Standard size</strong><p>Costume elastic, straps and the pieces listed for your chosen design are included. Fit varies by pet; <a href="mailto:custombuildstudio@gmail.com?subject=Paw%20Couture%20fit%20question">ask us about fit before ordering</a> if unsure. For short, supervised photo moments.</p></div>}
               {(() => {
                 const parentPack = "listingGroup" in product && product.listingGroup ? catalogProduct(product.listingGroup) : null;
                 const useParentPack = Boolean(parentPack?.bundleOffers?.length && parentPack?.mixPackConfig?.allowSingle === false);
                 if (product.bundleOffers?.length) return <MixPackOrder product={product} onPreview={chooseVariant} />;
                 if (useParentPack && parentPack) return <MixPackOrder product={parentPack} initialDesignId={product.id} onPreview={chooseVariant} />;
-                if ("personalization" in product) return <PhotoPrintOrder key={product.id} productId={selectedVariant.id} />;
+                if ("personalization" in product) {
+                  const standaloneVariants = !("groupedDesigns" in product) ? variantsFor(product) : [];
+                  const selectedOptionLabel = standaloneVariants.find(v => v.id === selectedVariant.id)?.label || selectedVariant.name;
+                  const photoGuide = product.id === "love-letters-photo-holder"
+                    ? {
+                        label: selectedVariant.id === "love-letters-photo-holder-large" ? "Heart-cut photo print (Large ~72 × 74 mm)" : "Heart-cut photo print (Small ~40 × 41 mm)",
+                        sizeNote: "Printed, heart-trimmed and fitted behind the LOVE bezel before shipping",
+                        cropNote: "Best with centered faces or couples — removable back lets you swap photos later.",
+                        attributeSummary: `One heart-trimmed photo printed and fitted for ${selectedOptionLabel}`,
+                      }
+                    : product.id === "rose-garden-photo-holder"
+                      ? {
+                          label: "Polaroid-style desk photo print (~3.5 × 4.2 in)",
+                          sizeNote: "Printed, trimmed and fitted into the sculpted crimson rose slot",
+                          cropNote: "Upload your original photo — we crop cleanly for the rose-garden stand.",
+                          attributeSummary: `One Polaroid-style desk photo printed and fitted for ${selectedOptionLabel}`,
+                        }
+                      : undefined;
+                  return (
+                    <PhotoPrintOrder
+                      key={product.id}
+                      productId={selectedVariant.id}
+                      variants={standaloneVariants.length ? standaloneVariants.map(v => ({ id: v.id, label: v.label, priceCents: priceFor(v.id, v.priceCents) })) : undefined}
+                      variantLabel={"variantLabel" in product && typeof product.variantLabel === "string" ? product.variantLabel : undefined}
+                      onVariantChange={standaloneVariants.length ? chooseVariant : undefined}
+                      photoGuide={photoGuide}
+                    />
+                  );
+                }
                 return <AddProduct product={product} variantId={selectedVariant.id} onVariantChange={chooseVariant} formId="product-purchase-form" />;
               })()}
               <ul className="shop-purchase-facts" aria-label="Purchase details">
-                <li>{previewOnly ? previewCatalog ? "Proposed price includes Canadian delivery" : "$5 shipping extra for this collection — checkout setup pending" : mode === "pickup" ? "Pickup in Southeast Edmonton by appointment" : productShippingFee(product.id) ? `${money(productShippingFee(product.id))} tracked shipping once per order across Canada (street addresses only — no free PO Box shipping)` : "Free tracked shipping to Canadian street addresses (PO Boxes excluded; or South Edmonton pickup in cart)"}</li>
+                <li>{previewOnly ? previewCatalog ? "Proposed price · $8.99 flat-rate Canadian shipping (free $100+)" : "Checkout setup pending" : mode === "pickup" ? "Free pickup in South Edmonton by appointment" : "$8.99 flat-rate tracked Canadian shipping ($19.99 YT/NT/NU) · FREE on orders $100+ CAD (or free South Edmonton pickup in cart)"}</li>
                 <li>{previewCatalog ? "Preparation and delivery timing to confirm before launch" : mode === "pickup" ? productionMessage : deliveryEstimate}</li>
                 <li>{previewCatalog ? "Checkout stays closed during review" : "Secure payment through Shopify · 30-day standard returns"}</li>
               </ul>
@@ -1217,7 +1275,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
               <div className="product-search-tags" style={{ marginTop: "1.25rem" }}>
                 <p className="small" style={{ marginBottom: "0.5rem" }}><strong>Popular search &amp; gift tags:</strong></p>
                 <div className="design-direct-links-grid">
-                  {product.searchKeywords.slice(0, 8).map((tag) => (
+                  {product.searchKeywords.slice(0, 10).map((tag) => (
                     <Link key={tag} to={`/shop/all?q=${encodeURIComponent(tag)}#products`} className="design-direct-link-chip">
                       #{tag}
                     </Link>
@@ -1252,13 +1310,16 @@ export function ShopCart() {
   const [error, setError] = useState("");
   const [poBoxAddress, setPoBoxAddress] = useState(false);
   const isLocalPickup = (policy.active && pickupRequested) || mode === "pickup";
-  const fulfillmentFee = shippingFee(items, mode);
   const subtotal = items.reduce(
     (sum, item) =>
       sum +
       (() => { const product = products.find((p) => p.id === item.id); return product ? priceFor(product.id, product.priceCents) : 0; })() * item.quantity,
     0,
   );
+  const freeThreshold = ("freeShippingThresholdCents" in policy && typeof policy.freeShippingThresholdCents === "number") ? policy.freeShippingThresholdCents : 10000;
+  const remainingForFree = Math.max(0, freeThreshold - subtotal);
+  const freeShippingProgress = freeThreshold > 0 ? Math.min(100, Math.round((subtotal / freeThreshold) * 100)) : 100;
+  const fulfillmentFee = isLocalPickup ? 0 : shippingFee(items, mode, subtotal);
   const cartSignature = items.map(item => `${item.id}:${item.quantity}`).join(",");
   useEffect(() => {
     if (!catalogLoaded || !items.length) return;
@@ -1296,7 +1357,7 @@ export function ShopCart() {
       <PageIntro
         eyebrow="YOUR COLLECTION"
         title="Your cart."
-        description={mode === "pickup" ? "Review your pickup order, then pay securely through Shopify. We’ll arrange your collection time after ordering." : "Review your items, then pay securely through Shopify. Most products include shipping. Any once-per-order delivery charge is shown below."}
+        description={mode === "pickup" ? "Review your pickup order, then pay securely through Shopify. We’ll arrange your collection time after ordering." : "Review your items, then pay securely through Shopify. $8.99 flat-rate tracked Canadian shipping ($19.99 YT/NT/NU) — FREE on orders $100+ CAD."}
       />
       <section className="section">
         <div className="container shop-cart-layout">
@@ -1351,16 +1412,30 @@ export function ShopCart() {
           {!!items.length && (
             <aside className="note-panel">
               <h2>Order summary</h2>
+              {!isLocalPickup && freeThreshold > 0 && (
+                <div className={`free-shipping-meter${remainingForFree === 0 ? " is-unlocked" : ""}`} role="status" aria-live="polite">
+                  <p>
+                    {remainingForFree === 0 ? (
+                      <><strong>✓ You unlocked FREE tracked Canadian shipping!</strong></>
+                    ) : (
+                      <>Add <strong>{money(remainingForFree)} CAD</strong> more for <strong>FREE tracked Canadian shipping</strong> (orders {money(freeThreshold)}+)</>
+                    )}
+                  </p>
+                  <div className="free-shipping-bar" aria-hidden="true">
+                    <span style={{ width: `${freeShippingProgress}%` }} />
+                  </div>
+                </div>
+              )}
               <p className="shop-total">
                 <span>Items</span>
                 <strong>{money(subtotal)} CAD</strong>
               </p>
               <p className="shop-total">
-                <span>{policy.active && pickupRequested ? `${policy.pickupRegion} pickup by appointment` : mode === "pickup" ? "Edmonton pickup by appointment" : "Tracked shipping across Canada"}</span>
-                <strong>{fulfillmentFee ? `${money(fulfillmentFee)} CAD` : "Free"}</strong>
+                <span>{isLocalPickup ? `${policy.pickupRegion} pickup by appointment` : "Tracked shipping (Canada provinces)"}</span>
+                <strong>{isLocalPickup ? "Free" : fulfillmentFee ? `${money(fulfillmentFee)} CAD` : "Free ($100+ order)"}</strong>
               </p>
               <p className="shop-total shop-cart-total">
-                <strong>Total</strong>
+                <strong>Estimated total</strong>
                 <strong>{money(subtotal + fulfillmentFee)} CAD</strong>
               </p>
               <p className="small">
@@ -1420,7 +1495,7 @@ export function ShopCart() {
               >
                 {busy ? "Opening secure checkout…" : !isLocalPickup && poBoxAddress ? "PO Box requires shipping quote" : "Secure checkout ↗"}
               </button>
-              <p className="small">{mode === "pickup" ? "Choose Edmonton pickup at Shopify checkout. Your contact address does not request delivery. We’ll email your pickup arrangements after ordering." : `${policy.active && pickupRequested ? "Pickup requested. We’ll contact you after ordering." : fulfillmentFee ? "Delivered to your Canadian address. One flat delivery charge is shown above." : "Delivered to your Canadian address. Shipping included."}`}</p>
+              <p className="small">{isLocalPickup ? "Free South Edmonton pickup requested. We’ll email your private pickup address and collection time after ordering." : fulfillmentFee ? "$8.99 flat-rate tracked Canadian shipping across provinces ($19.99 YT/NT/NU). Orders $100+ CAD ship free!" : "Qualifies for FREE tracked shipping to Canadian provincial street addresses ($19.99 YT/NT/NU)."}</p>
               <p className="shop-secure-note">Shop Pay · Credit card · PayPal · Google Pay</p>
             </aside>
           )}

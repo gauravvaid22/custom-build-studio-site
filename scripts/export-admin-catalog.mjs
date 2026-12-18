@@ -25,7 +25,11 @@ if (source || process.env.CONTEXT==='production') {
     }
   } else snapshot={...JSON.parse(await readFile('commerce/catalog-baseline.json','utf8')),revision:0,rows:[]};
   if (!Array.isArray(snapshot.products) || !Array.isArray(snapshot.collections) || !Number.isSafeInteger(snapshot.revision)) throw new Error('Invalid catalog snapshot.');
-  if(snapshot.deliveryPolicy)await writeFile('commerce/delivery-policy.json',JSON.stringify(snapshot.deliveryPolicy,null,2)+'\n');
+  if(snapshot.deliveryPolicy){
+    const repoPolicy=JSON.parse(await readFile('commerce/delivery-policy.json','utf8'));
+    const mergedPolicy={...repoPolicy,...snapshot.deliveryPolicy,standardShippingFeeCents:snapshot.deliveryPolicy.standardShippingFeeCents ?? repoPolicy.standardShippingFeeCents,freeShippingThresholdCents:snapshot.deliveryPolicy.freeShippingThresholdCents ?? repoPolicy.freeShippingThresholdCents,remoteTerritoryShippingFeeCents:snapshot.deliveryPolicy.remoteTerritoryShippingFeeCents ?? repoPolicy.remoteTerritoryShippingFeeCents};
+    await writeFile('commerce/delivery-policy.json',JSON.stringify(mergedPolicy,null,2)+'\n');
+  }
 
   const finalized = finalizePublicCatalog(snapshot, baseline, archivedIds, { validate: true });
   await writeFile('commerce/products.json',JSON.stringify(finalized.products,null,2)+'\n');

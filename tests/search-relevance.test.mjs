@@ -69,3 +69,16 @@ test("high-intent Christmas queries surface Drop 378 lamps and holiday gifts in 
     assert.ok(xmasGiftTop25.includes(id), `Expected root Drop 378 product ${id} in top 25 of 'christmas gift'`);
   }
 });
+
+test("human-search queries surface our 15 curated outdoor ASA stashes, wine holders, roses & planters at the top", () => {
+  assert.equal(rankQuery("outdoor house number key box")[0]?.id, "house-number-stash");
+  assert.equal(rankQuery("cat welcome sign")[0]?.id, "sneaky-cat-plaque");
+  assert.equal(rankQuery("fairy door key hider")[0]?.id, "secret-doorway");
+  assert.equal(rankQuery("birdhouse spare key")[0]?.id, "lovebirds-secret");
+  assert.ok(rankQuery("outdoor spare key hider").slice(0, 4).every(p => ["house-number-stash", "lovebirds-secret", "sneaky-cat-plaque", "secret-doorway"].includes(p.id)));
+  assert.equal(rankQuery("wine barrel cork holder")[0]?.id, "barrel-set-cork-holders");
+  assert.equal(rankQuery("funny middle finger planter")[0]?.id, "attitude-check-planter");
+  assert.equal(rankQuery("cat self watering planter")[0]?.id, "the-eyes-swap-planter");
+  assert.equal(rankQuery("personalized love photo frame")[0]?.id, "love-letters-photo-holder");
+  assert.equal(rankQuery("rose photo holder glass bud vase")[0]?.id, "rose-garden-photo-holder");
+});

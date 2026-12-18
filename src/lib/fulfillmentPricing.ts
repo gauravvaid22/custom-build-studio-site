@@ -7,7 +7,16 @@ export function pickupDifference(id: string) {
  const product = products.find(p => p.id === id);
  return product && "pickupPriceDifferenceCents" in product ? product.pickupPriceDifferenceCents ?? pricing.pickupPriceDifferenceCents : pricing.pickupPriceDifferenceCents;
 }
-export function shippingFee(items: {id: string; quantity: number}[], mode: string) {
- return orderShippingFee(items,getCurrentLiveProducts(),{active:delivery.active,mode});
+export function shippingFee(items: {id: string; quantity: number}[], mode: string, subtotalCents?: number) {
+ return orderShippingFee(items,getCurrentLiveProducts(),{
+   active:delivery.active,
+   mode,
+   subtotalCents,
+   standardShippingFeeCents: delivery.standardShippingFeeCents ?? 0,
+   freeShippingThresholdCents: delivery.freeShippingThresholdCents ?? 10000,
+ });
 }
-export function productShippingFee(id: string) { return shippingFee([{id, quantity:1}], "delivered"); }
+export function productShippingFee(id: string) {
+ const p = getCurrentLiveProducts().find(item => item.id === id);
+ return p && p.shippingPriceMode === "per-order" ? p.shippingFeeCents || 0 : 0;
+}

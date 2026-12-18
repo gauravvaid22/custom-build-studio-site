@@ -1,7 +1,10 @@
 {
   "version": 2,
   "active": true,
-  "defaultAllowanceCents": 500,
+  "defaultAllowanceCents": 0,
+  "standardShippingFeeCents": 899,
+  "freeShippingThresholdCents": 10000,
+  "remoteTerritoryShippingFeeCents": 1999,
   "pickupRewardEnabled": true,
   "pickupRewardPercent": 10,
   "pickupRegion": "South Edmonton",

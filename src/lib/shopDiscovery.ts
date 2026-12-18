@@ -14,9 +14,10 @@ export const shopDepartments = staticCollections.filter(collection => collection
 export const parentProducts = staticProducts.filter(product => !("variantOf" in product) && !("listingGroup" in product));
 export const subcollections: Record<string, string[]> = {
   "gaming-desk": ["console-stands"],
-  "personalized-gifts": ["photo-frames"],
+  "personalized-gifts": ["photo-frames", "roses-hearts-gifts"],
   "collectibles": ["can-holders", "tumbler-accessories"],
   "pet-accessories": ["pet-hats-costumes", "photo-frames"],
+  "home-decor": ["hidden-stash-decor", "wine-holders", "roses-hearts-gifts"],
   seasonal: defaults.activeSeason === "halloween" ? ["halloween", "masks-costumes"] : defaults.activeSeason === "christmas" ? ["christmas"] : [],
 };
 

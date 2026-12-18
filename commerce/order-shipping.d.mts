@@ -1,1 +1,1 @@
-export function orderShippingFee(items:{id:string;quantity:number}[],products:{id:string;shippingPriceMode?:string;shippingFeeCents?:number}[],options?:{active?:boolean;mode?:string}):number;
+export function orderShippingFee(items:{id:string;quantity:number}[],products:{id:string;priceCents?:number;shippingPriceMode?:string;shippingFeeCents?:number}[],options?:{active?:boolean;mode?:string;subtotalCents?:number;standardShippingFeeCents?:number;freeShippingThresholdCents?:number}):number;

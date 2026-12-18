@@ -121,7 +121,7 @@ export function MixPackOrder({
             })}
           </div>
         )}
-        <p>Free shipping in Canada. Choose any {size} {size === 1 ? unitSingular : unitPlural}, including repeats.</p>
+        <p>$8.99 flat-rate Canadian shipping · FREE on orders $100+ CAD. Choose any {size} {size === 1 ? unitSingular : unitPlural}, including repeats.</p>
       </fieldset>
       <fieldset>
         <legend>
@@ -206,7 +206,7 @@ export function MixPackOrder({
       />
       <p className="shop-price">
         {!allowSingle && size > 1 ? `${size} for ` : ""}
-        {money(price)} CAD <small>· free shipping</small>
+        {money(price)} CAD <small>· free shipping $100+</small>
       </p>
       <button
         className="button"

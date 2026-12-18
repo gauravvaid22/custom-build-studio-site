@@ -1,11 +1,12 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "activeSeason": "everyday",
   "hideOffSeasonProducts": true,
   "departments": [
     "personalized-gifts",
     "pet-accessories",
     "home-decor",
+    "planters",
     "gaming-desk",
     "collectibles"
   ],
@@ -15,12 +16,12 @@
   "fallback": {
     "eyebrow": "CLEVER, FUNCTIONAL & PERSONALIZED · MADE IN EDMONTON",
     "title": "Thoughtful pieces for home, pets & your desk.",
-    "description": "Illuminated photo keepsakes, cat & pet favourites, clever functional home décor, and fitted PS5 console stands—crafted to order in Edmonton with free tracked Canadian shipping.",
+    "description": "Illuminated photo keepsakes, cat & pet favourites, clever home décor, playful planters, and fitted PS5 console stands—crafted to order in Edmonton. $8.99 flat-rate Canadian shipping · Free on orders $100+ CAD.",
     "coverProduct": "lithophane-table-lamp",
     "imageIndex": 0,
     "destination": "personalized-gifts",
     "buttonLabel": "Explore lamps & photo gifts",
-    "featuredTitle": "Studio favourites across our 4 core collections.",
+    "featuredTitle": "Studio favourites across our core collections.",
     "featuredIds": [
       "lithophane-table-lamp",
       "personalized-photo-holder-designs",
@@ -36,7 +37,7 @@
     "endDate": "2026-12-31",
     "eyebrow": "CHRISTMAS COLLECTION · CRAFTED IN EDMONTON",
     "title": "Heirloom holiday warmth, made here in Canada.",
-    "description": "Illuminated table lamps, sculptural nativity pieces, kinetic trees and giftable ornaments—crafted in small batches at our Edmonton studio with free tracked Canadian shipping.",
+    "description": "Illuminated table lamps, sculptural nativity pieces, kinetic trees and giftable ornaments—crafted in small batches at our Edmonton studio with $8.99 flat-rate Canadian shipping (free $100+).",
     "coverProduct": "endless-swirling-tree",
     "imageIndex": 0,
     "destination": "christmas-special",

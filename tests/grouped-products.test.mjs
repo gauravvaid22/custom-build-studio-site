@@ -30,9 +30,10 @@ test('grouped listings retain every real design, fit and production SKU', () => 
     }
   }
   const canGroup = products.find(p => p.id === 'can-holder-designs');
-  assert.equal(canGroup.priceCents, 2499);
-  assert.deepEqual(canGroup.variants.map(v => v.priceCents), [2499, 2799, 2999, 3499, 2999, 2499]);
+  assert.equal(canGroup.priceCents, 1999);
+  assert.deepEqual(canGroup.variants.map(v => v.priceCents), [1999, 2299, 2499, 2999, 2499, 1999]);
   for (const option of canGroup.variants) assert.equal(option.priceCents, products.find(p => p.id === option.id).priceCents);
-  assert.equal(discoveryProducts.filter(p => p.category === 'Personalized photo holders').length, 13, 'All individual designs remain discoverable in the merchant feed');
+  assert.equal(discoveryProducts.filter(p => p.listingGroup === 'personalized-photo-holder-designs').length, 13, 'All individual grouped photo-holder designs remain discoverable in the merchant feed');
+  assert.equal(discoveryProducts.filter(p => p.category === 'Personalized photo holders').length, 15, 'All grouped and standalone personalized photo holders remain discoverable in the merchant feed');
   assert.equal(discoveryProducts.filter(p => p.category === 'PS5 console stands').length, 6);
 });

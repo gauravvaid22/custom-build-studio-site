@@ -31,18 +31,24 @@ test("every drop design includes personalization and correctly mapped media and 
 
 test("photo frame search offers use verified Shopify delivered prices and exclude private photos and pickup SKUs", async () => {
   const frames = discoveryProducts.filter(p => p.personalization);
-  assert.equal(frames.length, 13);
-  const data = Object.fromEntries(frames.map(p => [`p${discoveryProducts.indexOf(p)}`, { title: p.name, variants: { nodes: [
-    {sku: p.id, price: {amount: (p.priceCents / 100).toFixed(2), currencyCode: "CAD"}, availableForSale: true},
-    {sku: `${p.id}-pickup`, price: {amount: "19.99", currencyCode: "CAD"}, availableForSale: true},
-  ]}}]));
+  assert.equal(frames.length, 15);
+  const data = Object.fromEntries(frames.map(p => [`p${discoveryProducts.indexOf(p)}`, { title: p.name, variants: { nodes: (p.variants?.length ? p.variants : [{ id: p.id, priceCents: p.priceCents }]).flatMap(v => [
+    {sku: v.id, price: {amount: (v.priceCents / 100).toFixed(2), currencyCode: "CAD"}, availableForSale: true},
+    {sku: `${v.id}-pickup`, price: {amount: "19.99", currencyCode: "CAD"}, availableForSale: true},
+  ])}}]));
   const catalog = await fetchDiscoveryCatalog("test", async () => Response.json({data}));
-  assert.equal(catalog.length, 13);
+  assert.equal(catalog.length, 15);
   const feed = merchantFeed(catalog);
   assert.doesNotMatch(feed, /-pickup|\/shop\/photo\?|token=/);
   assert.match(feed, /photo print|photo printed/i);
   for (const item of catalog) {
-    assert.equal(discoverySchema(item)["@graph"][0].offers.price, (item.priceCents / 100).toFixed(2));
-    assert.equal(discoverySchema(item)["@graph"][1].itemListElement[1].name, collections.find(c => c.id === "photo-frames").name);
+    const schemaNode = discoverySchema(item)["@graph"][0];
+    if (schemaNode["@type"] === "ProductGroup") {
+      assert.equal(schemaNode.hasVariant[0].offers.price, (item.variants[0].priceCents / 100).toFixed(2));
+    } else {
+      assert.equal(schemaNode.offers.price, (item.priceCents / 100).toFixed(2));
+    }
+    const crumbName = discoverySchema(item)["@graph"][1].itemListElement[1].name;
+    assert.ok([collections.find(c => c.id === "photo-frames").name, collections.find(c => c.id === "roses-hearts-gifts")?.name].includes(crumbName), crumbName);
   }
 });

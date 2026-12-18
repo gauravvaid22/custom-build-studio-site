@@ -6,12 +6,14 @@ import {createShopifyAdmin} from '../../commerce/shopify-admin.mjs';
 import {defaultDeliveryPolicy,validateDeliveryPolicy} from '../../commerce/delivery-pricing.mjs';
 import {planDelivery,deliveryFingerprint} from '../../commerce/delivery-sync.mjs';
 import {previewCleanup} from '../../commerce/fulfillment-cleanup.mjs';
+import repoDeliveryPolicy from '../../commerce/delivery-policy.json' with {type:'json'};
 const admin=createShopifyAdmin({legacyToken:process.env.SHOPIFY_ADMIN_ACCESS_TOKEN,clientId:process.env.SHOPIFY_CLIENT_ID,clientSecret:process.env.SHOPIFY_CLIENT_SECRET});
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
 export default async(request,context)=>{
   try {
     const store=catalogStore(context),{state,etag}=await readState(store),action=new URL(request.url).searchParams.get('action') || 'status';
-    const policy=state.deliveryPolicy || defaultDeliveryPolicy;
+    const rawPolicy=state.deliveryPolicy || defaultDeliveryPolicy;
+    const policy={...repoDeliveryPolicy,...rawPolicy,standardShippingFeeCents:rawPolicy.standardShippingFeeCents ?? repoDeliveryPolicy.standardShippingFeeCents,freeShippingThresholdCents:rawPolicy.freeShippingThresholdCents ?? repoDeliveryPolicy.freeShippingThresholdCents,remoteTerritoryShippingFeeCents:rawPolicy.remoteTerritoryShippingFeeCents ?? repoDeliveryPolicy.remoteTerritoryShippingFeeCents};
     if(request.method==='GET' && action==='public')return reply({policy,updating:state.jobs.some(j=>j.action==='delivery-pricing'&&['queued','shopify','website'].includes(j.status))});
     requireAdmin(request);
     const raw=await request.text();if(raw.length>10000)throw new Error('Request too large.');const body=raw?JSON.parse(raw):{};

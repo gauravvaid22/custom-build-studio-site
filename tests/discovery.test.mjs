@@ -29,7 +29,8 @@ test("only configured products with verified CAD delivery variants enter the fee
   const offer = productNode.offers;
   assert.equal(offer.price, "49.99");
   assert.equal(offer.availability, "https://schema.org/OutOfStock");
-  assert.equal(offer.shippingDetails.shippingRate.value, "0.00");
+  assert.equal(offer.shippingDetails.shippingRate.value, "8.99");
+  assert.equal(discoverySchema({ ...items[1], liveVariants: [{ ...items[1].liveVariants[0], livePrice: "105.00" }] })["@graph"][0].offers.shippingDetails.shippingRate.value, "0.00");
   assert.equal(offer.hasMerchantReturnPolicy.merchantReturnDays, 30);
   assert.equal(offer.hasMerchantReturnPolicy.applicableCountry, "CA");
 });

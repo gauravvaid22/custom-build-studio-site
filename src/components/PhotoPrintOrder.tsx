@@ -6,7 +6,32 @@ import { useCart } from "./Cart";
 import { uploadPhoto } from "./LithophaneProduct";
 import frames from "../../commerce/photo-frames-source.json";
 
-export function PhotoPrintOrder({ productId }: { productId: string }) {
+export type PhotoPrintGuide = {
+  label: string;
+  sizeNote: string;
+  cropNote: string;
+  attributeSummary: string;
+};
+
+type PhotoVariantOption = {
+  id: string;
+  label: string;
+  priceCents: number;
+};
+
+export function PhotoPrintOrder({
+  productId,
+  variants,
+  variantLabel,
+  onVariantChange,
+  photoGuide,
+}: {
+  productId: string;
+  variants?: PhotoVariantOption[];
+  variantLabel?: string;
+  onVariantChange?: (id: string) => void;
+  photoGuide?: PhotoPrintGuide;
+}) {
   const { add,remainingFor } = useCart();
   const available=remainingFor(productId);
   const [file, setFile] = useState<File | null>(null);
@@ -46,7 +71,7 @@ export function PhotoPrintOrder({ productId }: { productId: string }) {
       const attributes = [
         { key: "Personalization photo", value: new URL(uploaded.referenceUrl, window.location.origin).href },
         { key: "Original filename", value: uploaded.name },
-        { key: "Included photo print", value: `One ${frames.photoPrint.widthInches} × ${frames.photoPrint.heightInches} inch photo printed, trimmed and fitted per holder` },
+        { key: "Included photo print", value: photoGuide?.attributeSummary || `One ${frames.photoPrint.widthInches} × ${frames.photoPrint.heightInches} inch photo printed, trimmed and fitted per holder` },
         ...(note.trim() ? [{ key: "Photo instructions", value: note.trim().slice(0, 500) }] : []),
       ];
       if (!add(productId, quantity, attributes)) throw new Error("Unable to add this quantity. Check your cart; the requested quantity is no longer available.");
@@ -55,20 +80,42 @@ export function PhotoPrintOrder({ productId }: { productId: string }) {
     finally { setBusy(false); }
   }
   return <form id="product-purchase-form" className="photo-print-order" onSubmit={submit}>
-    <div className="photo-print-steps" aria-label="How to personalize"><span>① Choose your holder</span><span>② Upload your photo</span><span>③ We print & fit it</span></div>
+    <div className="photo-print-steps" aria-label="How to personalize"><span>① Choose your option</span><span>② Upload your photo</span><span>③ We print & fit it</span></div>
+    {variants && variants.length > 0 && onVariantChange && (
+      <label className="shop-variant-select">
+        {variantLabel || "Style option"}
+        <select value={productId} disabled={busy} onChange={event => onVariantChange(event.target.value)}>
+          {variants.map(option => (
+            <option key={option.id} value={option.id}>
+              {option.label} — ${(option.priceCents / 100).toFixed(2)} CAD
+            </option>
+          ))}
+        </select>
+      </label>
+    )}
     <strong>One photo print included</strong>
-    <figure className="photo-print-size-guide">
-      <svg viewBox="0 0 240 190" role="img" aria-label={`Square photo: ${frames.photoPrint.widthInches} by ${frames.photoPrint.heightInches} inches. Diagram not to scale.`}>
-        <rect x="60" y="48" width="120" height="120" rx="4" fill="currentColor" fillOpacity=".06" stroke="currentColor" strokeWidth="2" />
-        <path d="M60 34H180 M60 29V39 M180 29V39 M44 48V168 M39 48H49 M39 168H49" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        <text x="120" y="22" textAnchor="middle">{frames.photoPrint.widthInches} inches</text>
-        <text x="27" y="108" textAnchor="middle" transform="rotate(-90 27 108)">{frames.photoPrint.heightInches} inches</text>
-        <text x="120" y="106" textAnchor="middle">Your photo</text>
-        <text x="120" y="126" textAnchor="middle" fontSize="12">Square print</text>
-      </svg>
-      <figcaption><strong>{frames.photoPrint.widthInches} × {frames.photoPrint.heightInches} inch photo</strong><span>{frames.photoPrint.widthMm} × {frames.photoPrint.heightMm} mm · printed & fitted</span><small>Photo size, not holder size. Diagram not to scale.</small></figcaption>
-    </figure>
-    <p className="small">Upload the original photo. We crop and trim it to suit this small desk holder. Example photos shown in the gallery are replaced with yours.</p>
+    {photoGuide ? (
+      <div className="photo-print-size-guide">
+        <figcaption>
+          <strong>{photoGuide.label}</strong>
+          <span>{photoGuide.sizeNote}</span>
+          <small>{photoGuide.cropNote}</small>
+        </figcaption>
+      </div>
+    ) : (
+      <figure className="photo-print-size-guide">
+        <svg viewBox="0 0 240 190" role="img" aria-label={`Square photo: ${frames.photoPrint.widthInches} by ${frames.photoPrint.heightInches} inches. Diagram not to scale.`}>
+          <rect x="60" y="48" width="120" height="120" rx="4" fill="currentColor" fillOpacity=".06" stroke="currentColor" strokeWidth="2" />
+          <path d="M60 34H180 M60 29V39 M180 29V39 M44 48V168 M39 48H49 M39 168H49" fill="none" stroke="currentColor" strokeWidth="1.5" />
+          <text x="120" y="22" textAnchor="middle">{frames.photoPrint.widthInches} inches</text>
+          <text x="27" y="108" textAnchor="middle" transform="rotate(-90 27 108)">{frames.photoPrint.heightInches} inches</text>
+          <text x="120" y="106" textAnchor="middle">Your photo</text>
+          <text x="120" y="126" textAnchor="middle" fontSize="12">Square print</text>
+        </svg>
+        <figcaption><strong>{frames.photoPrint.widthInches} × {frames.photoPrint.heightInches} inch photo</strong><span>{frames.photoPrint.widthMm} × {frames.photoPrint.heightMm} mm · printed & fitted</span><small>Photo size, not holder size. Diagram not to scale.</small></figcaption>
+      </figure>
+    )}
+    <p className="small">Upload the original photo. We crop and trim it to suit this desk holder. Example photos shown in the gallery are replaced with yours.</p>
     <label className="photo-print-file">Your photo
       <input type="file" required disabled={busy} accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={event => choose(event.target.files?.[0])} />
       <small>JPG, PNG, WebP or HEIC · up to 25 MB</small>

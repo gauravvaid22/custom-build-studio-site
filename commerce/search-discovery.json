@@ -18,8 +18,13 @@
     "can-holders",
     "tumbler-accessories",
     "pet-accessories",
-    "pet-hats-costumes"
+    "pet-hats-costumes",
+    "hidden-stash-decor",
+    "wine-holders",
+    "roses-hearts-gifts",
+    "planters"
   ],
   "shippingCountry": "CA",
-  "shippingPrice": "0.00"
+  "shippingPrice": "8.99",
+  "freeShippingThreshold": "100.00"
 }

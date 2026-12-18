@@ -4,3 +4,10 @@ test('minis total item price times quantity plus one delivery fee, including mix
 test('mixed orders charge once, non-mini orders stay free and pickup requests keep the same total',()=>{assert.equal(orderShippingFee([{id:'mini',quantity:1},{id:'lamp',quantity:1}],products),500);assert.equal(orderShippingFee([{id:'lamp',quantity:2}],products),0);assert.equal(orderShippingFee([{id:'mini',quantity:1}],products,{active:true,mode:'pickup'}),500);});
 test('global included-allowance changes never inflate once-per-order item prices',()=>{const next=priceRecord(mini,{...policy,defaultAllowanceCents:900});assert.equal(next.priceCents,499);assert.equal(next.shippingFeeCents,500);const sized={...mini,variants:[{id:'size',basePriceCents:499,deliveryExtraCents:0,pricingSchemaVersion:2,priceCents:499}]};assert.equal(priceCatalog([sized],policy)[0].variants[0].priceCents,499);});
 test('shipping profile validation rejects mismatched and conditional rates',async()=>{const rate={active:true,methodConditions:[],rateProvider:{price:{amount:'5.00',currencyCode:'CAD'}}};const node={profileLocationGroups:[{locationGroupZones:{nodes:[{zone:{countries:[{code:{countryCode:'CA',restOfWorld:false}}]},methodDefinitions:{nodes:[rate]}}]}}]};const admin={call:async()=>({node})};await verifyFlatShippingProfile(admin,'p',500);await assert.rejects(verifyFlatShippingProfile(admin,'p',700));rate.methodConditions.push({field:'TOTAL_PRICE'});await assert.rejects(verifyFlatShippingProfile(admin,'p',500));});
+test('national flat rate charges $8.99 under $100, unlocks free shipping at $100+, and stays free for local pickup',()=>{
+  const opts={active:true,mode:'delivered',standardShippingFeeCents:899,freeShippingThresholdCents:10000};
+  assert.equal(orderShippingFee([{id:'lamp',quantity:1}],products,{...opts,subtotalCents:3999}),899);
+  assert.equal(orderShippingFee([{id:'lamp',quantity:2}],products,{...opts,subtotalCents:9999}),899);
+  assert.equal(orderShippingFee([{id:'lamp',quantity:3}],products,{...opts,subtotalCents:10000}),0);
+  assert.equal(orderShippingFee([{id:'lamp',quantity:1}],products,{...opts,mode:'pickup',subtotalCents:3999}),0);
+});

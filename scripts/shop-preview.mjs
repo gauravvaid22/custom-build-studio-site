@@ -16,6 +16,7 @@ import {
   createReviewsService,
 } from "../commerce/reviews-store.mjs";
 const catalog = JSON.parse(await readFile(resolve("commerce/products.json"), "utf8"));
+const deliveryPolicy = JSON.parse(await readFile(resolve("commerce/delivery-policy.json"), "utf8"));
 const root = resolve("dist"),
   privateRoot = resolve(process.env.SHOP_PREVIEW_ROOT || "../private-production/shop-preview");
 await mkdir(privateRoot, { recursive: true });
@@ -107,6 +108,31 @@ createServer(async (req, res) => {
       );
       res.writeHead(result.status, Object.fromEntries(result.headers));
       res.end(Buffer.from(await result.arrayBuffer()));
+      return;
+    }
+    if (url.pathname === "/.netlify/functions/shop-inventory") {
+      res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+      res.end(JSON.stringify({ enabled: false, stock: {}, checkedAt: new Date().toISOString() }));
+      return;
+    }
+    if (url.pathname === "/.netlify/functions/shop-catalog" && url.searchParams.get("action") === "availability") {
+      res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+      res.end(JSON.stringify({ archived: [], revision: 0 }));
+      return;
+    }
+    if (url.pathname === "/.netlify/functions/shop-sale" && url.searchParams.get("action") === "status") {
+      res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+      res.end(JSON.stringify({ sale: null }));
+      return;
+    }
+    if (url.pathname === "/.netlify/functions/shop-delivery" && url.searchParams.get("action") === "public") {
+      res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+      res.end(JSON.stringify({ policy: deliveryPolicy }));
+      return;
+    }
+    if (url.pathname === "/.netlify/functions/shop-discovery") {
+      res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+      res.end(JSON.stringify({ items: [], status: "preview" }));
       return;
     }
     if (url.pathname === "/.netlify/functions/shop") {

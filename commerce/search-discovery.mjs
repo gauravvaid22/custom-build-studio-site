@@ -65,6 +65,7 @@ export function discoverySchema(p) {
     return { "@type": "Product", "@id": `${config.origin}/shop/${p.id}/#${variant.id}`, name: variant.name, sku: variant.id,
       description: `${p.description} ${p.included} ${variant.dimensions || ""}`, category: p.category, url,
       brand: { "@type": "Brand", name: "Custom Build Studio" },
+      ...(p.material ? { material: p.material } : {}),
       image: variant.images.map(i => new URL(i.src,config.origin).href),
       ...(p.searchKeywords?.length ? { keywords: p.searchKeywords.join(", ") } : {}),
       ...(variant.optionLabel ? { [variant.variantKind]: variant.optionLabel } : {}),
@@ -74,7 +75,7 @@ export function discoverySchema(p) {
         shippingDetails: {
           "@type": "OfferShippingDetails",
           shippingDestination: { "@type": "DefinedRegion", addressCountry: config.shippingCountry },
-          shippingRate: { "@type": "MonetaryAmount", value: ((variant.shippingFeeCents ?? 0) / 100).toFixed(2), currency: "CAD" },
+          shippingRate: { "@type": "MonetaryAmount", value: Number(variant.livePrice) >= Number(config.freeShippingThreshold || 100) ? "0.00" : String(config.shippingPrice || "8.99"), currency: "CAD" },
           deliveryTime: {
             "@type": "ShippingDeliveryTime",
             handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 3, unitCode: "DAY" },
@@ -181,7 +182,8 @@ export function merchantFeed(catalog, seasonConfig = merchandising) {
         : "";
     const richAttributes = extra
       ? `${extra.color ? field("color", extra.color) : ""}${extra.material ? field("material", extra.material) : ""}${(extra.highlights || []).map(h => field("product_highlight", h.slice(0, 150))).join("")}`
-      : "";
-    return `<item>${field("id", p.id)}${productTitle(p)}${field("description", `${parent.description} ${p.included} ${p.dimensions || ""}`)}${field("link", productUrl(parent.id, p.id === parent.id ? undefined : p.id))}${field("image_link", new URL(p.images[0].src,config.origin).href)}${p.images.slice(1, 11).map(i => field("additional_image_link", new URL(i.src,config.origin).href)).join("")}${p.optionLabel ? field("item_group_id", parent.id) + field(p.variantKind, p.optionLabel) : ""}${field("availability", p.available ? "in_stock" : "out_of_stock")}${p.liveCompareAtPrice && Number(p.liveCompareAtPrice) > Number(p.livePrice) ? field("price", `${p.liveCompareAtPrice} CAD`) + field("sale_price", `${p.livePrice} CAD`) : field("price", `${p.livePrice} CAD`)}${field("brand", "Custom Build Studio")}${field("condition", "new")}${field("identifier_exists", "no")}${googleCategory}${field("product_type", `Shop > ${parent.category}`)}${richAttributes}${field("custom_label_0", customLabel0)}${field("custom_label_1", getCustomLabel1(p))}<g:shipping>${field("country", config.shippingCountry)}${field("price", `${((p.shippingFeeCents ?? 0) / 100).toFixed(2)} CAD`)}${field("min_handling_time", 1)}${field("max_handling_time", 3)}${field("min_transit_time", 2)}${field("max_transit_time", 7)}</g:shipping></item>`;
+      : (parent.material || p.material ? field("material", parent.material || p.material) : "");
+    const shippingAmount = Number(p.livePrice) >= Number(config.freeShippingThreshold || 100) ? "0.00" : String(config.shippingPrice || "8.99");
+    return `<item>${field("id", p.id)}${productTitle(p)}${field("description", `${parent.description} ${p.included} ${p.dimensions || ""}`)}${field("link", productUrl(parent.id, p.id === parent.id ? undefined : p.id))}${field("image_link", new URL(p.images[0].src,config.origin).href)}${p.images.slice(1, 11).map(i => field("additional_image_link", new URL(i.src,config.origin).href)).join("")}${p.optionLabel ? field("item_group_id", parent.id) + field(p.variantKind, p.optionLabel) : ""}${field("availability", p.available ? "in_stock" : "out_of_stock")}${p.liveCompareAtPrice && Number(p.liveCompareAtPrice) > Number(p.livePrice) ? field("price", `${p.liveCompareAtPrice} CAD`) + field("sale_price", `${p.livePrice} CAD`) : field("price", `${p.livePrice} CAD`)}${field("brand", "Custom Build Studio")}${field("condition", "new")}${field("identifier_exists", "no")}${googleCategory}${field("product_type", `Shop > ${parent.category}`)}${richAttributes}${field("custom_label_0", customLabel0)}${field("custom_label_1", getCustomLabel1(p))}<g:shipping>${field("country", config.shippingCountry)}${field("price", `${shippingAmount} CAD`)}${field("min_handling_time", 1)}${field("max_handling_time", 3)}${field("min_transit_time", 2)}${field("max_transit_time", 7)}</g:shipping></item>`;
   })).join("")}</channel></rss>`;
 }

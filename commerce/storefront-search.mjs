@@ -50,6 +50,42 @@ export function getSearchFields(product, displayName = product.name, activeColle
   return { normName, normDisplay: normalize(displayName), normSeo, normKeywords, normCategoryFamily, normDescription, searchable };
 }
 
+const SYNONYM_MAP = {
+  pot: ["planter", "vase"],
+  pots: ["planter", "vase"],
+  plant: ["planter", "succulent"],
+  planter: ["pot", "succulent", "vase"],
+  hider: ["stash", "hidden", "safe", "holder"],
+  safe: ["stash", "hidden", "hider"],
+  stash: ["hidden", "hider", "safe"],
+  collector: ["holder", "cage", "box"],
+  rack: ["holder", "stand"],
+  valentines: ["rose", "heart", "love", "romantic"],
+  valentine: ["rose", "heart", "love", "romantic"],
+  anniversary: ["rose", "heart", "love", "couple"],
+  weatherproof: ["asa", "outdoor", "uv"],
+  outdoor: ["asa", "weatherproof", "porch"],
+  eyes: ["eye", "face", "swap"],
+  eye: ["eyes", "face", "swap"],
+  puppy: ["dog"],
+  dog: ["puppy"],
+  kitty: ["cat"],
+  cat: ["kitty"],
+  candle: ["tealight", "led"],
+  picture: ["photo", "frame"],
+  photo: ["picture", "frame"],
+  middle: ["sassy", "finger", "cheeky"],
+  finger: ["sassy", "middle", "arm"],
+};
+
+function matchesTokenOrSynonym(word, searchable, usePrefix) {
+  if (buildTokenRegex(word, usePrefix).test(searchable)) return true;
+  const clean = word.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "");
+  const alts = SYNONYM_MAP[clean];
+  if (!alts) return false;
+  return alts.some(alt => buildTokenRegex(alt, false).test(searchable));
+}
+
 export function matchesSearchQuery(product, query, displayName = product.name, activeCollections = [], allowTrailingPrefix = false) {
   const q = normalize(query).trim();
   if (!q) return true;
@@ -58,7 +94,7 @@ export function matchesSearchQuery(product, query, displayName = product.name, a
   const { searchable } = getSearchFields(product, displayName, activeCollections);
   return tokens.every((word, idx) => {
     const usePrefix = allowTrailingPrefix && idx === tokens.length - 1 && word.length >= 3;
-    return buildTokenRegex(word, usePrefix).test(searchable);
+    return matchesTokenOrSynonym(word, searchable, usePrefix);
   });
 }
 

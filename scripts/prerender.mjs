@@ -65,11 +65,11 @@ const formatCad = (cents) => (typeof cents === "number" && cents > 0 ? `$${(cent
 const llmsLines = [
   "# Custom Build Studio",
   "",
-  "> Edmonton, Alberta design & fabrication studio crafting finished physical 3D-printed gifts, personalized photo lamps, holiday décor, tumbler accessories, gaming & desk pieces, plus on-demand FDM/resin 3D printing, CAD design, and 3D scanning. Every shop listing is a finished physical product made in Canada (never a digital STL download).",
+  "> Edmonton, Alberta design & fabrication studio crafting finished physical 3D-printed gifts, personalized photo lamps, cute self-watering planters, UV-resistant outdoor ASA hidden key holders, wine holders, tumbler accessories, gaming & desk pieces, plus on-demand FDM/resin 3D printing, CAD design, and 3D scanning. Every shop listing is a finished physical product made in Canada (never a digital STL download).",
   "",
   "## Shipping, Local Pickup & Policies",
   "- Currency & Origin: All prices in CAD, crafted and shipped from Edmonton, Alberta, Canada (no cross-border US duties/tariffs for Canadian orders).",
-  "- Canadian Shipping: Free tracked shipping across Canada on most items; flat-rate shipping on small accessory sets shown clearly in cart. Typical studio prep 1–3 business days + 2–7 business days tracked transit (4–6 business days prep for personalized photo lamps).",
+  "- Canadian Shipping: $8.99 CAD flat-rate tracked shipping across Canadian provinces ($19.99 YT/NT/NU) — FREE tracked shipping on orders $100+ CAD. Typical studio prep 1–3 business days + 2–7 business days tracked transit (4–6 business days prep for personalized photo lamps).",
   `- Local Pickup: ${deliveryPolicy.pickupRegion || "South Edmonton"} pickup by appointment available in the cart${deliveryPolicy.pickupRewardEnabled ? ` (${deliveryPolicy.pickupRewardPercent}% thank-you promo code toward next order included upon collection)` : ""}.`,
   "- Returns: 30-day return window on unused standard items; personalized photo items are custom-made and excluded from change-of-mind returns.",
   "- Policies & Catalog Feed: [Shipping & Returns](https://custombuildstudio.ca/shipping-returns/) | [Sitemap](https://custombuildstudio.ca/sitemap.xml) | [Product Feed XML](https://custombuildstudio.ca/google-products.xml)",
