@@ -11,9 +11,10 @@ export function finalizePublicCatalog(rawSnapshot, baseline = defaultBaseline, a
   // Merge newly added baseline products without resurrecting archived items
   const existingIds = new Set(snapshot.products.map(p => p.id));
   for (const baseProd of baseline.products) {
+    const isActiveGroupPack = Boolean(baseProd.purchaseOnly && baseProd.listingGroup && !archivedIds.has(baseProd.listingGroup));
     if (
       !existingIds.has(baseProd.id) &&
-      !archivedIds.has(baseProd.id) &&
+      (isActiveGroupPack || !archivedIds.has(baseProd.id)) &&
       !(baseProd.listingGroup && archivedIds.has(baseProd.listingGroup)) &&
       !(baseProd.variantOf && archivedIds.has(baseProd.variantOf))
     ) {
