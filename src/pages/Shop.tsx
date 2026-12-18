@@ -1405,10 +1405,16 @@ export function ShopCart() {
                       <p>{money(priceFor(product.id, product.priceCents))} CAD each {compareAtFor(product.id) && <span className="shop-regular-price">Regular {money(compareAtFor(product.id)!)} CAD</span>}</p>
                       {item.attributes?.length ? (
                         <p className="shop-personalization-summary">
-                          {item.attributes.find(a=>a.key==='Animal choices')?.value || "✓ Personalization photo attached"}
-                          {item.attributes.find((attribute) => attribute.key === "Original filename")?.value
-                            ? ` · ${item.attributes.find((attribute) => attribute.key === "Original filename")?.value}`
-                            : ""}
+                          {(() => {
+                            const picks = item.attributes.find(a => /choices|designs/i.test(a.key))?.value;
+                            const hasPhoto = item.attributes.some(a => a.key === "Personalization photo");
+                            const filename = item.attributes.find(a => a.key === "Original filename")?.value;
+                            return [
+                              picks,
+                              hasPhoto ? "✓ Personalization photo attached" : null,
+                              filename,
+                            ].filter(Boolean).join(" · ");
+                          })()}
                         </p>
                       ) : null}
                       <label>
@@ -1623,7 +1629,7 @@ export function Checkout() {
                     (() => { const product = products.find((p) => p.id === item.id); return product ? priceFor(product.id, product.priceCents) : 0; })() * item.quantity,
                   )}
                 </strong>
-              </p>{item.attributes?.length ? <small>{item.attributes.find(a=>a.key==='Animal choices')?.value || "Personalization photo attached to this item."}</small> : null}</div>
+              </p>{item.attributes?.length ? <small>{[item.attributes.find(a => /choices|designs/i.test(a.key))?.value, item.attributes.some(a => a.key === "Personalization photo") ? "Personalization photo attached" : null].filter(Boolean).join(" · ")}</small> : null}</div>
             ))}
             <p className="shop-total">
               <span>Subtotal</span>
