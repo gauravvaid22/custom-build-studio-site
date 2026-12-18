@@ -50,7 +50,7 @@ import originalCategoryIds from "../../commerce/catalog-original-categories.json
 import { useCatalogAvailability, useLiveCatalog, getCurrentLiveProducts } from "../lib/catalogAvailability";
 import { ProductDesignPicker } from "../components/ProductDesignPicker";
 import { ShopCategoryNavigation } from "../components/ShopCategoryNavigation";
-import { PhotoPrintOrder } from "../components/PhotoPrintOrder";
+import { PhotoPrintOrder, PhotoMixPackOrder } from "../components/PhotoPrintOrder";
 import frameSource from "../../commerce/photo-frames-source.json";
 import consoleSource from "../../commerce/console-stands-source.json";
 import candyCanSource from "../../commerce/candy-can-source.json";
@@ -319,6 +319,8 @@ function ShopProductCard({ product, listId }: { product: Product; listId?: strin
   );
   const fixedPackOffer = product.bundleOffers?.length && product.mixPackConfig?.allowSingle === false ? product.bundleOffers[0] : null;
   const fixedPackSku = fixedPackOffer ? catalogProduct(fixedPackOffer.sku, liveCatalogProducts) : null;
+  const multiPackOffer = product.bundleOffers?.length && product.mixPackConfig?.allowSingle !== false ? product.bundleOffers[0] : null;
+  const multiPackSku = multiPackOffer ? catalogProduct(multiPackOffer.sku, liveCatalogProducts) : null;
   const cardPrice = fixedPackSku ? priceFor(fixedPackSku.id, fixedPackSku.priceCents) : displayPrice;
   return (
     <article className="shop-card" onClick={(event) => {
@@ -350,15 +352,16 @@ function ShopProductCard({ product, listId }: { product: Product; listId?: strin
         <h3><Link to={`/shop/${product.id}`}>{displayName}</Link></h3>
         <p className="shop-price">
           {fixedPackOffer ? `${fixedPackOffer.quantity} for ` : hasPriceRange ? "From " : ""}{money(cardPrice)}{" "}
+          {multiPackOffer && multiPackSku && "personalization" in product ? `· ${multiPackOffer.quantity} for ${money(priceFor(multiPackSku.id, multiPackSku.priceCents))} ` : ""}
           <span>CAD</span>
         </p>
         {regularPrice && <p className="shop-regular-price">Regular {money(regularPrice)} CAD</p>}{product.shippingPriceMode==='per-order'&&<p className="small"><strong>Mix & match</strong> · {money(productShippingFee(product.id))} delivery once per order</p>}
         {"personalization" in product ? (
-          <><p className="small">Your photo print included</p><Link className="button" to={`/shop/${product.id}`}>Personalize yours ↗</Link></>
+          <><p className="small">{multiPackOffer ? `Your photo print included · Pick & choose 1 or ${multiPackOffer.quantity}` : "Your photo print included"}</p><Link className="button" to={`/shop/${product.id}`}>Personalize yours ↗</Link></>
         ) : managed ? (
           <Link className="button" to={`/shop/${product.id}`}>{managed.available ? "Personalize yours ↗" : "View details ↗"}</Link>
         ) : fixedPackOffer ? (
-          <><p className="small">Mix &amp; match any {fixedPackOffer.quantity} designs · free shipping</p><Link className="button" to={`/shop/${product.id}`}>Pick any {fixedPackOffer.quantity} for {money(cardPrice)} ↗</Link></>
+          <><p className="small">Mix &amp; match any {fixedPackOffer.quantity} designs · free shipping $80+</p><Link className="button" to={`/shop/${product.id}`}>Pick any {fixedPackOffer.quantity} for {money(cardPrice)} ↗</Link></>
         ) : variantsFor(product).length ? (
           <Link className="button" to={`/shop/${product.id}`}>
             {"variantLabel" in product && product.variantLabel === "Design"
@@ -938,7 +941,18 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
               <h1>{nameFor(product.id, product.name)}</h1>
               {"launchReady" in product && product.launchReady === false && <p className="note-panel" role="status">Preview only. This listing is being prepared; checkout is not open until its product details and fulfillment are confirmed.</p>}
               <p className="shop-price">
-                {money(priceFor(selectedVariant.id, selectedVariant.priceCents))}{" "}
+                {(() => {
+                  const bundleOffer = product.bundleOffers?.[0];
+                  const bundleSku = bundleOffer ? catalogProduct(bundleOffer.sku) : null;
+                  if (bundleOffer && bundleSku && "personalization" in product) {
+                    return (
+                      <>
+                        {money(priceFor(selectedVariant.id, selectedVariant.priceCents))} · {bundleOffer.quantity} for {money(priceFor(bundleSku.id, bundleSku.priceCents))}{" "}
+                      </>
+                    );
+                  }
+                  return <>{money(priceFor(selectedVariant.id, selectedVariant.priceCents))} </>;
+                })()}
                 <span>
                   CAD
                   {settings.pricesAreProvisional ? " · provisional price" : ""}
@@ -1021,7 +1035,10 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
               {product.category === "Pet hats & costumes" && <div className="note-panel"><strong>Fully assembled · Standard size</strong><p>Costume elastic, straps and the pieces listed for your chosen design are included. Fit varies by pet; <a href="mailto:custombuildstudio@gmail.com?subject=Paw%20Couture%20fit%20question">ask us about fit before ordering</a> if unsure. For short, supervised photo moments.</p></div>}
               {(() => {
                 const parentPack = "listingGroup" in product && product.listingGroup ? catalogProduct(product.listingGroup) : null;
+                const useParentPhotoPack = Boolean(parentPack?.bundleOffers?.length && "personalization" in parentPack);
                 const useParentPack = Boolean(parentPack?.bundleOffers?.length && parentPack?.mixPackConfig?.allowSingle === false);
+                if (product.bundleOffers?.length && "personalization" in product) return <PhotoMixPackOrder product={product} onPreview={chooseVariant} />;
+                if (useParentPhotoPack && parentPack) return <PhotoMixPackOrder product={parentPack} initialDesignId={product.id} onPreview={chooseVariant} />;
                 if (product.bundleOffers?.length) return <MixPackOrder product={product} onPreview={chooseVariant} />;
                 if (useParentPack && parentPack) return <MixPackOrder product={parentPack} initialDesignId={product.id} onPreview={chooseVariant} />;
                 if ("personalization" in product) {
@@ -1060,7 +1077,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                 <li>{previewCatalog ? "Preparation and delivery timing to confirm before launch" : mode === "pickup" ? productionMessage : deliveryEstimate}</li>
                 <li>{previewCatalog ? "Checkout stays closed during review" : "Secure payment through Shopify · 30-day standard returns"}</li>
               </ul>
-              <dl className="shop-core-details"><dt>Included</dt><dd>{product.bundleOffers?.length ? (product.mixPackConfig?.allowSingle === false ? product.included : "Your chosen single animal, five-animal pack or ten-animal pack. Select the animals below.") : selectedVariant.included}</dd>{!selectedVariant.dimensions.startsWith("Final dimensions") && <><dt>{isHalloweenMask ? "Ear-to-ear size" : "Approximate size"}</dt><dd>{selectedVariant.dimensions.replace("Source model: approximately", "Approximately").replace("Finished size: approximately", "Approximately").replace("Final printed dimensions require production review.", "Finished size may vary slightly.")}</dd></>}</dl>
+              <dl className="shop-core-details"><dt>Included</dt><dd>{product.bundleOffers?.length ? (product.mixPackConfig?.allowSingle === false || "personalization" in product ? product.included : "Your chosen single animal, five-animal pack or ten-animal pack. Select the animals below.") : selectedVariant.included}</dd>{!selectedVariant.dimensions.startsWith("Final dimensions") && <><dt>{isHalloweenMask ? "Ear-to-ear size" : "Approximate size"}</dt><dd>{selectedVariant.dimensions.replace("Source model: approximately", "Approximately").replace("Finished size: approximately", "Approximately").replace("Final printed dimensions require production review.", "Finished size may vary slightly.")}</dd></>}</dl>
               <div className="shop-trust-links">
                 <Link to="/shop/cart">View cart &amp; checkout ↗</Link>
                 <a href={business.googleProfile} target="_blank" rel="noreferrer">

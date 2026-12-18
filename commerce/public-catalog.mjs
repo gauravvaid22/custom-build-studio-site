@@ -35,7 +35,7 @@ export function finalizePublicCatalog(rawSnapshot, baseline = defaultBaseline, a
     const base = baselineMap.get(p.id);
     if (base) {
       if (base.name && !p.name) p.name = base.name;
-      if (p.id === 'straw-topper-charm-designs' && base.bundleOffers?.length) {
+      if ((p.id === 'straw-topper-charm-designs' || p.id === 'personalized-photo-holder-designs') && base.bundleOffers?.length) {
         p.bundleOffers = structuredClone(base.bundleOffers);
         p.mixPackConfig = structuredClone(base.mixPackConfig);
         p.priceCents = base.priceCents;

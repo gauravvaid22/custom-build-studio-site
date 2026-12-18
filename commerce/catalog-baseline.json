@@ -3386,7 +3386,7 @@
     {
       "id": "daisy-duo-photo-frame",
       "name": "Daisy Duo Personalized Photo Holder",
-      "priceCents": 1999,
+      "priceCents": 1499,
       "category": "Personalized photo holders",
       "seasonal": false,
       "personalization": {
@@ -3445,16 +3445,17 @@
         "holder",
         "gifts and decor"
       ],
-      "basePriceCents": 1999,
+      "basePriceCents": 1499,
       "deliveryExtraCents": 0,
       "pricingSchemaVersion": 2,
       "pickupPriceDifferenceCents": 0,
-      "shippingFeeCents": 0
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included"
     },
     {
       "id": "sunflower-duo-photo-frame",
       "name": "Sunflower Duo Personalized Photo Holder",
-      "priceCents": 1999,
+      "priceCents": 1499,
       "category": "Personalized photo holders",
       "seasonal": false,
       "personalization": {
@@ -3513,16 +3514,17 @@
         "holder",
         "gifts and decor"
       ],
-      "basePriceCents": 1999,
+      "basePriceCents": 1499,
       "deliveryExtraCents": 0,
       "pricingSchemaVersion": 2,
       "pickupPriceDifferenceCents": 0,
-      "shippingFeeCents": 0
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included"
     },
     {
       "id": "up-in-the-clouds-photo-frame",
       "name": "Up in the Clouds Personalized Photo Holder",
-      "priceCents": 2499,
+      "priceCents": 1499,
       "category": "Personalized photo holders",
       "seasonal": false,
       "personalization": {
@@ -3581,16 +3583,17 @@
         "holder",
         "gifts and decor"
       ],
-      "basePriceCents": 2499,
+      "basePriceCents": 1499,
       "deliveryExtraCents": 0,
       "pricingSchemaVersion": 2,
       "pickupPriceDifferenceCents": 0,
-      "shippingFeeCents": 0
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included"
     },
     {
       "id": "stoneside-photo-frame",
       "name": "Stoneside Personalized Photo Holder",
-      "priceCents": 1999,
+      "priceCents": 1499,
       "category": "Personalized photo holders",
       "seasonal": false,
       "personalization": {
@@ -3648,16 +3651,17 @@
         "holder",
         "gifts and decor"
       ],
-      "basePriceCents": 1999,
+      "basePriceCents": 1499,
       "deliveryExtraCents": 0,
       "pricingSchemaVersion": 2,
       "pickupPriceDifferenceCents": 0,
-      "shippingFeeCents": 0
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included"
     },
     {
       "id": "paw-hold-photo-frame",
       "name": "Paw Hold Personalized Photo Holder",
-      "priceCents": 1999,
+      "priceCents": 1499,
       "category": "Personalized photo holders",
       "seasonal": false,
       "personalization": {
@@ -3716,16 +3720,17 @@
         "holder",
         "gifts and decor"
       ],
-      "basePriceCents": 1999,
+      "basePriceCents": 1499,
       "deliveryExtraCents": 0,
       "pricingSchemaVersion": 2,
       "pickupPriceDifferenceCents": 0,
-      "shippingFeeCents": 0
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included"
     },
     {
       "id": "sealed-letter-photo-frame",
       "name": "Sealed Letter Personalized Photo Holder",
-      "priceCents": 2499,
+      "priceCents": 1499,
       "category": "Personalized photo holders",
       "seasonal": false,
       "personalization": {
@@ -3784,16 +3789,17 @@
         "holder",
         "gifts and decor"
       ],
-      "basePriceCents": 2499,
+      "basePriceCents": 1499,
       "deliveryExtraCents": 0,
       "pricingSchemaVersion": 2,
       "pickupPriceDifferenceCents": 0,
-      "shippingFeeCents": 0
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included"
     },
     {
       "id": "sakura-duo-photo-frame",
       "name": "Sakura Duo Personalized Photo Holder",
-      "priceCents": 1999,
+      "priceCents": 1499,
       "category": "Personalized photo holders",
       "seasonal": false,
       "personalization": {
@@ -3852,16 +3858,17 @@
         "holder",
         "gifts and decor"
       ],
-      "basePriceCents": 1999,
+      "basePriceCents": 1499,
       "deliveryExtraCents": 0,
       "pricingSchemaVersion": 2,
       "pickupPriceDifferenceCents": 0,
-      "shippingFeeCents": 0
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included"
     },
     {
       "id": "love-letter-photo-frame",
       "name": "Love Letter Personalized Photo Holder",
-      "priceCents": 2499,
+      "priceCents": 1499,
       "category": "Personalized photo holders",
       "seasonal": false,
       "personalization": {
@@ -3920,16 +3927,17 @@
         "holder",
         "gifts and decor"
       ],
-      "basePriceCents": 2499,
+      "basePriceCents": 1499,
       "deliveryExtraCents": 0,
       "pricingSchemaVersion": 2,
       "pickupPriceDifferenceCents": 0,
-      "shippingFeeCents": 0
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included"
     },
     {
       "id": "lavender-duo-photo-frame",
       "name": "Lavender Duo Personalized Photo Holder",
-      "priceCents": 1999,
+      "priceCents": 1499,
       "category": "Personalized photo holders",
       "seasonal": false,
       "personalization": {
@@ -3988,16 +3996,17 @@
         "holder",
         "gifts and decor"
       ],
-      "basePriceCents": 1999,
+      "basePriceCents": 1499,
       "deliveryExtraCents": 0,
       "pricingSchemaVersion": 2,
       "pickupPriceDifferenceCents": 0,
-      "shippingFeeCents": 0
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included"
     },
     {
       "id": "retro-cam-photo-frame",
       "name": "Retro Cam Personalized Photo Holder",
-      "priceCents": 2999,
+      "priceCents": 1499,
       "category": "Personalized photo holders",
       "seasonal": false,
       "personalization": {
@@ -4056,16 +4065,17 @@
         "holder",
         "gifts and decor"
       ],
-      "basePriceCents": 2999,
+      "basePriceCents": 1499,
       "deliveryExtraCents": 0,
       "pricingSchemaVersion": 2,
       "pickupPriceDifferenceCents": 0,
-      "shippingFeeCents": 0
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included"
     },
     {
       "id": "dino-peek-photo-frame",
       "name": "Dino Peek Personalized Photo Holder",
-      "priceCents": 2499,
+      "priceCents": 1499,
       "category": "Personalized photo holders",
       "seasonal": false,
       "personalization": {
@@ -4124,16 +4134,17 @@
         "holder",
         "gifts and decor"
       ],
-      "basePriceCents": 2499,
+      "basePriceCents": 1499,
       "deliveryExtraCents": 0,
       "pricingSchemaVersion": 2,
       "pickupPriceDifferenceCents": 0,
-      "shippingFeeCents": 0
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included"
     },
     {
       "id": "t-rex-peek-photo-frame",
       "name": "T-Rex Peek Personalized Photo Holder",
-      "priceCents": 2499,
+      "priceCents": 1499,
       "category": "Personalized photo holders",
       "seasonal": false,
       "personalization": {
@@ -4192,16 +4203,17 @@
         "holder",
         "gifts and decor"
       ],
-      "basePriceCents": 2499,
+      "basePriceCents": 1499,
       "deliveryExtraCents": 0,
       "pricingSchemaVersion": 2,
       "pickupPriceDifferenceCents": 0,
-      "shippingFeeCents": 0
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included"
     },
     {
       "id": "analog-days-photo-frame",
       "name": "Analog Days Personalized Photo Holder",
-      "priceCents": 2999,
+      "priceCents": 1499,
       "category": "Personalized photo holders",
       "seasonal": false,
       "personalization": {
@@ -4260,11 +4272,12 @@
         "holder",
         "gifts and decor"
       ],
-      "basePriceCents": 2999,
+      "basePriceCents": 1499,
       "deliveryExtraCents": 0,
       "pricingSchemaVersion": 2,
       "pickupPriceDifferenceCents": 0,
-      "shippingFeeCents": 0
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included"
     },
     {
       "id": "neon-cityscape-console-stand",
@@ -6444,15 +6457,15 @@
     {
       "id": "personalized-photo-holder-designs",
       "name": "Personalized Photo Holders — Choose Your Design",
-      "priceCents": 1999,
+      "priceCents": 1499,
       "category": "Personalized photo holders",
       "seasonal": false,
       "personalization": {
         "kind": "photo-print",
         "photoCount": 1
       },
-      "description": "Pick your favourite small photo holder, then upload your photo. One 2.5 × 2.5 inch photo print is included, trimmed and fitted for you. A personal keepsake for a desk, shelf or thoughtful gift.",
-      "included": "One assembled desk photo holder with one customer-supplied 2.5 × 2.5 inch (63.5 × 63.5 mm) photo printed, trimmed and fitted. Reference photographs are examples; other props are not included.",
+      "description": "Personalize one desk photo holder for $14.99 CAD or pick & choose any 3 designs for $19.99 CAD — printed 2.5 × 2.5 inch square photos included and fitted before shipping. Choose from 13 cute floral, pet, letter, camera, and dinosaur themes crafted in Edmonton.",
+      "included": "Your chosen 1 photo holder ($14.99) or pick-and-choose 3-holder pack ($19.99), each with a 2.5 × 2.5 inch photo printed, trimmed, and fitted before shipping.",
       "dimensions": "Holder body: approximately 30 × 50 × 20 mm. The photo extends above the holder; these are not photo-print dimensions.",
       "notes": "Small decorative desktop keepsake, not a standard 4 × 6 inch frame. Photo is cropped to suit the holder. Similar colours to the reference photos; exact shades may vary. Desk version only; no magnets. Keep away from heat and moisture.",
       "images": [
@@ -6547,117 +6560,117 @@
         {
           "id": "daisy-duo-photo-frame",
           "label": "Daisy Duo Personalized Photo Holder",
-          "priceCents": 1999,
+          "priceCents": 1499,
           "dimensions": "Holder body: approximately 30 × 50 × 20 mm. The photo extends above the holder; these are not photo-print dimensions.",
-          "basePriceCents": 1999,
+          "basePriceCents": 1499,
           "deliveryExtraCents": 0,
           "pricingSchemaVersion": 2
         },
         {
           "id": "sunflower-duo-photo-frame",
           "label": "Sunflower Duo Personalized Photo Holder",
-          "priceCents": 1999,
+          "priceCents": 1499,
           "dimensions": "Holder body: approximately 40 × 60 × 20 mm. The photo extends above the holder; these are not photo-print dimensions.",
-          "basePriceCents": 1999,
+          "basePriceCents": 1499,
           "deliveryExtraCents": 0,
           "pricingSchemaVersion": 2
         },
         {
           "id": "stoneside-photo-frame",
           "label": "Stoneside Personalized Photo Holder",
-          "priceCents": 1999,
+          "priceCents": 1499,
           "dimensions": "Holder body: approximately 90 × 50 × 30 mm. The photo extends above the holder; these are not photo-print dimensions.",
-          "basePriceCents": 1999,
+          "basePriceCents": 1499,
           "deliveryExtraCents": 0,
           "pricingSchemaVersion": 2
         },
         {
           "id": "paw-hold-photo-frame",
           "label": "Paw Hold Personalized Photo Holder",
-          "priceCents": 1999,
+          "priceCents": 1499,
           "dimensions": "Holder body: approximately 40 × 30 × 60 mm. The photo extends above the holder; these are not photo-print dimensions.",
-          "basePriceCents": 1999,
+          "basePriceCents": 1499,
           "deliveryExtraCents": 0,
           "pricingSchemaVersion": 2
         },
         {
           "id": "sakura-duo-photo-frame",
           "label": "Sakura Duo Personalized Photo Holder",
-          "priceCents": 1999,
+          "priceCents": 1499,
           "dimensions": "Holder body: approximately 80 × 30 × 20 mm. The photo extends above the holder; these are not photo-print dimensions.",
-          "basePriceCents": 1999,
+          "basePriceCents": 1499,
           "deliveryExtraCents": 0,
           "pricingSchemaVersion": 2
         },
         {
           "id": "lavender-duo-photo-frame",
           "label": "Lavender Duo Personalized Photo Holder",
-          "priceCents": 1999,
+          "priceCents": 1499,
           "dimensions": "Holder body: approximately 80 × 30 × 20 mm. The photo extends above the holder; these are not photo-print dimensions.",
-          "basePriceCents": 1999,
+          "basePriceCents": 1499,
           "deliveryExtraCents": 0,
           "pricingSchemaVersion": 2
         },
         {
           "id": "up-in-the-clouds-photo-frame",
           "label": "Up in the Clouds Personalized Photo Holder",
-          "priceCents": 2499,
+          "priceCents": 1499,
           "dimensions": "Holder body: approximately 90 × 70 × 70 mm. The photo extends above the holder; these are not photo-print dimensions.",
-          "basePriceCents": 2499,
+          "basePriceCents": 1499,
           "deliveryExtraCents": 0,
           "pricingSchemaVersion": 2
         },
         {
           "id": "sealed-letter-photo-frame",
           "label": "Sealed Letter Personalized Photo Holder",
-          "priceCents": 2499,
+          "priceCents": 1499,
           "dimensions": "Holder body: approximately 100 × 20 × 70 mm. The photo extends above the holder; these are not photo-print dimensions.",
-          "basePriceCents": 2499,
+          "basePriceCents": 1499,
           "deliveryExtraCents": 0,
           "pricingSchemaVersion": 2
         },
         {
           "id": "love-letter-photo-frame",
           "label": "Love Letter Personalized Photo Holder",
-          "priceCents": 2499,
+          "priceCents": 1499,
           "dimensions": "Holder body: approximately 100 × 20 × 70 mm. The photo extends above the holder; these are not photo-print dimensions.",
-          "basePriceCents": 2499,
+          "basePriceCents": 1499,
           "deliveryExtraCents": 0,
           "pricingSchemaVersion": 2
         },
         {
           "id": "dino-peek-photo-frame",
           "label": "Dino Peek Personalized Photo Holder",
-          "priceCents": 2499,
+          "priceCents": 1499,
           "dimensions": "Holder body: approximately 120 × 50 × 120 mm. The photo extends above the holder; these are not photo-print dimensions.",
-          "basePriceCents": 2499,
+          "basePriceCents": 1499,
           "deliveryExtraCents": 0,
           "pricingSchemaVersion": 2
         },
         {
           "id": "t-rex-peek-photo-frame",
           "label": "T-Rex Peek Personalized Photo Holder",
-          "priceCents": 2499,
+          "priceCents": 1499,
           "dimensions": "Holder body: approximately 70 × 50 × 50 mm. The photo extends above the holder; these are not photo-print dimensions.",
-          "basePriceCents": 2499,
+          "basePriceCents": 1499,
           "deliveryExtraCents": 0,
           "pricingSchemaVersion": 2
         },
         {
           "id": "retro-cam-photo-frame",
           "label": "Retro Cam Personalized Photo Holder",
-          "priceCents": 2999,
+          "priceCents": 1499,
           "dimensions": "Holder body: approximately 110 × 30 × 80 mm. The photo extends above the holder; these are not photo-print dimensions.",
-          "basePriceCents": 2999,
+          "basePriceCents": 1499,
           "deliveryExtraCents": 0,
           "pricingSchemaVersion": 2
         },
         {
           "id": "analog-days-photo-frame",
           "label": "Analog Days Personalized Photo Holder",
-          "priceCents": 2999,
+          "priceCents": 1499,
           "dimensions": "Holder body: approximately 120 × 40 × 80 mm. The photo extends above the holder; these are not photo-print dimensions.",
-          "basePriceCents": 2999,
+          "basePriceCents": 1499,
           "deliveryExtraCents": 0,
           "pricingSchemaVersion": 2
         }
@@ -6757,8 +6770,8 @@
         }
       ],
       "galleryOverviewCover": true,
-      "seoTitle": "Personalized Photo Holders — Choose Your Design — Custom Desk Picture Frame (Photo Included)",
-      "seoDescription": "Pick your favourite small photo holder, then upload your photo. One 2.5 × 2.5 inch photo print is included, trimmed and fitted for you. A. Made in Edmonton with Canadian shipping.",
+      "seoTitle": "Personalized Photo Holders (Photo Included) — 1 for $14.99 or Pick Any 3 for $19.99",
+      "seoDescription": "Custom 3D desk photo holders with your photo printed and fitted. 1 for $14.99 or pick & choose any 3 designs for $19.99 CAD. Crafted in Edmonton · $8.99 shipping (free $80+).",
       "searchKeywords": [
         "personalized photo frame",
         "custom picture holder",
@@ -6775,11 +6788,63 @@
         "your",
         "gifts and decor"
       ],
+      "basePriceCents": 1499,
+      "deliveryExtraCents": 0,
+      "pricingSchemaVersion": 2,
+      "pickupPriceDifferenceCents": 0,
+      "shippingFeeCents": 0,
+      "shippingPriceMode": "included",
+      "bundleOffers": [
+        {
+          "quantity": 3,
+          "sku": "personalized-photo-holder-designs-mix-pack",
+          "label": "Any 3 holders"
+        }
+      ],
+      "mixPackConfig": {
+        "allowSingle": true,
+        "unitSingular": "holder",
+        "unitPlural": "holders",
+        "attributeKey": "Holder designs (3 for $19.99)"
+      }
+    },
+    {
+      "id": "personalized-photo-holder-designs-mix-pack",
+      "name": "Personalized Photo Holders — Pick & Choose Any 3 Pack (Photo Included)",
+      "category": "Personalized photo holders",
+      "listingGroup": "personalized-photo-holder-designs",
+      "purchaseOnly": true,
+      "description": "Pick & choose any 3 personalized desk photo holder designs for $19.99 CAD. Upload 1 photo for all three or up to 3 different photos — each 2.5 × 2.5 inch photo is printed, trimmed, and fitted before shipping.",
+      "included": "Three personalized desk photo holders in your chosen designs, each with a 2.5 × 2.5 inch photo printed, trimmed, and fitted before shipping.",
+      "dimensions": "Holder body: approximately 30 × 50 × 20 mm. The photo extends above the holder; these are not photo-print dimensions.",
+      "notes": "Upload 1 photo to repeat across all 3 holders, or upload up to 3 different photos. Personalized orders are excluded from change-of-mind returns.",
+      "priceCents": 1999,
       "basePriceCents": 1999,
       "deliveryExtraCents": 0,
       "pricingSchemaVersion": 2,
       "pickupPriceDifferenceCents": 0,
-      "shippingFeeCents": 0
+      "shippingPriceMode": "included",
+      "shippingFeeCents": 0,
+      "seasonal": false,
+      "launchReady": true,
+      "productionReviewed": true,
+      "personalization": {
+        "photoCount": 3
+      },
+      "images": [
+        {
+          "src": "/media/shop/personalized-photo-holder-designs/cover-photo.png",
+          "thumb": "/media/shop/personalized-photo-holder-designs/cover-photo.png",
+          "alt": "Personalized photo holders collection — four design examples",
+          "sourceFile": "COVER PHOTO.png"
+        },
+        {
+          "src": "/media/shop/daisy-duo-photo-frame/1-1200.webp",
+          "thumb": "/media/shop/daisy-duo-photo-frame/1-480.webp",
+          "alt": "Daisy Duo Personalized Photo Holder — photo display example",
+          "sourceFile": "1_883c83bd06.jpg"
+        }
+      ]
     },
     {
       "id": "hoodie-can-holder",
@@ -8101,7 +8166,7 @@
         "allowSingle": false,
         "unitSingular": "set",
         "unitPlural": "sets",
-        "attributeKey": "Design choices (2 for $19.99)"
+        "attributeKey": "Design choices (2 for $14.99)"
       },
       "deliveryExtraCents": 0,
       "pricingSchemaVersion": 2

@@ -14,6 +14,24 @@ import {prepareSearchNaming} from '../../commerce/search-naming.mjs';
 const admin = createShopifyAdmin({legacyToken:process.env.SHOPIFY_ADMIN_ACCESS_TOKEN,clientId:process.env.SHOPIFY_CLIENT_ID,clientSecret:process.env.SHOPIFY_CLIENT_SECRET});
 const reply = (data,status=200) => new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
 
+function mergeBaselinePacks(doc, seedById) {
+  const seedDoc = seedById.get(doc.id);
+  if (!seedDoc) return doc;
+  const existingIds = new Set(doc.products.map(p => p.id));
+  const missingPacks = seedDoc.products.filter(p => p.purchaseOnly && !existingIds.has(p.id));
+  if (!missingPacks.length) return doc;
+  const seedParent = seedDoc.products.find(p => p.id === doc.id);
+  const products = [
+    ...doc.products.map(p =>
+      p.id === doc.id && seedParent?.bundleOffers?.length
+        ? { ...p, bundleOffers: structuredClone(seedParent.bundleOffers), mixPackConfig: structuredClone(seedParent.mixPackConfig) }
+        : p,
+    ),
+    ...missingPacks.map(p => structuredClone(p)),
+  ];
+  return { ...doc, products };
+}
+
 function validateOwnership(doc, productsList, collectionsList, state) {
   const owners = [...seedDocuments(productsList,collectionsList),...Object.values(state.documents),...Object.values(state.drafts)].filter(d=>d.id!==doc.id);
   const parent = doc.products.find(p=>p.id===doc.id);
@@ -143,7 +161,11 @@ export default async (request,context) => {
 
     if (action === 'list') {
       const seed = seedDocuments(products,collections);
-      const documents = [...new Map([...seed,...Object.values(state.documents),...Object.values(state.drafts)].map(d => [d.id,d])).values()].map(doc=>({...doc,products:applyDefaultListingCovers(doc.products,products)}));
+      const seedById = new Map(seed.map(d => [d.id, d]));
+      const documents = [...new Map([...seed,...Object.values(state.documents),...Object.values(state.drafts)].map(d => [d.id,d])).values()].map(doc=>{
+        const merged = mergeBaselinePacks(doc, seedById);
+        return {...merged,products:applyDefaultListingCovers(merged.products,products)};
+      });
       return reply({
         documents,
         draftIds: Object.keys(state.drafts),
