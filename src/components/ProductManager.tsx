@@ -59,7 +59,7 @@ type Job = {
   id: string;
   status: string;
   action: string;
-  productId: string;
+  productId?: string;
   revision?: number;
   error?: string;
   buildHookWarning?: string;
@@ -259,7 +259,7 @@ export function ProductManager() {
         notifyCatalogUpdated(job.revision);
         void refresh().catch(() => {});
         if (!draft && job.id === activeJobId) {
-          const docTitle = data.documents.find(d => d.id === job.productId)?.products[0]?.name || job.productId;
+          const docTitle = data.documents.find(d => d.id === job.productId)?.products[0]?.name || job.productId || job.action;
           setMessage(`✓ “${docTitle}” is now live on the website & Shopify!`);
         }
         if (Array.isArray(job.results) && job.results.length > 0 && draft && (job.id === activeJobId || job.productId === draft.id)) {
@@ -717,16 +717,19 @@ export function ProductManager() {
         <div className={`manager-job manager-job-${job.status}`} key={job.id}>
           <strong>{job.status === 'website' ? '✓ Live on website' : job.status === 'shopify' ? 'Syncing Shopify…' : job.status === 'live' ? '✓ Live' : job.status === 'error' ? 'Needs attention' : 'Queued…'}</strong>
           <span>
-            {job.productId}
+            {job.productId || job.action}
             {job.status === 'website' ? ' · Visible to shoppers now (background SEO cache refreshing)' : ''}
             {job.error ? ` · ${job.error}` : ''}
           </span>
-          {(job.status === 'website' || job.status === 'live') && !job.productId.includes(',') && job.productId !== 'layout' && job.productId !== 'search-naming' && job.productId !== 'lighting-inclusions' && (
+          {(job.status === 'website' || job.status === 'live') &&
+            Boolean(job.productId) &&
+            !job.productId!.includes(',') &&
+            !['layout', 'search-naming', 'lighting-inclusions', 'batch-publish', 'catalog-search-names'].includes(job.productId!) && (
             <a className="text-link" href={`/shop/${job.productId}/?analytics_test=1`} target="_blank" rel="noreferrer">
               View live ↗
             </a>
           )}
-          {job.status === 'error' && (
+          {job.status === 'error' && Boolean(job.productId) && (
             <button className="text-link" disabled={busy} onClick={() => void act(job.action === 'save-and-publish' ? 'publish' : job.action, { id: job.productId, revision: data.revision }, 'Retry queued.')}>
               Retry
             </button>
