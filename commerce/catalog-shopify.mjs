@@ -102,11 +102,10 @@ export async function syncDocument(admin, doc, config, expected = {}, previousDo
       const variantInput = managedVariantInput({id:p.id, optionName:p.variantLabel || 'Size', options: p.variants?.length ? p.variants : undefined, priceCents:p.priceCents, unifiedFulfillment:policy.active,pickupPriceDifferenceCents:policy.active?0:p.pickupPriceDifferenceCents}, 1000);
       const created = await admin.call(`mutation CreateManaged($input: ProductSetInput!) { productSet(input: $input, synchronous: true) { product { id handle updatedAt variants(first: 100) { nodes { id sku price } } } userErrors { message } } }`,
         { input: {...input, handle:p.shopifyHandle || p.id, status:'DRAFT',vendor:'Custom Build Studio',tags:['cbs-managed'], ...variantInput,
-          files: p.images.map((image,i) => {
+          files: p.images.map((image) => {
             if (image.mediaId) return {id:image.mediaId};
             const url = new URL(image.src,'https://custombuildstudio.ca');
-            const ext = (url.pathname.match(/\.(webp|png|jpe?g)$/i)?.[0] || '.webp').toLowerCase();
-            return {originalSource:url.href,contentType:'IMAGE',alt:image.alt,filename:`${p.id}-${i}${ext}`};
+            return {originalSource:url.href,contentType:'IMAGE',alt:image.alt};
           })} });
       product = check(created.productSet).product;
       if (!product?.id) throw new Error('Shopify did not return the new product.');
