@@ -35,3 +35,11 @@ test('install preserves archived documents and customer-independent drafts',()=>
  const p={id:'lamp',priceCents:2999,images:[]};const state={revision:7,documents:{archived:{id:'archived',products:[{id:'archived',priceCents:4000}]}},drafts:{lamp:{id:'lamp',products:[{...p,priceCents:3499}]}},collections:[],archived:['archived']};
  installDeliveryCatalog(state,{products:priceCatalog([p],policy),policy});assert.equal(state.documents.archived.products[0].priceCents,4000);assert.equal(state.drafts.lamp.products[0].priceCents,2999);assert.equal(state.revision,8);
 });
+test('install merges baseline collections and leaves skipped unconnected products unpublished',()=>{
+ const p1={id:'lithophane-table-lamp',priceCents:6999,basePriceCents:6999,pricingSchemaVersion:2,images:[]};
+ const p2={id:'attitude-check-planter',priceCents:3999,basePriceCents:3999,pricingSchemaVersion:2,images:[]};
+ const state={revision:12,documents:{'lithophane-table-lamp':{id:'lithophane-table-lamp',categoryIds:['personalized-gifts'],products:[p1]}},drafts:{},collections:[{id:'personalized-gifts',kind:'department',name:'Personalized',products:['lithophane-table-lamp']}],archived:[]};
+ installDeliveryCatalog(state,{products:priceCatalog([p1,p2],{...policy,defaultAllowanceCents:0}),policy:{...policy,defaultAllowanceCents:0},skipped:['attitude-check-planter']});
+ assert.equal(Boolean(state.documents['attitude-check-planter']),false,'skipped unconnected product must stay unpublished until synced to Shopify');
+ assert.ok(state.collections.some(c=>c.id==='planters' && c.products.includes('attitude-check-planter')),'new baseline planters collection must be merged into state.collections');
+});

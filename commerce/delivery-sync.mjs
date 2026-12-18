@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import baseline from './catalog-baseline.json' with {type:'json'};
-import {compileCatalog,seedDocuments} from './catalog-management.mjs';
+import {compileCatalog,mergeCollectionsWithBaseline,seedDocuments} from './catalog-management.mjs';
 import {lookupProduct} from './catalog-shopify.mjs';
 import {groupRemainingDesigns} from './group-remaining-designs.mjs';
 import {priceCatalog,validateDeliveryPolicy} from './delivery-pricing.mjs';
@@ -9,7 +9,8 @@ export const deliveryFingerprint = plan => createHash('sha256').update(JSON.stri
 export async function planDelivery(admin,state,input) {
   if(!admin)throw new Error('Shopify is not connected.');
   const policy=validateDeliveryPolicy({...input,active:true});
-  const catalog=groupRemainingDesigns(compileCatalog(baseline.products,state.collections || baseline.collections,Object.values(state.documents),state.archived));
+  const effectiveCollections=mergeCollectionsWithBaseline(state.collections,baseline.collections,Object.values(state.documents),state.archived);
+  const catalog=groupRemainingDesigns(compileCatalog(baseline.products,effectiveCollections,Object.values(state.documents),state.archived));
   const records=catalog.products.filter(p=>!p.variantOf&&!p.groupedDesigns&&p.launchReady!==false);
   const groups=[],livePrices={},rows=[],skipped=[];
   const found=new Map();
@@ -60,10 +61,13 @@ export async function applyDeliveryGroup(admin,group,connection) {
 }
 export function installDeliveryCatalog(state,plan) {
   const byId=new Map(plan.products.map(p=>[p.id,p]));
-  const documents=seedDocuments(plan.products,state.collections || baseline.collections);
+  const skippedIds=new Set(plan.skipped || []);
+  const effectiveCollections=mergeCollectionsWithBaseline(state.collections,baseline.collections,Object.values(state.documents),state.archived);
+  const documents=seedDocuments(plan.products,effectiveCollections).filter(doc=>!skippedIds.has(doc.id) || Boolean(state.documents[doc.id]));
   state.documents={...Object.fromEntries(Object.entries(state.documents).map(([id,doc])=>[id,{...doc,products:doc.products.map(p=>byId.get(p.id) || p)}])),...Object.fromEntries(documents.map(doc=>{
     const old=state.documents[doc.id];return [doc.id,{...doc,...old,products:doc.products,pickupPriceDifferenceCents:0,updatedAt:new Date().toISOString()}];
   }))};
+  state.collections=effectiveCollections;
   // Keep drafts, but migrate their own edited prices rather than overwriting them with live values.
   for(const doc of Object.values(state.drafts)) {
     doc.products=priceCatalog(doc.products,plan.policy);doc.pickupPriceDifferenceCents=0;

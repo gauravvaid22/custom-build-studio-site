@@ -582,6 +582,23 @@ export function ProductManager() {
     await act('batch-publish', { ids }, `Batch publishing queued for ${ids.length} listings. Shopify and Netlify will sync.`);
   };
 
+  const unsyncedDocs = data
+    ? data.documents.filter(
+        d =>
+          !data.publishedIds?.includes(d.id) &&
+          !data.archived.includes(d.id) &&
+          d.products.find(p => p.id === d.id)?.launchReady !== false,
+      )
+    : [];
+
+  const syncAllUnsynced = async () => {
+    if (!unsyncedDocs.length) {
+      setError('All active listings are already synced to Shopify.');
+      return;
+    }
+    await saveAndPublishQuick(unsyncedDocs.map(d => d.id));
+  };
+
   const syncAllChristmas = async () => {
     if (!data) return;
     const christmasDocs = data.documents.filter(d => PURE_CHRISTMAS_PRODUCT_IDS.includes(d.id));
@@ -755,6 +772,18 @@ export function ProductManager() {
               style={{ maxWidth: 280, marginLeft: 'auto' }}
             />
 
+            {unsyncedDocs.length > 0 && (
+              <button
+                type="button"
+                className="button"
+                style={{ background: '#c2410c', borderColor: '#f97316' }}
+                disabled={busy}
+                onClick={syncAllUnsynced}
+              >
+                🚀 Publish {unsyncedDocs.length} New Listing{unsyncedDocs.length === 1 ? '' : 's'} to Shopify
+              </button>
+            )}
+
             <button
               type="button"
               className="button"
@@ -836,7 +865,7 @@ export function ProductManager() {
                         </td>
                         <td>
                           <span style={{ fontSize: 12, padding: '3px 8px', background: root.shippingPriceMode === 'per-order' ? '#334155' : '#065f46', borderRadius: 4, color: '#fff' }}>
-                            {root.shippingPriceMode === 'per-order' ? 'Flat rate' : 'Free shipping'}
+                            {root.shippingPriceMode === 'per-order' ? 'Flat rate' : '$8.99 / Free $100+'}
                           </span>
                         </td>
                         <td>
