@@ -190,7 +190,7 @@ export function LithophaneProduct() {
             <ul className="shop-purchase-facts" aria-label="Purchase details">
               <li>Wooden warm-white LED base and USB inline switch included</li>
               <li>{product.leadTime}</li>
-              <li>{mode === "pickup" ? "Free pickup in South Edmonton by appointment (+10% off next order)" : "$8.99 flat-rate tracked Canadian shipping ($19.99 YT/NT/NU) · FREE on orders $100+ CAD (or free South Edmonton pickup in cart)"}</li>
+              <li>{mode === "pickup" ? "Free pickup in South Edmonton by appointment (+10% off next order)" : "$8.99 flat-rate tracked Canadian shipping ($19.99 YT/NT/NU) · FREE on orders $80+ CAD (or free South Edmonton pickup in cart)"}</li>
             </ul>
             {!product.available && <p className="lithophane-unavailable" role="status">Temporarily unavailable while new orders are prepared.</p>}
             <form id="lithophane-purchase-form" className="lithophane-order" onSubmit={submit}>

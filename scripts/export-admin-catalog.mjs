@@ -27,7 +27,7 @@ if (source || process.env.CONTEXT==='production') {
   if (!Array.isArray(snapshot.products) || !Array.isArray(snapshot.collections) || !Number.isSafeInteger(snapshot.revision)) throw new Error('Invalid catalog snapshot.');
   if(snapshot.deliveryPolicy){
     const repoPolicy=JSON.parse(await readFile('commerce/delivery-policy.json','utf8'));
-    const mergedPolicy={...repoPolicy,...snapshot.deliveryPolicy,standardShippingFeeCents:snapshot.deliveryPolicy.standardShippingFeeCents ?? repoPolicy.standardShippingFeeCents,freeShippingThresholdCents:snapshot.deliveryPolicy.freeShippingThresholdCents ?? repoPolicy.freeShippingThresholdCents,remoteTerritoryShippingFeeCents:snapshot.deliveryPolicy.remoteTerritoryShippingFeeCents ?? repoPolicy.remoteTerritoryShippingFeeCents};
+    const mergedPolicy={...repoPolicy,...snapshot.deliveryPolicy,standardShippingFeeCents:repoPolicy.standardShippingFeeCents,freeShippingThresholdCents:repoPolicy.freeShippingThresholdCents,remoteTerritoryShippingFeeCents:repoPolicy.remoteTerritoryShippingFeeCents};
     await writeFile('commerce/delivery-policy.json',JSON.stringify(mergedPolicy,null,2)+'\n');
   }
 

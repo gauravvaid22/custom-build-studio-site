@@ -9,7 +9,7 @@ export function orderShippingFee(items,products,options={}){
   if(mode==='pickup' && (!active || standardShippingFeeCents !== undefined))return 0;
   const itemFee=items.reduce((fee,item)=>{const p=products.find(p=>p.id===item.id);const amount=p && (!active || p.shippingPriceMode==='per-order')?p.shippingFeeCents || 0:0;return Math.max(fee,amount);},0);
   if(standardShippingFeeCents !== undefined && standardShippingFeeCents > 0){
-    const threshold = freeShippingThresholdCents ?? 10000;
+    const threshold = freeShippingThresholdCents ?? 8000;
     const subtotal = subtotalCents ?? items.reduce((sum,item)=>{const p=products.find(x=>x.id===item.id);return sum + (p?.priceCents || 0) * (item.quantity || 0);},0);
     if(threshold > 0 && subtotal >= threshold)return 0;
     return Math.max(itemFee,standardShippingFeeCents);

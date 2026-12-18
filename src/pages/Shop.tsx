@@ -163,7 +163,7 @@ function ShopNotice() {
         ? "Collection preview — prices and production details are being reviewed. "
         : ""}
       Finished physical products <span aria-hidden="true">·</span> No digital files{" "}
-      <span aria-hidden="true">·</span> {mode === "pickup" ? "Free Edmonton pickup by appointment" : "$8.99 flat-rate Canadian shipping · Free on orders $100+ CAD"}{" "}
+      <span aria-hidden="true">·</span> {mode === "pickup" ? "Free Edmonton pickup by appointment" : "$8.99 flat-rate Canadian shipping · Free on orders $80+ CAD"}{" "}
       <span aria-hidden="true">·</span> Secure Shopify checkout
     </div>
   );
@@ -471,7 +471,7 @@ function CollectionCover({ collectionId, product, large = false }: { collectionI
 function StudioProof() {
   return <section className="container shop-studio-proof" aria-labelledby="shop-studio-proof-title">
     <div className="shop-studio-proof-copy"><p className="eyebrow">★★★★★ {reviewSummary.rating} RATED EDMONTON STUDIO · {reviewSummary.totalCount} PUBLIC REVIEWS</p><h2 id="shop-studio-proof-title">Made in Edmonton. Trusted by real buyers.</h2><p>Custom Build Studio designs and crafts finished gifts and custom parts in Edmonton, rated 5.0★ across Google Business Profile and Etsy.</p><div className="button-row"><Link className="text-link" to="/reviews">Read verified customer reviews →</Link><a className="text-link" href={business.googleProfile} target="_blank" rel="noreferrer">Google reviews ({reviewSummary.googleCount}) ↗</a><Link className="text-link" to="/work">See our studio work ↗</Link></div></div>
-    <div className="shop-studio-assurances"><Link to="/shipping-returns"><BenefitIcon type="shipping"/><span><strong>Clear shipping & returns</strong><small>$8.99 flat-rate CA shipping · Free $100+ &amp; 30-day returns →</small></span></Link><Link to="/contact"><BenefitIcon type="local"/><span><strong>A question before you buy?</strong><small>Ask us about size, colour or custom work →</small></span></Link></div>
+    <div className="shop-studio-assurances"><Link to="/shipping-returns"><BenefitIcon type="shipping"/><span><strong>Clear shipping & returns</strong><small>$8.99 flat-rate CA shipping · Free $80+ &amp; 30-day returns →</small></span></Link><Link to="/contact"><BenefitIcon type="local"/><span><strong>A question before you buy?</strong><small>Ask us about size, colour or custom work →</small></span></Link></div>
   </section>;
 }
 export function Shop() {
@@ -505,7 +505,7 @@ export function Shop() {
         </div>
         <div className="shop-trust-pill">
           <strong>{mode === "pickup" ? "Free Edmonton Pickup" : "$8.99 Flat-Rate CA Shipping"}</strong>
-          <span>{mode === "pickup" ? "$0 shipping · private pickup" : "FREE on orders $100+ CAD · Free Edmonton pickup"}</span>
+          <span>{mode === "pickup" ? "$0 shipping · private pickup" : "FREE on orders $80+ CAD · Free Edmonton pickup"}</span>
         </div>
         <Link to="/shipping-returns" className="shop-trust-pill">
           <strong>Secure Shopify Checkout</strong>
@@ -521,7 +521,7 @@ export function Shop() {
     {adminRows.filter(row=>row.enabled&&(!row.startAt||Date.now()>=Date.parse(row.startAt))&&(!row.endAt||Date.now()<Date.parse(row.endAt))).map(row=><section className="section" key={row.id}><div className="container"><div className="section-heading"><div><h2>{row.title}</h2><p>{row.description}</p></div></div>{row.kind!=="information"&&<ProductGrid listed={row.productIds.map(id => catalogProduct(id, products)).filter((p):p is Product=>Boolean(p))} listId={`admin_row_${row.id}`}/>}</div></section>)}
     {merchandising.showStudioProof && <StudioProof />}
     <section className="container"><ShopBenefits /></section>
-    <section className="shop-how section"><div className="container detail-columns"><div><p className="eyebrow">FROM YOUR CART TO YOUR DOOR</p><h2>Simple from the first click.</h2><p>Choose your product and options, add to cart, then pay securely through Shopify. Your order goes directly to the studio.</p><Link className="text-link" to="/shipping-returns">Shipping & returns →</Link></div><div><h3>{mode === "pickup" ? "Pickup to suit your schedule." : "$8.99 flat-rate shipping · Free $100+."}</h3><p>{mode === "pickup" ? "Collect free in Southeast Edmonton by appointment. We email the private address after ordering." : "Tracked shipping across Canadian provinces is a flat $8.99 CAD ($19.99 YT/NT/NU) — and completely FREE on orders $100+ CAD. Local South Edmonton pickup is free in your cart."}</p><p>{content.productionTime.replace(/ready to ship/gi, mode === "pickup" ? "ready for pickup" : "ready to ship")}.</p><Link className="text-link" to="/contact">Need a custom colour or size? Ask us →</Link></div></div></section>
+    <section className="shop-how section"><div className="container detail-columns"><div><p className="eyebrow">FROM YOUR CART TO YOUR DOOR</p><h2>Simple from the first click.</h2><p>Choose your product and options, add to cart, then pay securely through Shopify. Your order goes directly to the studio.</p><Link className="text-link" to="/shipping-returns">Shipping & returns →</Link></div><div><h3>{mode === "pickup" ? "Pickup to suit your schedule." : "$8.99 flat-rate shipping · Free $80+."}</h3><p>{mode === "pickup" ? "Collect free in Southeast Edmonton by appointment. We email the private address after ordering." : "Tracked shipping across Canadian provinces is a flat $8.99 CAD ($19.99 YT/NT/NU) — and completely FREE on orders $80+ CAD. Local South Edmonton pickup is free in your cart."}</p><p>{content.productionTime.replace(/ready to ship/gi, mode === "pickup" ? "ready for pickup" : "ready to ship")}.</p><Link className="text-link" to="/contact">Need a custom colour or size? Ask us →</Link></div></div></section>
   </>;
 }
 
@@ -1056,7 +1056,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                 return <AddProduct product={product} variantId={selectedVariant.id} onVariantChange={chooseVariant} formId="product-purchase-form" />;
               })()}
               <ul className="shop-purchase-facts" aria-label="Purchase details">
-                <li>{previewOnly ? previewCatalog ? "Proposed price · $8.99 flat-rate Canadian shipping (free $100+)" : "Checkout setup pending" : mode === "pickup" ? "Free pickup in South Edmonton by appointment" : "$8.99 flat-rate tracked Canadian shipping ($19.99 YT/NT/NU) · FREE on orders $100+ CAD (or free South Edmonton pickup in cart)"}</li>
+                <li>{previewOnly ? previewCatalog ? "Proposed price · $8.99 flat-rate Canadian shipping (free $80+)" : "Checkout setup pending" : mode === "pickup" ? "Free pickup in South Edmonton by appointment" : "$8.99 flat-rate tracked Canadian shipping ($19.99 YT/NT/NU) · FREE on orders $80+ CAD (or free South Edmonton pickup in cart)"}</li>
                 <li>{previewCatalog ? "Preparation and delivery timing to confirm before launch" : mode === "pickup" ? productionMessage : deliveryEstimate}</li>
                 <li>{previewCatalog ? "Checkout stays closed during review" : "Secure payment through Shopify · 30-day standard returns"}</li>
               </ul>
@@ -1316,7 +1316,7 @@ export function ShopCart() {
       (() => { const product = products.find((p) => p.id === item.id); return product ? priceFor(product.id, product.priceCents) : 0; })() * item.quantity,
     0,
   );
-  const freeThreshold = ("freeShippingThresholdCents" in policy && typeof policy.freeShippingThresholdCents === "number") ? policy.freeShippingThresholdCents : 10000;
+  const freeThreshold = ("freeShippingThresholdCents" in policy && typeof policy.freeShippingThresholdCents === "number") ? policy.freeShippingThresholdCents : 8000;
   const remainingForFree = Math.max(0, freeThreshold - subtotal);
   const freeShippingProgress = freeThreshold > 0 ? Math.min(100, Math.round((subtotal / freeThreshold) * 100)) : 100;
   const fulfillmentFee = isLocalPickup ? 0 : shippingFee(items, mode, subtotal);
@@ -1357,7 +1357,7 @@ export function ShopCart() {
       <PageIntro
         eyebrow="YOUR COLLECTION"
         title="Your cart."
-        description={mode === "pickup" ? "Review your pickup order, then pay securely through Shopify. We’ll arrange your collection time after ordering." : "Review your items, then pay securely through Shopify. $8.99 flat-rate tracked Canadian shipping ($19.99 YT/NT/NU) — FREE on orders $100+ CAD."}
+        description={mode === "pickup" ? "Review your pickup order, then pay securely through Shopify. We’ll arrange your collection time after ordering." : "Review your items, then pay securely through Shopify. $8.99 flat-rate tracked Canadian shipping ($19.99 YT/NT/NU) — FREE on orders $80+ CAD."}
       />
       <section className="section">
         <div className="container shop-cart-layout">
@@ -1432,7 +1432,7 @@ export function ShopCart() {
               </p>
               <p className="shop-total">
                 <span>{isLocalPickup ? `${policy.pickupRegion} pickup by appointment` : "Tracked shipping (Canada provinces)"}</span>
-                <strong>{isLocalPickup ? "Free" : fulfillmentFee ? `${money(fulfillmentFee)} CAD` : "Free ($100+ order)"}</strong>
+                <strong>{isLocalPickup ? "Free" : fulfillmentFee ? `${money(fulfillmentFee)} CAD` : "Free ($80+ order)"}</strong>
               </p>
               <p className="shop-total shop-cart-total">
                 <strong>Estimated total</strong>
@@ -1495,7 +1495,7 @@ export function ShopCart() {
               >
                 {busy ? "Opening secure checkout…" : !isLocalPickup && poBoxAddress ? "PO Box requires shipping quote" : "Secure checkout ↗"}
               </button>
-              <p className="small">{isLocalPickup ? "Free South Edmonton pickup requested. We’ll email your private pickup address and collection time after ordering." : fulfillmentFee ? "$8.99 flat-rate tracked Canadian shipping across provinces ($19.99 YT/NT/NU). Orders $100+ CAD ship free!" : "Qualifies for FREE tracked shipping to Canadian provincial street addresses ($19.99 YT/NT/NU)."}</p>
+              <p className="small">{isLocalPickup ? "Free South Edmonton pickup requested. We’ll email your private pickup address and collection time after ordering." : fulfillmentFee ? "$8.99 flat-rate tracked Canadian shipping across provinces ($19.99 YT/NT/NU). Orders $80+ CAD ship free!" : "Qualifies for FREE tracked shipping to Canadian provincial street addresses ($19.99 YT/NT/NU)."}</p>
               <p className="shop-secure-note">Shop Pay · Credit card · PayPal · Google Pay</p>
             </aside>
           )}

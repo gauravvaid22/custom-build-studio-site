@@ -47,7 +47,7 @@ export function FulfillmentIcon({ pickup }: { pickup: boolean }) {
 }
 export function FulfillmentSelector({ welcome = false, compact = false }: { welcome?: boolean; compact?: boolean }) {
   const { mode, chosen, choose, locked, policy } = useFulfillment();
-  if(policy.active)return <div className="container delivery-assurance"><FulfillmentIcon pickup={false}/><span><strong>$8.99 flat-rate tracked Canadian shipping · FREE on orders $100+ CAD</strong><small>$8.99 across Canadian provinces ($19.99 YT/NT/NU) — FREE tracked shipping when your cart reaches $100+ CAD.{policy.pickupRewardEnabled&&` Or choose free local pickup in ${policy.pickupRegion} in your cart (+${policy.pickupRewardPercent}% off your next order).`}</small></span></div>;
+  if(policy.active)return <div className="container delivery-assurance"><FulfillmentIcon pickup={false}/><span><strong>$8.99 flat-rate tracked Canadian shipping · FREE on orders $80+ CAD</strong><small>$8.99 across Canadian provinces ($19.99 YT/NT/NU) — FREE tracked shipping when your cart reaches $80+ CAD.{policy.pickupRewardEnabled&&` Or choose free local pickup in ${policy.pickupRegion} in your cart (+${policy.pickupRewardPercent}% off your next order).`}</small></span></div>;
   const expanded = welcome && !chosen;
   return <section className={`container fulfillment-selector ${expanded ? "fulfillment-welcome" : ""} ${compact ? "fulfillment-compact" : ""}`} aria-label="Choose pickup or delivery">
     {expanded && <div><span className="eyebrow">YOUR GIFTS. YOUR WAY.</span><h2>How will you get yours?</h2></div>}

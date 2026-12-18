@@ -3,7 +3,7 @@
   "active": true,
   "defaultAllowanceCents": 0,
   "standardShippingFeeCents": 899,
-  "freeShippingThresholdCents": 10000,
+  "freeShippingThresholdCents": 8000,
   "remoteTerritoryShippingFeeCents": 1999,
   "pickupRewardEnabled": true,
   "pickupRewardPercent": 10,

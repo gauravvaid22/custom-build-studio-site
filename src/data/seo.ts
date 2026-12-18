@@ -75,7 +75,7 @@ export function getSeo(
     "/shipping-returns": ["Shipping & Returns", "Canadian shipping rates shown before checkout, Edmonton pickup by appointment and 30-day unused standard-product returns. Read Custom Build Studio shop policies."],
     "/shop": [
       "Clever Home, Planters, Cat & Pet Gifts, Photo Lamps & Console Docks — Edmonton",
-      "Shop personalized photo lamps, cute self-watering planters, cat & pet gifts, outdoor ASA hidden key holders, wine holders, and PS5 stands crafted in Edmonton. $8.99 flat-rate Canadian shipping · Free $100+.",
+      "Shop personalized photo lamps, cute self-watering planters, cat & pet gifts, outdoor ASA hidden key holders, wine holders, and PS5 stands crafted in Edmonton. $8.99 flat-rate Canadian shipping · Free $80+.",
     ],
     "/shop/all": [
       "Shop All Lamps, Planters, Cat & Pet Gifts, Home Décor & Gaming Docks — Edmonton",
@@ -167,7 +167,7 @@ export function getSeo(
   const entry = isLithophaneLamp
     ? [
         "Personalized Photo Lamp with Wooden Base (Custom 3D Lithophane) — Canada",
-        "Turn your favourite photo into a glowing personalized photo lamp with a warm LED wooden base. Crafted in Edmonton — $8.99 flat-rate Canadian shipping (free $100+) or free South Edmonton pickup.",
+        "Turn your favourite photo into a glowing personalized photo lamp with a warm LED wooden base. Crafted in Edmonton — $8.99 flat-rate Canadian shipping (free $80+) or free South Edmonton pickup.",
       ]
     : product
     ? [product.seoTitle || product.titleSource ? searchTitle(product) : maskSeo?.title || headphoneSeo?.title || product.name, product.seoDescription || product.titleSource ? searchDescription(product) : maskSeo?.description || headphoneSeo?.description || searchDescription(product)]
@@ -308,7 +308,7 @@ export function getStructuredData(
               },
               shippingRate: {
                 "@type": "MonetaryAmount",
-                value: p.priceCents >= 10000 ? "0.00" : "8.99",
+                value: p.priceCents >= 8000 ? "0.00" : "8.99",
                 currency: "CAD",
               },
               deliveryTime: {
@@ -429,7 +429,7 @@ export function getStructuredData(
                     {
                       "@type": "Question",
                       name: "How much is shipping across Canada?",
-                      acceptedAnswer: { "@type": "Answer", text: "Tracked Canadian shipping is a $8.99 CAD flat rate across Canadian provinces ($19.99 YT/NT/NU), and FREE on orders $100+ CAD. Local South Edmonton pickup by appointment is free." },
+                      acceptedAnswer: { "@type": "Answer", text: "Tracked Canadian shipping is a $8.99 CAD flat rate across Canadian provinces ($19.99 YT/NT/NU), and FREE on orders $80+ CAD. Local South Edmonton pickup by appointment is free." },
                     },
                   ],
                 }]
@@ -445,7 +445,7 @@ export function getStructuredData(
                       {
                         "@type": "Question",
                         name: "How much is shipping across Canada?",
-                        acceptedAnswer: { "@type": "Answer", text: "Tracked Canadian shipping is a $8.99 CAD flat rate across Canadian provinces ($19.99 YT/NT/NU), and FREE on orders $100+ CAD. Local South Edmonton pickup by appointment is free." },
+                        acceptedAnswer: { "@type": "Answer", text: "Tracked Canadian shipping is a $8.99 CAD flat rate across Canadian provinces ($19.99 YT/NT/NU), and FREE on orders $80+ CAD. Local South Edmonton pickup by appointment is free." },
                       },
                     ],
                   }]

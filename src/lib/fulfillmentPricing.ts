@@ -13,7 +13,7 @@ export function shippingFee(items: {id: string; quantity: number}[], mode: strin
    mode,
    subtotalCents,
    standardShippingFeeCents: delivery.standardShippingFeeCents ?? 0,
-   freeShippingThresholdCents: delivery.freeShippingThresholdCents ?? 10000,
+   freeShippingThresholdCents: delivery.freeShippingThresholdCents ?? 8000,
  });
 }
 export function productShippingFee(id: string) {

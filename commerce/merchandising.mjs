@@ -83,7 +83,7 @@ export const SEASONAL_PRESETS = {
       endDate: "2026-12-31",
       eyebrow: "CHRISTMAS COLLECTION · CRAFTED IN EDMONTON",
       title: "Heirloom holiday warmth, made here in Canada.",
-      description: "Illuminated table lamps, sculptural nativity pieces, kinetic trees and giftable ornaments—crafted in small batches at our Edmonton studio with $8.99 flat-rate Canadian shipping (free $100+).",
+      description: "Illuminated table lamps, sculptural nativity pieces, kinetic trees and giftable ornaments—crafted in small batches at our Edmonton studio with $8.99 flat-rate Canadian shipping (free $80+).",
       coverProduct: "endless-swirling-tree",
       imageIndex: 0,
       destination: "christmas-special",

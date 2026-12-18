@@ -1,6 +1,6 @@
 export const defaultDeliveryPolicy = {
   version: 2, active: false, defaultAllowanceCents: 500,
-  standardShippingFeeCents: 899, freeShippingThresholdCents: 10000, remoteTerritoryShippingFeeCents: 1999,
+  standardShippingFeeCents: 899, freeShippingThresholdCents: 8000, remoteTerritoryShippingFeeCents: 1999,
   pickupRewardEnabled: true, pickupRewardPercent: 10, pickupRegion: 'South Edmonton',
   rewardExpiryDays: 90,
 };

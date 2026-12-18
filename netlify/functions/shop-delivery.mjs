@@ -13,7 +13,7 @@ export default async(request,context)=>{
   try {
     const store=catalogStore(context),{state,etag}=await readState(store),action=new URL(request.url).searchParams.get('action') || 'status';
     const rawPolicy=state.deliveryPolicy || defaultDeliveryPolicy;
-    const policy={...repoDeliveryPolicy,...rawPolicy,standardShippingFeeCents:rawPolicy.standardShippingFeeCents ?? repoDeliveryPolicy.standardShippingFeeCents,freeShippingThresholdCents:rawPolicy.freeShippingThresholdCents ?? repoDeliveryPolicy.freeShippingThresholdCents,remoteTerritoryShippingFeeCents:rawPolicy.remoteTerritoryShippingFeeCents ?? repoDeliveryPolicy.remoteTerritoryShippingFeeCents};
+    const policy={...repoDeliveryPolicy,...rawPolicy,standardShippingFeeCents:repoDeliveryPolicy.standardShippingFeeCents,freeShippingThresholdCents:repoDeliveryPolicy.freeShippingThresholdCents,remoteTerritoryShippingFeeCents:repoDeliveryPolicy.remoteTerritoryShippingFeeCents};
     if(request.method==='GET' && action==='public')return reply({policy,updating:state.jobs.some(j=>j.action==='delivery-pricing'&&['queued','shopify','website'].includes(j.status))});
     requireAdmin(request);
     const raw=await request.text();if(raw.length>10000)throw new Error('Request too large.');const body=raw?JSON.parse(raw):{};

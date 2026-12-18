@@ -868,7 +868,7 @@ export function ProductManager() {
                         </td>
                         <td>
                           <span style={{ fontSize: 12, padding: '3px 8px', background: root.shippingPriceMode === 'per-order' ? '#334155' : '#065f46', borderRadius: 4, color: '#fff' }}>
-                            {root.shippingPriceMode === 'per-order' ? 'Flat rate' : '$8.99 / Free $100+'}
+                            {root.shippingPriceMode === 'per-order' ? 'Flat rate' : '$8.99 / Free $80+'}
                           </span>
                         </td>
                         <td>

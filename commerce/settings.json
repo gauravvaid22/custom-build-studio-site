@@ -11,8 +11,8 @@
   "deliveryRadiusKm": 50,
   "deliveryInstructions": "$5 local delivery within 50 km of our Edmonton studio. We check your exact address before requesting payment; a community name alone does not confirm eligibility.",
   "shippingFeeCents": 899,
-  "shippingLabel": "$8.99 Flat-Rate Tracked Shipping (Free $100+)",
-  "shippingInstructions": "$8.99 CAD flat-rate tracked shipping across Canadian provinces ($19.99 YT/NT/NU) — FREE on orders $100+ CAD. Tracking details are provided after your order ships.",
+  "shippingLabel": "$8.99 Flat-Rate Tracked Shipping (Free $80+)",
+  "shippingInstructions": "$8.99 CAD flat-rate tracked shipping across Canadian provinces ($19.99 YT/NT/NU) — FREE on orders $80+ CAD. Tracking details are provided after your order ships.",
   "catalogApproved": true,
   "pricesAreProvisional": false,
   "maxQuantityPerProduct": 20

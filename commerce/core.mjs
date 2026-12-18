@@ -178,7 +178,10 @@ export function createShop({
     // Keep all other administrator edits intact.
     if (content.productionTime === "2–3 business days after payment is verified")
       content.productionTime = defaultSiteContent.productionTime;
-    if (content.shippingMessage === "Free tracked shipping across Canada")
+    if (
+      content.shippingMessage === "Free tracked shipping across Canada" ||
+      /\$100\+/.test(String(content.shippingMessage || ""))
+    )
       content.shippingMessage = defaultSiteContent.shippingMessage;
     return content;
   }

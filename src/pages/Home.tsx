@@ -117,7 +117,7 @@ export default function Home() {
             <ul className="home-shop-points" aria-label="Shopping benefits">
               <li>Made in Edmonton</li>
               <li>Secure Shopify checkout</li>
-              <li>$8.99 flat-rate Canadian shipping · Free on orders $100+ CAD</li>
+              <li>$8.99 flat-rate Canadian shipping · Free on orders $80+ CAD</li>
             </ul>
           </div>
           <div className="home-shop-gallery" aria-label="Featured gifts and décor">
@@ -132,7 +132,7 @@ export default function Home() {
         <div>
           <p className="eyebrow">LIMITED-TIME OFFER · {sale.percentage}% OFF</p>
           <h2>{sale.title}</h2>
-          <p>Explore {sale.productIds.length} selected {sale.productIds.length === 1 ? "product" : "products"} at sale prices, with free Edmonton pickup or $8.99 flat-rate Canadian shipping (free $100+ CAD).</p>
+          <p>Explore {sale.productIds.length} selected {sale.productIds.length === 1 ? "product" : "products"} at sale prices, with free Edmonton pickup or $8.99 flat-rate Canadian shipping (free $80+ CAD).</p>
           <Link className="button" to={merchandising.activeSeason === "christmas" && sale.collectionId === "christmas" ? "/shop/christmas-special/" : "/shop/sale"}>Shop {sale.percentage}% off <Arrow /></Link>
         </div>
       </section>}
