@@ -62,11 +62,20 @@ export default function Seo() {
       url: seo.url,
       image: seo.image,
       "image:alt": seo.imageAlt,
-      type: "website",
+      type: seo.ogType || "website",
       site_name: "Custom Build Studio",
       locale: "en_CA",
     }))
       meta("property", `og:${key}`, value);
+    if (seo.ogType === "product" && seo.productPriceAmount) {
+      meta("property", "product:price:amount", seo.productPriceAmount);
+      meta("property", "product:price:currency", "CAD");
+      meta("property", "product:availability", "in stock");
+    } else {
+      for (const prop of ["product:price:amount", "product:price:currency", "product:availability"]) {
+        document.head.querySelector(`meta[property="${prop}"]`)?.remove();
+      }
+    }
     for (const [key, value] of Object.entries({
       card: "summary_large_image",
       title: seo.title,
@@ -91,7 +100,8 @@ export default function Seo() {
     const matchedProduct = isProductPage ? products.find((p) => p.id === id) : undefined;
     if (!matchedProduct) return;
     const controller = new AbortController();
-    const fetchDiscovery = discoveryIds.has(id)
+    const isGroupedParent = "groupedDesigns" in matchedProduct && Array.isArray(matchedProduct.groupedDesigns) && matchedProduct.groupedDesigns.length > 0;
+    const fetchDiscovery = !isGroupedParent && discoveryIds.has(id)
       ? fetch(`/.netlify/functions/shop-discovery?id=${encodeURIComponent(id)}`, { signal: controller.signal })
           .then(response => response.ok ? response.json() : null)
           .catch(() => null)

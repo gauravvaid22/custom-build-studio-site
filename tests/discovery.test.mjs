@@ -108,6 +108,49 @@ test("google shopping custom labels correctly segment christmas hero items, gene
   const xml = merchantFeed(sample);
   assert.match(xml, /<g:custom_label_0>core_catalog<\/g:custom_label_0>/);
   assert.match(xml, /<g:custom_label_1>under_30_cad<\/g:custom_label_1>/);
+  assert.match(xml, /<g:google_product_category>Animals &amp; Pet Supplies/);
+  assert.match(xml, /<g:ships_from_country>CA<\/g:ships_from_country>/);
+  assert.match(xml, /<g:return_policy_label>standard_30_day<\/g:return_policy_label>/);
+  assert.match(xml, /<g:material>PLA Bioplastic<\/g:material>/);
+  assert.match(xml, /<g:product_highlight>/);
+});
+
+test("Google Merchant feed covers 100% taxonomy, materials, highlights, ASA FAQs, personalized non-returnable policy, and Straw Topper 2-pack multipack pricing", async () => {
+  const sampleIds = ["sneaky-cat-plaque", "attitude-check-planter", "rose-garden-photo-holder", "final-drink-straw-topper-and-charm", "pawsitively-hydrated-straw-topper-and-charm"];
+  const subset = discoveryProducts.filter(p => sampleIds.includes(p.id));
+  const data = Object.fromEntries(subset.map((p, idx) => [`p${idx}`, {
+    title: p.name,
+    variants: {
+      nodes: (p.variants?.length ? p.variants : [{ id: p.id, priceCents: p.priceCents }]).map(v => ({
+        sku: v.id,
+        price: { amount: (v.priceCents / 100).toFixed(2), currencyCode: "CAD" },
+        availableForSale: true,
+      })),
+    },
+  }]));
+  const live = await fetchDiscoveryCatalog("test-token", async () => Response.json({ data }), subset);
+  const xml = merchantFeed(live);
+  const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]);
+  assert.equal(items.length, 7);
+  for (const block of items) {
+    assert.match(block, /<g:google_product_category>.+<\/g:google_product_category>/);
+    assert.match(block, /<g:material>.+<\/g:material>/);
+    assert.match(block, /<g:ships_from_country>CA<\/g:ships_from_country>/);
+    assert.match(block, /<g:return_policy_label>(standard_30_day|custom_non_returnable)<\/g:return_policy_label>/);
+    assert.match(block, /<g:product_highlight>.+<\/g:product_highlight>/);
+  }
+  const catStraw = items.find(b => b.includes("<g:id>pawsitively-hydrated-straw-topper-and-charm</g:id>"));
+  assert.match(catStraw, /<g:price>14\.99 CAD<\/g:price>/, "Straw topper 2-pack item must match checkout pack price $14.99");
+  assert.match(catStraw, /<g:multipack>2<\/g:multipack>/);
+  const roseBlock = items.find(b => b.includes("<g:id>rose-garden-photo-holder-standard</g:id>"));
+  assert.match(roseBlock, /<g:return_policy_label>custom_non_returnable<\/g:return_policy_label>/);
+
+  const sneakySchema = discoverySchema(live.find(p => p.id === "sneaky-cat-plaque"));
+  assert.ok(sneakySchema["@graph"].some(n => n["@type"] === "FAQPage"), "ASA outdoor stash must retain FAQPage in discoverySchema");
+  const planterSchema = discoverySchema(live.find(p => p.id === "attitude-check-planter"));
+  assert.ok(planterSchema["@graph"].some(n => n["@type"] === "FAQPage"), "Self-watering planter must retain FAQPage in discoverySchema");
+  const roseSchema = discoverySchema(live.find(p => p.id === "rose-garden-photo-holder"));
+  assert.equal(roseSchema["@graph"][0].hasVariant[0].offers.hasMerchantReturnPolicy.returnPolicyCategory, "https://schema.org/MerchantReturnNotPermitted");
 });
 
 test("all 42 Christmas SKUs emit enriched feed titles, color, material, product highlights, shipping handling/transit times, and descriptive image alts", () => {

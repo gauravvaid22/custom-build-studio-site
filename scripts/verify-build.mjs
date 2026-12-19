@@ -84,7 +84,19 @@ const llms = await readFile(join(root, "llms.txt"), "utf8");
 assert(llms.includes("# Custom Build Studio"), "llms.txt missing title");
 assert(llms.includes("https://custombuildstudio.ca/shop/lithophane-table-lamp/"), "llms.txt missing lithophane lamp");
 assert(llms.includes("https://custombuildstudio.ca/shop/straw-topper-charm-designs/"), "llms.txt missing straw topper group");
+assert(llms.includes("https://custombuildstudio.ca/llms-full.txt"), "llms.txt missing llms-full.txt link");
 assert(!/\/shop\/(admin|photo|order|cart|checkout)(?:\/|\?|\)|$)/i.test(llms), "llms.txt must never expose private/system routes");
+const llmsFull = await readFile(join(root, "llms-full.txt"), "utf8");
+assert(llmsFull.includes("# Custom Build Studio"), "llms-full.txt missing title");
+assert(llmsFull.includes("UV-Resistant Outdoor ASA"), "llms-full.txt missing ASA outdoor specs");
+assert(llmsFull.includes("3 for $19.99"), "llms-full.txt missing 3 for $19.99 photo holder pack");
+assert(!/\/shop\/(admin|photo|order|cart|checkout)(?:\/|\?|\)|$)/i.test(llmsFull), "llms-full.txt must never expose private/system routes");
+const robots = await readFile(join(root, "robots.txt"), "utf8");
+assert(robots.includes("Sitemap: https://custombuildstudio.ca/sitemap.xml"), "robots.txt missing Sitemap");
+if (!robots.includes("Disallow: /\n")) {
+  assert(robots.includes("OAI-SearchBot") && robots.includes("PerplexityBot") && robots.includes("Disallow: /shop/admin/"), "robots.txt missing AI crawler rules or private disallows");
+}
+assert(sitemap.includes("<lastmod>"), "sitemap.xml missing <lastmod>");
 console.log(
-  `Verified ${htmlFiles.length} HTML pages, internal links, images, metadata, 404, llms.txt and Netlify form schema.`,
+  `Verified ${htmlFiles.length} HTML pages, internal links, images, metadata, 404, robots.txt, llms.txt, llms-full.txt and Netlify form schema.`,
 );

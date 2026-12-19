@@ -1,7 +1,7 @@
 import type {StockRecord} from "../../commerce/stock-limits.mjs";
 import { allServices as services, serviceDetails } from "./landing";
 import projects from "./projects.json";
-import { business } from "./business";
+import { business, reviewSummary } from "./business";
 import products from "./catalog";
 import collections from "../../commerce/collections.json";
 import headphoneSearch from "../../commerce/headphone-search.json";
@@ -10,6 +10,7 @@ import christmasFaqs from "../../commerce/christmas-faqs.json";
 import lithophaneFaqs from "../../commerce/lithophane-faqs.json";
 import vialCaseFaqs from "../../commerce/vial-case-faqs.json";
 import holyWallArtFaqs from "../../commerce/holy-wall-art-faqs.json";
+import { ASA_STASH_IDS, productFaqsFor } from "../../commerce/product-faqs.mjs";
 import {searchTitle,searchDescription} from "../../commerce/product-search.mjs";
 import merchandising from "../../commerce/shop-merchandising.json";
 import { PURE_HALLOWEEN_PRODUCT_IDS, PURE_CHRISTMAS_PRODUCT_IDS } from "../../commerce/merchandising.mjs";
@@ -196,10 +197,30 @@ export function getSeo(
     "roses-hearts-gifts": "/media/shop/_collections/roses-hearts-gifts-4x3-1440.webp",
     "planters": "/media/shop/_collections/planters-4x3-1440.webp",
   };
+  const rawTitle = String(entry[0] || "").replace(/\s*—\s*Custom Gift & Home Decor\s*$/i, "").trim();
+  const rawDesc = String(entry[1] || "").replace(/\s+/g, " ").trim();
+  const trimDesc = (value: string, max = 160) => {
+    if (value.length <= max) return value;
+    const cut = value.slice(0, max - 1);
+    const lastSpace = cut.lastIndexOf(" ");
+    return (lastSpace > 100 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:\-—\s]+$/, "") + "…";
+  };
+  const productParentPack = product && "listingGroup" in product && product.listingGroup
+    ? customProducts.find((item) => item.id === product.listingGroup)
+    : undefined;
+  const fixedPackOffer = product?.bundleOffers?.length && product.mixPackConfig?.allowSingle === false
+    ? product.bundleOffers[0]
+    : productParentPack?.bundleOffers?.length && productParentPack.mixPackConfig?.allowSingle === false
+      ? productParentPack.bundleOffers[0]
+      : undefined;
+  const fixedPackSku = fixedPackOffer ? customProducts.find((item) => item.id === fixedPackOffer.sku) : undefined;
+  const ogPriceCents = fixedPackSku?.priceCents ?? product?.priceCents;
   return {
-    title: `${entry[0]} | Custom Build Studio`,
-    description: entry[1],
+    title: `${rawTitle} | Custom Build Studio`,
+    description: trimDesc(rawDesc, 160),
     url: canonical(page),
+    ogType: product ? ("product" as const) : ("website" as const),
+    productPriceAmount: product && Number.isInteger(ogPriceCents) ? ((ogPriceCents as number) / 100).toFixed(2) : undefined,
     image: new URL((product?.images[0]?.src || (collection && customCollectionOg[collection.id]) || collectionCoverProduct?.images[0]?.src || (page === "/shop/christmas-special" ? "/media/shop/endless-swirling-tree/owner-green-v3-0-1200.webp" : page === "/shop/halloween-special" ? "/media/shop/candlelight-pumpkins-table-lamp/1-1200.webp" : "/og-image.jpg")), business.origin).href,
     imageAlt: product?.images[0]?.alt || (collection ? `${collection.name} from Custom Build Studio` : page === "/shop/christmas-special" ? "Spiral Tabletop Christmas Tree from the Christmas Collection" : page === "/shop/halloween-special" ? "Candlelight Pumpkins Table Lamp from the Halloween Special" : "Custom Build Studio design and fabrication project"),
     noindex: (!publicRoutes.includes(page) && !isDynamicallyPublic) || page === "/privacy",
@@ -211,8 +232,10 @@ export const localBusiness = {
   "@id": business.origin + "/#business",
   name: business.name,
   url: business.origin,
+  logo: business.origin + "/favicon.ico",
+  priceRange: "$–$$",
   description:
-    "Custom FDM and resin 3D printing, CAD design, 3D scanning, personalized photo lamps, cat & pet lover gifts, functional home décor and console/desk docks crafted in Edmonton, Alberta.",
+    "Custom FDM and resin 3D printing, CAD design, 3D scanning, personalized photo lamps, self-watering planters, UV-resistant outdoor ASA hidden key holders, cat & pet lover gifts, wine holders, and console/desk docks crafted in Edmonton, Alberta.",
   telephone: business.telephone,
   email: business.email,
   image: business.origin + "/og-image.jpg",
@@ -222,11 +245,26 @@ export const localBusiness = {
     addressRegion: "AB",
     addressCountry: "CA",
   },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: business.telephone,
+    email: business.email,
+    contactType: "customer service",
+    areaServed: "CA",
+    availableLanguage: "English",
+  },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: reviewSummary.rating,
+    reviewCount: String(reviewSummary.totalCount),
+    bestRating: "5",
+    worstRating: "1",
+  },
   areaServed: [
     { "@type": "City", name: "Edmonton" },
     { "@type": "Country", name: "Canada" },
   ],
-  sameAs: [business.instagram, business.facebook, business.googleProfile],
+  sameAs: [business.instagram, business.facebook, business.etsy, business.googleProfile],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Design, fabrication services & studio-crafted gifts",
@@ -282,15 +320,46 @@ export function getStructuredData(
   const halloweenSpecial = page === "/shop/halloween-special";
   if (product) {
     const variants = "variants" in product ? product.variants || [] : [];
+    const parentGroup = "listingGroup" in product && product.listingGroup
+      ? customProducts.find((item) => item.id === product.listingGroup)
+      : undefined;
+    const fixedPackOffer = parentGroup?.bundleOffers?.length && parentGroup.mixPackConfig?.allowSingle === false
+      ? parentGroup.bundleOffers[0]
+      : undefined;
+    const fixedPackSku = fixedPackOffer ? customProducts.find((item) => item.id === fixedPackOffer.sku) : undefined;
     const item = (p: typeof product, url: string) => {
-      const priceCents = Number.isInteger(livePrices[p.id])
-        ? livePrices[p.id]
-        : p.launchReady !== false && Number.isInteger(p.priceCents)
-          ? p.priceCents
+      const effectivePriceId = fixedPackSku && p.id === product.id ? fixedPackSku.id : p.id;
+      const fallbackPrice = fixedPackSku && p.id === product.id ? fixedPackSku.priceCents : p.priceCents;
+      const priceCents = Number.isInteger(livePrices[effectivePriceId])
+        ? livePrices[effectivePriceId]
+        : p.launchReady !== false && Number.isInteger(fallbackPrice)
+          ? fallbackPrice
           : undefined;
       const availability = inventoryEnabled
-        ? (stock[p.id] && !stock[p.id].unknown ? (stock[p.id].sellable ? "https://schema.org/InStock" : "https://schema.org/OutOfStock") : "https://schema.org/InStock")
+        ? (stock[effectivePriceId] && !stock[effectivePriceId].unknown ? (stock[effectivePriceId].sellable ? "https://schema.org/InStock" : "https://schema.org/OutOfStock") : "https://schema.org/InStock")
         : "https://schema.org/InStock";
+      const isPersonalized = ("personalization" in p && Boolean(p.personalization)) || p.id === "lithophane-table-lamp";
+      const material = ("material" in p && p.material)
+        ? p.material
+        : ASA_STASH_IDS.has(p.id)
+          ? "UV-Resistant Outdoor ASA"
+          : p.id === "lithophane-table-lamp"
+            ? "PLA Bioplastic & Solid Wood LED Base"
+            : "PLA Bioplastic";
+      const returnPolicy = isPersonalized
+        ? {
+            "@type": "MerchantReturnPolicy",
+            applicableCountry: "CA",
+            returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+          }
+        : {
+            "@type": "MerchantReturnPolicy",
+            applicableCountry: "CA",
+            returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+            merchantReturnDays: 30,
+            returnMethod: "https://schema.org/ReturnByMail",
+            returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+          };
       const offers = Number.isInteger(priceCents)
         ? {
             "@type": "Offer",
@@ -308,7 +377,7 @@ export function getStructuredData(
               },
               shippingRate: {
                 "@type": "MonetaryAmount",
-                value: p.priceCents >= 8000 ? "0.00" : "8.99",
+                value: (priceCents as number) >= 8000 ? "0.00" : "8.99",
                 currency: "CAD",
               },
               deliveryTime: {
@@ -327,13 +396,7 @@ export function getStructuredData(
                 },
               },
             },
-            hasMerchantReturnPolicy: {
-              "@type": "MerchantReturnPolicy",
-              applicableCountry: "CA",
-              returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-              merchantReturnDays: 30,
-              returnMethod: "https://schema.org/ReturnByMail",
-            },
+            hasMerchantReturnPolicy: returnPolicy,
           }
         : undefined;
       return {
@@ -347,11 +410,16 @@ export function getStructuredData(
         },
         image: p.images.map(image => new URL(image.src, business.origin).href),
         url,
-        ...("material" in p && p.material ? { material: p.material } : {}),
+        material,
         ...(p.searchKeywords?.length ? { keywords: p.searchKeywords.join(", ") } : {}),
         ...(offers ? { offers } : {}),
       };
     };
+    const productFaqs = productFaqsFor(product, {
+      lithophaneFaqs: lithophaneFaqs as [string, string][],
+      vialCaseFaqs: vialCaseFaqs as [string, string][],
+      holyWallArtFaqs: holyWallArtFaqs as [string, string][],
+    });
     return { "@context": "https://schema.org", "@graph": [
       variants.length ? {
         "@type": "ProductGroup", name: product.name, description: product.description,
@@ -385,71 +453,16 @@ export function getStructuredData(
         { "@type": "ListItem", position: 2, name: "Shop", item: canonical("/shop") },
         { "@type": "ListItem", position: 3, name: product.name, item: canonical(page) },
       ] },
-      ...(product.id === "lithophane-table-lamp"
+      ...(productFaqs.length
         ? [{
             "@type": "FAQPage",
-            mainEntity: lithophaneFaqs.map(([q, a]) => ({
+            mainEntity: productFaqs.map(([q, a]) => ({
               "@type": "Question",
               name: q,
               acceptedAnswer: { "@type": "Answer", text: a },
             })),
           }]
-        : product.id === "kitty-pod-vial-case"
-          ? [{
-              "@type": "FAQPage",
-              mainEntity: vialCaseFaqs.map(([q, a]) => ({
-                "@type": "Question",
-                name: q,
-                acceptedAnswer: { "@type": "Answer", text: a },
-              })),
-            }]
-          : (product.id === "christian-wall-art-designs" || ("listingGroup" in product && product.listingGroup === "christian-wall-art-designs"))
-            ? [{
-                "@type": "FAQPage",
-                mainEntity: holyWallArtFaqs.map(([q, a]) => ({
-                  "@type": "Question",
-                  name: q,
-                  acceptedAnswer: { "@type": "Answer", text: a },
-                })),
-              }]
-            : ["house-number-stash", "lovebirds-secret", "sneaky-cat-plaque", "secret-doorway"].includes(product.id)
-              ? [{
-                  "@type": "FAQPage",
-                  mainEntity: [
-                    {
-                      "@type": "Question",
-                      name: "Is this hidden key holder weatherproof for outdoor Canadian use?",
-                      acceptedAnswer: { "@type": "Answer", text: "Yes. Unlike standard indoor PLA or PETG 3D prints, this hidden key holder is specially crafted in UV-resistant outdoor ASA plastic engineered to withstand sun, rain, and outdoor temperatures." },
-                    },
-                    {
-                      "@type": "Question",
-                      name: "Will the colours match the photos identically?",
-                      acceptedAnswer: { "@type": "Answer", text: "Exact colours will not match the reference photos identically — slight shade variations are normal with outdoor UV-resistant ASA filaments." },
-                    },
-                    {
-                      "@type": "Question",
-                      name: "How much is shipping across Canada?",
-                      acceptedAnswer: { "@type": "Answer", text: "Tracked Canadian shipping is a $8.99 CAD flat rate across Canadian provinces ($19.99 YT/NT/NU), and FREE on orders $80+ CAD. Local South Edmonton pickup by appointment is free." },
-                    },
-                  ],
-                }]
-              : ["attitude-check-planter", "the-eyes-swap-planter"].includes(product.id)
-                ? [{
-                    "@type": "FAQPage",
-                    mainEntity: [
-                      {
-                        "@type": "Question",
-                        name: "Does this self-watering planter include the cotton wick?",
-                        acceptedAnswer: { "@type": "Answer", text: "Yes! Every self-watering planter ships complete with its outer reservoir pot, removable inner planter pot, and cotton self-watering wick. Plants and potting soil are not included." },
-                      },
-                      {
-                        "@type": "Question",
-                        name: "How much is shipping across Canada?",
-                        acceptedAnswer: { "@type": "Answer", text: "Tracked Canadian shipping is a $8.99 CAD flat rate across Canadian provinces ($19.99 YT/NT/NU), and FREE on orders $80+ CAD. Local South Edmonton pickup by appointment is free." },
-                      },
-                    ],
-                  }]
-                : []),
+        : []),
     ] };
   }
   const christmasSpecial = page === "/shop/christmas-special";

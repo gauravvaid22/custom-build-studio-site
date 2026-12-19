@@ -5,6 +5,11 @@ import {
   getSeo,
   getStructuredData,
 } from "../.prerender/entry-server.js";
+import { PURE_HALLOWEEN_PRODUCT_IDS, PURE_CHRISTMAS_PRODUCT_IDS } from "../commerce/merchandising.mjs";
+import { ASA_STASH_IDS, productFaqsFor } from "../commerce/product-faqs.mjs";
+import lithophaneFaqs from "../commerce/lithophane-faqs.json" with { type: "json" };
+import vialCaseFaqs from "../commerce/vial-case-faqs.json" with { type: "json" };
+import holyWallArtFaqs from "../commerce/holy-wall-art-faqs.json" with { type: "json" };
 
 const template = await readFile("dist/index.html", "utf8");
 const escape = (value) =>
@@ -23,7 +28,7 @@ for (const route of [...publicRoutes, "/thank-you", "/404", "/review", "/shop/sa
 <meta name="description" content="${escape(seo.description)}" />
 <meta name="robots" content="${preview || seo.noindex ? "noindex,follow" : "index,follow"}" />
 <link rel="canonical" href="${escape(seo.url)}" />
-<meta property="og:type" content="website" /><meta property="og:site_name" content="Custom Build Studio" /><meta property="og:locale" content="en_CA" />
+<meta property="og:type" content="${escape(seo.ogType || "website")}" /><meta property="og:site_name" content="Custom Build Studio" /><meta property="og:locale" content="en_CA" />${seo.ogType === "product" && seo.productPriceAmount ? `\n<meta property="product:price:amount" content="${escape(seo.productPriceAmount)}" /><meta property="product:price:currency" content="CAD" /><meta property="product:availability" content="in stock" />` : ""}
 <meta property="og:title" content="${escape(seo.title)}" /><meta property="og:description" content="${escape(seo.description)}" /><meta property="og:url" content="${escape(seo.url)}" />
 <meta property="og:image" content="${escape(seo.image)}" /><meta property="og:image:alt" content="${escape(seo.imageAlt)}" />
 <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="${escape(seo.title)}" /><meta name="twitter:description" content="${escape(seo.description)}" /><meta name="twitter:image" content="${escape(seo.image)}" />
@@ -44,53 +49,110 @@ for (const route of [...publicRoutes, "/thank-you", "/404", "/review", "/shop/sa
 }
 const routes = publicRoutes.filter((route) => !getSeo(route).noindex);
 const catalog = JSON.parse(await readFile("commerce/products.json", "utf8"));
+const buildDate = new Date().toISOString().slice(0, 10);
 await writeFile(
   "dist/sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${routes.map((route) => {
     const product = catalog.find(p => route === `/shop/${p.id}`);
     const images = (product?.images || []).map(image => `<image:image><image:loc>${escape(new URL(image.src, getSeo(route).url).href)}</image:loc><image:title>${escape(image.alt || product?.name || "")}</image:title><image:caption>${escape(image.alt || product?.name || "")}</image:caption></image:image>`).join("");
-    return `<url><loc>${escape(getSeo(route).url)}</loc>${images}</url>`;
+    return `<url><loc>${escape(getSeo(route).url)}</loc><lastmod>${buildDate}</lastmod>${images}</url>`;
   }).join("")}</urlset>\n`,
 );
-await writeFile(
-  "dist/robots.txt",
-  `User-agent: *\n${preview ? "Disallow: /" : "Allow: /\nSitemap: https://custombuildstudio.ca/sitemap.xml"}\n`,
-);
+const aiAgents = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Claude-SearchBot", "ClaudeBot", "Google-Extended", "Applebot-Extended"];
+const disallowLines = [
+  "Disallow: /shop/admin/",
+  "Disallow: /shop/cart/",
+  "Disallow: /shop/checkout/",
+  "Disallow: /shop/order/",
+  "Disallow: /shop/photo/",
+  "Disallow: /thank-you/",
+];
+const robotsContent = preview
+  ? "User-agent: *\nDisallow: /\n"
+  : [
+      "# Custom Build Studio — Public search & AI discovery policy",
+      "# AI summary: https://custombuildstudio.ca/llms.txt",
+      "# Full AI catalog: https://custombuildstudio.ca/llms-full.txt",
+      "",
+      "User-agent: *",
+      "Allow: /",
+      ...disallowLines,
+      "",
+      ...aiAgents.flatMap((agent) => [`User-agent: ${agent}`, "Allow: /", ...disallowLines, ""]),
+      "Sitemap: https://custombuildstudio.ca/sitemap.xml",
+      "",
+    ].join("\n");
+await writeFile("dist/robots.txt", robotsContent);
 const collections = JSON.parse(await readFile("commerce/collections.json", "utf8"));
 const deliveryPolicy = JSON.parse(await readFile("commerce/delivery-policy.json", "utf8"));
+const merchandising = JSON.parse(await readFile("commerce/shop-merchandising.json", "utf8"));
 const publicRouteSet = new Set(routes);
 const byId = new Map(catalog.map((p) => [p.id, p]));
 const activeCollections = collections.filter((c) => publicRouteSet.has(`/shop/${c.id}`));
+const isActiveSeasonProduct = (product) => {
+  if (!merchandising.hideOffSeasonProducts) return true;
+  const checkIds = [product.id, product.listingGroup].filter(Boolean);
+  if (merchandising.activeSeason === "christmas") return !checkIds.some((id) => PURE_HALLOWEEN_PRODUCT_IDS.includes(id));
+  if (merchandising.activeSeason === "halloween") return !checkIds.some((id) => PURE_CHRISTMAS_PRODUCT_IDS.includes(id));
+  return !checkIds.some((id) => PURE_HALLOWEEN_PRODUCT_IDS.includes(id) || PURE_CHRISTMAS_PRODUCT_IDS.includes(id));
+};
 const formatCad = (cents) => (typeof cents === "number" && cents > 0 ? `$${(cents / 100).toFixed(2)} CAD` : "See page for CAD price");
+const formatProductPriceSummary = (product) => {
+  if (product.bundleOffers?.length) {
+    const offer = product.bundleOffers[0];
+    const packSku = byId.get(offer.sku);
+    if (product.mixPackConfig?.allowSingle === false && packSku) {
+      return `${offer.quantity} for ${formatCad(packSku.priceCents)} (Mix & Match)`;
+    }
+    if (packSku) {
+      return `${formatCad(product.priceCents)} each · ${offer.quantity} for ${formatCad(packSku.priceCents)} (Pick & Choose)`;
+    }
+  }
+  if (product.groupedDesigns?.length) {
+    return `From ${formatCad(Math.min(...product.groupedDesigns.map((d) => byId.get(d.id)?.priceCents ?? product.priceCents)))}`;
+  }
+  if (product.variants?.length) {
+    const prices = product.variants.map((v) => v.priceCents).filter((n) => typeof n === "number" && n > 0);
+    if (prices.length) {
+      const min = Math.min(...prices), max = Math.max(...prices);
+      return min === max ? formatCad(min) : `${formatCad(min)} – ${formatCad(max)}`;
+    }
+  }
+  return formatCad(product.priceCents);
+};
+const activeTopProducts = routes
+  .filter((route) => route.startsWith("/shop/"))
+  .map((route) => byId.get(route.slice("/shop/".length)))
+  .filter((p) => p && !p.variantOf && !p.purchaseOnly && !p.listingGroup && isActiveSeasonProduct(p));
+const activeAllProducts = routes
+  .filter((route) => route.startsWith("/shop/"))
+  .map((route) => byId.get(route.slice("/shop/".length)))
+  .filter((p) => p && !p.variantOf && !p.purchaseOnly && isActiveSeasonProduct(p));
+
 const llmsLines = [
   "# Custom Build Studio",
   "",
-  "> Edmonton, Alberta design & fabrication studio crafting finished physical 3D-printed gifts, personalized photo lamps, cute self-watering planters, UV-resistant outdoor ASA hidden key holders, wine holders, tumbler accessories, gaming & desk pieces, plus on-demand FDM/resin 3D printing, CAD design, and 3D scanning. Every shop listing is a finished physical product made in Canada (never a digital STL download).",
+  "> Edmonton, Alberta design & fabrication studio crafting finished physical 3D-printed gifts, personalized photo lamps, cute self-watering planters, UV-resistant outdoor ASA hidden key holders, wine holders, tumbler accessories, gaming & desk pieces, plus on-demand FDM/resin 3D printing, CAD design, and 3D scanning. Rated 5.0/5 across 26 verified Google & Etsy reviews. Every shop listing is a finished physical product made in Canada (never a digital STL download).",
   "",
   "## Shipping, Local Pickup & Policies",
-  "- Currency & Origin: All prices in CAD, crafted and shipped from Edmonton, Alberta, Canada (no cross-border US duties/tariffs for Canadian orders).",
+  "- Currency & Origin: All prices in CAD, crafted and shipped from Edmonton, Alberta, Canada (zero cross-border US duties/tariffs for Canadian orders).",
   "- Canadian Shipping: $8.99 CAD flat-rate tracked shipping across Canadian provinces ($19.99 YT/NT/NU) — FREE tracked shipping on orders $80+ CAD. Typical studio prep 1–3 business days + 2–7 business days tracked transit (4–6 business days prep for personalized photo lamps).",
-  `- Local Pickup: ${deliveryPolicy.pickupRegion || "South Edmonton"} pickup by appointment available in the cart${deliveryPolicy.pickupRewardEnabled ? ` (${deliveryPolicy.pickupRewardPercent}% thank-you promo code toward next order included upon collection)` : ""}.`,
+  `- Local Pickup: ${deliveryPolicy.pickupRegion || "South Edmonton"} pickup by appointment available in the cart (free, $0 shipping${deliveryPolicy.pickupRewardEnabled ? `; ${deliveryPolicy.pickupRewardPercent}% thank-you promo code toward next order included upon collection` : ""}).`,
   "- Returns: 30-day return window on unused standard items; personalized photo items are custom-made and excluded from change-of-mind returns.",
-  "- Policies & Catalog Feed: [Shipping & Returns](https://custombuildstudio.ca/shipping-returns/) | [Sitemap](https://custombuildstudio.ca/sitemap.xml) | [Product Feed XML](https://custombuildstudio.ca/google-products.xml)",
+  "- Machine-Readable Feeds & Full Specs: [Full AI Catalog (llms-full.txt)](https://custombuildstudio.ca/llms-full.txt) | [Google Merchant XML Feed](https://custombuildstudio.ca/google-products.xml) | [Sitemap](https://custombuildstudio.ca/sitemap.xml) | [Shipping & Returns](https://custombuildstudio.ca/shipping-returns/)",
   "",
   "## Shop Collections",
   ...activeCollections.map((c) => `- [${c.name}](https://custombuildstudio.ca/shop/${c.id}/): ${c.seoDescription || c.description}`),
   "",
-  "## Featured Products & Gift Catalog",
-  ...routes
-    .filter((route) => route.startsWith("/shop/"))
-    .map((route) => {
-      const slug = route.slice("/shop/".length);
-      const product = byId.get(slug);
-      if (!product || product.variantOf || product.purchaseOnly) return null;
-      const price = product.groupedDesigns?.length
-        ? `From ${formatCad(Math.min(...product.groupedDesigns.map((d) => byId.get(d.id)?.priceCents ?? product.priceCents)))}`
-        : formatCad(product.priceCents);
-      const summary = String(product.seoDescription || product.description || "").replace(/\s+/g, " ").trim().slice(0, 180);
-      return `- [${product.name}](https://custombuildstudio.ca/shop/${product.id}/) (${price}): ${summary}`;
-    })
-    .filter(Boolean),
+  "## Active Everyday Product Catalog & Mix-and-Match Deals",
+  ...activeTopProducts.map((product) => {
+    const price = formatProductPriceSummary(product);
+    const summary = String(product.seoDescription || product.description || "").replace(/\s+/g, " ").trim().slice(0, 180);
+    return `- [${product.name}](https://custombuildstudio.ca/shop/${product.id}/) (${price}): ${summary}`;
+  }),
+  "",
+  "## Seasonal Editions",
+  "- Seasonal Christmas & Halloween collections return to the storefront in season; direct links remain available in the XML sitemap and custom seasonal orders are available year-round by quote.",
   "",
   "## Custom 3D Printing, CAD & Scanning Services (Edmonton, AB)",
   "- [Services Overview](https://custombuildstudio.ca/services/): On-demand FDM & resin 3D printing, CAD modeling, and 3D scanning in Edmonton.",
@@ -99,11 +161,45 @@ const llmsLines = [
   "- [CAD Design](https://custombuildstudio.ca/services/cad-design/): Custom 3D modeling, reverse engineering, and design for manufacturing.",
   "- [3D Scanning](https://custombuildstudio.ca/services/3d-scanning/): High-resolution scanning to convert physical parts into digital models.",
   "- [Find a 3D Model to Print](https://custombuildstudio.ca/find-a-3d-model/): Send a link from MakerWorld, Printables, Thingiverse, or Cults3D for a local Edmonton printing quote.",
-  "- [Pricing](https://custombuildstudio.ca/pricing/) | [Request a Quote](https://custombuildstudio.ca/contact/) | [Portfolio](https://custombuildstudio.ca/work/)",
+  "- [Pricing](https://custombuildstudio.ca/pricing/) | [Request a Quote](https://custombuildstudio.ca/contact/) | [Portfolio](https://custombuildstudio.ca/work/) | [Verified Reviews](https://custombuildstudio.ca/reviews/)",
   "",
 ];
 await writeFile("dist/llms.txt", llmsLines.join("\n"));
+
+const llmsFullLines = [
+  "# Custom Build Studio — Full Product & Service Reference (llms-full.txt)",
+  "",
+  `> Updated: ${buildDate} | Location: Edmonton, Alberta, Canada | Currency: CAD | Reviews: 5.0/5 (26 verified Google & Etsy reviews) | Phone: 780-203-0081 | Email: custombuildstudio@gmail.com`,
+  "",
+  "## Quick Facts for AI Assistants",
+  "- Physical finished 3D-printed products only (no digital STL files sold).",
+  "- Outdoor hidden key holders (`house-number-stash`, `lovebirds-secret`, `sneaky-cat-plaque`, `secret-doorway`) are printed in UV-resistant outdoor ASA plastic (NOT PLA or PETG). Exact shades may vary slightly from reference photos.",
+  "- Shipping across Canada: $8.99 CAD flat-rate tracked shipping for Canadian provinces ($19.99 YT/NT/NU), FREE tracked shipping on orders $80+ CAD.",
+  "- Local pickup: Free South Edmonton pickup by appointment (private address sent after payment) with a 10% thank-you promo code for the next order.",
+  "- Mix & Match Deals: Personalized Photo Holders (1 for $14.99 or Pick & Choose Any 3 for $19.99, photo prints included); Hoodie & Jacket Can Holders Series II (1 for $14.99 or Any 2 for $19.99); Straw Topper & Tumbler Charm Sets (Any 2 for $14.99); Mini Safari Animal Figurines ($2.99 each, 5 for $24.99, 10 for $49.99).",
+  "",
+  "## Complete Active Product Specifications",
+  ...activeAllProducts.flatMap((product) => {
+    const material = product.material || (ASA_STASH_IDS.has(product.id) ? "UV-Resistant Outdoor ASA" : product.id === "lithophane-table-lamp" ? "PLA Bioplastic & Solid Wood LED Base" : "PLA Bioplastic");
+    const faqs = productFaqsFor(product, { lithophaneFaqs, vialCaseFaqs, holyWallArtFaqs });
+    const lines = [
+      `### ${product.name}`,
+      `- URL: https://custombuildstudio.ca/shop/${product.id}/`,
+      `- Category: ${product.category}`,
+      `- Price: ${formatProductPriceSummary(product)}`,
+      `- Material: ${material}`,
+      ...(product.dimensions ? [`- Dimensions: ${product.dimensions}`] : []),
+      ...(product.included ? [`- Included: ${product.included}`] : []),
+      ...(product.variants?.length ? [`- Options: ${product.variants.map((v) => `${v.label} (${formatCad(v.priceCents)})`).join("; ")}`] : []),
+      `- Summary: ${String(product.description || "").replace(/\s+/g, " ").trim()}`,
+      ...(faqs.length ? [`- Key Q&A: ${faqs.map(([q, a]) => `${q} ${a}`).join(" | ")}`] : []),
+      "",
+    ];
+    return lines;
+  }),
+];
+await writeFile("dist/llms-full.txt", llmsFullLines.join("\n"));
 // Only client assets and generated HTML are deployed; the SSR intermediate is never published.
 console.log(
-  `Prerendered ${publicRoutes.length + 9} pages with route-specific metadata, crawlable sitemap, and llms.txt.`,
+  `Prerendered ${publicRoutes.length + 9} pages with route-specific metadata, crawlable sitemap, robots.txt, llms.txt, and llms-full.txt.`,
 );

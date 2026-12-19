@@ -6,6 +6,7 @@ import christmasFeedAttributes from "./christmas-feed-attributes.json" with { ty
 import lithophaneFaqs from "./lithophane-faqs.json" with { type: "json" };
 import vialCaseFaqs from "./vial-case-faqs.json" with { type: "json" };
 import holyWallArtFaqs from "./holy-wall-art-faqs.json" with { type: "json" };
+import { ASA_STASH_IDS, SELF_WATERING_PLANTER_IDS, productFaqsFor } from "./product-faqs.mjs";
 import { PURE_HALLOWEEN_PRODUCT_IDS, PURE_CHRISTMAS_PRODUCT_IDS } from "./merchandising.mjs";
 
 export function isDiscoverableInSeason(id, seasonConfig = merchandising) {
@@ -37,35 +38,154 @@ export async function fetchDiscoveryCatalog(token, fetcher = fetch, sourceProduc
   const result = await response.json();
   if (!response.ok || result.errors || !result.data) throw new Error("Could not verify Shopify product data.");
   const enforceSeason = sourceProducts === discoveryProducts;
+  const fixedPackSkuPrice = new Map();
+  for (let i = 0; i < sourceProducts.length; i++) {
+    const src = sourceProducts[i];
+    const liveNode = result.data[`p${i}`];
+    if (!liveNode) continue;
+    for (const v of liveNode.variants?.nodes || []) {
+      if (v.sku && v.price?.currencyCode === "CAD" && Number.isFinite(Number(v.price.amount))) {
+        fixedPackSkuPrice.set(v.sku, {
+          price: Number(v.price.amount),
+          compareAt: v.compareAtPrice?.currencyCode === "CAD" ? Number(v.compareAtPrice.amount) : NaN,
+          available: v.availableForSale,
+        });
+      }
+    }
+  }
   return sourceProducts.flatMap((p, i) => {
     const live = result.data[`p${i}`];
+    const parentGroup = p.listingGroup ? products.find(x => x.id === p.listingGroup) : null;
+    const fixedPackOffer = parentGroup?.bundleOffers?.length && parentGroup?.mixPackConfig?.allowSingle === false
+      ? parentGroup.bundleOffers[0]
+      : null;
+    const packLive = fixedPackOffer ? fixedPackSkuPrice.get(fixedPackOffer.sku) : null;
     const options = (p.variants?.length ? p.variants : [{ id: p.id }]).filter(option => !enforceSeason || isDiscoverableInSeason(option.id));
     const verified = options.flatMap(option => {
       const variant = live?.variants.nodes.find(v => v.sku === option.id);
       if (!variant || variant.price.currencyCode !== "CAD" || !Number.isFinite(Number(variant.price.amount)) || Number(variant.price.amount) < 0) return [];
-      const saleAmount = Number(variant.price.amount);
-      const compareAmount = variant.compareAtPrice?.currencyCode === "CAD" ? Number(variant.compareAtPrice.amount) : NaN;
+      const saleAmount = packLive ? packLive.price : Number(variant.price.amount);
+      const compareAmount = packLive
+        ? packLive.compareAt
+        : (variant.compareAtPrice?.currencyCode === "CAD" ? Number(variant.compareAtPrice.amount) : NaN);
       const liveCompareAtPrice = Number.isFinite(compareAmount) && compareAmount > saleAmount ? compareAmount.toFixed(2) : null;
       const detail = products.find(item => item.id === option.id) || p;
       const images = p.variantLabel === "Design" ? p.images.filter(image => image.design === option.label) : p.images;
-      return [{ ...detail, images: images.length ? images : detail.images, name: live.title + (option.label ? ` — ${option.label}` : ""), parentId: p.id,
+      const displayTitle = fixedPackOffer
+        ? `${live.title} (${fixedPackOffer.quantity}-Pack Mix & Match)`
+        : live.title + (option.label ? ` — ${option.label}` : "");
+      return [{ ...detail, images: images.length ? images : detail.images, name: displayTitle, parentId: p.id,
         optionLabel: option.label, variantKind: p.variantLabel === "Design" ? "pattern" : "size",
         dimensions: option.dimensions || detail.dimensions, livePrice: saleAmount.toFixed(2),
-        ...(liveCompareAtPrice ? { liveCompareAtPrice } : {}), available: variant.availableForSale }];
+        ...(fixedPackOffer ? { multipack: fixedPackOffer.quantity } : {}),
+        ...(liveCompareAtPrice ? { liveCompareAtPrice } : {}), available: packLive ? (variant.availableForSale && packLive.available) : variant.availableForSale }];
     });
-    return verified.length ? [{ ...p, name: live.title, liveVariants: verified, livePrice: verified[0].livePrice, ...(verified[0].liveCompareAtPrice ? { liveCompareAtPrice: verified[0].liveCompareAtPrice } : {}), available: verified.some(v => v.available) }] : [];
+    return verified.length ? [{ ...p, name: fixedPackOffer ? `${live.title} (${fixedPackOffer.quantity}-Pack Mix & Match)` : live.title, ...(fixedPackOffer ? { multipack: fixedPackOffer.quantity } : {}), liveVariants: verified, livePrice: verified[0].livePrice, ...(verified[0].liveCompareAtPrice ? { liveCompareAtPrice: verified[0].liveCompareAtPrice } : {}), available: verified.some(v => v.available) }] : [];
   });
+}
+
+export function isPersonalizedProduct(p) {
+  return Boolean(p && (p.personalization || p.id === "lithophane-table-lamp"));
+}
+
+export function resolveGoogleProductCategory(parent, p) {
+  const extra = christmasFeedAttributes[p?.id] || christmasFeedAttributes[parent?.id];
+  if (extra?.googleProductCategory) return extra.googleProductCategory;
+  const customLabel0 = getCustomLabel0(parent, p);
+  if (customLabel0 !== "core_catalog") return "Home & Garden > Decor > Seasonal & Holiday Decorations";
+  const id = String(parent?.id || p?.id || "");
+  const cat = String(parent?.category || p?.category || "");
+  if (id === "kitty-pod-vial-case") return "Health & Beauty > Health Care > Medicine & Drugs > Pillboxes";
+  if (id === "lithophane-table-lamp" || id === "night-owl-wall-light" || /lighting/i.test(cat)) return "Home & Garden > Lighting > Lamps";
+  if (id === "bloom-glow-tealight-holder") return "Home & Garden > Decor > Candle Holders";
+  if (id === "christian-wall-art-designs" || parent?.listingGroup === "christian-wall-art-designs") return "Home & Garden > Decor > Artwork > Decorative Plaques";
+  if (/planter/i.test(cat) || SELF_WATERING_PLANTER_IDS.has(id) || id === "stacked-hearts-planter") return "Home & Garden > Lawn & Garden > Gardening > Pots & Planters";
+  if (/hidden stash/i.test(cat) || ASA_STASH_IDS.has(id)) return "Home & Garden > Decor > Home Decor Decals";
+  if (/wine/i.test(cat) || /wine/i.test(id) || /cork/i.test(id)) return "Home & Garden > Kitchen & Dining > Kitchen Tools & Utensils > Wine Racks";
+  if (/photo/i.test(cat) || /photo/i.test(id)) return "Home & Garden > Decor > Picture Frames";
+  if (/can holder/i.test(cat) || /can-holder/i.test(id)) return "Home & Garden > Kitchen & Dining > Tableware > Drinkware > Can Coolers";
+  if (/tumbler/i.test(cat) || /straw-topper/i.test(id)) return "Home & Garden > Kitchen & Dining > Tableware > Drinkware";
+  if (/pet/i.test(cat)) return "Animals & Pet Supplies > Pet Supplies > Pet Apparel";
+  if (/ps5|console|gaming/i.test(cat) || /console-stand|controller-holder/i.test(id)) return "Electronics > Video Game Console Accessories";
+  if (/creature|collectible|figurine/i.test(cat) || /safari/i.test(id)) return "Arts & Entertainment > Hobbies & Creative Arts > Collectibles > Collectible Figurines";
+  return "Home & Garden > Decor";
+}
+
+export function resolveProductMaterial(parent, p) {
+  const extra = christmasFeedAttributes[p?.id] || christmasFeedAttributes[parent?.id];
+  if (extra?.material) return extra.material;
+  if (p?.material) return p.material;
+  if (parent?.material) return parent.material;
+  const id = String(parent?.id || p?.id || "");
+  if (ASA_STASH_IDS.has(id)) return "UV-Resistant Outdoor ASA";
+  if (id === "lithophane-table-lamp") return "PLA Bioplastic & Solid Wood LED Base";
+  return "PLA Bioplastic";
+}
+
+export function getCustomLabel2(parent, p) {
+  const id = String(parent?.id || p?.id || "");
+  const cat = String(parent?.category || p?.category || "");
+  if (ASA_STASH_IDS.has(id) || /hidden stash/i.test(cat)) return "outdoor_asa_stash";
+  if (SELF_WATERING_PLANTER_IDS.has(id) || id === "stacked-hearts-planter" || /planter/i.test(cat)) return "planters";
+  if (/wine/i.test(cat) || /wine|cork/i.test(id)) return "wine_bar";
+  if (isPersonalizedProduct(parent) || isPersonalizedProduct(p)) return "personalized_photo";
+  if (/pet/i.test(cat) || id === "kitty-pod-vial-case") return "pet_gifts";
+  if (/ps5|gaming|console/i.test(cat)) return "gaming_desk";
+  if (/can holder|tumbler/i.test(cat)) return "drinkware_mix_pack";
+  return "general_gifts";
+}
+
+export function resolveProductHighlights(parent, p) {
+  const extra = christmasFeedAttributes[p?.id] || christmasFeedAttributes[parent?.id];
+  if (Array.isArray(extra?.highlights) && extra.highlights.length) return extra.highlights;
+  const material = resolveProductMaterial(parent, p);
+  const highlights = [
+    `Finished physical product crafted to order in Edmonton, Alberta, Canada (not a digital file)`,
+    `Made from ${material}${ASA_STASH_IDS.has(parent?.id || p?.id) ? " — weatherproof & UV-resistant for outdoor porches" : ""}`,
+  ];
+  if (isPersonalizedProduct(parent) || isPersonalizedProduct(p)) {
+    highlights.push("Custom photo personalization included — upload your photo directly on the product page");
+  } else if (SELF_WATERING_PLANTER_IDS.has(parent?.id || p?.id)) {
+    highlights.push("Two-piece self-watering reservoir design with cotton wick included");
+  } else if (p?.multipack || parent?.multipack) {
+    highlights.push(`Mix & match ${p?.multipack || parent?.multipack}-pack bundle — choose your favourite designs at checkout`);
+  }
+  const dims = String(p?.dimensions || parent?.dimensions || "").replace(/\s+/g, " ").trim();
+  if (dims && !dims.startsWith("Final dimensions")) {
+    highlights.push(dims.slice(0, 145));
+  }
+  const inc = String(p?.included || parent?.included || "").replace(/\s+/g, " ").trim();
+  if (inc && highlights.length < 4) {
+    highlights.push(inc.slice(0, 145));
+  }
+  return highlights.slice(0, 4).map(h => h.slice(0, 150));
 }
 
 export function discoverySchema(p) {
   const matchingCollections = collections.filter(c => config.collectionIds.includes(c.id) && c.products.includes(p.listingGroup || p.id));
   const collection = matchingCollections.find(c => c.kind === "collection") || matchingCollections.find(c => c.id === "christmas") || matchingCollections[0] || { id: "seasonal", name: "Seasonal gifts & décor" };
+  const personalized = isPersonalizedProduct(p);
+  const returnPolicy = personalized
+    ? {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: config.shippingCountry,
+        returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+      }
+    : {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: config.shippingCountry,
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 30,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+      };
   const item = variant => {
     const url = productUrl(p.id, variant.id === p.id ? undefined : variant.id);
+    const material = resolveProductMaterial(p, variant);
     return { "@type": "Product", "@id": `${config.origin}/shop/${p.id}/#${variant.id}`, name: variant.name, sku: variant.id,
       description: `${p.description} ${p.included} ${variant.dimensions || ""}`, category: p.category, url,
       brand: { "@type": "Brand", name: "Custom Build Studio" },
-      ...(p.material ? { material: p.material } : {}),
+      ...(material ? { material } : {}),
       image: variant.images.map(i => new URL(i.src,config.origin).href),
       ...(p.searchKeywords?.length ? { keywords: p.searchKeywords.join(", ") } : {}),
       ...(variant.optionLabel ? { [variant.variantKind]: variant.optionLabel } : {}),
@@ -82,17 +202,12 @@ export function discoverySchema(p) {
             transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 7, unitCode: "DAY" },
           },
         },
-        hasMerchantReturnPolicy: {
-          "@type": "MerchantReturnPolicy",
-          applicableCountry: config.shippingCountry,
-          returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-          merchantReturnDays: 30,
-          returnMethod: "https://schema.org/ReturnByMail",
-        },
+        hasMerchantReturnPolicy: returnPolicy,
       },
     };
   };
   const variants = p.liveVariants || [p];
+  const faqs = productFaqsFor(p, { lithophaneFaqs, vialCaseFaqs, holyWallArtFaqs });
   return { "@context": "https://schema.org", "@graph": [
     p.variants?.length ? { "@type": "ProductGroup", productGroupID: p.id, name: p.name, description: p.description,
       url: `${config.origin}/shop/${p.id}/`, image: p.images.map(i => new URL(i.src,config.origin).href),
@@ -102,23 +217,9 @@ export function discoverySchema(p) {
       { "@type": "ListItem", position: 2, name: collection.name, item: config.origin + `/shop/${collection.id}/` },
       { "@type": "ListItem", position: 3, name: p.name, item: config.origin + `/shop/${p.id}/` },
     ] },
-    ...(p.id === "lithophane-table-lamp" ? [{
+    ...(faqs.length ? [{
       "@type": "FAQPage",
-      mainEntity: lithophaneFaqs.map(([q, a]) => ({
-        "@type": "Question",
-        name: q,
-        acceptedAnswer: { "@type": "Answer", text: a },
-      })),
-    }] : p.id === "kitty-pod-vial-case" ? [{
-      "@type": "FAQPage",
-      mainEntity: vialCaseFaqs.map(([q, a]) => ({
-        "@type": "Question",
-        name: q,
-        acceptedAnswer: { "@type": "Answer", text: a },
-      })),
-    }] : (p.id === "christian-wall-art-designs" || p.listingGroup === "christian-wall-art-designs") ? [{
-      "@type": "FAQPage",
-      mainEntity: holyWallArtFaqs.map(([q, a]) => ({
+      mainEntity: faqs.map(([q, a]) => ({
         "@type": "Question",
         name: q,
         acceptedAnswer: { "@type": "Answer", text: a },
@@ -175,15 +276,13 @@ export function merchantFeed(catalog, seasonConfig = merchandising) {
   return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Custom Build Studio Products</title><link>${config.origin}/shop/</link><description>${xmlEscape(feedDescription)}</description>${catalog.flatMap(parent => (parent.liveVariants || [parent]).map(p => {
     const customLabel0 = getCustomLabel0(parent, p);
     const extra = christmasFeedAttributes[p.id];
-    const googleCategory = extra?.googleProductCategory
-      ? field("google_product_category", extra.googleProductCategory)
-      : customLabel0 !== "core_catalog"
-        ? field("google_product_category", "Home & Garden > Decor > Seasonal & Holiday Decorations")
-        : "";
-    const richAttributes = extra
-      ? `${extra.color ? field("color", extra.color) : ""}${extra.material ? field("material", extra.material) : ""}${(extra.highlights || []).map(h => field("product_highlight", h.slice(0, 150))).join("")}`
-      : (parent.material || p.material ? field("material", parent.material || p.material) : "");
+    const googleCategory = field("google_product_category", resolveGoogleProductCategory(parent, p));
+    const materialValue = resolveProductMaterial(parent, p);
+    const highlights = resolveProductHighlights(parent, p);
+    const richAttributes = `${extra?.color ? field("color", extra.color) : ""}${materialValue ? field("material", materialValue) : ""}${highlights.map(h => field("product_highlight", h)).join("")}`;
+    const returnLabel = isPersonalizedProduct(parent) || isPersonalizedProduct(p) ? "custom_non_returnable" : "standard_30_day";
+    const multipackTag = (p.multipack || parent.multipack) ? field("multipack", p.multipack || parent.multipack) : "";
     const shippingAmount = Number(p.livePrice) >= Number(config.freeShippingThreshold || 80) ? "0.00" : String(config.shippingPrice || "8.99");
-    return `<item>${field("id", p.id)}${productTitle(p)}${field("description", `${parent.description} ${p.included} ${p.dimensions || ""}`)}${field("link", productUrl(parent.id, p.id === parent.id ? undefined : p.id))}${field("image_link", new URL(p.images[0].src,config.origin).href)}${p.images.slice(1, 11).map(i => field("additional_image_link", new URL(i.src,config.origin).href)).join("")}${p.optionLabel ? field("item_group_id", parent.id) + field(p.variantKind, p.optionLabel) : ""}${field("availability", p.available ? "in_stock" : "out_of_stock")}${p.liveCompareAtPrice && Number(p.liveCompareAtPrice) > Number(p.livePrice) ? field("price", `${p.liveCompareAtPrice} CAD`) + field("sale_price", `${p.livePrice} CAD`) : field("price", `${p.livePrice} CAD`)}${field("brand", "Custom Build Studio")}${field("condition", "new")}${field("identifier_exists", "no")}${googleCategory}${field("product_type", `Shop > ${parent.category}`)}${richAttributes}${field("custom_label_0", customLabel0)}${field("custom_label_1", getCustomLabel1(p))}<g:shipping>${field("country", config.shippingCountry)}${field("price", `${shippingAmount} CAD`)}${field("min_handling_time", 1)}${field("max_handling_time", 3)}${field("min_transit_time", 2)}${field("max_transit_time", 7)}</g:shipping></item>`;
+    return `<item>${field("id", p.id)}${productTitle(p)}${field("description", `${parent.description} ${p.included} ${p.dimensions || ""}`)}${field("link", productUrl(parent.id, p.id === parent.id ? undefined : p.id))}${field("image_link", new URL(p.images[0].src,config.origin).href)}${p.images.slice(1, 11).map(i => field("additional_image_link", new URL(i.src,config.origin).href)).join("")}${p.optionLabel ? field("item_group_id", parent.id) + field(p.variantKind, p.optionLabel) : ""}${multipackTag}${field("availability", p.available ? "in_stock" : "out_of_stock")}${p.liveCompareAtPrice && Number(p.liveCompareAtPrice) > Number(p.livePrice) ? field("price", `${p.liveCompareAtPrice} CAD`) + field("sale_price", `${p.livePrice} CAD`) : field("price", `${p.livePrice} CAD`)}${field("brand", "Custom Build Studio")}${field("condition", "new")}${field("identifier_exists", "no")}${googleCategory}${field("product_type", `Shop > ${parent.category}`)}${richAttributes}${field("ships_from_country", config.shippingCountry)}${field("return_policy_label", returnLabel)}${field("custom_label_0", customLabel0)}${field("custom_label_1", getCustomLabel1(p))}${field("custom_label_2", getCustomLabel2(parent, p))}<g:shipping>${field("country", config.shippingCountry)}${field("price", `${shippingAmount} CAD`)}${field("min_handling_time", 1)}${field("max_handling_time", 3)}${field("min_transit_time", 2)}${field("max_transit_time", 7)}</g:shipping></item>`;
   })).join("")}</channel></rss>`;
 }

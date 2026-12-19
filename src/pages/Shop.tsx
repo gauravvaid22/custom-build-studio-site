@@ -683,10 +683,12 @@ export function ShopCollection({ id }: { id: string }) {
   const { priceFor, nameFor } = useShopifyCatalog();
   const { mode } = useFulfillment();
   const [params, setParams] = useSearchParams();
-  const query = (params.get("q") || "").slice(0, 80);
-  const sort = ["price-low", "price-high"].includes(params.get("sort") || "") ? params.get("sort")! : "featured";
-  const department = params.get("category") || "";
-  const priceLimit = ["2500", "5000", "10000"].includes(params.get("max") || "") ? Number(params.get("max")) : Infinity;
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => { setHydrated(true); }, []);
+  const query = hydrated ? (params.get("q") || "").slice(0, 80) : "";
+  const sort = hydrated && ["price-low", "price-high"].includes(params.get("sort") || "") ? params.get("sort")! : "featured";
+  const department = hydrated ? (params.get("category") || "") : "";
+  const priceLimit = hydrated && ["2500", "5000", "10000"].includes(params.get("max") || "") ? Number(params.get("max")) : Infinity;
   const updateFilter = (key: string, value: string) => {
     const next = new URLSearchParams(params);
     if (value) next.set(key, value); else next.delete(key);
@@ -746,7 +748,25 @@ export function ShopCollection({ id }: { id: string }) {
             <label>Sort products<select value={sort} onChange={event => updateFilter("sort", event.target.value === "featured" ? "" : event.target.value)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label>
           </div>
           <div className="shop-results"><p role="status" aria-live="polite">{sorted.length} {sorted.length === 1 ? "product" : "products"}{query.trim() ? ` matching “${query.trim()}”` : ""} · {mode === "pickup" ? "Pickup" : "Delivered"} prices</p>{(query || category || Number.isFinite(priceLimit) || sort !== "featured") && <button className="text-link" type="button" onClick={() => { const next = new URLSearchParams(params); ["q", "category", "max", "sort"].forEach(key => next.delete(key)); setParams(next, { replace: true, preventScrollReset: true }); }}>Clear filters ×</button>}</div>
-          {sorted.length ? <ProductGrid listed={sorted} listId={`collection_${id}`} /> : <div className="shop-empty-results"><h3>No products match yet.</h3><p>Try a shorter search or a different budget. Have something custom in mind?</p><Link className="text-link" to="/contact">Ask the studio →</Link></div>}
+          {sorted.length ? <ProductGrid listed={sorted} listId={`collection_${id}`} /> : (
+            <div className="shop-empty-results">
+              <h3>No products match yet.</h3>
+              <p>Try a popular search below, clear your filters, or ask us to custom print what you need:</p>
+              <div className="design-direct-links-grid" style={{ justifyContent: "center", margin: "1rem 0" }}>
+                {["Spare key hider", "Self-watering planter", "Photo lamp", "Photo holders", "Can holders", "Wine holder", "Cat gifts", "PS5 stand"].map((suggestion) => (
+                  <button
+                    key={suggestion}
+                    type="button"
+                    className="design-direct-link-chip"
+                    onClick={() => updateFilter("q", suggestion)}
+                  >
+                    {suggestion}
+                  </button>
+                ))}
+              </div>
+              <Link className="text-link" to="/contact">Ask the studio for a custom print →</Link>
+            </div>
+          )}
         </div>
       </section>
       <section className="section shop-related-collections">
@@ -944,6 +964,16 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
               {"launchReady" in product && product.launchReady === false && <p className="note-panel" role="status">Preview only. This listing is being prepared; checkout is not open until its product details and fulfillment are confirmed.</p>}
               <p className="shop-price">
                 {(() => {
+                  const parentGroup = "listingGroup" in product && product.listingGroup ? catalogProduct(product.listingGroup) : null;
+                  const fixedOnlyOffer = product.bundleOffers?.length && product.mixPackConfig?.allowSingle === false
+                    ? product.bundleOffers[0]
+                    : parentGroup?.bundleOffers?.length && parentGroup.mixPackConfig?.allowSingle === false
+                      ? parentGroup.bundleOffers[0]
+                      : null;
+                  const fixedOnlySku = fixedOnlyOffer ? catalogProduct(fixedOnlyOffer.sku) : null;
+                  if (fixedOnlyOffer && fixedOnlySku) {
+                    return <>{fixedOnlyOffer.quantity} for {money(priceFor(fixedOnlySku.id, fixedOnlySku.priceCents))} </>;
+                  }
                   const bundleOffer = product.bundleOffers?.[0];
                   const bundleSku = bundleOffer ? catalogProduct(bundleOffer.sku) : null;
                   if (bundleOffer && bundleSku && product.id !== "mini-safari-animal-figurines" && product.mixPackConfig?.allowSingle !== false) {

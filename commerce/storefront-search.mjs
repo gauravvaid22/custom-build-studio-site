@@ -55,6 +55,9 @@ const SYNONYM_MAP = {
   pots: ["planter", "vase"],
   plant: ["planter", "succulent"],
   planter: ["pot", "succulent", "vase"],
+  succulent: ["planter", "pot", "vase"],
+  cactus: ["planter", "succulent"],
+  houseplant: ["planter", "succulent", "pot"],
   hider: ["stash", "hidden", "safe", "holder"],
   safe: ["stash", "hidden", "hider"],
   stash: ["hidden", "hider", "safe"],
@@ -63,7 +66,16 @@ const SYNONYM_MAP = {
   valentines: ["rose", "heart", "love", "romantic"],
   valentine: ["rose", "heart", "love", "romantic"],
   anniversary: ["rose", "heart", "love", "couple"],
+  girlfriend: ["rose", "heart", "love", "photo", "romantic"],
+  boyfriend: ["gaming", "ps5", "can", "wine", "photo"],
+  wife: ["rose", "heart", "love", "photo", "planter"],
+  husband: ["wine", "can", "ps5", "photo", "key"],
+  wedding: ["rose", "heart", "wine", "photo"],
   weatherproof: ["asa", "outdoor", "uv"],
+  waterproof: ["asa", "weatherproof", "outdoor", "uv"],
+  rainproof: ["asa", "weatherproof", "outdoor"],
+  sunproof: ["asa", "uv", "outdoor"],
+  exterior: ["outdoor", "asa", "porch"],
   outdoor: ["asa", "weatherproof", "porch"],
   eyes: ["eye", "face", "swap"],
   eye: ["eyes", "face", "swap"],
@@ -76,14 +88,84 @@ const SYNONYM_MAP = {
   photo: ["picture", "frame"],
   middle: ["sassy", "finger", "cheeky"],
   finger: ["sassy", "middle", "arm"],
+  koozie: ["can", "holder", "cooler"],
+  coozie: ["can", "holder", "cooler"],
+  cozy: ["can", "holder", "cooler"],
+  cooler: ["can", "holder"],
+  sleeve: ["can", "holder"],
+  beer: ["can", "holder"],
+  soda: ["can", "holder"],
+  stanley: ["tumbler", "straw", "topper"],
+  yeti: ["tumbler", "straw", "topper"],
+  owala: ["tumbler", "straw", "topper"],
+  hydrojug: ["tumbler", "straw", "topper"],
+  mug: ["tumbler", "straw", "can"],
+  diabetic: ["vial", "insulin", "kitty"],
+  diabetes: ["vial", "insulin", "kitty"],
+  insulin: ["vial", "kitty"],
+  peptide: ["vial", "kitty"],
+  ozempic: ["vial", "kitty"],
+  mounjaro: ["vial", "kitty"],
+  zepbound: ["vial", "kitty"],
+  glp1: ["vial", "kitty"],
+  medication: ["vial", "organizer", "kitty"],
+  playstation: ["ps5", "console"],
+  gaming: ["ps5", "controller", "console"],
+  lithophane: ["photo", "lamp"],
+  nightlight: ["lamp", "light"],
+  bedside: ["lamp", "light"],
 };
+
+function isEditDistanceAtMostOne(a, b) {
+  if (a === b) return true;
+  const la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 1) return false;
+  let i = 0, j = 0, edits = 0;
+  while (i < la && j < lb) {
+    if (a[i] === b[j]) {
+      i++;
+      j++;
+    } else {
+      if (++edits > 1) return false;
+      if (la > lb) i++;
+      else if (lb > la) j++;
+      else {
+        // Check adjacent transposition as 1 typo (e.g., "planetr" -> "planter")
+        if (i + 1 < la && j + 1 < lb && a[i] === b[j + 1] && a[i + 1] === b[j]) {
+          i += 2;
+          j += 2;
+        } else {
+          i++;
+          j++;
+        }
+      }
+    }
+  }
+  if (i < la || j < lb) edits++;
+  return edits <= 1;
+}
 
 function matchesTokenOrSynonym(word, searchable, usePrefix) {
   if (buildTokenRegex(word, usePrefix).test(searchable)) return true;
   const clean = word.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "");
   const alts = SYNONYM_MAP[clean];
-  if (!alts) return false;
-  return alts.some(alt => buildTokenRegex(alt, false).test(searchable));
+  if (alts && alts.some(alt => buildTokenRegex(alt, false).test(searchable))) return true;
+  if (clean.length >= 5) {
+    // Typo tolerance (1 edit / transposition) against words in product text or synonym keys
+    for (const [key, mapped] of Object.entries(SYNONYM_MAP)) {
+      if (key.length >= 5 && isEditDistanceAtMostOne(clean, key)) {
+        if (buildTokenRegex(key, false).test(searchable) || mapped.some(alt => buildTokenRegex(alt, false).test(searchable))) {
+          return true;
+        }
+      }
+    }
+    const words = searchable.split(/[^a-z0-9]+/);
+    for (let i = 0; i < words.length; i++) {
+      const candidate = words[i];
+      if (candidate.length >= 5 && isEditDistanceAtMostOne(clean, candidate)) return true;
+    }
+  }
+  return false;
 }
 
 export function matchesSearchQuery(product, query, displayName = product.name, activeCollections = [], allowTrailingPrefix = false) {

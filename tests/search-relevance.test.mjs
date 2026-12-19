@@ -82,3 +82,12 @@ test("human-search queries surface our 15 curated outdoor ASA stashes, wine hold
   assert.equal(rankQuery("personalized love photo frame")[0]?.id, "love-letters-photo-holder");
   assert.equal(rankQuery("rose photo holder glass bud vase")[0]?.id, "rose-garden-photo-holder");
 });
+
+test("colloquial North American queries and 1-edit typos still return relevant products", () => {
+  assert.ok(rankQuery("can koozie").some(p => p.category === "Can holders" || p.id.includes("can-holder")), "Expected can holders for 'can koozie'");
+  assert.ok(rankQuery("coozie").some(p => p.category === "Can holders" || p.id.includes("can-holder")), "Expected can holders for 'coozie'");
+  assert.ok(rankQuery("key hidder").some(p => ["house-number-stash", "lovebirds-secret", "sneaky-cat-plaque", "secret-doorway"].includes(p.id)), "Expected hidden key stashes for typo 'key hidder'");
+  assert.ok(rankQuery("diabetic case").some(p => p.id === "kitty-pod-vial-case"), "Expected Kitty Pod for 'diabetic case'");
+  assert.ok(rankQuery("waterproof key box").some(p => ["house-number-stash", "lovebirds-secret", "sneaky-cat-plaque", "secret-doorway"].includes(p.id)), "Expected ASA key stashes for 'waterproof key box'");
+  assert.ok(rankQuery("suculent pot").some(p => p.id === "attitude-check-planter" || p.id === "the-eyes-swap-planter"), "Expected planters for typo 'suculent pot'");
+});
