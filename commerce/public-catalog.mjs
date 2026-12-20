@@ -99,6 +99,9 @@ export function finalizePublicCatalog(rawSnapshot, baseline = defaultBaseline, a
     if (p.id === 'christmas-angel' && typeof p.seoDescription === 'string' && p.seoDescription.startsWith('Warm LED angel nativity table lamp')) {
       p.seoDescription = p.seoDescription.replace(/^Warm LED angel nativity table lamp/, 'Starry night-blue backlit LED angel nativity table lamp');
     }
+    if (p.id === 'rosy-heart-wine-holder' && typeof p.description === 'string' && /Overture Red/i.test(p.description)) {
+      p.description = p.description.replace(/rich Overture Red/gi, 'rich Crimson Red');
+    }
     if (Array.isArray(p.images)) {
       for (const img of p.images) {
         if (img?.src && /reference view/i.test(img.alt || '') && baselineAltBySrc.has(img.src)) {

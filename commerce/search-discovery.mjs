@@ -182,7 +182,13 @@ export function resolveProductHighlights(parent, p) {
 
 export function discoverySchema(p) {
   const matchingCollections = collections.filter(c => config.collectionIds.includes(c.id) && c.products.includes(p.listingGroup || p.id));
-  const collection = matchingCollections.find(c => c.kind === "collection") || matchingCollections.find(c => c.id === "christmas") || matchingCollections[0] || { id: "seasonal", name: "Seasonal gifts & décor" };
+  const collection =
+    (p.category === "Planters & pots" ? matchingCollections.find(c => c.id === "planters") : undefined) ||
+    matchingCollections.find(c => c.kind === "department" && c.name.toLowerCase() === String(p.category || "").toLowerCase()) ||
+    matchingCollections.find(c => c.kind === "collection") ||
+    matchingCollections.find(c => c.id === "christmas") ||
+    matchingCollections[0] ||
+    { id: "seasonal", name: "Seasonal gifts & décor" };
   const personalized = isPersonalizedProduct(p);
   const returnPolicy = personalized
     ? {
@@ -231,14 +237,17 @@ export function discoverySchema(p) {
   };
   const variants = p.liveVariants || [p];
   const faqs = productFaqsFor(p, { lithophaneFaqs, vialCaseFaqs, holyWallArtFaqs });
+  const groupColors = Array.isArray(p.colorOptions) && p.colorOptions.length ? p.colorOptions.map(c => c.label) : undefined;
   return { "@context": "https://schema.org", "@graph": [
     p.variants?.length ? { "@type": "ProductGroup", productGroupID: p.id, name: p.name, description: p.description,
       url: `${config.origin}/shop/${p.id}/`, image: p.images.map(i => new URL(i.src,config.origin).href),
+      ...(groupColors ? { color: groupColors.length === 1 ? groupColors[0] : groupColors } : {}),
       variesBy: ["https://schema.org/" + variants[0].variantKind], hasVariant: variants.map(item) } : item(variants[0]),
     { "@type": "BreadcrumbList", itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Shop", item: config.origin + "/shop/" },
-      { "@type": "ListItem", position: 2, name: collection.name, item: config.origin + `/shop/${collection.id}/` },
-      { "@type": "ListItem", position: 3, name: p.name, item: config.origin + `/shop/${p.id}/` },
+      { "@type": "ListItem", position: 1, name: "Home", item: config.origin + "/" },
+      { "@type": "ListItem", position: 2, name: "Shop", item: config.origin + "/shop/" },
+      { "@type": "ListItem", position: 3, name: collection.name, item: config.origin + `/shop/${collection.id}/` },
+      { "@type": "ListItem", position: 4, name: p.name, item: config.origin + `/shop/${p.id}/` },
     ] },
     ...(faqs.length ? [{
       "@type": "FAQPage",

@@ -26,6 +26,10 @@ const NON_PRODUCT_SLUGS = new Set([
   "tumbler-accessories",
   "pet-accessories",
   "pet-hats-costumes",
+  "hidden-stash-decor",
+  "wine-holders",
+  "roses-hearts-gifts",
+  "planters",
 ]);
 
 export default async (request: Request, context: { next: () => Promise<Response> }) => {
