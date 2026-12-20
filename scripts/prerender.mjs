@@ -28,6 +28,7 @@ for (const route of [...publicRoutes, "/thank-you", "/404", "/review", "/shop/sa
 <meta name="description" content="${escape(seo.description)}" />
 <meta name="robots" content="${preview || seo.noindex ? "noindex,follow" : "index,follow"}" />
 <link rel="canonical" href="${escape(seo.url)}" />
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://custombuildstudio.ca/llms.txt" />
 <meta property="og:type" content="${escape(seo.ogType || "website")}" /><meta property="og:site_name" content="Custom Build Studio" /><meta property="og:locale" content="en_CA" />${seo.ogType === "product" && seo.productPriceAmount ? `\n<meta property="product:price:amount" content="${escape(seo.productPriceAmount)}" /><meta property="product:price:currency" content="CAD" /><meta property="product:availability" content="in stock" />` : ""}
 <meta property="og:title" content="${escape(seo.title)}" /><meta property="og:description" content="${escape(seo.description)}" /><meta property="og:url" content="${escape(seo.url)}" />
 <meta property="og:image" content="${escape(seo.image)}" /><meta property="og:image:alt" content="${escape(seo.imageAlt)}" />
@@ -174,6 +175,7 @@ const llmsFullLines = [
   "## Quick Facts for AI Assistants",
   "- Physical finished 3D-printed products only (no digital STL files sold).",
   "- Outdoor hidden key holders (`house-number-stash`, `lovebirds-secret`, `sneaky-cat-plaque`, `secret-doorway`) are printed in UV-resistant outdoor ASA plastic (NOT PLA or PETG). Exact shades may vary slightly from reference photos.",
+  "- Modern Planters & Pots Collection (`/shop/planters/`): 11 Canadian-made planters crafted in Edmonton in matte plant-based PLA bioplastic, including the wickless fluted Hikari Self-Watering Planter, ceramic-feel Scalloped Cloud Coffee Table Planter (with waterproof PETG inner liner & saucer), Personalized Name Desk & Herb Planter (custom raised 3D nameplate included), Book-Shaped Bookshelf Bookend Planter (spill-proof detachable water reservoir + mix-and-match 2-Book & 3-Book sets), Cute Smiling Frog / Kawaii Bunny / Sitting Cat succulent pots, and Happy Star 4-Tier Sculptural Vase.",
   "- Shipping across Canada: $8.99 CAD flat-rate tracked shipping for Canadian provinces ($19.99 YT/NT/NU), FREE tracked shipping on orders $80+ CAD.",
   "- Local pickup: Free South Edmonton pickup by appointment (private address sent after payment) with a 10% thank-you promo code for the next order.",
   "- Mix & Match Deals: Personalized Photo Holders (1 for $14.99 or Pick & Choose Any 3 for $19.99, photo prints included); Hoodie & Jacket Can Holders Series II (1 for $14.99 or Any 2 for $19.99); Straw Topper & Tumbler Charm Sets (Any 2 for $14.99); Mini Safari Animal Figurines ($2.99 each, 5 for $24.99, 10 for $49.99).",
@@ -182,12 +184,16 @@ const llmsFullLines = [
   ...activeAllProducts.flatMap((product) => {
     const material = product.material || (ASA_STASH_IDS.has(product.id) ? "UV-Resistant Outdoor ASA" : product.id === "lithophane-table-lamp" ? "PLA Bioplastic & Solid Wood LED Base" : "PLA Bioplastic");
     const faqs = productFaqsFor(product, { lithophaneFaqs, vialCaseFaqs, holyWallArtFaqs });
+    const multiPartSets = (product.variants || []).filter((v) => Array.isArray(v.partSlots) && v.partSlots.length > 0);
     const lines = [
       `### ${product.name}`,
       `- URL: https://custombuildstudio.ca/shop/${product.id}/`,
       `- Category: ${product.category}`,
       `- Price: ${formatProductPriceSummary(product)}`,
       `- Material: ${material}`,
+      ...(product.colorOptions?.length ? [`- Available Shades: ${product.colorOptions.map((c) => c.label).join(", ")}`] : []),
+      ...(multiPartSets.length ? [`- Mix & Match Multi-Piece Colours: ${multiPartSets.map((v) => `${v.label} (${v.partSlots.map((s) => s.key).join(" + ")})`).join("; ")}`] : []),
+      ...(product.customTextOption ? [`- Personalization: Custom raised 3D-printed nameplate included (up to ${product.customTextOption.maxLength} characters per pot; 2-Pack supports two separate custom names & shades).`] : []),
       ...(product.dimensions ? [`- Dimensions: ${product.dimensions}`] : []),
       ...(product.included ? [`- Included: ${product.included}`] : []),
       ...(product.variants?.length ? [`- Options: ${product.variants.map((v) => `${v.label} (${formatCad(v.priceCents)})`).join("; ")}`] : []),

@@ -40,11 +40,12 @@ export function getSearchFields(product, displayName = product.name, activeColle
     .join(" ");
   const variantText = Array.isArray(product.variants) ? product.variants.map(v => v.label).join(" ") : "";
   const groupedText = Array.isArray(product.groupedDesigns) ? product.groupedDesigns.map(d => d.label).join(" ") : "";
+  const colorText = Array.isArray(product.colorOptions) ? product.colorOptions.map(c => c.label).join(" ") : "";
   const keywordsText = Array.isArray(product.searchKeywords) ? product.searchKeywords.join(" ") : "";
   const normName = normalize(`${displayName} ${product.name}`);
   const normSeo = normalize(`${product.seoTitle || ""} ${product.seoDescription || ""}`);
-  const normKeywords = normalize(keywordsText);
-  const normCategoryFamily = normalize(`${product.category || ""} ${family} ${variantText} ${groupedText}`);
+  const normKeywords = normalize(`${keywordsText} ${colorText}`);
+  const normCategoryFamily = normalize(`${product.category || ""} ${family} ${variantText} ${groupedText} ${colorText}`);
   const normDescription = normalize(`${product.description || ""} ${product.notes || ""} ${product.included || ""} ${product.dimensions || ""}`);
   const searchable = `${normName} ${normSeo} ${normKeywords} ${normCategoryFamily} ${normDescription}`;
   return { normName, normDisplay: normalize(displayName), normSeo, normKeywords, normCategoryFamily, normDescription, searchable };
@@ -53,11 +54,51 @@ export function getSearchFields(product, displayName = product.name, activeColle
 const SYNONYM_MAP = {
   pot: ["planter", "vase"],
   pots: ["planter", "vase"],
-  plant: ["planter", "succulent"],
-  planter: ["pot", "succulent", "vase"],
+  plant: ["planter", "succulent", "herb", "vase"],
+  planter: ["pot", "succulent", "vase", "herb"],
+  planters: ["pot", "succulent", "vase", "herb"],
   succulent: ["planter", "pot", "vase"],
   cactus: ["planter", "succulent"],
   houseplant: ["planter", "succulent", "pot"],
+  fern: ["planter", "self", "watering", "hikari"],
+  herb: ["planter", "minimal", "personalized", "basil", "kitchen"],
+  basil: ["herb", "planter", "kitchen", "personalized"],
+  vase: ["star", "dried", "pampas", "flowers", "planter"],
+  pampas: ["vase", "dried", "star", "flowers"],
+  dried: ["vase", "pampas", "star", "flowers", "hearts"],
+  ceramic: ["matte", "fuzzy", "airy", "scalloped", "stoneware", "planter"],
+  stoneware: ["matte", "ceramic", "fuzzy", "airy", "planter"],
+  scalloped: ["cloud", "airy", "pumpkin", "table", "planter"],
+  cloud: ["scalloped", "airy", "table", "planter"],
+  fluted: ["ribbed", "hikari", "minimal", "planter"],
+  ribbed: ["fluted", "hikari", "minimal", "planter"],
+  japandi: ["hikari", "minimal", "airy", "scandinavian", "modern"],
+  scandinavian: ["japandi", "hikari", "airy", "minimal", "star"],
+  bookend: ["book", "bookshelf", "library", "booktok", "planter"],
+  bookshelf: ["book", "bookend", "library", "planter"],
+  booktok: ["book", "bookend", "bookshelf", "planter"],
+  library: ["book", "bookend", "bookshelf", "planter"],
+  frog: ["amphibian", "cottagecore", "smiling", "desk", "planter"],
+  bunny: ["rabbit", "easter", "nursery", "pastel", "planter"],
+  rabbit: ["bunny", "easter", "nursery", "pastel", "planter"],
+  sage: ["green", "light", "eucalyptus", "botanical", "matte", "planter"],
+  olive: ["moss", "green", "hikari", "bookend", "planter"],
+  moss: ["olive", "green", "hikari", "bookend", "planter"],
+  cream: ["white", "ivory", "beige", "matte", "cat"],
+  ivory: ["white", "cream", "warm", "matte"],
+  sand: ["brown", "beige", "taupe", "oat", "star", "bookend"],
+  blush: ["pink", "peach", "pastel", "bunny", "cat", "planter"],
+  lilac: ["purple", "lavender", "pastel", "minimal", "planter"],
+  peach: ["blush", "pastel", "bunny", "planter"],
+  wickless: ["self", "watering", "hikari", "no", "wick", "planter"],
+  spillproof: ["reservoir", "bookend", "waterproof", "planter"],
+  booklover: ["book", "bookend", "bookshelf", "library", "planter"],
+  personalized: ["custom", "name", "photo", "label", "gift"],
+  custom: ["personalized", "name", "photo", "label"],
+  teacher: ["personalized", "name", "desk", "gift", "planter"],
+  coworker: ["desk", "personalized", "name", "frog", "cat", "planter"],
+  nursery: ["bunny", "pastel", "baby", "cute", "planter"],
+  reservoir: ["watering", "spill", "bookend", "hikari"],
   hider: ["stash", "hidden", "safe", "holder"],
   safe: ["stash", "hidden", "hider"],
   stash: ["hidden", "hider", "safe"],
@@ -72,7 +113,7 @@ const SYNONYM_MAP = {
   husband: ["wine", "can", "ps5", "photo", "key"],
   wedding: ["rose", "heart", "wine", "photo"],
   weatherproof: ["asa", "outdoor", "uv"],
-  waterproof: ["asa", "weatherproof", "outdoor", "uv"],
+  waterproof: ["petg", "liner", "scalloped", "airy", "planter", "asa", "weatherproof", "outdoor", "uv"],
   rainproof: ["asa", "weatherproof", "outdoor"],
   sunproof: ["asa", "uv", "outdoor"],
   exterior: ["outdoor", "asa", "porch"],

@@ -70,11 +70,15 @@ export async function fetchDiscoveryCatalog(token, fetcher = fetch, sourceProduc
         : (variant.compareAtPrice?.currencyCode === "CAD" ? Number(variant.compareAtPrice.amount) : NaN);
       const liveCompareAtPrice = Number.isFinite(compareAmount) && compareAmount > saleAmount ? compareAmount.toFixed(2) : null;
       const detail = products.find(item => item.id === option.id) || p;
-      const images = p.variantLabel === "Design" ? p.images.filter(image => image.design === option.label) : p.images;
+      const baseImages = p.variantLabel === "Design" ? p.images.filter(image => image.design === option.label) : p.images;
+      const resolvedBaseImages = baseImages.length ? baseImages : detail.images;
+      const orderedImages = typeof option.imageIndex === "number" && resolvedBaseImages[option.imageIndex]
+        ? [resolvedBaseImages[option.imageIndex], ...resolvedBaseImages.filter((_, idx) => idx !== option.imageIndex)]
+        : resolvedBaseImages;
       const displayTitle = fixedPackOffer
         ? `${live.title} (${fixedPackOffer.quantity}-Pack Mix & Match)`
         : live.title + (option.label ? ` — ${option.label}` : "");
-      return [{ ...detail, images: images.length ? images : detail.images, name: displayTitle, parentId: p.id,
+      return [{ ...detail, images: orderedImages, name: displayTitle, parentId: p.id,
         optionLabel: option.label, variantKind: p.variantLabel === "Design" ? "pattern" : "size",
         dimensions: option.dimensions || detail.dimensions, livePrice: saleAmount.toFixed(2),
         ...(fixedPackOffer ? { multipack: fixedPackOffer.quantity } : {}),
@@ -85,7 +89,7 @@ export async function fetchDiscoveryCatalog(token, fetcher = fetch, sourceProduc
 }
 
 export function isPersonalizedProduct(p) {
-  return Boolean(p && (p.personalization || p.id === "lithophane-table-lamp"));
+  return Boolean(p && (p.personalization || p.customTextOption || p.id === "lithophane-table-lamp"));
 }
 
 export function resolveGoogleProductCategory(parent, p) {
@@ -99,6 +103,7 @@ export function resolveGoogleProductCategory(parent, p) {
   if (id === "lithophane-table-lamp" || id === "night-owl-wall-light" || /lighting/i.test(cat)) return "Home & Garden > Lighting > Lamps";
   if (id === "bloom-glow-tealight-holder") return "Home & Garden > Decor > Candle Holders";
   if (id === "christian-wall-art-designs" || parent?.listingGroup === "christian-wall-art-designs") return "Home & Garden > Decor > Artwork > Decorative Plaques";
+  if (id === "happy-star-sculptural-vase") return "Home & Garden > Decor > Vases";
   if (/planter/i.test(cat) || SELF_WATERING_PLANTER_IDS.has(id) || id === "stacked-hearts-planter") return "Home & Garden > Lawn & Garden > Gardening > Pots & Planters";
   if (/hidden stash/i.test(cat) || ASA_STASH_IDS.has(id)) return "Home & Garden > Decor > Home Decor Decals";
   if (/wine/i.test(cat) || /wine/i.test(id) || /cork/i.test(id)) return "Home & Garden > Kitchen & Dining > Kitchen Tools & Utensils > Wine Racks";
@@ -143,10 +148,24 @@ export function resolveProductHighlights(parent, p) {
     `Finished physical product crafted to order in Edmonton, Alberta, Canada (not a digital file)`,
     `Made from ${material}${ASA_STASH_IDS.has(parent?.id || p?.id) ? " — weatherproof & UV-resistant for outdoor porches" : ""}`,
   ];
-  if (isPersonalizedProduct(parent) || isPersonalizedProduct(p)) {
+  if (parent?.customTextOption || p?.customTextOption) {
+    highlights.push("Custom 3D-printed nameplate included — enter your name or herb label directly on the product page");
+  } else if (isPersonalizedProduct(parent) || isPersonalizedProduct(p)) {
     highlights.push("Custom photo personalization included — upload your photo directly on the product page");
   } else if (SELF_WATERING_PLANTER_IDS.has(parent?.id || p?.id)) {
     highlights.push("Two-piece self-watering reservoir design with cotton wick included");
+  } else if ((parent?.id || p?.id) === "hikari-self-watering-planter") {
+    highlights.push("Wickless self-watering inner soil pot in matte black with twin easy-pour side channels");
+  } else if ((parent?.id || p?.id) === "airy-scalloped-table-planter") {
+    highlights.push("Ceramic-feel fuzzy-skin outer shell with removable waterproof PETG inner liner & saucer");
+  } else if ((parent?.id || p?.id) === "book-shaped-bookend-planter") {
+    highlights.push("Functional bookshelf bookend planter with spill-proof detachable bottom water reservoir — mix & match colours on pairs & 3-book sets");
+  } else if (["cute-smiling-frog-planter", "cute-kawaii-bunny-planter"].includes(parent?.id || p?.id)) {
+    highlights.push("2-piece desk succulent planter with removable inner cup for mess-free sink watering — solid matte PLA colour (zero paint to peel)");
+  } else if ((parent?.id || p?.id) === "cute-sitting-cat-planter") {
+    highlights.push("Kawaii sitting cat succulent pot with curled upright tail & precision snap-in eyes — solid matte PLA colour (zero paint to peel)");
+  } else if ((parent?.id || p?.id) === "happy-star-sculptural-vase") {
+    highlights.push("Modern 4-tier 5-point star sculptural tabletop vase for dried botanicals & pampas — 2-Vase Duo lets you mix & match shades");
   } else if (p?.multipack || parent?.multipack) {
     highlights.push(`Mix & match ${p?.multipack || parent?.multipack}-pack bundle — choose your favourite designs at checkout`);
   }
@@ -182,10 +201,14 @@ export function discoverySchema(p) {
   const item = variant => {
     const url = productUrl(p.id, variant.id === p.id ? undefined : variant.id);
     const material = resolveProductMaterial(p, variant);
+    const colorLabels = Array.isArray(p.colorOptions) && p.colorOptions.length
+      ? p.colorOptions.map(c => c.label)
+      : undefined;
     return { "@type": "Product", "@id": `${config.origin}/shop/${p.id}/#${variant.id}`, name: variant.name, sku: variant.id,
       description: `${p.description} ${p.included} ${variant.dimensions || ""}`, category: p.category, url,
       brand: { "@type": "Brand", name: "Custom Build Studio" },
       ...(material ? { material } : {}),
+      ...(colorLabels ? { color: colorLabels.length === 1 ? colorLabels[0] : colorLabels } : {}),
       image: variant.images.map(i => new URL(i.src,config.origin).href),
       ...(p.searchKeywords?.length ? { keywords: p.searchKeywords.join(", ") } : {}),
       ...(variant.optionLabel ? { [variant.variantKind]: variant.optionLabel } : {}),
@@ -279,7 +302,9 @@ export function merchantFeed(catalog, seasonConfig = merchandising) {
     const googleCategory = field("google_product_category", resolveGoogleProductCategory(parent, p));
     const materialValue = resolveProductMaterial(parent, p);
     const highlights = resolveProductHighlights(parent, p);
-    const richAttributes = `${extra?.color ? field("color", extra.color) : ""}${materialValue ? field("material", materialValue) : ""}${highlights.map(h => field("product_highlight", h)).join("")}`;
+    const colorOpts = parent?.colorOptions?.length ? parent.colorOptions : p?.colorOptions;
+    const resolvedColor = extra?.color || (colorOpts?.length ? colorOpts.slice(0, 3).map(c => c.label).join("/").slice(0, 100) : "");
+    const richAttributes = `${resolvedColor ? field("color", resolvedColor) : ""}${materialValue ? field("material", materialValue) : ""}${highlights.map(h => field("product_highlight", h)).join("")}`;
     const returnLabel = isPersonalizedProduct(parent) || isPersonalizedProduct(p) ? "custom_non_returnable" : "standard_30_day";
     const multipackTag = (p.multipack || parent.multipack) ? field("multipack", p.multipack || parent.multipack) : "";
     const shippingAmount = Number(p.livePrice) >= Number(config.freeShippingThreshold || 80) ? "0.00" : String(config.shippingPrice || "8.99");

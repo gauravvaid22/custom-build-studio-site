@@ -10,7 +10,7 @@ import christmasFaqs from "../../commerce/christmas-faqs.json";
 import lithophaneFaqs from "../../commerce/lithophane-faqs.json";
 import vialCaseFaqs from "../../commerce/vial-case-faqs.json";
 import holyWallArtFaqs from "../../commerce/holy-wall-art-faqs.json";
-import { ASA_STASH_IDS, productFaqsFor } from "../../commerce/product-faqs.mjs";
+import { ASA_STASH_IDS, plantersCollectionFaqs, productFaqsFor } from "../../commerce/product-faqs.mjs";
 import {searchTitle,searchDescription} from "../../commerce/product-search.mjs";
 import merchandising from "../../commerce/shop-merchandising.json";
 import { PURE_HALLOWEEN_PRODUCT_IDS, PURE_CHRISTMAS_PRODUCT_IDS } from "../../commerce/merchandising.mjs";
@@ -297,6 +297,14 @@ export const localBusiness = {
           url: business.origin + "/shop/personalized-gifts/",
         },
       },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "ProductCollection",
+          name: "Modern Self-Watering Planters, Bookend Pots & Custom Herb Planters Made in Edmonton",
+          url: business.origin + "/shop/planters/",
+        },
+      },
     ],
   },
 };
@@ -338,7 +346,7 @@ export function getStructuredData(
       const availability = inventoryEnabled
         ? (stock[effectivePriceId] && !stock[effectivePriceId].unknown ? (stock[effectivePriceId].sellable ? "https://schema.org/InStock" : "https://schema.org/OutOfStock") : "https://schema.org/InStock")
         : "https://schema.org/InStock";
-      const isPersonalized = ("personalization" in p && Boolean(p.personalization)) || p.id === "lithophane-table-lamp";
+      const isPersonalized = ("personalization" in p && Boolean(p.personalization)) || ("customTextOption" in p && Boolean(p.customTextOption)) || p.id === "lithophane-table-lamp";
       const material = ("material" in p && p.material)
         ? p.material
         : ASA_STASH_IDS.has(p.id)
@@ -399,6 +407,9 @@ export function getStructuredData(
             hasMerchantReturnPolicy: returnPolicy,
           }
         : undefined;
+      const colorLabels = "colorOptions" in p && Array.isArray(p.colorOptions) && p.colorOptions.length
+        ? p.colorOptions.map((c) => c.label)
+        : undefined;
       return {
         "@type": "Product",
         name: p.name,
@@ -411,6 +422,7 @@ export function getStructuredData(
         image: p.images.map(image => new URL(image.src, business.origin).href),
         url,
         material,
+        ...(colorLabels ? { color: colorLabels.length === 1 ? colorLabels[0] : colorLabels } : {}),
         ...(p.searchKeywords?.length ? { keywords: p.searchKeywords.join(", ") } : {}),
         ...(offers ? { offers } : {}),
       };
@@ -420,10 +432,25 @@ export function getStructuredData(
       vialCaseFaqs: vialCaseFaqs as [string, string][],
       holyWallArtFaqs: holyWallArtFaqs as [string, string][],
     });
+    const productCollection =
+      (product.category === "Planters & pots" ? customCollections.find((c) => c.id === "planters") : undefined) ||
+      customCollections.find(
+        (c) => c.kind === "department" && c.name.toLowerCase() === String(product.category || "").toLowerCase(),
+      ) ||
+      customCollections.find(
+        (c) => c.kind === "department" && c.products.includes(product.listingGroup || product.id),
+      ) ||
+      customCollections.find(
+        (c) => c.id !== "gifts-under-25" && c.products.includes(product.listingGroup || product.id),
+      );
+    const groupColors = "colorOptions" in product && Array.isArray(product.colorOptions) && product.colorOptions.length
+      ? product.colorOptions.map((c) => c.label)
+      : undefined;
     return { "@context": "https://schema.org", "@graph": [
       variants.length ? {
         "@type": "ProductGroup", name: product.name, description: product.description,
         productGroupID: product.id, url: canonical(page),
+        ...(groupColors ? { color: groupColors.length === 1 ? groupColors[0] : groupColors } : {}),
         variesBy: [product.variantLabel === "Design" ? "https://schema.org/pattern" : "https://schema.org/size"],
         hasVariant: variants
           .map(variant => {
@@ -451,7 +478,12 @@ export function getStructuredData(
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: canonical("/") },
         { "@type": "ListItem", position: 2, name: "Shop", item: canonical("/shop") },
-        { "@type": "ListItem", position: 3, name: product.name, item: canonical(page) },
+        ...(productCollection
+          ? [
+              { "@type": "ListItem", position: 3, name: productCollection.name, item: canonical(`/shop/${productCollection.id}`) },
+              { "@type": "ListItem", position: 4, name: product.name, item: canonical(page) },
+            ]
+          : [{ "@type": "ListItem", position: 3, name: product.name, item: canonical(page) }]),
       ] },
       ...(productFaqs.length
         ? [{
@@ -490,7 +522,9 @@ export function getStructuredData(
       ? christmasFaqs
       : collection?.id === "headphone-stands"
         ? headphoneSearch.faqs
-        : null;
+        : collection?.id === "planters"
+          ? plantersCollectionFaqs
+          : null;
     return {
       "@context": "https://schema.org",
       "@graph": [

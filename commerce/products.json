@@ -16038,7 +16038,7 @@
     "name": "Red Rose Heart Wine Bottle Holder — Romantic Anniversary & Wedding Centerpiece",
     "category": "Roses & Hearts gifts",
     "material": "PLA Bioplastic",
-    "description": "A romantic heart silhouette wrapped in deeply sculpted crimson rose petals that cradles a standard 750 mL wine bottle at center stage. An unforgettable anniversary, wedding sweetheart table, Valentine's Day, or date-night centerpiece crafted to order in rich Overture Red in Edmonton.",
+    "description": "A romantic heart silhouette wrapped in deeply sculpted crimson rose petals that cradles a standard 750 mL wine bottle at center stage. An unforgettable anniversary, wedding sweetheart table, Valentine's Day, or date-night centerpiece crafted to order in rich Crimson Red in Edmonton.",
     "included": "One finished crimson Red Rose Heart wine bottle holder. Wine bottle and table props are not included.",
     "dimensions": "Approx. 199 × 179 × 91 mm. Fits standard 750 mL wine bottles.",
     "notes": "Made to order in deep crimson PLA in Edmonton, Alberta. Wipe clean with a damp cloth; avoid dishwashers and direct high heat.",
@@ -17191,5 +17191,2566 @@
       }
     ],
     "video": "/media/shop/the-eyes-swap-planter/the-eyes-swap-planter.webm"
+  },
+  {
+    "id": "hikari-self-watering-planter",
+    "name": "Hikari Fluted Self-Watering Planter — Modern Japandi Ribbed Pot (No-Wick Easy Pour)",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "Meet Hikari — a refined, vertically fluted self-watering planter engineered with zero wicks and zero strings. Simply pour water into the curved side channels of its sleek Matte Black inner soil pot and bottom wicking holes keep ferns, peperomia, and indoor foliage hydrated cleanly. Choose the sculptural Hourglass shell, the soft Bulbous shell, the 3-Piece Swap-Shell Set (both outer shells + matte-black inner pot), or a Matched Pair of two complete planters — crafted to order in Edmonton in matte plant-based PLA bioplastic.",
+    "included": "One complete Hikari self-watering planter in your chosen configuration and matte outer shade, always paired with a sleek Matte Black wickless inner soil pot. Plants and potting soil are not included.",
+    "dimensions": "Hourglass shell: approx. 132 × 132 × 107 mm. Bulbous shell: approx. 135 × 135 × 107 mm. Matte Black inner pot: approx. 75 × 80 × 113 mm.",
+    "notes": "Crafted to order in matte plant-based PLA bioplastic in Edmonton, Alberta. Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers. Designed by kraken.stl. Printed and sold by Custom Build Studio — Hive Authorized Seller.",
+    "priceCents": 3399,
+    "basePriceCents": 3399,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "seoTitle": "Hikari Fluted Self-Watering Planter — Japandi Ribbed Pot (No-Wick) | Canada",
+    "seoDescription": "Modern fluted Japandi self-watering planter with matte-black wickless easy-pour inner pot. Choose Hourglass, Bulbous, or 3-Piece Set in Warm Ivory, Olive Moss, or Botanical Sage ($33.99–$64.99 CAD). Made in Edmonton.",
+    "searchKeywords": [
+      "self watering planter no wick",
+      "fluted ribbed plant pot",
+      "japandi modern planter Canada",
+      "fern self watering pot",
+      "easy pour indoor planter",
+      "sage green ribbed pot",
+      "olive green planter",
+      "matte ivory ceramic look planter",
+      "modular self watering pot",
+      "Hikari self watering planter"
+    ],
+    "images": [
+      {
+        "src": "/media/shop/hikari-self-watering-planter/1-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/1-480.webp",
+        "alt": "Hikari Bulbous fluted self-watering planter in Warm Ivory with Matte Black inner insert holding a fern on a sunlit oak credenza",
+        "sourceFile": "01_hero_japandi_credenza.jpg",
+        "design": "Bulbous · Warm Ivory (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/2-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/2-480.webp",
+        "alt": "Hikari Bulbous fluted self-watering planter in Olive Moss matte PLA with Matte Black inner insert holding a fern on an oak credenza",
+        "sourceFile": "06_bulbous_matte_army_green.jpg",
+        "design": "Bulbous · Olive Moss (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/3-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/3-480.webp",
+        "alt": "Hikari Bulbous fluted self-watering planter in Botanical Sage matte PLA with Matte Black inner insert on a sunlit credenza",
+        "sourceFile": "05_variant_matte_light_green_sage.jpg",
+        "design": "Bulbous · Botanical Sage (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/4-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/4-480.webp",
+        "alt": "Hikari Hourglass fluted self-watering planter in Warm Ivory matte PLA with Matte Black inner insert and fern on an oak credenza",
+        "sourceFile": "08_hourglass_matte_bone_white.jpg",
+        "design": "Hourglass · Warm Ivory (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/5-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/5-480.webp",
+        "alt": "Hikari Hourglass fluted self-watering planter in Olive Moss matte PLA with Matte Black inner insert and fern on an oak credenza",
+        "sourceFile": "07_hourglass_matte_army_green.jpg",
+        "design": "Hourglass · Olive Moss (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/6-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/6-480.webp",
+        "alt": "Hikari Hourglass fluted self-watering planter in Botanical Sage matte PLA with Matte Black inner insert and fern on an oak credenza",
+        "sourceFile": "09_hourglass_matte_light_green_sage.jpg",
+        "design": "Hourglass · Botanical Sage (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/7-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/7-480.webp",
+        "alt": "Olive Moss hourglass and Warm Ivory bulbous fluted Hikari shells beside the Matte Black wickless inner insert showing bottom wicking holes",
+        "sourceFile": "03_modular_3piece_showcase.jpg",
+        "design": "3-Piece Swap-Shell Modular Set (Both Shells + Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/8-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/8-480.webp",
+        "alt": "Olive Moss hourglass and Warm Ivory bulbous Hikari self-watering planters with matte-black inserts styled together on an oak shelf",
+        "sourceFile": "04_dual_shell_shelf_styling.jpg",
+        "design": "Matched Pair — 2 Complete Planters (Hourglass + Bulbous)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/9-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/9-480.webp",
+        "alt": "Terracotta pitcher pouring water into the matte-black curved self-watering spout of the Olive Moss fluted Hikari planter",
+        "sourceFile": "02_watering_in_action.jpg",
+        "design": "Easy-Pour Spout Demo · Direct Self-Watering Channel"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Warm Ivory",
+        "spoolName": "Warm Ivory (+ Matte Black Inner)",
+        "hex": "#EAE4D7",
+        "accentHex": "#232425",
+        "imageIndex": 0,
+        "variantImages": {
+          "hikari-self-watering-planter-bulbous": 0,
+          "hikari-self-watering-planter-hourglass": 3,
+          "hikari-self-watering-planter-3pc-set": 6,
+          "hikari-self-watering-planter-pair": 7
+        }
+      },
+      {
+        "label": "Olive Moss",
+        "spoolName": "Olive Moss (+ Matte Black Inner)",
+        "hex": "#5A6B4A",
+        "accentHex": "#232425",
+        "imageIndex": 1,
+        "variantImages": {
+          "hikari-self-watering-planter-bulbous": 1,
+          "hikari-self-watering-planter-hourglass": 4,
+          "hikari-self-watering-planter-3pc-set": 6,
+          "hikari-self-watering-planter-pair": 7
+        }
+      },
+      {
+        "label": "Botanical Sage",
+        "spoolName": "Botanical Sage (+ Matte Black Inner)",
+        "hex": "#A7BEA8",
+        "accentHex": "#232425",
+        "imageIndex": 2,
+        "variantImages": {
+          "hikari-self-watering-planter-bulbous": 2,
+          "hikari-self-watering-planter-hourglass": 5,
+          "hikari-self-watering-planter-3pc-set": 6,
+          "hikari-self-watering-planter-pair": 7
+        }
+      }
+    ],
+    "variantLabel": "Planter style & set",
+    "variants": [
+      {
+        "id": "hikari-self-watering-planter-bulbous",
+        "label": "Single Planter — Bulbous Fluted Shell + Matte Black Inner",
+        "priceCents": 3399,
+        "imageIndex": 0,
+        "dimensions": "Bulbous outer shell ~135 × 135 × 107 mm + Matte Black wickless inner pot (~75 × 80 × 113 mm)."
+      },
+      {
+        "id": "hikari-self-watering-planter-hourglass",
+        "label": "Single Planter — Hourglass Fluted Shell + Matte Black Inner",
+        "priceCents": 3399,
+        "imageIndex": 3,
+        "dimensions": "Hourglass outer shell ~132 × 132 × 107 mm + Matte Black wickless inner pot (~75 × 80 × 113 mm)."
+      },
+      {
+        "id": "hikari-self-watering-planter-3pc-set",
+        "label": "3-Piece Swap-Shell Set (Both Outer Shells + 1 Matte Black Inner)",
+        "priceCents": 4999,
+        "imageIndex": 6,
+        "dimensions": "Includes BOTH fluted outer shells (Bulbous + Hourglass in your chosen colours) + 1 shared Matte Black wickless inner pot.",
+        "partSlots": [
+          {
+            "key": "Bulbous Outer Shell",
+            "label": "Shell 1 · Bulbous Fluted Shell",
+            "defaultColorIdx": 0,
+            "previewVariantId": "hikari-self-watering-planter-bulbous"
+          },
+          {
+            "key": "Hourglass Outer Shell",
+            "label": "Shell 2 · Hourglass Fluted Shell",
+            "defaultColorIdx": 1,
+            "previewVariantId": "hikari-self-watering-planter-hourglass"
+          }
+        ]
+      },
+      {
+        "id": "hikari-self-watering-planter-pair",
+        "label": "Matched Pair — 2 Complete Planters (Hourglass + Bulbous)",
+        "priceCents": 6499,
+        "imageIndex": 7,
+        "dimensions": "Two complete self-watering planters (1 Hourglass + 1 Bulbous in your chosen colours, each with its own Matte Black inner pot).",
+        "partSlots": [
+          {
+            "key": "Planter 1 (Hourglass + Matte Black Inner)",
+            "label": "Planter 1 · Hourglass (+ Matte Black Inner)",
+            "defaultColorIdx": 1,
+            "previewVariantId": "hikari-self-watering-planter-hourglass"
+          },
+          {
+            "key": "Planter 2 (Bulbous + Matte Black Inner)",
+            "label": "Planter 2 · Bulbous (+ Matte Black Inner)",
+            "defaultColorIdx": 0,
+            "previewVariantId": "hikari-self-watering-planter-bulbous"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hikari-self-watering-planter-bulbous",
+    "variantOf": "hikari-self-watering-planter",
+    "name": "Hikari Fluted Self-Watering Planter — Modern Japandi Ribbed Pot (No-Wick Easy Pour) — Single Planter — Bulbous Fluted Shell + Matte Black Inner",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "Meet Hikari — a refined, vertically fluted self-watering planter engineered with zero wicks and zero strings. Simply pour water into the curved side channels of its sleek Matte Black inner soil pot and bottom wicking holes keep ferns, peperomia, and indoor foliage hydrated cleanly. Choose the sculptural Hourglass shell, the soft Bulbous shell, the 3-Piece Swap-Shell Set (both outer shells + matte-black inner pot), or a Matched Pair of two complete planters — crafted to order in Edmonton in matte plant-based PLA bioplastic.",
+    "included": "Single Planter — Bulbous Fluted Shell + Matte Black Inner. One complete Hikari self-watering planter in your chosen configuration and matte outer shade, always paired with a sleek Matte Black wickless inner soil pot. Plants and potting soil are not included.",
+    "dimensions": "Bulbous outer shell ~135 × 135 × 107 mm + Matte Black wickless inner pot (~75 × 80 × 113 mm).",
+    "notes": "Crafted to order in matte plant-based PLA bioplastic in Edmonton, Alberta. Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers. Designed by kraken.stl. Printed and sold by Custom Build Studio — Hive Authorized Seller.",
+    "priceCents": 3399,
+    "basePriceCents": 3399,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "images": [
+      {
+        "src": "/media/shop/hikari-self-watering-planter/1-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/1-480.webp",
+        "alt": "Hikari Bulbous fluted self-watering planter in Warm Ivory with Matte Black inner insert holding a fern on a sunlit oak credenza",
+        "sourceFile": "01_hero_japandi_credenza.jpg",
+        "design": "Bulbous · Warm Ivory (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/2-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/2-480.webp",
+        "alt": "Hikari Bulbous fluted self-watering planter in Olive Moss matte PLA with Matte Black inner insert holding a fern on an oak credenza",
+        "sourceFile": "06_bulbous_matte_army_green.jpg",
+        "design": "Bulbous · Olive Moss (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/3-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/3-480.webp",
+        "alt": "Hikari Bulbous fluted self-watering planter in Botanical Sage matte PLA with Matte Black inner insert on a sunlit credenza",
+        "sourceFile": "05_variant_matte_light_green_sage.jpg",
+        "design": "Bulbous · Botanical Sage (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/4-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/4-480.webp",
+        "alt": "Hikari Hourglass fluted self-watering planter in Warm Ivory matte PLA with Matte Black inner insert and fern on an oak credenza",
+        "sourceFile": "08_hourglass_matte_bone_white.jpg",
+        "design": "Hourglass · Warm Ivory (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/5-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/5-480.webp",
+        "alt": "Hikari Hourglass fluted self-watering planter in Olive Moss matte PLA with Matte Black inner insert and fern on an oak credenza",
+        "sourceFile": "07_hourglass_matte_army_green.jpg",
+        "design": "Hourglass · Olive Moss (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/6-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/6-480.webp",
+        "alt": "Hikari Hourglass fluted self-watering planter in Botanical Sage matte PLA with Matte Black inner insert and fern on an oak credenza",
+        "sourceFile": "09_hourglass_matte_light_green_sage.jpg",
+        "design": "Hourglass · Botanical Sage (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/7-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/7-480.webp",
+        "alt": "Olive Moss hourglass and Warm Ivory bulbous fluted Hikari shells beside the Matte Black wickless inner insert showing bottom wicking holes",
+        "sourceFile": "03_modular_3piece_showcase.jpg",
+        "design": "3-Piece Swap-Shell Modular Set (Both Shells + Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/8-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/8-480.webp",
+        "alt": "Olive Moss hourglass and Warm Ivory bulbous Hikari self-watering planters with matte-black inserts styled together on an oak shelf",
+        "sourceFile": "04_dual_shell_shelf_styling.jpg",
+        "design": "Matched Pair — 2 Complete Planters (Hourglass + Bulbous)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/9-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/9-480.webp",
+        "alt": "Terracotta pitcher pouring water into the matte-black curved self-watering spout of the Olive Moss fluted Hikari planter",
+        "sourceFile": "02_watering_in_action.jpg",
+        "design": "Easy-Pour Spout Demo · Direct Self-Watering Channel"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Warm Ivory",
+        "spoolName": "Warm Ivory (+ Matte Black Inner)",
+        "hex": "#EAE4D7",
+        "accentHex": "#232425",
+        "imageIndex": 0,
+        "variantImages": {
+          "hikari-self-watering-planter-bulbous": 0,
+          "hikari-self-watering-planter-hourglass": 3,
+          "hikari-self-watering-planter-3pc-set": 6,
+          "hikari-self-watering-planter-pair": 7
+        }
+      },
+      {
+        "label": "Olive Moss",
+        "spoolName": "Olive Moss (+ Matte Black Inner)",
+        "hex": "#5A6B4A",
+        "accentHex": "#232425",
+        "imageIndex": 1,
+        "variantImages": {
+          "hikari-self-watering-planter-bulbous": 1,
+          "hikari-self-watering-planter-hourglass": 4,
+          "hikari-self-watering-planter-3pc-set": 6,
+          "hikari-self-watering-planter-pair": 7
+        }
+      },
+      {
+        "label": "Botanical Sage",
+        "spoolName": "Botanical Sage (+ Matte Black Inner)",
+        "hex": "#A7BEA8",
+        "accentHex": "#232425",
+        "imageIndex": 2,
+        "variantImages": {
+          "hikari-self-watering-planter-bulbous": 2,
+          "hikari-self-watering-planter-hourglass": 5,
+          "hikari-self-watering-planter-3pc-set": 6,
+          "hikari-self-watering-planter-pair": 7
+        }
+      }
+    ]
+  },
+  {
+    "id": "hikari-self-watering-planter-hourglass",
+    "variantOf": "hikari-self-watering-planter",
+    "name": "Hikari Fluted Self-Watering Planter — Modern Japandi Ribbed Pot (No-Wick Easy Pour) — Single Planter — Hourglass Fluted Shell + Matte Black Inner",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "Meet Hikari — a refined, vertically fluted self-watering planter engineered with zero wicks and zero strings. Simply pour water into the curved side channels of its sleek Matte Black inner soil pot and bottom wicking holes keep ferns, peperomia, and indoor foliage hydrated cleanly. Choose the sculptural Hourglass shell, the soft Bulbous shell, the 3-Piece Swap-Shell Set (both outer shells + matte-black inner pot), or a Matched Pair of two complete planters — crafted to order in Edmonton in matte plant-based PLA bioplastic.",
+    "included": "Single Planter — Hourglass Fluted Shell + Matte Black Inner. One complete Hikari self-watering planter in your chosen configuration and matte outer shade, always paired with a sleek Matte Black wickless inner soil pot. Plants and potting soil are not included.",
+    "dimensions": "Hourglass outer shell ~132 × 132 × 107 mm + Matte Black wickless inner pot (~75 × 80 × 113 mm).",
+    "notes": "Crafted to order in matte plant-based PLA bioplastic in Edmonton, Alberta. Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers. Designed by kraken.stl. Printed and sold by Custom Build Studio — Hive Authorized Seller.",
+    "priceCents": 3399,
+    "basePriceCents": 3399,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "images": [
+      {
+        "src": "/media/shop/hikari-self-watering-planter/1-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/1-480.webp",
+        "alt": "Hikari Bulbous fluted self-watering planter in Warm Ivory with Matte Black inner insert holding a fern on a sunlit oak credenza",
+        "sourceFile": "01_hero_japandi_credenza.jpg",
+        "design": "Bulbous · Warm Ivory (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/2-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/2-480.webp",
+        "alt": "Hikari Bulbous fluted self-watering planter in Olive Moss matte PLA with Matte Black inner insert holding a fern on an oak credenza",
+        "sourceFile": "06_bulbous_matte_army_green.jpg",
+        "design": "Bulbous · Olive Moss (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/3-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/3-480.webp",
+        "alt": "Hikari Bulbous fluted self-watering planter in Botanical Sage matte PLA with Matte Black inner insert on a sunlit credenza",
+        "sourceFile": "05_variant_matte_light_green_sage.jpg",
+        "design": "Bulbous · Botanical Sage (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/4-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/4-480.webp",
+        "alt": "Hikari Hourglass fluted self-watering planter in Warm Ivory matte PLA with Matte Black inner insert and fern on an oak credenza",
+        "sourceFile": "08_hourglass_matte_bone_white.jpg",
+        "design": "Hourglass · Warm Ivory (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/5-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/5-480.webp",
+        "alt": "Hikari Hourglass fluted self-watering planter in Olive Moss matte PLA with Matte Black inner insert and fern on an oak credenza",
+        "sourceFile": "07_hourglass_matte_army_green.jpg",
+        "design": "Hourglass · Olive Moss (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/6-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/6-480.webp",
+        "alt": "Hikari Hourglass fluted self-watering planter in Botanical Sage matte PLA with Matte Black inner insert and fern on an oak credenza",
+        "sourceFile": "09_hourglass_matte_light_green_sage.jpg",
+        "design": "Hourglass · Botanical Sage (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/7-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/7-480.webp",
+        "alt": "Olive Moss hourglass and Warm Ivory bulbous fluted Hikari shells beside the Matte Black wickless inner insert showing bottom wicking holes",
+        "sourceFile": "03_modular_3piece_showcase.jpg",
+        "design": "3-Piece Swap-Shell Modular Set (Both Shells + Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/8-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/8-480.webp",
+        "alt": "Olive Moss hourglass and Warm Ivory bulbous Hikari self-watering planters with matte-black inserts styled together on an oak shelf",
+        "sourceFile": "04_dual_shell_shelf_styling.jpg",
+        "design": "Matched Pair — 2 Complete Planters (Hourglass + Bulbous)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/9-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/9-480.webp",
+        "alt": "Terracotta pitcher pouring water into the matte-black curved self-watering spout of the Olive Moss fluted Hikari planter",
+        "sourceFile": "02_watering_in_action.jpg",
+        "design": "Easy-Pour Spout Demo · Direct Self-Watering Channel"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Warm Ivory",
+        "spoolName": "Warm Ivory (+ Matte Black Inner)",
+        "hex": "#EAE4D7",
+        "accentHex": "#232425",
+        "imageIndex": 0,
+        "variantImages": {
+          "hikari-self-watering-planter-bulbous": 0,
+          "hikari-self-watering-planter-hourglass": 3,
+          "hikari-self-watering-planter-3pc-set": 6,
+          "hikari-self-watering-planter-pair": 7
+        }
+      },
+      {
+        "label": "Olive Moss",
+        "spoolName": "Olive Moss (+ Matte Black Inner)",
+        "hex": "#5A6B4A",
+        "accentHex": "#232425",
+        "imageIndex": 1,
+        "variantImages": {
+          "hikari-self-watering-planter-bulbous": 1,
+          "hikari-self-watering-planter-hourglass": 4,
+          "hikari-self-watering-planter-3pc-set": 6,
+          "hikari-self-watering-planter-pair": 7
+        }
+      },
+      {
+        "label": "Botanical Sage",
+        "spoolName": "Botanical Sage (+ Matte Black Inner)",
+        "hex": "#A7BEA8",
+        "accentHex": "#232425",
+        "imageIndex": 2,
+        "variantImages": {
+          "hikari-self-watering-planter-bulbous": 2,
+          "hikari-self-watering-planter-hourglass": 5,
+          "hikari-self-watering-planter-3pc-set": 6,
+          "hikari-self-watering-planter-pair": 7
+        }
+      }
+    ]
+  },
+  {
+    "id": "hikari-self-watering-planter-3pc-set",
+    "variantOf": "hikari-self-watering-planter",
+    "name": "Hikari Fluted Self-Watering Planter — Modern Japandi Ribbed Pot (No-Wick Easy Pour) — 3-Piece Swap-Shell Set (Both Outer Shells + 1 Matte Black Inner)",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "Meet Hikari — a refined, vertically fluted self-watering planter engineered with zero wicks and zero strings. Simply pour water into the curved side channels of its sleek Matte Black inner soil pot and bottom wicking holes keep ferns, peperomia, and indoor foliage hydrated cleanly. Choose the sculptural Hourglass shell, the soft Bulbous shell, the 3-Piece Swap-Shell Set (both outer shells + matte-black inner pot), or a Matched Pair of two complete planters — crafted to order in Edmonton in matte plant-based PLA bioplastic.",
+    "included": "3-Piece Swap-Shell Set (Both Outer Shells + 1 Matte Black Inner). One complete Hikari self-watering planter in your chosen configuration and matte outer shade, always paired with a sleek Matte Black wickless inner soil pot. Plants and potting soil are not included.",
+    "dimensions": "Includes BOTH fluted outer shells (Bulbous + Hourglass in your chosen colours) + 1 shared Matte Black wickless inner pot.",
+    "notes": "Crafted to order in matte plant-based PLA bioplastic in Edmonton, Alberta. Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers. Designed by kraken.stl. Printed and sold by Custom Build Studio — Hive Authorized Seller.",
+    "priceCents": 4999,
+    "basePriceCents": 4999,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "images": [
+      {
+        "src": "/media/shop/hikari-self-watering-planter/1-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/1-480.webp",
+        "alt": "Hikari Bulbous fluted self-watering planter in Warm Ivory with Matte Black inner insert holding a fern on a sunlit oak credenza",
+        "sourceFile": "01_hero_japandi_credenza.jpg",
+        "design": "Bulbous · Warm Ivory (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/2-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/2-480.webp",
+        "alt": "Hikari Bulbous fluted self-watering planter in Olive Moss matte PLA with Matte Black inner insert holding a fern on an oak credenza",
+        "sourceFile": "06_bulbous_matte_army_green.jpg",
+        "design": "Bulbous · Olive Moss (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/3-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/3-480.webp",
+        "alt": "Hikari Bulbous fluted self-watering planter in Botanical Sage matte PLA with Matte Black inner insert on a sunlit credenza",
+        "sourceFile": "05_variant_matte_light_green_sage.jpg",
+        "design": "Bulbous · Botanical Sage (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/4-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/4-480.webp",
+        "alt": "Hikari Hourglass fluted self-watering planter in Warm Ivory matte PLA with Matte Black inner insert and fern on an oak credenza",
+        "sourceFile": "08_hourglass_matte_bone_white.jpg",
+        "design": "Hourglass · Warm Ivory (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/5-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/5-480.webp",
+        "alt": "Hikari Hourglass fluted self-watering planter in Olive Moss matte PLA with Matte Black inner insert and fern on an oak credenza",
+        "sourceFile": "07_hourglass_matte_army_green.jpg",
+        "design": "Hourglass · Olive Moss (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/6-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/6-480.webp",
+        "alt": "Hikari Hourglass fluted self-watering planter in Botanical Sage matte PLA with Matte Black inner insert and fern on an oak credenza",
+        "sourceFile": "09_hourglass_matte_light_green_sage.jpg",
+        "design": "Hourglass · Botanical Sage (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/7-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/7-480.webp",
+        "alt": "Olive Moss hourglass and Warm Ivory bulbous fluted Hikari shells beside the Matte Black wickless inner insert showing bottom wicking holes",
+        "sourceFile": "03_modular_3piece_showcase.jpg",
+        "design": "3-Piece Swap-Shell Modular Set (Both Shells + Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/8-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/8-480.webp",
+        "alt": "Olive Moss hourglass and Warm Ivory bulbous Hikari self-watering planters with matte-black inserts styled together on an oak shelf",
+        "sourceFile": "04_dual_shell_shelf_styling.jpg",
+        "design": "Matched Pair — 2 Complete Planters (Hourglass + Bulbous)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/9-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/9-480.webp",
+        "alt": "Terracotta pitcher pouring water into the matte-black curved self-watering spout of the Olive Moss fluted Hikari planter",
+        "sourceFile": "02_watering_in_action.jpg",
+        "design": "Easy-Pour Spout Demo · Direct Self-Watering Channel"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Warm Ivory",
+        "spoolName": "Warm Ivory (+ Matte Black Inner)",
+        "hex": "#EAE4D7",
+        "accentHex": "#232425",
+        "imageIndex": 0,
+        "variantImages": {
+          "hikari-self-watering-planter-bulbous": 0,
+          "hikari-self-watering-planter-hourglass": 3,
+          "hikari-self-watering-planter-3pc-set": 6,
+          "hikari-self-watering-planter-pair": 7
+        }
+      },
+      {
+        "label": "Olive Moss",
+        "spoolName": "Olive Moss (+ Matte Black Inner)",
+        "hex": "#5A6B4A",
+        "accentHex": "#232425",
+        "imageIndex": 1,
+        "variantImages": {
+          "hikari-self-watering-planter-bulbous": 1,
+          "hikari-self-watering-planter-hourglass": 4,
+          "hikari-self-watering-planter-3pc-set": 6,
+          "hikari-self-watering-planter-pair": 7
+        }
+      },
+      {
+        "label": "Botanical Sage",
+        "spoolName": "Botanical Sage (+ Matte Black Inner)",
+        "hex": "#A7BEA8",
+        "accentHex": "#232425",
+        "imageIndex": 2,
+        "variantImages": {
+          "hikari-self-watering-planter-bulbous": 2,
+          "hikari-self-watering-planter-hourglass": 5,
+          "hikari-self-watering-planter-3pc-set": 6,
+          "hikari-self-watering-planter-pair": 7
+        }
+      }
+    ]
+  },
+  {
+    "id": "hikari-self-watering-planter-pair",
+    "variantOf": "hikari-self-watering-planter",
+    "name": "Hikari Fluted Self-Watering Planter — Modern Japandi Ribbed Pot (No-Wick Easy Pour) — Matched Pair — 2 Complete Planters (Hourglass + Bulbous)",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "Meet Hikari — a refined, vertically fluted self-watering planter engineered with zero wicks and zero strings. Simply pour water into the curved side channels of its sleek Matte Black inner soil pot and bottom wicking holes keep ferns, peperomia, and indoor foliage hydrated cleanly. Choose the sculptural Hourglass shell, the soft Bulbous shell, the 3-Piece Swap-Shell Set (both outer shells + matte-black inner pot), or a Matched Pair of two complete planters — crafted to order in Edmonton in matte plant-based PLA bioplastic.",
+    "included": "Matched Pair — 2 Complete Planters (Hourglass + Bulbous). One complete Hikari self-watering planter in your chosen configuration and matte outer shade, always paired with a sleek Matte Black wickless inner soil pot. Plants and potting soil are not included.",
+    "dimensions": "Two complete self-watering planters (1 Hourglass + 1 Bulbous in your chosen colours, each with its own Matte Black inner pot).",
+    "notes": "Crafted to order in matte plant-based PLA bioplastic in Edmonton, Alberta. Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers. Designed by kraken.stl. Printed and sold by Custom Build Studio — Hive Authorized Seller.",
+    "priceCents": 6499,
+    "basePriceCents": 6499,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "images": [
+      {
+        "src": "/media/shop/hikari-self-watering-planter/1-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/1-480.webp",
+        "alt": "Hikari Bulbous fluted self-watering planter in Warm Ivory with Matte Black inner insert holding a fern on a sunlit oak credenza",
+        "sourceFile": "01_hero_japandi_credenza.jpg",
+        "design": "Bulbous · Warm Ivory (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/2-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/2-480.webp",
+        "alt": "Hikari Bulbous fluted self-watering planter in Olive Moss matte PLA with Matte Black inner insert holding a fern on an oak credenza",
+        "sourceFile": "06_bulbous_matte_army_green.jpg",
+        "design": "Bulbous · Olive Moss (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/3-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/3-480.webp",
+        "alt": "Hikari Bulbous fluted self-watering planter in Botanical Sage matte PLA with Matte Black inner insert on a sunlit credenza",
+        "sourceFile": "05_variant_matte_light_green_sage.jpg",
+        "design": "Bulbous · Botanical Sage (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/4-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/4-480.webp",
+        "alt": "Hikari Hourglass fluted self-watering planter in Warm Ivory matte PLA with Matte Black inner insert and fern on an oak credenza",
+        "sourceFile": "08_hourglass_matte_bone_white.jpg",
+        "design": "Hourglass · Warm Ivory (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/5-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/5-480.webp",
+        "alt": "Hikari Hourglass fluted self-watering planter in Olive Moss matte PLA with Matte Black inner insert and fern on an oak credenza",
+        "sourceFile": "07_hourglass_matte_army_green.jpg",
+        "design": "Hourglass · Olive Moss (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/6-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/6-480.webp",
+        "alt": "Hikari Hourglass fluted self-watering planter in Botanical Sage matte PLA with Matte Black inner insert and fern on an oak credenza",
+        "sourceFile": "09_hourglass_matte_light_green_sage.jpg",
+        "design": "Hourglass · Botanical Sage (+ Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/7-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/7-480.webp",
+        "alt": "Olive Moss hourglass and Warm Ivory bulbous fluted Hikari shells beside the Matte Black wickless inner insert showing bottom wicking holes",
+        "sourceFile": "03_modular_3piece_showcase.jpg",
+        "design": "3-Piece Swap-Shell Modular Set (Both Shells + Matte Black Inner)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/8-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/8-480.webp",
+        "alt": "Olive Moss hourglass and Warm Ivory bulbous Hikari self-watering planters with matte-black inserts styled together on an oak shelf",
+        "sourceFile": "04_dual_shell_shelf_styling.jpg",
+        "design": "Matched Pair — 2 Complete Planters (Hourglass + Bulbous)"
+      },
+      {
+        "src": "/media/shop/hikari-self-watering-planter/9-1200.webp",
+        "thumb": "/media/shop/hikari-self-watering-planter/9-480.webp",
+        "alt": "Terracotta pitcher pouring water into the matte-black curved self-watering spout of the Olive Moss fluted Hikari planter",
+        "sourceFile": "02_watering_in_action.jpg",
+        "design": "Easy-Pour Spout Demo · Direct Self-Watering Channel"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Warm Ivory",
+        "spoolName": "Warm Ivory (+ Matte Black Inner)",
+        "hex": "#EAE4D7",
+        "accentHex": "#232425",
+        "imageIndex": 0,
+        "variantImages": {
+          "hikari-self-watering-planter-bulbous": 0,
+          "hikari-self-watering-planter-hourglass": 3,
+          "hikari-self-watering-planter-3pc-set": 6,
+          "hikari-self-watering-planter-pair": 7
+        }
+      },
+      {
+        "label": "Olive Moss",
+        "spoolName": "Olive Moss (+ Matte Black Inner)",
+        "hex": "#5A6B4A",
+        "accentHex": "#232425",
+        "imageIndex": 1,
+        "variantImages": {
+          "hikari-self-watering-planter-bulbous": 1,
+          "hikari-self-watering-planter-hourglass": 4,
+          "hikari-self-watering-planter-3pc-set": 6,
+          "hikari-self-watering-planter-pair": 7
+        }
+      },
+      {
+        "label": "Botanical Sage",
+        "spoolName": "Botanical Sage (+ Matte Black Inner)",
+        "hex": "#A7BEA8",
+        "accentHex": "#232425",
+        "imageIndex": 2,
+        "variantImages": {
+          "hikari-self-watering-planter-bulbous": 2,
+          "hikari-self-watering-planter-hourglass": 5,
+          "hikari-self-watering-planter-3pc-set": 6,
+          "hikari-self-watering-planter-pair": 7
+        }
+      }
+    ]
+  },
+  {
+    "id": "airy-scalloped-table-planter",
+    "name": "Scalloped Cloud Coffee Table Planter — Ceramic-Feel Matte Pot with Waterproof Inner Liner",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic (Ceramic-Feel Finish) + Waterproof PETG Inner Liner",
+    "description": "Bring warm organic-modern stoneware style to your coffee table without risking water rings on oak or walnut furniture. This generously sized 12-lobe scalloped bowl planter is crafted in matte plant-based PLA bioplastic with a tactile, chalky ceramic-feel fuzzy-skin finish and comes complete with a removable waterproof translucent PETG inner planting cup and matching saucer — made to order in Edmonton.",
+    "included": "One 19.5 cm wide scalloped ceramic-feel outer planter in your chosen matte shade, plus one removable waterproof translucent PETG inner planting cup and lower saucer. Plants and clay pebbles/soil are not included.",
+    "dimensions": "Outer scalloped bowl: approx. 195 × 195 × 114 mm (~7.7 in wide). Waterproof PETG inner cup: approx. 125 × 125 × 73 mm. PETG saucer: approx. 97 × 97 × 20 mm.",
+    "notes": "Crafted to order in matte PLA bioplastic (outer shell) and waterproof PETG (inner cup & saucer) in Edmonton, Alberta. Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers. Designed by Iamprinted. Printed and sold by Custom Build Studio — Hive Authorized Seller.",
+    "priceCents": 4499,
+    "basePriceCents": 4499,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "seoTitle": "Scalloped Cloud Coffee Table Planter — Ceramic-Feel Matte Pot & Waterproof Liner",
+    "seoDescription": "19.5 cm scalloped ceramic-feel matte coffee table planter with removable waterproof PETG inner cup & saucer to protect wood furniture. Warm Ivory, Botanical Sage, or Warm Sand ($44.99 CAD).",
+    "searchKeywords": [
+      "scalloped ceramic look planter",
+      "cloud coffee table plant pot",
+      "pumpkin ribbed indoor planter",
+      "waterproof indoor planter for wood table",
+      "matte fuzzy skin ceramic planter",
+      "modern organic table planter Canada",
+      "large matte cream tabletop pot",
+      "sage green ceramic look planter",
+      "IAP Airy table planter"
+    ],
+    "images": [
+      {
+        "src": "/media/shop/airy-scalloped-table-planter/1-1200.webp",
+        "thumb": "/media/shop/airy-scalloped-table-planter/1-480.webp",
+        "alt": "Creamy Warm Ivory 12-lobe scalloped IAP Airy table planter with fuzzy-skin ceramic finish holding a mini coffee plant on a walnut coffee table",
+        "sourceFile": "01_hero_coffee_table.jpg",
+        "design": "Warm Ivory · Ceramic-Feel Finish"
+      },
+      {
+        "src": "/media/shop/airy-scalloped-table-planter/2-1200.webp",
+        "thumb": "/media/shop/airy-scalloped-table-planter/2-480.webp",
+        "alt": "Scalloped Warm Ivory outer planter beside its removable waterproof translucent PETG inner pot and saucer on an oak table",
+        "sourceFile": "02_waterproof_insert_working.jpg",
+        "design": "Waterproof PETG Inner Cup & Saucer"
+      },
+      {
+        "src": "/media/shop/airy-scalloped-table-planter/3-1200.webp",
+        "thumb": "/media/shop/airy-scalloped-table-planter/3-480.webp",
+        "alt": "Close-up of the ceramic-like matte fuzzy-skin scalloped texture and terracotta clay pebbles in morning sunlight",
+        "sourceFile": "03_texture_closeup_sunlight.jpg",
+        "design": "Ceramic-Feel Stoneware Texture Close-Up"
+      },
+      {
+        "src": "/media/shop/airy-scalloped-table-planter/4-1200.webp",
+        "thumb": "/media/shop/airy-scalloped-table-planter/4-480.webp",
+        "alt": "IAP Airy scalloped planter in Warm Ivory with mini coffee plant on a sunlit oak home-office desk",
+        "sourceFile": "04_desk_scale_lifestyle.jpg",
+        "design": "Warm Ivory · Tabletop Scale"
+      },
+      {
+        "src": "/media/shop/airy-scalloped-table-planter/5-1200.webp",
+        "thumb": "/media/shop/airy-scalloped-table-planter/5-480.webp",
+        "alt": "IAP Airy 12-lobe fuzzy-skin scalloped table planter in Botanical Sage matte PLA on a sunlit walnut coffee table",
+        "sourceFile": "05_variant_matte_light_green_sage.jpg",
+        "design": "Botanical Sage · Ceramic-Feel Finish"
+      },
+      {
+        "src": "/media/shop/airy-scalloped-table-planter/6-1200.webp",
+        "thumb": "/media/shop/airy-scalloped-table-planter/6-480.webp",
+        "alt": "IAP Airy 12-lobe fuzzy-skin scalloped table planter in Warm Sand matte PLA warm oat sand on a sunlit walnut coffee table",
+        "sourceFile": "06_variant_matte_light_brown_sand.jpg",
+        "design": "Warm Sand · Ceramic-Feel Finish"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Warm Ivory",
+        "spoolName": "Warm Ivory (+ Clear PETG Waterproof Liner)",
+        "hex": "#EAE4D7",
+        "imageIndex": 0
+      },
+      {
+        "label": "Botanical Sage",
+        "spoolName": "Botanical Sage (+ Clear PETG Waterproof Liner)",
+        "hex": "#A7BEA8",
+        "imageIndex": 4
+      },
+      {
+        "label": "Warm Sand",
+        "spoolName": "Warm Sand (+ Clear PETG Waterproof Liner)",
+        "hex": "#C8B090",
+        "imageIndex": 5
+      }
+    ]
+  },
+  {
+    "id": "personalized-name-minimal-planter",
+    "name": "Personalized Name Desk & Kitchen Herb Planter — Custom Ribbed Succulent Pot with Drip Tray",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "A clean, vertically ribbed desk succulent and kitchen herb planter personalized with your own raised 3D-printed front nameplate! Complete with slotted linear bottom drainage grates and a snug matching rectangular drip tray, it makes an unforgettable teacher appreciation gift, coworker desk upgrade, housewarming keepsake, or labeled kitchen herb pot (Basil, Mint, Rosemary). Crafted to order in Edmonton in matte plant-based PLA bioplastic.",
+    "included": "One fluted rectangular planter with integrated bottom drainage slots, one matching snap-under drip tray, and one custom 3D-printed raised front nameplate with your chosen text (or clean blank plaque). Plants and soil are not included.",
+    "dimensions": "Planter body: approx. 132 × 110 × 86 mm. Complete with matching drip tray: approx. 137 × 115 × 94 mm.",
+    "notes": "Enter your custom name or herb label (up to 14 characters per pot) directly on this page — for 2-Packs, choose a separate shade and custom nameplate for each planter! Crafted to order in matte PLA bioplastic in Edmonton, Alberta. Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers. Designed by In-House. Printed and sold by Custom Build Studio — Hive Authorized Seller.",
+    "priceCents": 2999,
+    "basePriceCents": 2999,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "seoTitle": "Personalized Name Desk & Herb Planter — Custom 3D-Printed Succulent Pot | Canada",
+    "seoDescription": "Custom name vertical-ribbed succulent & kitchen herb planter with built-in drainage and matching drip tray. Choose Botanical Sage, Warm Ivory, or Soft Lilac ($29.99 CAD, 2-Pack $54.99).",
+    "searchKeywords": [
+      "personalized plant pot with name",
+      "custom name succulent planter Canada",
+      "teacher appreciation desk planter",
+      "labeled kitchen herb planter basil",
+      "coworker gift plant pot",
+      "ribbed planter with drip tray",
+      "minimalist desk planter sage green",
+      "mothers day personalized planter",
+      "Minimal Planter With Name Label"
+    ],
+    "images": [
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/1-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/1-480.webp",
+        "alt": "Botanical Sage matte PLA fluted rectangular planter with matching drip tray and crisp Warm Ivory raised Your Name plate",
+        "sourceFile": "01_hero_matte_light_green_sage.jpg",
+        "design": "Botanical Sage · Ivory Letters"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/2-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/2-480.webp",
+        "alt": "Warm Ivory matte PLA fluted rectangular planter with matching drip tray and high-contrast Matte Black raised Your Name plate",
+        "sourceFile": "05_variant_matte_bone_white_black_text.jpg",
+        "design": "Warm Ivory · Matte Black Letters"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/3-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/3-480.webp",
+        "alt": "Personalized Botanical Sage matte PLA ribbed planter growing fresh culinary basil on a sunlit kitchen windowsill",
+        "sourceFile": "06_variant_sage_kitchen_herb.jpg",
+        "design": "Botanical Sage · Kitchen Herb Sill"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/4-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/4-480.webp",
+        "alt": "Hand lifting the Soft Lilac fluted planter above its matching rectangular drip tray to display the parallel bottom drainage slots",
+        "sourceFile": "02_drainage_and_tray_detail.jpg",
+        "design": "Bottom Drainage Slots & Matching Drip Tray"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/5-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/5-480.webp",
+        "alt": "Soft Lilac matte PLA pastel lavender fluted planter with drip tray and raised Your Name plate on a sunlit oak desk",
+        "sourceFile": "07_variant_matte_lilac_desk.jpg",
+        "design": "Soft Lilac · Ivory Letters"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/6-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/6-480.webp",
+        "alt": "Soft Lilac personalized ribbed planter growing fresh basil herbs on a sunlit kitchen windowsill",
+        "sourceFile": "03_kitchen_herb_windowsill.jpg",
+        "design": "Soft Lilac · Kitchen Herb Sill"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/7-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/7-480.webp",
+        "alt": "Ribbed minimal planter with custom front nameplate and mixed succulent arrangement on a warm oak shelf",
+        "sourceFile": "04_modern_gift_shelf.jpg",
+        "design": "Soft Lilac · Study Shelf Styling"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Botanical Sage + Ivory Text",
+        "spoolName": "Botanical Sage (+ Warm Ivory Letters)",
+        "hex": "#A7BEA8",
+        "accentHex": "#EAE4D7",
+        "imageIndex": 0
+      },
+      {
+        "label": "Warm Ivory + Black Text",
+        "spoolName": "Warm Ivory (+ Matte Black Letters)",
+        "hex": "#EAE4D7",
+        "accentHex": "#232425",
+        "imageIndex": 1
+      },
+      {
+        "label": "Soft Lilac + Ivory Text",
+        "spoolName": "Soft Lilac (+ Warm Ivory Letters)",
+        "hex": "#C2B9D6",
+        "accentHex": "#EAE4D7",
+        "imageIndex": 4
+      }
+    ],
+    "customTextOption": {
+      "label": "Custom Nameplate Text (Included)",
+      "placeholder": "e.g. Sarah, Mom, Basil, Desk",
+      "maxLength": 14,
+      "attributeKey": "Custom nameplate text",
+      "helper": "Up to 14 characters — printed in raised contrasting letters. Leave blank for a clean plaque."
+    },
+    "variantLabel": "Pack size",
+    "variants": [
+      {
+        "id": "personalized-name-minimal-planter-single",
+        "label": "Single Personalized Planter (+ Drip Tray & Custom Nameplate)",
+        "priceCents": 2999,
+        "dimensions": "Complete pot + drip tray ~137 × 115 × 94 mm with 1 custom raised nameplate."
+      },
+      {
+        "id": "personalized-name-minimal-planter-2pack",
+        "label": "2-Pack Custom Name Bundle (2 Planters + 2 Custom Names)",
+        "priceCents": 5499,
+        "imageIndex": 0,
+        "dimensions": "Two complete ribbed planters (~137 × 115 × 94 mm each) with independent colour & custom nameplate choices (save $5 CAD).",
+        "partSlots": [
+          {
+            "key": "Planter 1 Colour",
+            "label": "Planter 1 · Colour & Nameplate",
+            "defaultColorIdx": 0,
+            "textOption": {
+              "label": "Planter 1 Nameplate Text",
+              "placeholder": "e.g. Basil, Sarah, Mom",
+              "maxLength": 14,
+              "attributeKey": "Planter 1 Nameplate"
+            }
+          },
+          {
+            "key": "Planter 2 Colour",
+            "label": "Planter 2 · Colour & Nameplate",
+            "defaultColorIdx": 1,
+            "textOption": {
+              "label": "Planter 2 Nameplate Text",
+              "placeholder": "e.g. Mint, Alex, Desk",
+              "maxLength": 14,
+              "attributeKey": "Planter 2 Nameplate"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "personalized-name-minimal-planter-single",
+    "variantOf": "personalized-name-minimal-planter",
+    "name": "Personalized Name Desk & Kitchen Herb Planter — Custom Ribbed Succulent Pot with Drip Tray — Single Personalized Planter (+ Drip Tray & Custom Nameplate)",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "A clean, vertically ribbed desk succulent and kitchen herb planter personalized with your own raised 3D-printed front nameplate! Complete with slotted linear bottom drainage grates and a snug matching rectangular drip tray, it makes an unforgettable teacher appreciation gift, coworker desk upgrade, housewarming keepsake, or labeled kitchen herb pot (Basil, Mint, Rosemary). Crafted to order in Edmonton in matte plant-based PLA bioplastic.",
+    "included": "Single Personalized Planter (+ Drip Tray & Custom Nameplate). One fluted rectangular planter with integrated bottom drainage slots, one matching snap-under drip tray, and one custom 3D-printed raised front nameplate with your chosen text (or clean blank plaque). Plants and soil are not included.",
+    "dimensions": "Complete pot + drip tray ~137 × 115 × 94 mm with 1 custom raised nameplate.",
+    "notes": "Enter your custom name or herb label (up to 14 characters per pot) directly on this page — for 2-Packs, choose a separate shade and custom nameplate for each planter! Crafted to order in matte PLA bioplastic in Edmonton, Alberta. Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers. Designed by In-House. Printed and sold by Custom Build Studio — Hive Authorized Seller.",
+    "priceCents": 2999,
+    "basePriceCents": 2999,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "images": [
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/1-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/1-480.webp",
+        "alt": "Botanical Sage matte PLA fluted rectangular planter with matching drip tray and crisp Warm Ivory raised Your Name plate",
+        "sourceFile": "01_hero_matte_light_green_sage.jpg",
+        "design": "Botanical Sage · Ivory Letters"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/2-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/2-480.webp",
+        "alt": "Warm Ivory matte PLA fluted rectangular planter with matching drip tray and high-contrast Matte Black raised Your Name plate",
+        "sourceFile": "05_variant_matte_bone_white_black_text.jpg",
+        "design": "Warm Ivory · Matte Black Letters"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/3-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/3-480.webp",
+        "alt": "Personalized Botanical Sage matte PLA ribbed planter growing fresh culinary basil on a sunlit kitchen windowsill",
+        "sourceFile": "06_variant_sage_kitchen_herb.jpg",
+        "design": "Botanical Sage · Kitchen Herb Sill"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/4-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/4-480.webp",
+        "alt": "Hand lifting the Soft Lilac fluted planter above its matching rectangular drip tray to display the parallel bottom drainage slots",
+        "sourceFile": "02_drainage_and_tray_detail.jpg",
+        "design": "Bottom Drainage Slots & Matching Drip Tray"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/5-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/5-480.webp",
+        "alt": "Soft Lilac matte PLA pastel lavender fluted planter with drip tray and raised Your Name plate on a sunlit oak desk",
+        "sourceFile": "07_variant_matte_lilac_desk.jpg",
+        "design": "Soft Lilac · Ivory Letters"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/6-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/6-480.webp",
+        "alt": "Soft Lilac personalized ribbed planter growing fresh basil herbs on a sunlit kitchen windowsill",
+        "sourceFile": "03_kitchen_herb_windowsill.jpg",
+        "design": "Soft Lilac · Kitchen Herb Sill"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/7-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/7-480.webp",
+        "alt": "Ribbed minimal planter with custom front nameplate and mixed succulent arrangement on a warm oak shelf",
+        "sourceFile": "04_modern_gift_shelf.jpg",
+        "design": "Soft Lilac · Study Shelf Styling"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Botanical Sage + Ivory Text",
+        "spoolName": "Botanical Sage (+ Warm Ivory Letters)",
+        "hex": "#A7BEA8",
+        "accentHex": "#EAE4D7",
+        "imageIndex": 0
+      },
+      {
+        "label": "Warm Ivory + Black Text",
+        "spoolName": "Warm Ivory (+ Matte Black Letters)",
+        "hex": "#EAE4D7",
+        "accentHex": "#232425",
+        "imageIndex": 1
+      },
+      {
+        "label": "Soft Lilac + Ivory Text",
+        "spoolName": "Soft Lilac (+ Warm Ivory Letters)",
+        "hex": "#C2B9D6",
+        "accentHex": "#EAE4D7",
+        "imageIndex": 4
+      }
+    ],
+    "customTextOption": {
+      "label": "Custom Nameplate Text (Included)",
+      "placeholder": "e.g. Sarah, Mom, Basil, Desk",
+      "maxLength": 14,
+      "attributeKey": "Custom nameplate text",
+      "helper": "Up to 14 characters — printed in raised contrasting letters. Leave blank for a clean plaque."
+    }
+  },
+  {
+    "id": "personalized-name-minimal-planter-2pack",
+    "variantOf": "personalized-name-minimal-planter",
+    "name": "Personalized Name Desk & Kitchen Herb Planter — Custom Ribbed Succulent Pot with Drip Tray — 2-Pack Custom Name Bundle (2 Planters + 2 Custom Names)",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "A clean, vertically ribbed desk succulent and kitchen herb planter personalized with your own raised 3D-printed front nameplate! Complete with slotted linear bottom drainage grates and a snug matching rectangular drip tray, it makes an unforgettable teacher appreciation gift, coworker desk upgrade, housewarming keepsake, or labeled kitchen herb pot (Basil, Mint, Rosemary). Crafted to order in Edmonton in matte plant-based PLA bioplastic.",
+    "included": "2-Pack Custom Name Bundle (2 Planters + 2 Custom Names). One fluted rectangular planter with integrated bottom drainage slots, one matching snap-under drip tray, and one custom 3D-printed raised front nameplate with your chosen text (or clean blank plaque). Plants and soil are not included.",
+    "dimensions": "Two complete ribbed planters (~137 × 115 × 94 mm each) with independent colour & custom nameplate choices (save $5 CAD).",
+    "notes": "Enter your custom name or herb label (up to 14 characters per pot) directly on this page — for 2-Packs, choose a separate shade and custom nameplate for each planter! Crafted to order in matte PLA bioplastic in Edmonton, Alberta. Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers. Designed by In-House. Printed and sold by Custom Build Studio — Hive Authorized Seller.",
+    "priceCents": 5499,
+    "basePriceCents": 5499,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "images": [
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/1-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/1-480.webp",
+        "alt": "Botanical Sage matte PLA fluted rectangular planter with matching drip tray and crisp Warm Ivory raised Your Name plate",
+        "sourceFile": "01_hero_matte_light_green_sage.jpg",
+        "design": "Botanical Sage · Ivory Letters"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/2-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/2-480.webp",
+        "alt": "Warm Ivory matte PLA fluted rectangular planter with matching drip tray and high-contrast Matte Black raised Your Name plate",
+        "sourceFile": "05_variant_matte_bone_white_black_text.jpg",
+        "design": "Warm Ivory · Matte Black Letters"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/3-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/3-480.webp",
+        "alt": "Personalized Botanical Sage matte PLA ribbed planter growing fresh culinary basil on a sunlit kitchen windowsill",
+        "sourceFile": "06_variant_sage_kitchen_herb.jpg",
+        "design": "Botanical Sage · Kitchen Herb Sill"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/4-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/4-480.webp",
+        "alt": "Hand lifting the Soft Lilac fluted planter above its matching rectangular drip tray to display the parallel bottom drainage slots",
+        "sourceFile": "02_drainage_and_tray_detail.jpg",
+        "design": "Bottom Drainage Slots & Matching Drip Tray"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/5-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/5-480.webp",
+        "alt": "Soft Lilac matte PLA pastel lavender fluted planter with drip tray and raised Your Name plate on a sunlit oak desk",
+        "sourceFile": "07_variant_matte_lilac_desk.jpg",
+        "design": "Soft Lilac · Ivory Letters"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/6-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/6-480.webp",
+        "alt": "Soft Lilac personalized ribbed planter growing fresh basil herbs on a sunlit kitchen windowsill",
+        "sourceFile": "03_kitchen_herb_windowsill.jpg",
+        "design": "Soft Lilac · Kitchen Herb Sill"
+      },
+      {
+        "src": "/media/shop/personalized-name-minimal-planter/7-1200.webp",
+        "thumb": "/media/shop/personalized-name-minimal-planter/7-480.webp",
+        "alt": "Ribbed minimal planter with custom front nameplate and mixed succulent arrangement on a warm oak shelf",
+        "sourceFile": "04_modern_gift_shelf.jpg",
+        "design": "Soft Lilac · Study Shelf Styling"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Botanical Sage + Ivory Text",
+        "spoolName": "Botanical Sage (+ Warm Ivory Letters)",
+        "hex": "#A7BEA8",
+        "accentHex": "#EAE4D7",
+        "imageIndex": 0
+      },
+      {
+        "label": "Warm Ivory + Black Text",
+        "spoolName": "Warm Ivory (+ Matte Black Letters)",
+        "hex": "#EAE4D7",
+        "accentHex": "#232425",
+        "imageIndex": 1
+      },
+      {
+        "label": "Soft Lilac + Ivory Text",
+        "spoolName": "Soft Lilac (+ Warm Ivory Letters)",
+        "hex": "#C2B9D6",
+        "accentHex": "#EAE4D7",
+        "imageIndex": 4
+      }
+    ],
+    "customTextOption": {
+      "label": "Custom Nameplate Text (Included)",
+      "placeholder": "e.g. Sarah, Mom, Basil, Desk",
+      "maxLength": 14,
+      "attributeKey": "Custom nameplate text",
+      "helper": "Up to 14 characters — printed in raised contrasting letters. Leave blank for a clean plaque."
+    }
+  },
+  {
+    "id": "book-shaped-bookend-planter",
+    "name": "Book-Shaped Bookshelf Bookend Planter — Spill-Proof Water Reservoir Pot for Book Lovers",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "Turn any bookshelf into a lush indoor garden without ever risking damp book pages! Designed like a classic hardcover volume with raised spine bands on one edge and finely ribbed book pages on the opposite edge, each Bookend Planter conceals a detachable spill-proof bottom water reservoir so trailing pothos, burro's tail, peperomia, and succulents thrive right beside your real hardcover collection. Crafted to order in Edmonton in matte plant-based PLA bioplastic.",
+    "included": "Your selected Small, Large, 2-Book Pair, or 3-Book Library Set of Book-Shaped Bookend Planters, each complete with its detachable spill-proof bottom water reservoir and connector. Books, plants, and soil are not included.",
+    "dimensions": "Small Book Planter: approx. 133 × 39 × 164 mm. Large Book Planter: approx. 133 × 39 × 216 mm.",
+    "notes": "Crafted to order in matte plant-based PLA bioplastic in Edmonton, Alberta. For 2-Book Pairs and 3-Book Library Sets, mix & match any studio shade for each individual book right above! Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers. Designed by Vireo Studio. Printed and sold by Custom Build Studio — Hive Authorized Seller.",
+    "priceCents": 2799,
+    "basePriceCents": 2799,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "seoTitle": "Book-Shaped Bookshelf Bookend Planter — Spill-Proof Pot for Book Lovers | Canada",
+    "seoDescription": "Functional hardcover book-shaped bookend planters with hidden spill-proof water reservoir in Olive Moss, Warm Ivory, Matte Black & Warm Sand. Small ($27.99), Large ($30.99), 2-Book Pair ($54.99), or 3-Book Set ($82.99 — Free Shipping!).",
+    "searchKeywords": [
+      "book shaped planter",
+      "bookshelf bookend plant pot Canada",
+      "book lover gift planter",
+      "booktok bookshelf decor",
+      "spill proof bookshelf planter",
+      "dark academia plant pot",
+      "hardcover book succulent planter",
+      "bookend planter pair",
+      "library decor plant pot",
+      "Book-shaped Bookend Planter"
+    ],
+    "images": [
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/1-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/1-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Olive Moss matte PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "01_small_olive_moss.jpg",
+        "design": "Small Book (16.4 cm) · Olive Moss"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/2-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/2-480.webp",
+        "alt": "3-Book Library Set of Book-Shaped Bookshelf Bookend Planters (Warm Ivory Small, Matte Black Large, Olive Moss Small) framing linen books on an oak shelf",
+        "sourceFile": "02_trio_library_set.jpg",
+        "design": "3-Book Library Set (2 Small + 1 Large)"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/3-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/3-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Warm Ivory matte PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "03_small_warm_ivory.jpg",
+        "design": "Small Book (16.4 cm) · Warm Ivory"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/4-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/4-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Matte Black PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "04_small_matte_black.jpg",
+        "design": "Small Book (16.4 cm) · Matte Black"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/5-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/5-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Warm Sand matte PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "05_small_warm_sand.jpg",
+        "design": "Small Book (16.4 cm) · Warm Sand"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/6-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/6-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Olive Moss matte PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "06_large_olive_moss.jpg",
+        "design": "Large Book (21.6 cm) · Olive Moss"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/7-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/7-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Warm Ivory matte PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "07_large_warm_ivory.jpg",
+        "design": "Large Book (21.6 cm) · Warm Ivory"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/8-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/8-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Matte Black PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "08_large_matte_black.jpg",
+        "design": "Large Book (21.6 cm) · Matte Black"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/9-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/9-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Warm Sand matte PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "09_large_warm_sand.jpg",
+        "design": "Large Book (21.6 cm) · Warm Sand"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/10-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/10-480.webp",
+        "alt": "2-Book Bookend Planter Pair (1 Large Matte Black + 1 Small Olive Moss) framing four neutral linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "10_pair_2book_bookend_set.jpg",
+        "design": "2-Book Bookend Pair (1 Large + 1 Small)"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/11-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/11-480.webp",
+        "alt": "Olive Moss Book-Shaped Bookend Planter lifted above its detachable spill-proof bottom water reservoir tray showing underside drainage holes and alignment pin",
+        "sourceFile": "11_spillproof_reservoir_demo.jpg",
+        "design": "Spill-Proof Detachable Water Reservoir Demo"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Olive Moss",
+        "spoolName": "Olive Moss",
+        "hex": "#5A6B4A",
+        "imageIndex": 0,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 0,
+          "book-shaped-bookend-planter-big": 5,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      },
+      {
+        "label": "Warm Ivory",
+        "spoolName": "Warm Ivory",
+        "hex": "#EAE4D7",
+        "imageIndex": 2,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 2,
+          "book-shaped-bookend-planter-big": 6,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      },
+      {
+        "label": "Matte Black",
+        "spoolName": "Matte Black",
+        "hex": "#232425",
+        "imageIndex": 3,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 3,
+          "book-shaped-bookend-planter-big": 7,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      },
+      {
+        "label": "Warm Sand",
+        "spoolName": "Warm Sand",
+        "hex": "#C8B090",
+        "imageIndex": 4,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 4,
+          "book-shaped-bookend-planter-big": 8,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      }
+    ],
+    "variantLabel": "Size & bookshelf set",
+    "variants": [
+      {
+        "id": "book-shaped-bookend-planter-small",
+        "label": "Small Book Planter (16.4 cm Tall)",
+        "priceCents": 2799,
+        "imageIndex": 0,
+        "dimensions": "Small book planter ~133 × 39 × 164 mm (2 middle spine bands) with detachable spill-proof bottom reservoir."
+      },
+      {
+        "id": "book-shaped-bookend-planter-big",
+        "label": "Large Book Planter (21.6 cm Tall)",
+        "priceCents": 3099,
+        "imageIndex": 5,
+        "dimensions": "Large book planter ~133 × 39 × 216 mm (3 middle spine bands) with detachable spill-proof bottom reservoir."
+      },
+      {
+        "id": "book-shaped-bookend-planter-pair",
+        "label": "2-Book Bookend Pair (1 Small + 1 Large)",
+        "priceCents": 5499,
+        "imageIndex": 9,
+        "dimensions": "Includes 1 Small (~164 mm) + 1 Large (~216 mm) bookend planter in your chosen shades to frame a row of books.",
+        "partSlots": [
+          {
+            "key": "Book 1 (Small · 16.4 cm)",
+            "label": "Book 1 · Small (16.4 cm)",
+            "defaultColorIdx": 0,
+            "previewVariantId": "book-shaped-bookend-planter-small"
+          },
+          {
+            "key": "Book 2 (Large · 21.6 cm)",
+            "label": "Book 2 · Large (21.6 cm)",
+            "defaultColorIdx": 2,
+            "previewVariantId": "book-shaped-bookend-planter-big"
+          }
+        ]
+      },
+      {
+        "id": "book-shaped-bookend-planter-library-3pc",
+        "label": "3-Book Library Set (2 Small + 1 Large · Free Shipping!)",
+        "priceCents": 8299,
+        "imageIndex": 1,
+        "dimensions": "Complete 3-book library showcase (2 Small + 1 Large in your chosen shades) — qualifies automatically for FREE Canadian shipping!",
+        "partSlots": [
+          {
+            "key": "Book 1 (Small · 16.4 cm)",
+            "label": "Book 1 · Small (16.4 cm)",
+            "defaultColorIdx": 1,
+            "previewVariantId": "book-shaped-bookend-planter-small"
+          },
+          {
+            "key": "Book 2 (Small · 16.4 cm)",
+            "label": "Book 2 · Small (16.4 cm)",
+            "defaultColorIdx": 0,
+            "previewVariantId": "book-shaped-bookend-planter-small"
+          },
+          {
+            "key": "Book 3 (Large · 21.6 cm)",
+            "label": "Book 3 · Large (21.6 cm)",
+            "defaultColorIdx": 2,
+            "previewVariantId": "book-shaped-bookend-planter-big"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "book-shaped-bookend-planter-small",
+    "variantOf": "book-shaped-bookend-planter",
+    "name": "Book-Shaped Bookshelf Bookend Planter — Spill-Proof Water Reservoir Pot for Book Lovers — Small Book Planter (16.4 cm Tall)",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "Turn any bookshelf into a lush indoor garden without ever risking damp book pages! Designed like a classic hardcover volume with raised spine bands on one edge and finely ribbed book pages on the opposite edge, each Bookend Planter conceals a detachable spill-proof bottom water reservoir so trailing pothos, burro's tail, peperomia, and succulents thrive right beside your real hardcover collection. Crafted to order in Edmonton in matte plant-based PLA bioplastic.",
+    "included": "Small Book Planter (16.4 cm Tall). Your selected Small, Large, 2-Book Pair, or 3-Book Library Set of Book-Shaped Bookend Planters, each complete with its detachable spill-proof bottom water reservoir and connector. Books, plants, and soil are not included.",
+    "dimensions": "Small book planter ~133 × 39 × 164 mm (2 middle spine bands) with detachable spill-proof bottom reservoir.",
+    "notes": "Crafted to order in matte plant-based PLA bioplastic in Edmonton, Alberta. For 2-Book Pairs and 3-Book Library Sets, mix & match any studio shade for each individual book right above! Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers. Designed by Vireo Studio. Printed and sold by Custom Build Studio — Hive Authorized Seller.",
+    "priceCents": 2799,
+    "basePriceCents": 2799,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "images": [
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/1-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/1-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Olive Moss matte PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "01_small_olive_moss.jpg",
+        "design": "Small Book (16.4 cm) · Olive Moss"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/2-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/2-480.webp",
+        "alt": "3-Book Library Set of Book-Shaped Bookshelf Bookend Planters (Warm Ivory Small, Matte Black Large, Olive Moss Small) framing linen books on an oak shelf",
+        "sourceFile": "02_trio_library_set.jpg",
+        "design": "3-Book Library Set (2 Small + 1 Large)"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/3-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/3-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Warm Ivory matte PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "03_small_warm_ivory.jpg",
+        "design": "Small Book (16.4 cm) · Warm Ivory"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/4-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/4-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Matte Black PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "04_small_matte_black.jpg",
+        "design": "Small Book (16.4 cm) · Matte Black"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/5-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/5-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Warm Sand matte PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "05_small_warm_sand.jpg",
+        "design": "Small Book (16.4 cm) · Warm Sand"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/6-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/6-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Olive Moss matte PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "06_large_olive_moss.jpg",
+        "design": "Large Book (21.6 cm) · Olive Moss"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/7-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/7-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Warm Ivory matte PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "07_large_warm_ivory.jpg",
+        "design": "Large Book (21.6 cm) · Warm Ivory"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/8-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/8-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Matte Black PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "08_large_matte_black.jpg",
+        "design": "Large Book (21.6 cm) · Matte Black"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/9-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/9-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Warm Sand matte PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "09_large_warm_sand.jpg",
+        "design": "Large Book (21.6 cm) · Warm Sand"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/10-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/10-480.webp",
+        "alt": "2-Book Bookend Planter Pair (1 Large Matte Black + 1 Small Olive Moss) framing four neutral linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "10_pair_2book_bookend_set.jpg",
+        "design": "2-Book Bookend Pair (1 Large + 1 Small)"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/11-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/11-480.webp",
+        "alt": "Olive Moss Book-Shaped Bookend Planter lifted above its detachable spill-proof bottom water reservoir tray showing underside drainage holes and alignment pin",
+        "sourceFile": "11_spillproof_reservoir_demo.jpg",
+        "design": "Spill-Proof Detachable Water Reservoir Demo"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Olive Moss",
+        "spoolName": "Olive Moss",
+        "hex": "#5A6B4A",
+        "imageIndex": 0,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 0,
+          "book-shaped-bookend-planter-big": 5,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      },
+      {
+        "label": "Warm Ivory",
+        "spoolName": "Warm Ivory",
+        "hex": "#EAE4D7",
+        "imageIndex": 2,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 2,
+          "book-shaped-bookend-planter-big": 6,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      },
+      {
+        "label": "Matte Black",
+        "spoolName": "Matte Black",
+        "hex": "#232425",
+        "imageIndex": 3,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 3,
+          "book-shaped-bookend-planter-big": 7,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      },
+      {
+        "label": "Warm Sand",
+        "spoolName": "Warm Sand",
+        "hex": "#C8B090",
+        "imageIndex": 4,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 4,
+          "book-shaped-bookend-planter-big": 8,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "book-shaped-bookend-planter-big",
+    "variantOf": "book-shaped-bookend-planter",
+    "name": "Book-Shaped Bookshelf Bookend Planter — Spill-Proof Water Reservoir Pot for Book Lovers — Large Book Planter (21.6 cm Tall)",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "Turn any bookshelf into a lush indoor garden without ever risking damp book pages! Designed like a classic hardcover volume with raised spine bands on one edge and finely ribbed book pages on the opposite edge, each Bookend Planter conceals a detachable spill-proof bottom water reservoir so trailing pothos, burro's tail, peperomia, and succulents thrive right beside your real hardcover collection. Crafted to order in Edmonton in matte plant-based PLA bioplastic.",
+    "included": "Large Book Planter (21.6 cm Tall). Your selected Small, Large, 2-Book Pair, or 3-Book Library Set of Book-Shaped Bookend Planters, each complete with its detachable spill-proof bottom water reservoir and connector. Books, plants, and soil are not included.",
+    "dimensions": "Large book planter ~133 × 39 × 216 mm (3 middle spine bands) with detachable spill-proof bottom reservoir.",
+    "notes": "Crafted to order in matte plant-based PLA bioplastic in Edmonton, Alberta. For 2-Book Pairs and 3-Book Library Sets, mix & match any studio shade for each individual book right above! Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers. Designed by Vireo Studio. Printed and sold by Custom Build Studio — Hive Authorized Seller.",
+    "priceCents": 3099,
+    "basePriceCents": 3099,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "images": [
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/1-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/1-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Olive Moss matte PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "01_small_olive_moss.jpg",
+        "design": "Small Book (16.4 cm) · Olive Moss"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/2-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/2-480.webp",
+        "alt": "3-Book Library Set of Book-Shaped Bookshelf Bookend Planters (Warm Ivory Small, Matte Black Large, Olive Moss Small) framing linen books on an oak shelf",
+        "sourceFile": "02_trio_library_set.jpg",
+        "design": "3-Book Library Set (2 Small + 1 Large)"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/3-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/3-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Warm Ivory matte PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "03_small_warm_ivory.jpg",
+        "design": "Small Book (16.4 cm) · Warm Ivory"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/4-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/4-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Matte Black PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "04_small_matte_black.jpg",
+        "design": "Small Book (16.4 cm) · Matte Black"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/5-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/5-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Warm Sand matte PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "05_small_warm_sand.jpg",
+        "design": "Small Book (16.4 cm) · Warm Sand"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/6-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/6-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Olive Moss matte PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "06_large_olive_moss.jpg",
+        "design": "Large Book (21.6 cm) · Olive Moss"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/7-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/7-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Warm Ivory matte PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "07_large_warm_ivory.jpg",
+        "design": "Large Book (21.6 cm) · Warm Ivory"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/8-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/8-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Matte Black PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "08_large_matte_black.jpg",
+        "design": "Large Book (21.6 cm) · Matte Black"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/9-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/9-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Warm Sand matte PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "09_large_warm_sand.jpg",
+        "design": "Large Book (21.6 cm) · Warm Sand"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/10-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/10-480.webp",
+        "alt": "2-Book Bookend Planter Pair (1 Large Matte Black + 1 Small Olive Moss) framing four neutral linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "10_pair_2book_bookend_set.jpg",
+        "design": "2-Book Bookend Pair (1 Large + 1 Small)"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/11-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/11-480.webp",
+        "alt": "Olive Moss Book-Shaped Bookend Planter lifted above its detachable spill-proof bottom water reservoir tray showing underside drainage holes and alignment pin",
+        "sourceFile": "11_spillproof_reservoir_demo.jpg",
+        "design": "Spill-Proof Detachable Water Reservoir Demo"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Olive Moss",
+        "spoolName": "Olive Moss",
+        "hex": "#5A6B4A",
+        "imageIndex": 0,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 0,
+          "book-shaped-bookend-planter-big": 5,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      },
+      {
+        "label": "Warm Ivory",
+        "spoolName": "Warm Ivory",
+        "hex": "#EAE4D7",
+        "imageIndex": 2,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 2,
+          "book-shaped-bookend-planter-big": 6,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      },
+      {
+        "label": "Matte Black",
+        "spoolName": "Matte Black",
+        "hex": "#232425",
+        "imageIndex": 3,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 3,
+          "book-shaped-bookend-planter-big": 7,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      },
+      {
+        "label": "Warm Sand",
+        "spoolName": "Warm Sand",
+        "hex": "#C8B090",
+        "imageIndex": 4,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 4,
+          "book-shaped-bookend-planter-big": 8,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "book-shaped-bookend-planter-pair",
+    "variantOf": "book-shaped-bookend-planter",
+    "name": "Book-Shaped Bookshelf Bookend Planter — Spill-Proof Water Reservoir Pot for Book Lovers — 2-Book Bookend Pair (1 Small + 1 Large)",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "Turn any bookshelf into a lush indoor garden without ever risking damp book pages! Designed like a classic hardcover volume with raised spine bands on one edge and finely ribbed book pages on the opposite edge, each Bookend Planter conceals a detachable spill-proof bottom water reservoir so trailing pothos, burro's tail, peperomia, and succulents thrive right beside your real hardcover collection. Crafted to order in Edmonton in matte plant-based PLA bioplastic.",
+    "included": "2-Book Bookend Pair (1 Small + 1 Large). Your selected Small, Large, 2-Book Pair, or 3-Book Library Set of Book-Shaped Bookend Planters, each complete with its detachable spill-proof bottom water reservoir and connector. Books, plants, and soil are not included.",
+    "dimensions": "Includes 1 Small (~164 mm) + 1 Large (~216 mm) bookend planter in your chosen shades to frame a row of books.",
+    "notes": "Crafted to order in matte plant-based PLA bioplastic in Edmonton, Alberta. For 2-Book Pairs and 3-Book Library Sets, mix & match any studio shade for each individual book right above! Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers. Designed by Vireo Studio. Printed and sold by Custom Build Studio — Hive Authorized Seller.",
+    "priceCents": 5499,
+    "basePriceCents": 5499,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "images": [
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/1-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/1-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Olive Moss matte PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "01_small_olive_moss.jpg",
+        "design": "Small Book (16.4 cm) · Olive Moss"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/2-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/2-480.webp",
+        "alt": "3-Book Library Set of Book-Shaped Bookshelf Bookend Planters (Warm Ivory Small, Matte Black Large, Olive Moss Small) framing linen books on an oak shelf",
+        "sourceFile": "02_trio_library_set.jpg",
+        "design": "3-Book Library Set (2 Small + 1 Large)"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/3-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/3-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Warm Ivory matte PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "03_small_warm_ivory.jpg",
+        "design": "Small Book (16.4 cm) · Warm Ivory"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/4-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/4-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Matte Black PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "04_small_matte_black.jpg",
+        "design": "Small Book (16.4 cm) · Matte Black"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/5-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/5-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Warm Sand matte PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "05_small_warm_sand.jpg",
+        "design": "Small Book (16.4 cm) · Warm Sand"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/6-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/6-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Olive Moss matte PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "06_large_olive_moss.jpg",
+        "design": "Large Book (21.6 cm) · Olive Moss"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/7-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/7-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Warm Ivory matte PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "07_large_warm_ivory.jpg",
+        "design": "Large Book (21.6 cm) · Warm Ivory"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/8-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/8-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Matte Black PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "08_large_matte_black.jpg",
+        "design": "Large Book (21.6 cm) · Matte Black"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/9-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/9-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Warm Sand matte PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "09_large_warm_sand.jpg",
+        "design": "Large Book (21.6 cm) · Warm Sand"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/10-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/10-480.webp",
+        "alt": "2-Book Bookend Planter Pair (1 Large Matte Black + 1 Small Olive Moss) framing four neutral linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "10_pair_2book_bookend_set.jpg",
+        "design": "2-Book Bookend Pair (1 Large + 1 Small)"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/11-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/11-480.webp",
+        "alt": "Olive Moss Book-Shaped Bookend Planter lifted above its detachable spill-proof bottom water reservoir tray showing underside drainage holes and alignment pin",
+        "sourceFile": "11_spillproof_reservoir_demo.jpg",
+        "design": "Spill-Proof Detachable Water Reservoir Demo"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Olive Moss",
+        "spoolName": "Olive Moss",
+        "hex": "#5A6B4A",
+        "imageIndex": 0,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 0,
+          "book-shaped-bookend-planter-big": 5,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      },
+      {
+        "label": "Warm Ivory",
+        "spoolName": "Warm Ivory",
+        "hex": "#EAE4D7",
+        "imageIndex": 2,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 2,
+          "book-shaped-bookend-planter-big": 6,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      },
+      {
+        "label": "Matte Black",
+        "spoolName": "Matte Black",
+        "hex": "#232425",
+        "imageIndex": 3,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 3,
+          "book-shaped-bookend-planter-big": 7,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      },
+      {
+        "label": "Warm Sand",
+        "spoolName": "Warm Sand",
+        "hex": "#C8B090",
+        "imageIndex": 4,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 4,
+          "book-shaped-bookend-planter-big": 8,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "book-shaped-bookend-planter-library-3pc",
+    "variantOf": "book-shaped-bookend-planter",
+    "name": "Book-Shaped Bookshelf Bookend Planter — Spill-Proof Water Reservoir Pot for Book Lovers — 3-Book Library Set (2 Small + 1 Large · Free Shipping!)",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "Turn any bookshelf into a lush indoor garden without ever risking damp book pages! Designed like a classic hardcover volume with raised spine bands on one edge and finely ribbed book pages on the opposite edge, each Bookend Planter conceals a detachable spill-proof bottom water reservoir so trailing pothos, burro's tail, peperomia, and succulents thrive right beside your real hardcover collection. Crafted to order in Edmonton in matte plant-based PLA bioplastic.",
+    "included": "3-Book Library Set (2 Small + 1 Large · Free Shipping!). Your selected Small, Large, 2-Book Pair, or 3-Book Library Set of Book-Shaped Bookend Planters, each complete with its detachable spill-proof bottom water reservoir and connector. Books, plants, and soil are not included.",
+    "dimensions": "Complete 3-book library showcase (2 Small + 1 Large in your chosen shades) — qualifies automatically for FREE Canadian shipping!",
+    "notes": "Crafted to order in matte plant-based PLA bioplastic in Edmonton, Alberta. For 2-Book Pairs and 3-Book Library Sets, mix & match any studio shade for each individual book right above! Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers. Designed by Vireo Studio. Printed and sold by Custom Build Studio — Hive Authorized Seller.",
+    "priceCents": 8299,
+    "basePriceCents": 8299,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "images": [
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/1-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/1-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Olive Moss matte PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "01_small_olive_moss.jpg",
+        "design": "Small Book (16.4 cm) · Olive Moss"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/2-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/2-480.webp",
+        "alt": "3-Book Library Set of Book-Shaped Bookshelf Bookend Planters (Warm Ivory Small, Matte Black Large, Olive Moss Small) framing linen books on an oak shelf",
+        "sourceFile": "02_trio_library_set.jpg",
+        "design": "3-Book Library Set (2 Small + 1 Large)"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/3-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/3-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Warm Ivory matte PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "03_small_warm_ivory.jpg",
+        "design": "Small Book (16.4 cm) · Warm Ivory"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/4-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/4-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Matte Black PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "04_small_matte_black.jpg",
+        "design": "Small Book (16.4 cm) · Matte Black"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/5-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/5-480.webp",
+        "alt": "Small Book-Shaped Bookshelf Bookend Planter (16.4 cm) in Warm Sand matte PLA beside three linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "05_small_warm_sand.jpg",
+        "design": "Small Book (16.4 cm) · Warm Sand"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/6-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/6-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Olive Moss matte PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "06_large_olive_moss.jpg",
+        "design": "Large Book (21.6 cm) · Olive Moss"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/7-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/7-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Warm Ivory matte PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "07_large_warm_ivory.jpg",
+        "design": "Large Book (21.6 cm) · Warm Ivory"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/8-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/8-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Matte Black PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "08_large_matte_black.jpg",
+        "design": "Large Book (21.6 cm) · Matte Black"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/9-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/9-480.webp",
+        "alt": "Large Book-Shaped Bookshelf Bookend Planter (21.6 cm) in Warm Sand matte PLA standing taller than three linen hardcover books with trailing foliage",
+        "sourceFile": "09_large_warm_sand.jpg",
+        "design": "Large Book (21.6 cm) · Warm Sand"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/10-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/10-480.webp",
+        "alt": "2-Book Bookend Planter Pair (1 Large Matte Black + 1 Small Olive Moss) framing four neutral linen hardcover books on a sunlit oak shelf",
+        "sourceFile": "10_pair_2book_bookend_set.jpg",
+        "design": "2-Book Bookend Pair (1 Large + 1 Small)"
+      },
+      {
+        "src": "/media/shop/book-shaped-bookend-planter/11-1200.webp",
+        "thumb": "/media/shop/book-shaped-bookend-planter/11-480.webp",
+        "alt": "Olive Moss Book-Shaped Bookend Planter lifted above its detachable spill-proof bottom water reservoir tray showing underside drainage holes and alignment pin",
+        "sourceFile": "11_spillproof_reservoir_demo.jpg",
+        "design": "Spill-Proof Detachable Water Reservoir Demo"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Olive Moss",
+        "spoolName": "Olive Moss",
+        "hex": "#5A6B4A",
+        "imageIndex": 0,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 0,
+          "book-shaped-bookend-planter-big": 5,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      },
+      {
+        "label": "Warm Ivory",
+        "spoolName": "Warm Ivory",
+        "hex": "#EAE4D7",
+        "imageIndex": 2,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 2,
+          "book-shaped-bookend-planter-big": 6,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      },
+      {
+        "label": "Matte Black",
+        "spoolName": "Matte Black",
+        "hex": "#232425",
+        "imageIndex": 3,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 3,
+          "book-shaped-bookend-planter-big": 7,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      },
+      {
+        "label": "Warm Sand",
+        "spoolName": "Warm Sand",
+        "hex": "#C8B090",
+        "imageIndex": 4,
+        "variantImages": {
+          "book-shaped-bookend-planter-small": 4,
+          "book-shaped-bookend-planter-big": 8,
+          "book-shaped-bookend-planter-pair": 9,
+          "book-shaped-bookend-planter-library-3pc": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "cute-smiling-frog-planter",
+    "name": "Cute Smiling Frog Succulent Planter — 2-Piece Desk Pot with Removable Inner Cup",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "Brighten up any desk, windowsill, or work-from-home monitor ledge with this cheerful smiling frog succulent planter! Crafted in calming Botanical Sage matte plant-based PLA bioplastic with separate crisp Matte Black dome eyes, 3-toed front feet, and a smart slanted-rim removable inner pot that lifts right out for mess-free watering over the sink. Made to order in Edmonton.",
+    "included": "One smiling Cute Frog outer planter with fitted Matte Black inset dome eyes plus one matching slanted-rim removable inner succulent cup. Plants and potting soil are not included.",
+    "dimensions": "Outer frog planter: approx. 99 × 99 × 74 mm. Removable inner cup: approx. 73 × 73 × 55 mm.",
+    "notes": "Crafted to order in Botanical Sage and Matte Black matte PLA bioplastic in Edmonton, Alberta. Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers. Designed by In-House. Printed and sold by Custom Build Studio — Hive Authorized Seller.",
+    "priceCents": 2299,
+    "basePriceCents": 2299,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "seoTitle": "Cute Smiling Frog Succulent Planter — Sage Green Desk Pot w/ Removable Cup",
+    "seoDescription": "Adorable Botanical Sage smiling frog desk succulent planter with matte-black inset eyes and removable inner watering cup ($22.99 CAD). Made to order in Edmonton.",
+    "searchKeywords": [
+      "cute frog planter",
+      "frog succulent pot Canada",
+      "smiling frog desk planter",
+      "sage green cottagecore planter",
+      "kawaii frog plant pot",
+      "frog lover desk gift",
+      "small desk succulent planter removable inner pot",
+      "Cute Frog Planter"
+    ],
+    "images": [
+      {
+        "src": "/media/shop/cute-smiling-frog-planter/1-1200.webp",
+        "thumb": "/media/shop/cute-smiling-frog-planter/1-480.webp",
+        "alt": "Botanical Sage matte PLA smiling frog succulent planter with Matte Black inset dome eyes on a sunlit oak windowsill",
+        "sourceFile": "01_hero_sunny_windowsill.jpg",
+        "design": "Botanical Sage · Sunlit Windowsill"
+      },
+      {
+        "src": "/media/shop/cute-smiling-frog-planter/2-1200.webp",
+        "thumb": "/media/shop/cute-smiling-frog-planter/2-480.webp",
+        "alt": "Botanical Sage Cute Frog Planter outer shell beside its lifted slanted-rim cylindrical inner succulent pot on an oak desk",
+        "sourceFile": "02_two_piece_removable_insert.jpg",
+        "design": "2-Piece Removable Inner Pot Demo"
+      },
+      {
+        "src": "/media/shop/cute-smiling-frog-planter/3-1200.webp",
+        "thumb": "/media/shop/cute-smiling-frog-planter/3-480.webp",
+        "alt": "Cute Botanical Sage smiling frog succulent planter styled on a warm oak study desk beside a notebook, pen, mug, and laptop",
+        "sourceFile": "03_cute_study_desk_companion.jpg",
+        "design": "Work-From-Home Desk Companion Scale"
+      },
+      {
+        "src": "/media/shop/cute-smiling-frog-planter/4-1200.webp",
+        "thumb": "/media/shop/cute-smiling-frog-planter/4-480.webp",
+        "alt": "Close-up of the Botanical Sage matte PLA 3D-printed frog planter showcasing its concentric Matte Black dome eyes, crescent smile, and 3-toed feet",
+        "sourceFile": "04_closeup_craftsmanship.jpg",
+        "design": "Craftsmanship Close-Up · Matte Black Inset Eyes"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Botanical Sage",
+        "spoolName": "Botanical Sage (+ Matte Black Eyes)",
+        "hex": "#A7BEA8",
+        "accentHex": "#232425",
+        "imageIndex": 0
+      }
+    ]
+  },
+  {
+    "id": "cute-kawaii-bunny-planter",
+    "name": "Cute Kawaii Bunny Succulent Planter — Pastel Desk & Nursery Pot with Removable Inner Cup",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "An irresistibly chubby, generously sized 15.4 cm tall bunny succulent planter with tall contoured V-ears, a delicately embossed monochrome face, four tiny paws, a round pom-pom rear tail, and a removable notched inner planting pot for effortless sink watering! Choose from four dreamy matte pastel & neutral shades to match bedrooms, nurseries, and spring gift baskets — crafted to order in Edmonton in matte plant-based PLA bioplastic.",
+    "included": "One 15.4 cm tall Cute Kawaii Bunny outer planter plus one matching notched removable inner succulent cup in your chosen studio shade. Plants and potting soil are not included.",
+    "dimensions": "Outer bunny planter: approx. 144 × 140 × 154 mm. Removable inner cup: approx. 87 × 87 × 65 mm.",
+    "notes": "Crafted to order in matte plant-based PLA bioplastic in Edmonton, Alberta. Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers. Designed by In-House. Printed and sold by Custom Build Studio — Hive Authorized Seller.",
+    "priceCents": 3299,
+    "basePriceCents": 3299,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "seoTitle": "Cute Kawaii Bunny Succulent Planter — Pastel Nursery & Desk Pot | Canada",
+    "seoDescription": "15.4 cm tall kawaii bunny succulent planter with embossed face, pom-pom tail & removable inner pot. Blush Pink, Warm Ivory, Botanical Sage, or Warm Peach ($32.99 CAD). Made in Edmonton.",
+    "searchKeywords": [
+      "cute bunny planter",
+      "rabbit succulent pot Canada",
+      "pastel bunny desk planter",
+      "white ivory nursery bunny planter",
+      "kawaii rabbit plant pot",
+      "spring easter bunny planter gift",
+      "bunny pot with removable inner cup",
+      "Cute Bunny Planter"
+    ],
+    "images": [
+      {
+        "src": "/media/shop/cute-kawaii-bunny-planter/1-1200.webp",
+        "thumb": "/media/shop/cute-kawaii-bunny-planter/1-480.webp",
+        "alt": "Blush Pink matte PLA kawaii bunny planter with upright ears and embossed face planted with an echeveria succulent on an oak desk",
+        "sourceFile": "01_hero_pastel_pink_desk.jpg",
+        "design": "Blush Pink · Sunlit Desk"
+      },
+      {
+        "src": "/media/shop/cute-kawaii-bunny-planter/2-1200.webp",
+        "thumb": "/media/shop/cute-kawaii-bunny-planter/2-480.webp",
+        "alt": "Warm Ivory matte PLA warm ivory bunny succulent planter with embossed face and echeveria on a sunlit oak desk",
+        "sourceFile": "05_variant_matte_bone_white_nursery.jpg",
+        "design": "Warm Ivory · Neutral Nursery"
+      },
+      {
+        "src": "/media/shop/cute-kawaii-bunny-planter/3-1200.webp",
+        "thumb": "/media/shop/cute-kawaii-bunny-planter/3-480.webp",
+        "alt": "Two-piece Warm Peach matte PLA blush-peach bunny planter side-by-side with its notched cylindrical removable inner cup holding a planted succulent",
+        "sourceFile": "02_two_piece_working_insert.jpg",
+        "design": "Warm Peach · 2-Piece Inner Cup"
+      },
+      {
+        "src": "/media/shop/cute-kawaii-bunny-planter/4-1200.webp",
+        "thumb": "/media/shop/cute-kawaii-bunny-planter/4-480.webp",
+        "alt": "Botanical Sage matte PLA bunny succulent planter styled beside neutral linen hardcover books on an oak shelf",
+        "sourceFile": "04_pastel_mint_bookshelf.jpg",
+        "design": "Botanical Sage · Bookshelf Styling"
+      },
+      {
+        "src": "/media/shop/cute-kawaii-bunny-planter/5-1200.webp",
+        "thumb": "/media/shop/cute-kawaii-bunny-planter/5-480.webp",
+        "alt": "Three-quarter view of the Blush Pink matte PLA bunny planter with live echeveria and trailing string-of-pearls on an oak windowsill",
+        "sourceFile": "03_3quarter_windowsill_ears_tail.jpg",
+        "design": "Blush Pink · Windowsill Ears & Tail"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Blush Pink",
+        "spoolName": "Blush Pink",
+        "hex": "#EBC8CE",
+        "imageIndex": 0
+      },
+      {
+        "label": "Warm Ivory",
+        "spoolName": "Warm Ivory",
+        "hex": "#EAE4D7",
+        "imageIndex": 1
+      },
+      {
+        "label": "Botanical Sage",
+        "spoolName": "Botanical Sage",
+        "hex": "#A7BEA8",
+        "imageIndex": 3
+      },
+      {
+        "label": "Warm Peach",
+        "spoolName": "Warm Peach",
+        "hex": "#E5C6B5",
+        "imageIndex": 2
+      }
+    ]
+  },
+  {
+    "id": "cute-sitting-cat-planter",
+    "name": "Cute Sitting Cat Succulent Planter — Kawaii Desk & Nightstand Pot for Cat Lovers",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "A charming sitting kitty desk and nightstand planter with big expressive snap-in eyes, pointed ears, stubby front paws, and an adorable curled upright tail! Choose Cream Ivory (with Matte Black eyes), sleek Matte Black (with Botanical Sage cat eyes & tiny Blush Pink nose), or soft Blush Pink — crafted to order in Edmonton in matte plant-based PLA bioplastic with zero painted ink to peel.",
+    "included": "One finished 13 cm tall Cute Sitting Cat planter with precision-fitted multi-part inset eyes, catchlights, and nose in your chosen studio colourway. Plants and potting soil are not included.",
+    "dimensions": "Approx. 106 × 95 × 130 mm (~5.1 in tall).",
+    "notes": "Crafted to order in matte plant-based PLA bioplastic in Edmonton, Alberta. Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers.",
+    "priceCents": 2499,
+    "basePriceCents": 2499,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "seoTitle": "Cute Sitting Cat Succulent Planter — Cream, Black & Pink Kitty Pot | Canada",
+    "seoDescription": "Kawaii sitting cat succulent planter with curled upright tail & snap-in eyes. Choose Cream Ivory, Matte Black w/ Botanical Sage Eyes, or Blush Pink ($24.99 CAD). Made in Edmonton.",
+    "searchKeywords": [
+      "cute cat planter",
+      "black cat plant pot Canada",
+      "white cream cat succulent planter",
+      "kawaii kitty desk planter",
+      "cat lover plant gift Canada",
+      "sitting cat planter with curled tail",
+      "pink cat succulent pot",
+      "pilea cat planter",
+      "Cat Planter"
+    ],
+    "images": [
+      {
+        "src": "/media/shop/cute-sitting-cat-planter/1-1200.webp",
+        "thumb": "/media/shop/cute-sitting-cat-planter/1-480.webp",
+        "alt": "Warm Ivory matte PLA cream sitting cat planter with Matte Black oversized eyes and nose holding a live baby Pilea plant on an oak nightstand",
+        "sourceFile": "01_hero_matte_bone_white_cream_cat.jpg",
+        "design": "Cream Ivory · Matte Black Eyes"
+      },
+      {
+        "src": "/media/shop/cute-sitting-cat-planter/2-1200.webp",
+        "thumb": "/media/shop/cute-sitting-cat-planter/2-480.webp",
+        "alt": "Matte Black PLA sitting cat planter with Botanical Sage cat eyes, white catchlights, and Baby Pink triangle nose on an oak nightstand",
+        "sourceFile": "04_variant_matte_black_cat.jpg",
+        "design": "Matte Black · Botanical Sage Eyes & Blush Nose"
+      },
+      {
+        "src": "/media/shop/cute-sitting-cat-planter/3-1200.webp",
+        "thumb": "/media/shop/cute-sitting-cat-planter/3-480.webp",
+        "alt": "Blush Pink matte PLA sitting cat planter with Matte Black eyes and nose holding a baby Pilea on a sunlit oak nightstand",
+        "sourceFile": "05_variant_matte_baby_pink_cat.jpg",
+        "design": "Blush Pink · Pastel Kitty"
+      },
+      {
+        "src": "/media/shop/cute-sitting-cat-planter/4-1200.webp",
+        "thumb": "/media/shop/cute-sitting-cat-planter/4-480.webp",
+        "alt": "Rear three-quarter angle of the Warm Ivory 3D-printed cat planter showing its curled upright tail and top planting cavity on an oak desk",
+        "sourceFile": "02_rear_tail_matte_bone_white.jpg",
+        "design": "Cream Ivory · Rear Curled Tail View"
+      },
+      {
+        "src": "/media/shop/cute-sitting-cat-planter/5-1200.webp",
+        "thumb": "/media/shop/cute-sitting-cat-planter/5-480.webp",
+        "alt": "Sitting pastel cat planter with live pilea plant next to a ceramic mug on a sunny oak kitchen windowsill",
+        "sourceFile": "03_sunny_windowsill_lifestyle.jpg",
+        "design": "Kitchen Windowsill Real-Home Scale"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Cream Ivory",
+        "spoolName": "Cream Ivory (+ Matte Black Eyes & Nose)",
+        "hex": "#EAE4D7",
+        "accentHex": "#232425",
+        "imageIndex": 0
+      },
+      {
+        "label": "Matte Black (Sage Eyes)",
+        "spoolName": "Matte Black (+ Botanical Sage Eyes & Blush Pink Nose)",
+        "hex": "#232425",
+        "accentHex": "#A7BEA8",
+        "imageIndex": 1
+      },
+      {
+        "label": "Blush Pink",
+        "spoolName": "Blush Pink (+ Matte Black Eyes & Nose)",
+        "hex": "#EBC8CE",
+        "accentHex": "#232425",
+        "imageIndex": 2
+      }
+    ]
+  },
+  {
+    "id": "happy-star-sculptural-vase",
+    "name": "Happy Star 4-Tier Sculptural Vase — Modern Matte Tabletop Vase for Dried Flowers & Pampas",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "Elevate entryways, dining tables, and floating shelves with this modern 4-tier stacked 5-point star sculptural vase. Crafted in chalky ceramic-look matte plant-based PLA bioplastic (Warm Sand, Warm Ivory, or Botanical Sage), its bold pillowy silhouette pairs effortlessly with dried bunny tails, pampas grass, preserved eucalyptus, or fresh tulips (using a slim inner glass water tube). Crafted to order in Edmonton.",
+    "included": "One Single 4-Tier Happy Star Sculptural Vase or a 2-Vase Architectural Duo Set in your chosen matte shade(s). Dried botanicals, flowers, and glass liner tube are not included.",
+    "dimensions": "Approx. 170 mm tall × 130 mm wide (~6.7 × 5.1 in).",
+    "notes": "Designed for dried botanicals and faux florals; for fresh cut stems in water, insert a slim glass water tube inside the opening. Crafted to order in matte PLA bioplastic in Edmonton, Alberta. Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers.",
+    "priceCents": 2199,
+    "basePriceCents": 2199,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "seoTitle": "Happy Star 4-Tier Sculptural Matte Vase — Dried Flower & Pampas Vase | Canada",
+    "seoDescription": "Modern 4-tier pillowy 5-point star tabletop vase in Warm Sand, Warm Ivory, or Botanical Sage matte finish. Single $21.99 CAD or 2-Vase Duo $39.99 CAD. Made in Edmonton.",
+    "searchKeywords": [
+      "modern sculptural dried flower vase",
+      "star shaped matte vase Canada",
+      "pampas grass tabletop vase",
+      "minimalist beige ceramic look vase",
+      "sage green modern vase",
+      "entryway console dried floral vase",
+      "bunny tails tabletop vase",
+      "Happy Star Vase"
+    ],
+    "images": [
+      {
+        "src": "/media/shop/happy-star-sculptural-vase/1-1200.webp",
+        "thumb": "/media/shop/happy-star-sculptural-vase/1-480.webp",
+        "alt": "Four-tier stacked Warm Sand matte PLA 5-point Happy Star Vase holding dried bunny tails and eucalyptus on an oak entryway console",
+        "sourceFile": "01_hero_entryway_console.jpg",
+        "design": "Warm Sand · Entryway Console"
+      },
+      {
+        "src": "/media/shop/happy-star-sculptural-vase/2-1200.webp",
+        "thumb": "/media/shop/happy-star-sculptural-vase/2-480.webp",
+        "alt": "Four-tier stacked Warm Ivory matte PLA ivory Happy Star Vase with dried bunny tails and eucalyptus on a sunlit oak console",
+        "sourceFile": "04_variant_matte_bone_white_console.jpg",
+        "design": "Warm Ivory · Entryway Console"
+      },
+      {
+        "src": "/media/shop/happy-star-sculptural-vase/3-1200.webp",
+        "thumb": "/media/shop/happy-star-sculptural-vase/3-480.webp",
+        "alt": "Four-tier stacked Botanical Sage matte PLA Happy Star Vase filled with blush tulips and eucalyptus on an oak dining table",
+        "sourceFile": "05_variant_matte_light_green_sage_dining.jpg",
+        "design": "Botanical Sage · Dining Table Tulips"
+      },
+      {
+        "src": "/media/shop/happy-star-sculptural-vase/4-1200.webp",
+        "thumb": "/media/shop/happy-star-sculptural-vase/4-480.webp",
+        "alt": "Sculptural 4-tier Warm Sand Happy Star Vase filled with blush tulips and eucalyptus on an oatmeal linen runner",
+        "sourceFile": "02_dining_table_fresh_stems.jpg",
+        "design": "Warm Sand · Dining Centerpiece"
+      },
+      {
+        "src": "/media/shop/happy-star-sculptural-vase/5-1200.webp",
+        "thumb": "/media/shop/happy-star-sculptural-vase/5-480.webp",
+        "alt": "Two Warm Sand matte PLA 4-tier Happy Star Vases displayed upright and sideways revealing the hollow 5-point star silhouette",
+        "sourceFile": "03_sculptural_duo_shelf.jpg",
+        "design": "Sculptural 5-Point Star Geometry Duo"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Warm Sand",
+        "spoolName": "Warm Sand",
+        "hex": "#C8B090",
+        "imageIndex": 0,
+        "variantImages": {
+          "happy-star-sculptural-vase-single": 0,
+          "happy-star-sculptural-vase-duo": 4
+        }
+      },
+      {
+        "label": "Warm Ivory",
+        "spoolName": "Warm Ivory",
+        "hex": "#EAE4D7",
+        "imageIndex": 1,
+        "variantImages": {
+          "happy-star-sculptural-vase-single": 1,
+          "happy-star-sculptural-vase-duo": 4
+        }
+      },
+      {
+        "label": "Botanical Sage",
+        "spoolName": "Botanical Sage",
+        "hex": "#A7BEA8",
+        "imageIndex": 2,
+        "variantImages": {
+          "happy-star-sculptural-vase-single": 2,
+          "happy-star-sculptural-vase-duo": 4
+        }
+      }
+    ],
+    "variantLabel": "Vase pack",
+    "variants": [
+      {
+        "id": "happy-star-sculptural-vase-single",
+        "label": "Single 4-Tier Happy Star Vase (17 cm Tall)",
+        "priceCents": 2199,
+        "imageIndex": 0,
+        "dimensions": "One 4-tier sculptural 5-point star vase (~170 × 130 mm)."
+      },
+      {
+        "id": "happy-star-sculptural-vase-duo",
+        "label": "2-Vase Architectural Duo Set (Save $4 CAD)",
+        "priceCents": 3999,
+        "imageIndex": 4,
+        "dimensions": "Two 4-tier Happy Star Vases (~170 × 130 mm each) in your chosen colours for symmetrical or contrasting shelf styling.",
+        "partSlots": [
+          {
+            "key": "Vase 1 (17 cm Tall)",
+            "label": "Vase 1 · 4-Tier Star Vase",
+            "defaultColorIdx": 0,
+            "previewVariantId": "happy-star-sculptural-vase-single"
+          },
+          {
+            "key": "Vase 2 (17 cm Tall)",
+            "label": "Vase 2 · 4-Tier Star Vase",
+            "defaultColorIdx": 1,
+            "previewVariantId": "happy-star-sculptural-vase-single"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "happy-star-sculptural-vase-single",
+    "variantOf": "happy-star-sculptural-vase",
+    "name": "Happy Star 4-Tier Sculptural Vase — Modern Matte Tabletop Vase for Dried Flowers & Pampas — Single 4-Tier Happy Star Vase (17 cm Tall)",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "Elevate entryways, dining tables, and floating shelves with this modern 4-tier stacked 5-point star sculptural vase. Crafted in chalky ceramic-look matte plant-based PLA bioplastic (Warm Sand, Warm Ivory, or Botanical Sage), its bold pillowy silhouette pairs effortlessly with dried bunny tails, pampas grass, preserved eucalyptus, or fresh tulips (using a slim inner glass water tube). Crafted to order in Edmonton.",
+    "included": "Single 4-Tier Happy Star Vase (17 cm Tall). One Single 4-Tier Happy Star Sculptural Vase or a 2-Vase Architectural Duo Set in your chosen matte shade(s). Dried botanicals, flowers, and glass liner tube are not included.",
+    "dimensions": "One 4-tier sculptural 5-point star vase (~170 × 130 mm).",
+    "notes": "Designed for dried botanicals and faux florals; for fresh cut stems in water, insert a slim glass water tube inside the opening. Crafted to order in matte PLA bioplastic in Edmonton, Alberta. Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers.",
+    "priceCents": 2199,
+    "basePriceCents": 2199,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "images": [
+      {
+        "src": "/media/shop/happy-star-sculptural-vase/1-1200.webp",
+        "thumb": "/media/shop/happy-star-sculptural-vase/1-480.webp",
+        "alt": "Four-tier stacked Warm Sand matte PLA 5-point Happy Star Vase holding dried bunny tails and eucalyptus on an oak entryway console",
+        "sourceFile": "01_hero_entryway_console.jpg",
+        "design": "Warm Sand · Entryway Console"
+      },
+      {
+        "src": "/media/shop/happy-star-sculptural-vase/2-1200.webp",
+        "thumb": "/media/shop/happy-star-sculptural-vase/2-480.webp",
+        "alt": "Four-tier stacked Warm Ivory matte PLA ivory Happy Star Vase with dried bunny tails and eucalyptus on a sunlit oak console",
+        "sourceFile": "04_variant_matte_bone_white_console.jpg",
+        "design": "Warm Ivory · Entryway Console"
+      },
+      {
+        "src": "/media/shop/happy-star-sculptural-vase/3-1200.webp",
+        "thumb": "/media/shop/happy-star-sculptural-vase/3-480.webp",
+        "alt": "Four-tier stacked Botanical Sage matte PLA Happy Star Vase filled with blush tulips and eucalyptus on an oak dining table",
+        "sourceFile": "05_variant_matte_light_green_sage_dining.jpg",
+        "design": "Botanical Sage · Dining Table Tulips"
+      },
+      {
+        "src": "/media/shop/happy-star-sculptural-vase/4-1200.webp",
+        "thumb": "/media/shop/happy-star-sculptural-vase/4-480.webp",
+        "alt": "Sculptural 4-tier Warm Sand Happy Star Vase filled with blush tulips and eucalyptus on an oatmeal linen runner",
+        "sourceFile": "02_dining_table_fresh_stems.jpg",
+        "design": "Warm Sand · Dining Centerpiece"
+      },
+      {
+        "src": "/media/shop/happy-star-sculptural-vase/5-1200.webp",
+        "thumb": "/media/shop/happy-star-sculptural-vase/5-480.webp",
+        "alt": "Two Warm Sand matte PLA 4-tier Happy Star Vases displayed upright and sideways revealing the hollow 5-point star silhouette",
+        "sourceFile": "03_sculptural_duo_shelf.jpg",
+        "design": "Sculptural 5-Point Star Geometry Duo"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Warm Sand",
+        "spoolName": "Warm Sand",
+        "hex": "#C8B090",
+        "imageIndex": 0,
+        "variantImages": {
+          "happy-star-sculptural-vase-single": 0,
+          "happy-star-sculptural-vase-duo": 4
+        }
+      },
+      {
+        "label": "Warm Ivory",
+        "spoolName": "Warm Ivory",
+        "hex": "#EAE4D7",
+        "imageIndex": 1,
+        "variantImages": {
+          "happy-star-sculptural-vase-single": 1,
+          "happy-star-sculptural-vase-duo": 4
+        }
+      },
+      {
+        "label": "Botanical Sage",
+        "spoolName": "Botanical Sage",
+        "hex": "#A7BEA8",
+        "imageIndex": 2,
+        "variantImages": {
+          "happy-star-sculptural-vase-single": 2,
+          "happy-star-sculptural-vase-duo": 4
+        }
+      }
+    ]
+  },
+  {
+    "id": "happy-star-sculptural-vase-duo",
+    "variantOf": "happy-star-sculptural-vase",
+    "name": "Happy Star 4-Tier Sculptural Vase — Modern Matte Tabletop Vase for Dried Flowers & Pampas — 2-Vase Architectural Duo Set (Save $4 CAD)",
+    "category": "Planters & pots",
+    "material": "Matte PLA Bioplastic",
+    "description": "Elevate entryways, dining tables, and floating shelves with this modern 4-tier stacked 5-point star sculptural vase. Crafted in chalky ceramic-look matte plant-based PLA bioplastic (Warm Sand, Warm Ivory, or Botanical Sage), its bold pillowy silhouette pairs effortlessly with dried bunny tails, pampas grass, preserved eucalyptus, or fresh tulips (using a slim inner glass water tube). Crafted to order in Edmonton.",
+    "included": "2-Vase Architectural Duo Set (Save $4 CAD). One Single 4-Tier Happy Star Sculptural Vase or a 2-Vase Architectural Duo Set in your chosen matte shade(s). Dried botanicals, flowers, and glass liner tube are not included.",
+    "dimensions": "Two 4-tier Happy Star Vases (~170 × 130 mm each) in your chosen colours for symmetrical or contrasting shelf styling.",
+    "notes": "Designed for dried botanicals and faux florals; for fresh cut stems in water, insert a slim glass water tube inside the opening. Crafted to order in matte PLA bioplastic in Edmonton, Alberta. Lifestyle scenes illustrate how each curated matte shade looks in a real home space; subtle tactile 3D-printed layer lines are part of the handmade character. Hand wash with cool water only; keep away from high heat and dishwashers.",
+    "priceCents": 3999,
+    "basePriceCents": 3999,
+    "deliveryExtraCents": 0,
+    "pricingSchemaVersion": 2,
+    "pickupPriceDifferenceCents": 0,
+    "shippingFeeCents": 0,
+    "shippingPriceMode": "included",
+    "seasonal": false,
+    "launchReady": true,
+    "productionReviewed": true,
+    "images": [
+      {
+        "src": "/media/shop/happy-star-sculptural-vase/1-1200.webp",
+        "thumb": "/media/shop/happy-star-sculptural-vase/1-480.webp",
+        "alt": "Four-tier stacked Warm Sand matte PLA 5-point Happy Star Vase holding dried bunny tails and eucalyptus on an oak entryway console",
+        "sourceFile": "01_hero_entryway_console.jpg",
+        "design": "Warm Sand · Entryway Console"
+      },
+      {
+        "src": "/media/shop/happy-star-sculptural-vase/2-1200.webp",
+        "thumb": "/media/shop/happy-star-sculptural-vase/2-480.webp",
+        "alt": "Four-tier stacked Warm Ivory matte PLA ivory Happy Star Vase with dried bunny tails and eucalyptus on a sunlit oak console",
+        "sourceFile": "04_variant_matte_bone_white_console.jpg",
+        "design": "Warm Ivory · Entryway Console"
+      },
+      {
+        "src": "/media/shop/happy-star-sculptural-vase/3-1200.webp",
+        "thumb": "/media/shop/happy-star-sculptural-vase/3-480.webp",
+        "alt": "Four-tier stacked Botanical Sage matte PLA Happy Star Vase filled with blush tulips and eucalyptus on an oak dining table",
+        "sourceFile": "05_variant_matte_light_green_sage_dining.jpg",
+        "design": "Botanical Sage · Dining Table Tulips"
+      },
+      {
+        "src": "/media/shop/happy-star-sculptural-vase/4-1200.webp",
+        "thumb": "/media/shop/happy-star-sculptural-vase/4-480.webp",
+        "alt": "Sculptural 4-tier Warm Sand Happy Star Vase filled with blush tulips and eucalyptus on an oatmeal linen runner",
+        "sourceFile": "02_dining_table_fresh_stems.jpg",
+        "design": "Warm Sand · Dining Centerpiece"
+      },
+      {
+        "src": "/media/shop/happy-star-sculptural-vase/5-1200.webp",
+        "thumb": "/media/shop/happy-star-sculptural-vase/5-480.webp",
+        "alt": "Two Warm Sand matte PLA 4-tier Happy Star Vases displayed upright and sideways revealing the hollow 5-point star silhouette",
+        "sourceFile": "03_sculptural_duo_shelf.jpg",
+        "design": "Sculptural 5-Point Star Geometry Duo"
+      }
+    ],
+    "colorOptions": [
+      {
+        "label": "Warm Sand",
+        "spoolName": "Warm Sand",
+        "hex": "#C8B090",
+        "imageIndex": 0,
+        "variantImages": {
+          "happy-star-sculptural-vase-single": 0,
+          "happy-star-sculptural-vase-duo": 4
+        }
+      },
+      {
+        "label": "Warm Ivory",
+        "spoolName": "Warm Ivory",
+        "hex": "#EAE4D7",
+        "imageIndex": 1,
+        "variantImages": {
+          "happy-star-sculptural-vase-single": 1,
+          "happy-star-sculptural-vase-duo": 4
+        }
+      },
+      {
+        "label": "Botanical Sage",
+        "spoolName": "Botanical Sage",
+        "hex": "#A7BEA8",
+        "imageIndex": 2,
+        "variantImages": {
+          "happy-star-sculptural-vase-single": 2,
+          "happy-star-sculptural-vase-duo": 4
+        }
+      }
+    ]
   }
 ]

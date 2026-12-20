@@ -2130,3 +2130,285 @@ a.shop-trust-pill:focus-visible {
   text-align: center;
   padding: 4px 2px;
 }
+
+/* Interactive Overture Matte PLA Colour Swatch Picker & Custom Nameplate Input */
+.shop-color-picker {
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 4px 0 6px;
+  background: #faf9f7;
+}
+.shop-color-picker legend {
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0 6px;
+  color: var(--ink, #1f2937);
+}
+.shop-color-picker legend strong {
+  color: #1c4a35;
+}
+.shop-color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.shop-color-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 8px;
+  border-radius: 999px;
+  border: 1.5px solid #d6d3cd;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+}
+.shop-color-swatch:hover {
+  border-color: #2f5d46;
+  transform: translateY(-1px);
+}
+.shop-color-swatch.is-selected {
+  border-color: #1c4a35;
+  background: #edf6f1;
+  box-shadow: 0 0 0 2px rgba(28, 74, 53, 0.18);
+  color: #143727;
+}
+.shop-color-dot {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45);
+}
+.shop-color-dot-accent {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+}
+.shop-color-spool-note {
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  color: #57534e;
+  line-height: 1.4;
+}
+.shop-custom-text-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 4px 0 6px;
+  padding: 12px 14px;
+  border: 1px solid #d6d3cd;
+  border-radius: 12px;
+  background: #faf9f7;
+}
+.shop-custom-text-field > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+.shop-char-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+}
+.shop-custom-text-field input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+.shop-custom-text-field input[type="text"]:focus {
+  outline: none;
+  border-color: #1c4a35;
+  box-shadow: 0 0 0 3px rgba(28, 74, 53, 0.14);
+}
+.shop-custom-text-helper {
+  font-size: 0.76rem;
+  color: #57534e;
+}
+.shop-card-swatches {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 2px 0 6px;
+}
+.shop-card-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.shop-card-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.24);
+  display: inline-block;
+}
+.shop-card-swatch-text {
+  font-size: 0.78rem;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+/* Multi-piece Mix & Match Colour & Nameplate Selector */
+.shop-multi-color-picker {
+  background: #f8f7f4;
+}
+.shop-multi-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 2px 0 10px;
+}
+.shop-multi-hint {
+  font-size: 0.79rem;
+  color: #57534e;
+}
+.shop-multi-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.shop-multi-action-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1c4a35;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.shop-multi-action-btn:hover:not(:disabled) {
+  background: #edf6f1;
+  border-color: #1c4a35;
+}
+.shop-multi-action-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.shop-part-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.shop-part-slot {
+  background: #ffffff;
+  border: 1px solid #e2dfd9;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.shop-part-slot-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.shop-part-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1c4a35;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.shop-part-slot-head strong {
+  font-size: 0.88rem;
+  color: #111827;
+}
+.shop-part-picked {
+  margin-left: auto;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1c4a35;
+  background: #edf6f1;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.shop-color-swatches-compact {
+  gap: 6px;
+  margin-top: 4px;
+}
+.shop-color-swatch-compact {
+  padding: 5px 10px 5px 6px;
+  font-size: 0.8rem;
+}
+.shop-color-swatch-compact .shop-color-dot {
+  width: 18px;
+  height: 18px;
+}
+.shop-slot-text-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed #e5e2dc;
+}
+.shop-slot-text-field > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #374151;
+}
+.shop-slot-text-field input[type="text"] {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #fafaf9;
+  font-size: 0.9rem;
+  color: #0f172a;
+}
+.shop-slot-text-field input[type="text"]:focus {
+  outline: none;
+  border-color: #1c4a35;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(28, 74, 53, 0.14);
+}
+.shop-cart-attr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0 8px;
+}
+.shop-cart-attr-chip {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #f1f5f3;
+  border: 1px solid #d5e2db;
+  color: #173c35;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+}

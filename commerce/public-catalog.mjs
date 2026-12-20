@@ -62,6 +62,36 @@ export function finalizePublicCatalog(rawSnapshot, baseline = defaultBaseline, a
       if (Array.isArray(base.searchKeywords) && (!Array.isArray(p.searchKeywords) || !p.searchKeywords.length)) {
         p.searchKeywords = base.searchKeywords;
       }
+      if (Array.isArray(base.colorOptions) && (!Array.isArray(p.colorOptions) || !p.colorOptions.length)) {
+        p.colorOptions = structuredClone(base.colorOptions);
+      }
+      if (base.customTextOption && !p.customTextOption) {
+        p.customTextOption = structuredClone(base.customTextOption);
+      }
+      if (Array.isArray(base.variants) && Array.isArray(p.variants)) {
+        const baseVarMap = new Map(base.variants.map(v => [v.id, v]));
+        for (const v of p.variants) {
+          const bv = baseVarMap.get(v.id);
+          if (!bv) continue;
+          if (typeof bv.imageIndex === 'number' && typeof v.imageIndex !== 'number') {
+            v.imageIndex = bv.imageIndex;
+          }
+          if (Array.isArray(bv.partSlots) && !Array.isArray(v.partSlots)) {
+            v.partSlots = structuredClone(bv.partSlots);
+          }
+        }
+      }
+      if (base.material && !p.material) {
+        p.material = base.material;
+      }
+      if (Array.isArray(base.images) && Array.isArray(p.images)) {
+        const baseDesignBySrc = new Map(base.images.filter(i => i?.src && i?.design).map(i => [i.src, i.design]));
+        for (const img of p.images) {
+          if (img?.src && !img.design && baseDesignBySrc.has(img.src)) {
+            img.design = baseDesignBySrc.get(img.src);
+          }
+        }
+      }
     }
     if (p.id === 'endless-swirling-tree' && p.dimensions === 'Approximately 22 cm tall') {
       p.dimensions = 'Approximately 19 cm tall';
@@ -96,6 +126,10 @@ export function finalizePublicCatalog(rawSnapshot, baseline = defaultBaseline, a
     }
     if (c.id === "home-decor" && Array.isArray(c.products)) {
       c.products = c.products.filter(id => !movedOutOfHomeDecor.has(id));
+    }
+    if (c.id === "planters" && Array.isArray(c.products) && Array.isArray(base?.products)) {
+      const rank = new Map(base.products.map((id, idx) => [id, idx]));
+      c.products = [...c.products].sort((a, b) => (rank.has(a) ? rank.get(a) : 999) - (rank.has(b) ? rank.get(b) : 999));
     }
   }
 
