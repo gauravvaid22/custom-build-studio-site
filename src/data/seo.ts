@@ -195,7 +195,7 @@ export function getSeo(
     "hidden-stash-decor": "/media/shop/_collections/hidden-stash-decor-4x3-1440.webp",
     "wine-holders": "/media/shop/_collections/wine-holders-4x3-1440.webp",
     "roses-hearts-gifts": "/media/shop/_collections/roses-hearts-gifts-4x3-1440.webp",
-    "planters": "/media/shop/_collections/planters-4x3-1440.webp",
+    "planters": "/media/shop/_collections/planters-studio-4x3-1440.webp",
   };
   const rawTitle = String(entry[0] || "").replace(/\s*—\s*Custom Gift & Home Decor\s*$/i, "").trim();
   const rawDesc = String(entry[1] || "").replace(/\s+/g, " ").trim();

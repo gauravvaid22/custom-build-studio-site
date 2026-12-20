@@ -756,8 +756,8 @@ const CUSTOM_COLLECTION_COVERS: Record<string, { src: string; alt: string }> = {
     alt: "Roses & Hearts Gifts collection in rich crimson — sculpted rose wine holder, personalized photo frames and glowing LED tealight holders",
   },
   "planters": {
-    src: "/media/shop/_collections/planters-4x3-1440.webp",
-    alt: "Planters & Pots collection on a sunlit windowsill — cute self-watering animal and funny water-level character planters",
+    src: "/media/shop/_collections/planters-studio-4x3-1440.webp",
+    alt: "Planters & Pots collection on a sunlit oak shelf — Hikari fluted self-watering planter, scalloped ceramic-feel coffee table planter, smiling frog pot, and cream sitting cat planter",
   },
 };
 function CollectionCover({ collectionId, product, large = false }: { collectionId: string; product: Product; large?: boolean }) {
