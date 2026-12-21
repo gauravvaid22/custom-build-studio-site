@@ -1,0 +1,384 @@
+/* ==========================================================================
+   Premium Apple-Inspired Concentric Corner Radius System (Desktop & Mobile)
+   Unified radius tokens so every photo, card, button, input, panel, modal,
+   and badge shares clean, cohesive rounded geometry with zero sharp clashes.
+   ========================================================================== */
+
+:root {
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+}
+
+/* 1. Brand Logo Marks (Header & Footer) */
+.brand-mark,
+.site-header .brand-mark,
+.site-footer .brand-mark {
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+/* 2. Global Pill Buttons & Interactive Controls */
+.button,
+.main-nav .button,
+.shop-card .button,
+.shop-collection-hero .button,
+.shop-campaign-hero .button,
+.home-shop-copy .button,
+.shop-add > button[type="submit"],
+.halloween-button,
+.filter-bar button,
+.shop-filters button,
+.fulfillment-choices button,
+.shop-collection-shortcuts a,
+.shop-search button,
+.file-row input::file-selector-button,
+.file-remove {
+  border-radius: var(--radius-pill);
+}
+
+.main-nav .button {
+  padding: 10px 22px;
+}
+
+.button {
+  padding: 14px 26px;
+}
+
+.shop-card .button {
+  padding: 12px 20px;
+}
+
+/* 3. Form Inputs, Selects, Textareas & Search Fields */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not(.header-search-input),
+select,
+textarea,
+.shop-variant-select select,
+.shop-add input,
+.shop-cart-line input,
+.shop-collection-toolbar select,
+.shop-discovery-filters input,
+.shop-discovery-filters select,
+.shop-admin-actions input,
+.shop-admin-actions select,
+.shop-admin-headphone-grid input,
+.lithophane-note textarea,
+.shop-custom-text-field input[type="text"],
+.shop-slot-text-field input[type="text"] {
+  border-radius: var(--radius-sm);
+}
+
+.shop-search-field {
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.shop-search input {
+  border-radius: var(--radius-pill);
+}
+
+/* 4. Navigation Dropdowns & Header Chrome */
+.nav-panel {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.36);
+}
+
+.nav-panel a {
+  border-radius: 10px;
+}
+
+.header-search-dropdown {
+  border-radius: var(--radius-md);
+}
+
+/* 5. Hero Frames, Banners & Editorial Photography (20px Radius) */
+.hero-frame,
+.shop-collection-hero-image,
+.shop-collection-hero-image img,
+.shop-hero-photo,
+.shop-hub-hero .shop-hero-photo,
+.shop-campaign-hero .shop-hero-photo,
+.home-shop-tile,
+.project-card,
+.project-image,
+.studio-photo,
+.service-detail-photo img,
+.service-intro-graphic,
+.gallery-main,
+.project-video video,
+.lithophane-hero-media,
+.shop-mask-feature-images a,
+.shop-personal-lamp-link {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.shop-collection-hero-image,
+.shop-hero-photo {
+  box-shadow: 0 12px 32px rgba(16, 20, 23, 0.1);
+}
+
+.hero-frame::before,
+.hero-frame::after,
+.shop-collection-card::before {
+  display: none;
+}
+
+.frame-label,
+.video-label,
+.lithophane-concept-label,
+.shop-sale-badge,
+.shop-badge,
+.material-chips span,
+.fdm-materials span {
+  border-radius: var(--radius-pill);
+}
+
+.hero-caption,
+.image-caption {
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.hero-path,
+.service-start-grid a {
+  border-radius: var(--radius-md);
+}
+
+/* 6. Product Cards & Department Collection Tiles (20px Concentric Cards) */
+.shop-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border-color: #e4e7ea;
+  box-shadow: 0 2px 12px rgba(16, 20, 23, 0.04);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.shop-card:hover {
+  box-shadow: 0 12px 30px rgba(16, 20, 23, 0.09);
+  border-color: #d2d7dc;
+}
+
+.shop-card-image {
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  overflow: hidden;
+}
+
+.shop-collection-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 6px 22px rgba(16, 20, 23, 0.08);
+}
+
+.shop-collection-card > img {
+  border-radius: var(--radius-lg);
+}
+
+.shop-product-strip > a {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* 7. PDP Media Stage, Thumbnails, Lightbox & Gallery Controls */
+.shop-detail .media-stage,
+.shop-main-image,
+.shop-main-image video {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(16, 20, 23, 0.07);
+}
+
+.shop-detail .media-stage img,
+.shop-detail .media-stage video {
+  border-radius: var(--radius-lg);
+}
+
+.media-controls button,
+.lightbox-close,
+.lightbox-controls button,
+.lithophane-modal > button[aria-label] {
+  border-radius: var(--radius-pill);
+}
+
+.media-expand {
+  border-radius: var(--radius-pill);
+  padding-inline: 14px;
+}
+
+.shop-thumbs button,
+.thumbnails button {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  padding: 2px;
+  background: #f5f5f7;
+}
+
+.shop-thumbs img,
+.thumbnails button img {
+  border-radius: 9px;
+}
+
+.lightbox,
+.lithophane-modal {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.lithophane-photo-viewer img {
+  border-radius: var(--radius-md);
+}
+
+/* 8. Panels, Callouts, Filters, Specs, Reviews & Trust Strips */
+.shop-discovery-filters {
+  border-radius: var(--radius-md);
+  border-color: #e2e7e5;
+}
+
+.delivery-assurance {
+  border-radius: var(--radius-md);
+}
+
+.shop-benefits {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border-color: #dce2de;
+  background: #fbfcfb;
+}
+
+.shop-purchase-facts {
+  border-radius: var(--radius-md);
+  border: 1px solid #d5e2db;
+  border-left: 1px solid #d5e2db;
+  background: #f1f6f3;
+  overflow: hidden;
+}
+
+.note-panel,
+.note-panel.asa-material-callout,
+.lithophane-page .note-panel.lithophane-cross-link {
+  border-radius: var(--radius-md);
+  border: 1px solid #e1e5e7;
+  border-left: 1px solid #e1e5e7;
+  box-shadow: 0 2px 10px rgba(16, 20, 23, 0.03);
+  overflow: hidden;
+}
+
+.shop-core-details {
+  border-radius: var(--radius-md);
+  border: 1px solid #e6e9eb;
+  padding: 16px 18px;
+  background: #fbfbfc;
+}
+
+.shop-product-more {
+  border-radius: var(--radius-md);
+  border: 1px solid #e4e7ea;
+  padding: 2px 16px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.shop-product-more summary {
+  border-radius: var(--radius-sm);
+}
+
+.shop-reference-note,
+.shop-added-confirmation,
+.shop-empty-results,
+.shop-studio-proof,
+.shop-studio-assurances a,
+.pickup-reward-card,
+.free-shipping-meter,
+.shop-checkout-error,
+.shop-checkout fieldset,
+.shop-choice,
+.shop-test-banner,
+.shop-image-pending,
+.shop-sale-feature,
+.shop-sale-ribbon,
+.shop-admin-order,
+.shop-admin-product-grid article,
+.shop-admin-headphone-grid form {
+  border-radius: var(--radius-md);
+}
+
+.shop-color-picker,
+.shop-multi-color-picker {
+  border-radius: var(--radius-md);
+}
+
+.shop-part-slot {
+  border-radius: var(--radius-sm);
+}
+
+.shop-design-options button,
+.mix-pack-designs label {
+  border-radius: var(--radius-sm);
+}
+
+.shop-design-options img {
+  border-radius: var(--radius-xs);
+}
+
+.shop-cart-line img {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+/* 9. Reviews, Services, Work, Pricing, Contact & Quote Cards */
+.shop-pdp-reviews {
+  border-radius: var(--radius-lg);
+}
+
+.verified-review-card,
+.shop-pdp-reviews-grid > *,
+.service-card,
+.price-card,
+.cnc-panel,
+.fdm-capabilities,
+.what-next,
+.quote-form,
+.quote-form fieldset,
+.upload-box,
+.empty-state,
+.project-note,
+.product-note,
+.faq-list details,
+.review-google-boost,
+.review-product-option,
+.review-stars-fieldset,
+.lithophane-upload,
+.lithophane-customer-preview,
+.lithophane-explainer,
+.lithophane-unavailable,
+.lithophane-admin-drop,
+.lithophane-admin-images article,
+.model-discovery-hero,
+.model-discovery-teaser,
+.model-library-grid > a,
+.quote-start,
+.quote-start-choice {
+  border-radius: var(--radius-md);
+}
+
+.review-selected-product img,
+.review-product-option img,
+.review-photo-thumb img,
+.review-card-photos img,
+.shop-display-cover-preview {
+  border-radius: var(--radius-xs);
+}
+
+.delivery-table {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.shop-trust-pill {
+  border-radius: var(--radius-pill);
+}
