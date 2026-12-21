@@ -26,18 +26,166 @@ function ServiceStartIcon({ type }: { type: "file" | "part" | "idea" | "wood" })
   return <svg className="service-start-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[type]}</svg>;
 }
 
+const B2B_INDUSTRIES = [
+  {
+    code: "01 / INDUSTRIAL & MRO",
+    name: "Industrial Equipment & MRO",
+    description: "Carbon-nylon gears, centering rings, mounting brackets, and discontinued OEM replacement components.",
+  },
+  {
+    code: "02 / ENERGY & FIELD",
+    name: "Energy, HVAC & Field Ops",
+    description: "Flame-retardant PC-FR cable routing arrays, high-temp polycarbonate duct adapters, and field-ready housings.",
+  },
+  {
+    code: "03 / AUTOMOTIVE & FLEET",
+    name: "Automotive, Fleet & Overland",
+    description: "ASA-CF pre-machining fit-check prototypes, UV-resistant ASA exterior emblems, and custom instrument mounts.",
+  },
+  {
+    code: "04 / TRADES & TOOLING",
+    name: "Trades, Construction & Jigs",
+    description: "Repeatable tracing templates, alignment jigs, custom vacuum adapters, and durable shop floor fixtures.",
+  },
+  {
+    code: "05 / PRODUCT R&D",
+    name: "Product & Electronics R&D",
+    description: "Rapid CAD iteration, smooth MSLA appearance prototypes, custom sensor enclosures, and bridge production runs.",
+  },
+];
+
+function B2BSpecStrip() {
+  const content = useSiteContent();
+  return (
+    <div className="b2b-spec-strip" aria-label="Commercial production specifications">
+      <div className="container b2b-spec-strip-grid">
+        <div className="b2b-spec-item">
+          <strong>{content.fdmBuildVolume}</strong>
+          <span>Max FDM build envelope · engineering polymers</span>
+        </div>
+        <div className="b2b-spec-item">
+          <strong>PA6-CF · PA12-CF · PC-FR · ASA-CF</strong>
+          <span>Reinforced, flame-retardant &amp; UV-stable filaments</span>
+        </div>
+        <div className="b2b-spec-item">
+          <strong>Qty 1 to 250+ Units</strong>
+          <span>Single validation prototypes &amp; repeatable batch runs</span>
+        </div>
+        <div className="b2b-spec-item">
+          <strong>Direct DFM · NDA Available</strong>
+          <span>Edmonton engineering review · Canada-wide shipping</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CapabilitiesMatrix() {
+  const content = useSiteContent();
+  return (
+    <section className="section b2b-matrix-section" aria-labelledby="capabilities-matrix-title">
+      <div className="container">
+        <p className="eyebrow">TECHNICAL SPECIFICATIONS</p>
+        <h2 id="capabilities-matrix-title">Process &amp; capability comparison</h2>
+        <p className="section-description">
+          Match your component’s dimensional envelope, polymer requirements, and deliverable format to the right in-house workflow.
+        </p>
+        <div
+          className="b2b-matrix-wrap"
+          tabIndex={0}
+          role="region"
+          aria-label="Process and capability comparison table"
+        >
+          <table className="b2b-matrix-table">
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col">Envelope / Output</th>
+                <th scope="col">Materials &amp; Formats</th>
+                <th scope="col">Primary Commercial Use</th>
+                <th scope="col">Starting Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>FDM Engineering Printing</td>
+                <td className="b2b-spec-mono">{content.fdmBuildVolume}</td>
+                <td>PA6-CF, PA12-CF/GF, PC-FR, ASA-CF, PET-CF, PPS-CF, ASA, PETG, ABS, TPU</td>
+                <td>Functional prototypes, MRO parts, brackets, fixtures &amp; small-batch production</td>
+                <td className="b2b-spec-mono">From {wholeDollars(content.fdmStartingPriceCents)} CAD</td>
+              </tr>
+              <tr>
+                <td>MSLA Resin Printing</td>
+                <td className="b2b-spec-mono">{content.resinBuildVolume}</td>
+                <td>High-resolution photopolymer resins · 0.02–0.15 mm layer heights</td>
+                <td>Smooth appearance prototypes, micro-enclosures, master patterns &amp; scale models</td>
+                <td className="b2b-spec-mono">From {wholeDollars(content.resinStartingPriceCents)} CAD</td>
+              </tr>
+              <tr>
+                <td>CAD Design &amp; DFM</td>
+                <td className="b2b-spec-mono">Parametric 3D CAD</td>
+                <td>STEP, IGES, STL, 3MF · DFM optimization for print or machining</td>
+                <td>New enclosures, mechanical components, assembly fit-checks &amp; file prep</td>
+                <td className="b2b-spec-mono">{wholeDollars(content.cadHourlyRateCents)} CAD / hr</td>
+              </tr>
+              <tr>
+                <td>3D Scanning &amp; Reverse Eng.</td>
+                <td className="b2b-spec-mono">Scan-to-CAD Pipeline</td>
+                <td>Mesh capture reconstructed to clean editable STEP / IGES solids</td>
+                <td>Obsolete OEM part replication, wear restoration &amp; retrofit bracket design</td>
+                <td className="b2b-spec-mono">{wholeDollars(content.scanningHourlyRateCents)} CAD / hr</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function IndustriesServed() {
+  return (
+    <section className="section b2b-industries-section" aria-labelledby="industries-title">
+      <div className="container">
+        <p className="eyebrow">COMMERCIAL APPLICATIONS</p>
+        <h2 id="industries-title">Built for demanding commercial sectors</h2>
+        <p className="section-description">
+          Real industrial, trade, fleet, and product-development teams across Edmonton and Canada rely on Custom Build Studio when off-the-shelf hardware falls short.
+        </p>
+        <div className="b2b-industries-grid">
+          {B2B_INDUSTRIES.map((industry) => (
+            <article className="b2b-industry-card" key={industry.code}>
+              <span className="b2b-industry-code">{industry.code}</span>
+              <h3>{industry.name}</h3>
+              <p>{industry.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Services() {
   return (
     <>
       <section className="page-intro service-page-intro">
         <div className="container service-intro-layout">
           <div>
-            <p className="eyebrow">CAPABILITIES / EDMONTON, ALBERTA</p>
-            <h1>What do you want to make?</h1>
-            <p className="lead">A ready-to-print file or a rough idea. A single piece or a small run. We help turn the starting point you have into the result you need.</p>
+            <p className="eyebrow">COMMERCIAL FABRICATION · EDMONTON, ALBERTA</p>
+            <h1>Custom 3D Printing, CAD &amp; Reverse Engineering for Business</h1>
+            <p className="lead">
+              From single functional prototypes and reverse-engineered MRO parts to repeatable small-batch production runs—engineered and manufactured in-house to your specifications.
+            </p>
+            <div className="service-hero-actions">
+              <QuoteLink>Request a B2B quote</QuoteLink>
+              <Link className="text-link" to="/work">
+                View engineering portfolio <Arrow />
+              </Link>
+            </div>
           </div>
           <div className="service-intro-graphic" aria-hidden="true">
-            <span className="service-graphic-index">CBS / DESIGN → BUILD</span>
+            <span className="service-graphic-index">CBS / SPEC → CAD → PRODUCTION</span>
             <svg viewBox="0 0 440 320" fill="none" role="presentation">
               <path className="service-graphic-ghost" d="M91 101h179l77 58v96H168l-77-58v-96Z" />
               <path className="service-graphic-shell" d="M107 85h179l61 74v80H168l-61-58V85Z" />
@@ -49,20 +197,21 @@ export function Services() {
               <circle className="service-graphic-point" cx="107" cy="85" r="4" />
               <circle className="service-graphic-point" cx="347" cy="159" r="4" />
             </svg>
-            <span className="service-graphic-caption">A starting point can become a finished part.</span>
+            <span className="service-graphic-caption">DFM REVIEW · ENGINEERING POLYMERS · REPEATABLE OUTPUT</span>
           </div>
         </div>
       </section>
+      <B2BSpecStrip />
       <section className="section service-start-section" aria-labelledby="service-start-title">
         <div className="container">
-          <p className="eyebrow">START WHERE YOU ARE</p>
-          <h2 id="service-start-title">What do you have in hand?</h2>
+          <p className="eyebrow">PROJECT ENTRY POINTS</p>
+          <h2 id="service-start-title">Select your starting point</h2>
           <div className="service-start-grid">
-            <Link to="/services/3d-printing"><ServiceStartIcon type="file"/><strong>A file to make</strong><small>STL, STEP or an existing design</small><Arrow /></Link>
-            <Link to="/services/3d-scanning"><ServiceStartIcon type="part"/><strong>A part to recreate</strong><small>Broken, discontinued or custom-fit</small><Arrow /></Link>
-            <Link to="/services/cad-design"><ServiceStartIcon type="idea"/><strong>An idea or sketch</strong><small>Get it designed for production</small><Arrow /></Link>
+            <Link to="/services/3d-printing"><ServiceStartIcon type="file"/><strong>CAD or production files</strong><small>STEP, STL, IGES or 3MF ready for DFM &amp; quoting</small><Arrow /></Link>
+            <Link to="/services/3d-scanning"><ServiceStartIcon type="part"/><strong>Physical part to replicate</strong><small>Worn, broken, or obsolete OEM components</small><Arrow /></Link>
+            <Link to="/services/cad-design"><ServiceStartIcon type="idea"/><strong>Technical spec or concept</strong><small>Parametric CAD modeling &amp; prototype validation</small><Arrow /></Link>
           </div>
-          <p>Not sure which service fits? <Link to="/contact">Send us what you have ↗</Link></p>
+          <p>Multiple capabilities or batch production requirements? <Link to="/contact">Submit an RFQ for direct technical review ↗</Link></p>
         </div>
       </section>
       <PrintingLinks />
@@ -96,6 +245,8 @@ export function Services() {
           ))}
         </div>
       </section>
+      <CapabilitiesMatrix />
+      <IndustriesServed />
       <Process />
       <CallToAction />
     </>
@@ -124,88 +275,78 @@ export function ServiceDetail() {
       <section className="page-intro service-intro">
         <div className="container">
           <Link className="breadcrumb" to="/services">
-            ← All services
+            ← All B2B services
           </Link>
           <div className="service-detail-grid">
             <div>
-              <p className="eyebrow">{s.number} / EDMONTON, ALBERTA</p>
+              <p className="eyebrow">{s.number} / COMMERCIAL FABRICATION · EDMONTON, AB</p>
               <h1>{detail.heading}</h1>
               <p className="lead">{s.intro}</p>
-              <QuoteLink service={quoteServiceId(s.id)} />
+              <QuoteLink service={quoteServiceId(s.id)}>Request a B2B quote</QuoteLink>
             </div>
             {s.image ? (
               <div className="service-detail-photo">
                 <Photo src={s.image} alt={s.alt} priority />
-                <p>From our project portfolio</p>
+                <p>Production sample · Edmonton facility</p>
               </div>
             ) : s.id === "resin-3d-printing" ? (
               <div className="cnc-panel">
-                <p className="eyebrow">ANYCUBIC PHOTON P1 / MSLA</p>
-                <h2>
-                  Small details.
-                  <br />
-                  Considered from every angle.
-                </h2>
+                <p className="eyebrow">ANYCUBIC PHOTON P1 / MSLA RESIN</p>
+                <h2>Precision surface detail for commercial prototypes</h2>
                 <p>
                   {content.resinBuildVolume} nominal build volume. Part orientation,
-                  supports and clearance are reviewed before printing.
+                  supports, and critical clearances are reviewed before printing.
                 </p>
                 <div className="material-chips">
-                  <span>Miniatures</span>
-                  <span>Models</span>
-                  <span>Prototypes</span>
+                  <span>Appearance Prototypes</span>
+                  <span>Micro-Enclosures</span>
+                  <span>Master Patterns</span>
                 </div>
                 <p>
-                  0.02–0.15 mm supported layer heights. Settings are selected
-                  for your model; layer height does not guarantee dimensional
-                  accuracy.
+                  0.02–0.15 mm supported layer heights. Exposure and orientation are
+                  tuned per geometry; discuss tolerance-critical features during quoting.
                 </p>
               </div>
             ) : (
               <div className="cnc-panel">
                 <span className="eyebrow">CNC ROUTER SERVICES</span>
-                <h2>
-                  One piece.
-                  <br />
-                  Your dimensions.
-                  <br />
-                  Your design.
-                </h2>
+                <h2>Commercial routing to exact drawings</h2>
                 <div className="material-chips">
                   <span>MDF</span>
                   <span>Plywood</span>
                   <span>Hardwood</span>
                 </div>
                 <p>
-                  Signs · Engraving · Carving
+                  Commercial Signage · Engraving · Templates
                   <br />
-                  Panels · Components · Custom patterns
+                  Architectural Panels · Fixtures · Millwork Components
                 </p>
               </div>
             )}
           </div>
         </div>
       </section>
+      <B2BSpecStrip />
       {s.id === "3d-printing" && <PrintingLinks />}
       {["3d-printing", "fdm-3d-printing", "resin-3d-printing"].includes(s.id) && <ModelDiscoveryTeaser placement="printing" />}
       {(s.id === "3d-printing" || s.id === "fdm-3d-printing") && <FdmCapabilities />}
       <section className="section">
         <div className="container note-panel">
-          <p className="eyebrow">PROJECT PRICING</p>
+          <p className="eyebrow">COMMERCIAL RATE STRUCTURE</p>
           <h2>{displayedPrice}</h2>
           <p>
-            {detail.pricing} Applicable taxes and shipping are confirmed in your
-            quote.
+            {detail.pricing} Itemized CAD quotes, GST invoicing, and batch volume
+            pricing are confirmed before production begins.
           </p>
           <p>
-            Based in Edmonton, Alberta. Include your location for projects
-            elsewhere; shipping is discussed where practical. Timing and pickup
-            are arranged for your project.
+            Manufactured in Edmonton, Alberta with local pickup and tracked
+            commercial shipping across Canada. NDA available on request prior to
+            sharing proprietary CAD assemblies.
           </p>
         </div>
         <div className="container detail-columns">
           <div>
-            <p className="eyebrow">POSSIBILITIES</p>
+            <p className="eyebrow">APPLICATIONS</p>
             <h2>{s.short}</h2>
             <ul className="check-list">
               {s.applications.map((a) => (
@@ -214,15 +355,15 @@ export function ServiceDetail() {
             </ul>
           </div>
           <div>
-            <h3>What to send us</h3>
+            <h3>Recommended inputs</h3>
             <p>{s.bring}</p>
             <h3>
               {s.id === "cad-design" || s.id === "3d-scanning"
-                ? "The approach"
-                : "Materials & project details"}
+                ? "Engineering approach"
+                : "Materials &amp; technical specs"}
             </h3>
             <p>{s.materials}</p>
-            <h3>What happens next</h3>
+            <h3>Deliverables &amp; outcome</h3>
             <p>{s.outcome}</p>
           </div>
         </div>
@@ -231,69 +372,70 @@ export function ServiceDetail() {
         <section className="section" id="resin-printing">
           <div className="container detail-columns">
             <div>
-              <p className="eyebrow">RESIN 3D PRINTING / EDMONTON</p>
-              <h2>Small details. A smoother finish.</h2>
+              <p className="eyebrow">MSLA RESIN 3D PRINTING / EDMONTON</p>
+              <h2>High-resolution resin printing for crisp detail and smooth surfaces</h2>
               <p>
-                Our Anycubic Photon P1 uses MSLA resin printing to bring fine
-                textures, lettering and intricate shapes into focus. A practical
-                option for miniatures, figurines, scale models and detailed
-                product prototypes.
+                Our Anycubic Photon P1 MSLA system captures fine lettering, smooth
+                industrial ergonomics, and tight cosmetic features—ideal for visual
+                validation prototypes, compact electronics housings, master patterns,
+                and architectural scale models.
               </p>
               <ul className="check-list">
-                <li>Miniatures, figurines and display pieces</li>
-                <li>Detailed prototypes and small enclosures</li>
-                <li>Jewelry appearance models and master patterns</li>
-                <li>Fine lettering, textures and decorative components</li>
+                <li>Product appearance prototypes &amp; executive demo models</li>
+                <li>Compact electronics enclosures &amp; fine-feature housings</li>
+                <li>Master patterns &amp; jewelry appearance models</li>
+                <li>Crisp engraved lettering, textures &amp; scale display assemblies</li>
               </ul>
               <p className="small">
-                Casting patterns and demanding functional parts require a
-                suitable resin and process review. Material and finish are
-                agreed before printing.
+                Casting patterns and mechanically loaded resin parts undergo a resin
+                grade and process suitability check prior to quoting.
               </p>
-              <QuoteLink service="resin-printing" />
+              <QuoteLink service="resin-printing">Request a resin quote</QuoteLink>
             </div>
             <div className="note-panel">
-              <p className="eyebrow">ANYCUBIC PHOTON P1</p>
-              <h3>Plan around your part.</h3>
+              <p className="eyebrow">ANYCUBIC PHOTON P1 SPECIFICATIONS</p>
+              <h3>Build envelope &amp; finishing</h3>
               <p>
                 <strong>Nominal build volume: {content.resinBuildVolume}.</strong>{" "}
-                Usable part size depends on orientation, supports and clearance.
+                Usable part envelope depends on orientation, supports, and drainage.
               </p>
               <p>
-                The printer supports 0.02–0.15 mm layers. We choose settings for
-                your model; layer height and screen resolution are not a
-                guarantee of finished-part dimensional accuracy.
+                Supports 0.02–0.15 mm layer heights. Print profiles are selected
+                around your geometry; critical tolerances should be flagged in your
+                RFQ.
               </p>
-              <h3>Resin or FDM?</h3>
+              <h3>MSLA Resin vs. Engineering FDM</h3>
               <p>
-                Choose resin for fine detail and smooth surfaces. FDM is often a
-                better starting point for larger parts and applications needing
-                specific toughness or heat resistance. Tell us how the part will
-                be used.
+                Select MSLA resin for fine surface detail and compact visual models.
+                Select FDM for larger envelopes, impact strength, thermal stability,
+                and fibre-reinforced structural polymers.
               </p>
               <h3>From {wholeDollars(content.resinStartingPriceCents)} CAD per job</h3>
               <p>
-                Final pricing reflects resin volume, supports, print
-                height/time, washing, curing and cleanup. CAD design, specialty
-                resin and additional finishing are quoted separately. Timing and
-                pickup are arranged with you.
+                Quotes include resin volume, support engineering, washing, UV
+                post-curing, and cleanup. Specialty resins, CAD prep, and custom
+                finishing are itemized separately.
               </p>
             </div>
           </div>
         </section>
       )}
+      {s.id === "3d-printing" && <CapabilitiesMatrix />}
       <section className="section">
         <div className="container">
-          <h2>Planning your project</h2>
+          <h2>Technical project FAQ</h2>
           <div className="faq-list">
             {detail.faqs.map(([q, a]) => (
               <details key={q}>
-                <summary>{q}</summary>
+                <summary>
+                  {q}
+                  <span className="faq-toggle-icon" aria-hidden="true">+</span>
+                </summary>
                 <p>{a}</p>
               </details>
             ))}
           </div>
-          <h2>Explore related services</h2>
+          <h2>Explore related B2B services</h2>
           <div className="button-row">
             {allServices
               .filter((item) => item.id !== s.id && item.id !== "3d-printing")
@@ -310,12 +452,12 @@ export function ServiceDetail() {
         </div>
       </section>
       <div className="container note-panel">
-        <strong>Not sure what file you need?</strong>
+        <strong>Need engineering or material guidance before quoting?</strong>
         <p>
-          Send us what you have and we’ll help determine the best approach.
-          Design and preparation work are discussed as part of your quote.
+          Share your drawings, CAD assemblies, or operating conditions and we will
+          recommend the right process, polymer, and production approach.
         </p>
-        <QuoteLink service={quoteServiceId(s.id)} />
+        <QuoteLink service={quoteServiceId(s.id)}>Request a technical review</QuoteLink>
       </div>
       <Process />
       <CallToAction />
@@ -328,15 +470,15 @@ function PrintingLinks() {
   return (
     <section className="section">
       <div className="container">
-        <p className="eyebrow">TWO WAYS TO PRINT</p>
-        <h2>Choose the process for your project.</h2>
+        <p className="eyebrow">IN-HOUSE ADDITIVE PROCESSES</p>
+        <h2>Select the printing process for your application</h2>
         <div className="detail-columns">
           {printingPages.map((s) => (
             <article className="note-panel" key={s.id}>
               <h3>{s.name}</h3>
-              <p><strong>{s.id === "fdm-3d-printing" ? "Functional parts · Engineering filaments" : "Fine detail · Miniatures & display models"}</strong></p>
+              <p><strong>{s.id === "fdm-3d-printing" ? "Structural parts · Carbon-fibre & engineering filaments" : "High-resolution MSLA · Smooth prototypes & micro-enclosures"}</strong></p>
               <p className="print-volume">{s.id === "fdm-3d-printing" ? content.fdmBuildVolume : content.resinBuildVolume}</p>
-              <p className="small">Maximum build envelope · usable part size depends on orientation and supports.</p>
+              <p className="small">Maximum build envelope · usable part dimensions depend on orientation and supports.</p>
               <p>{s.description}</p>
               <Link className="text-link" to={`/services/${s.id}`}>
                 Explore {s.name} <Arrow />
@@ -354,21 +496,21 @@ function FdmCapabilities() {
   return <section className="section fdm-capabilities" id="fdm-printing">
     <div className="container detail-columns">
       <div>
-        <p className="eyebrow">FDM 3D PRINTING / ENGINEERING MATERIALS</p>
-        <h2>Room for bigger ideas.<br />Materials for real work.</h2>
-        <p>From a replacement bracket to a workshop fixture, enclosure or functional prototype, choose FDM when your part needs to do a job. We help match the filament and print orientation to how it will be used.</p>
-        <div className="fdm-size"><span className="eyebrow">MAXIMUM BUILD ENVELOPE</span><p className="print-volume">{content.fdmBuildVolume}</p><p>Width × depth × height</p><p className="small">Available part size depends on material, orientation, supports and clearance. Send your model and dimensions so we can confirm the fit.</p></div>
-        <QuoteLink service="3d-printing">Request an FDM Quote</QuoteLink>
+        <p className="eyebrow">FDM 3D PRINTING / ENGINEERING POLYMERS</p>
+        <h2>Large-format FDM printing with engineering-grade polymers</h2>
+        <p>From structural brackets and MRO replacements to workshop fixtures, enclosures, and functional validation prototypes, we match filament chemistry and layer orientation to your mechanical and thermal load requirements.</p>
+        <div className="fdm-size"><span className="eyebrow">MAXIMUM BUILD ENVELOPE</span><p className="print-volume">{content.fdmBuildVolume}</p><p>Width × depth × height</p><p className="small">Usable part size depends on polymer, orientation, supports, and thermal management. Submit your STEP or STL file for a fit check.</p></div>
+        <QuoteLink service="3d-printing">Request an FDM quote</QuoteLink>
       </div>
       <div className="note-panel">
-        <p className="eyebrow">MORE THAN STANDARD FILAMENT</p>
-        <h3>Engineering filament options</h3>
-        <p>Carbon-fibre and glass-fibre reinforced options, nylon and other engineering polymers for projects with specific stiffness, heat or service requirements.</p>
-        <div className="fdm-materials">{["ASA-CF", "PET-CF", "PA12", "PA12-GF", "PA12-CF", "PPS-CF"].map(material => <span key={material}>{material}</span>)}</div>
-        <h3>Everyday & versatile materials</h3>
-        <p>PLA · PETG · ABS · ASA · TPU</p>
-        <p className="small">CF means carbon fibre; GF means glass fibre. Material grade, availability and suitability are confirmed with your quote. Tell us about load, heat, outdoor exposure, flexibility and mating parts.</p>
-        <Link className="text-link" to="/work/gear-mount">See a real engineering-material project <Arrow /></Link>
+        <p className="eyebrow">INDUSTRIAL FILAMENT PORTFOLIO</p>
+        <h3>Reinforced &amp; specialty engineering polymers</h3>
+        <p>Carbon-fibre and glass-fibre reinforced nylons, flame-retardant polycarbonate, and high-temperature polymers engineered for demanding mechanical, thermal, and outdoor service.</p>
+        <div className="fdm-materials">{["PA6-CF", "PA12", "PA12-GF", "PA12-CF", "PC-FR", "ASA-CF", "PET-CF", "PPS-CF"].map(material => <span key={material}>{material}</span>)}</div>
+        <h3>Standard commercial polymers</h3>
+        <p>ASA · ABS · PETG · TPU · Polycarbonate · PLA</p>
+        <p className="small">CF = carbon-fibre reinforced; GF = glass-fibre reinforced; FR = flame-retardant. Material grade, batch availability, and environmental suitability are confirmed in your quote.</p>
+        <Link className="text-link" to="/work/gear-mount">View PA6-CF gear &amp; motor mount case study <Arrow /></Link>
       </div>
     </div>
   </section>;

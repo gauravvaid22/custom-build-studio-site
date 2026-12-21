@@ -24,43 +24,44 @@ export function About() {
   return (
     <>
       <PageIntro
-        eyebrow="CUSTOM BUILD STUDIO / EDMONTON"
-        title="A practical place for your ideas."
-        description="Design and fabrication, connected. We help people turn a need, a sketch or an existing part into something they can use."
+        eyebrow="ABOUT CUSTOM BUILD STUDIO · EDMONTON, AB"
+        title="Your local engineering & digital manufacturing partner"
+        description="Uniting CAD design, 3D scanning, and engineering-grade additive manufacturing in Edmonton to help commercial teams prototype faster and keep critical operations moving."
       />
       <section className="section">
         <div className="container studio-grid">
           <div className="studio-photo">
             <Photo
               src="/images/work/custom-mouse-1.jpg"
-              alt="Custom ASA-CF mouse shell made at Custom Build Studio"
+              alt="Custom ASA-CF carbon-reinforced enclosure produced at Custom Build Studio"
               priority
             />
           </div>
           <div className="studio-copy">
-            <p className="eyebrow">THE WAY WE WORK</p>
+            <p className="eyebrow">HOW WE OPERATE</p>
             <h2>
-              Understand it.
-              <br />
-              Design it. Make it.
+              Technical review, CAD engineering, and production under one roof
             </h2>
             <p>
               Custom Build Studio is an owner-operated design and fabrication
-              business in Edmonton, Alberta. You work directly with the studio
-              to discuss the purpose, dimensions and practical requirements of
-              your project.
+              studio in Edmonton, Alberta. Instead of routing requests through
+              an automated upload broker, your team communicates directly with
+              the person reviewing tolerances, selecting polymers, and running
+              production.
             </p>
             <p>
-              Our services bring together FDM and resin 3D printing, CAD
-              modeling and 3D scanning. That means help with
-              both the digital design and the physical piece, without expecting
-              you to arrive with every technical decision already made.
+              By combining large-format engineering FDM printing, high-detail
+              MSLA resin, parametric CAD design, and 3D scanning in one facility,
+              we eliminate handoff friction—whether you need a single fit-check
+              prototype before CNC machining, an obsolete MRO replacement part,
+              or a repeatable low-volume batch run.
             </p>
             <p>
-              From a replacement component to a custom prototype, we welcome
-              one-off projects and small production runs.
+              We work with Alberta trades, industrial maintenance teams, fleet
+              builders, and product R&amp;D companies across Canada, with
+              confidential CAD handling and NDA support available on request.
             </p>
-            <QuoteLink />
+            <QuoteLink>Request a B2B quote</QuoteLink>
           </div>
         </div>
       </section>
@@ -74,54 +75,54 @@ export function Pricing() {
   const content = useSiteContent();
   const rates = [
     {
-      title: "FDM 3D Printing",
+      title: "FDM Engineering Printing",
       price: `From ${wholeDollars(content.fdmStartingPriceCents)}`,
-      label: "Minimum job charge",
+      label: "Minimum job charge · CAD",
       description:
-        "The quote depends on size, material, print time and part complexity.",
+        "Quoted around polymer grade, part volume, build time, orientation, and batch quantity.",
       items: [
-        "One-off parts & small runs",
-        "Design preparation quoted if needed",
-        "Material and quantity reviewed first",
+        "Single validation prototypes & batch runs",
+        "PA6-CF, PA12-CF, PC-FR, ASA-CF & standard polymers",
+        "DFM feasibility & volume breaks confirmed upfront",
       ],
       service: "3d-printing",
     },
     {
-      title: "Resin 3D Printing",
+      title: "MSLA Resin Printing",
       price: `From ${wholeDollars(content.resinStartingPriceCents)}`,
       label: "Minimum job charge · CAD",
       description:
-        "Fine-detail models and prototypes. Resin volume, supports, print height/time, washing and curing shape the final quote.",
+        "High-resolution visual prototypes and micro-enclosures. Quoted by resin volume, print height, washing, UV curing, and cleanup.",
       items: [
-        "Miniatures, display models & detailed parts",
-        "Resin type and colour confirmed first",
-        "Design, specialty resin & extra finishing quoted separately",
+        "Appearance prototypes, enclosures & master patterns",
+        "Resin grade & surface finish confirmed first",
+        "Specialty resins & custom finishing itemized separately",
       ],
       service: "resin-printing",
     },
     {
-      title: "CAD Design & Scanning",
+      title: "CAD Design & 3D Scanning",
       price: `${wholeDollars(content.cadHourlyRateCents)} / hour`,
-      label: "Design & reverse engineering",
+      label: "Engineering rate · CAD",
       description:
-        "Simple parts may be quoted at a fixed fee once the scope is clear.",
+        "Well-defined parts and reverse-engineering jobs may be quoted at a fixed project fee once scope is reviewed.",
       items: [
-        "Modeling & geometry cleanup",
-        "Scanning suitability reviewed",
-        "File formats agreed for your project",
+        "Parametric modeling & DFM geometry cleanup",
+        "3D scan capture to editable STEP / IGES solids",
+        "Deliverable formats & revisions agreed upfront",
       ],
       service: "cad-design",
     },
     {
       title: "CNC Woodworking",
       price: `From ${wholeDollars(content.cncStartingPriceCents)}`,
-      label: "Project-based quotes",
+      label: "Project-based quotes · CAD",
       description:
-        "Material, setup, routing time and any design or finishing work shape the quote.",
+        "Sheet stock, setup, routing time, and finishing determine the final commercial quote.",
       items: [
-        "Signs, panels & custom components",
+        "Commercial signage, panels & routing templates",
         "MDF, plywood & hardwood projects",
-        "One-off pieces welcome",
+        "One-off fixtures & batch millwork",
       ],
       service: "cnc-woodworking",
     },
@@ -129,15 +130,16 @@ export function Pricing() {
   return (
     <>
       <PageIntro
-        eyebrow="PROJECT PRICING"
-        title="A clear quote. Before we build."
-        description="Every custom project is different. These starting points help you plan; we confirm the scope and final price with you before work begins."
+        eyebrow="COMMERCIAL RATES & QUOTING"
+        title="Transparent project & batch pricing"
+        description="Use these baseline rates to budget your project. Every RFQ receives a formal, itemized CAD quote confirming polymer selection, quantity efficiency, and delivery schedule before work begins."
       />
       <section className="section">
         <div className="container">
           <p className="small pricing-note">
-            Prices in CAD. Final pricing, applicable taxes, shipping and any
-            extra design or finishing work are confirmed in your quote.
+            All rates in CAD. Itemized quotes confirm material selection,
+            applicable GST, shipping, and any CAD or post-processing work prior
+            to production.
           </p>
           <div className="pricing-grid">
             {rates.filter(r => r.service !== "cnc-woodworking").map((r) => (
@@ -151,21 +153,48 @@ export function Pricing() {
                     <li key={i}>{i}</li>
                   ))}
                 </ul>
-                <QuoteLink service={r.service} className="button-dark" />
+                <QuoteLink service={r.service} className="button-dark">Request quote</QuoteLink>
               </article>
             ))}
           </div>
-          <div className="note-panel">
-            <h2>What makes a quote more accurate?</h2>
+          <div className="b2b-commercial-terms" aria-label="Commercial production and billing terms">
+            <article className="b2b-term-card">
+              <h3>Prototypes &amp; Validation (Qty 1–10)</h3>
+              <p>
+                Fast functional fit-checks before expensive CNC machining or
+                injection tooling. Validate assembly clearances, ergonomics, and
+                mounting geometry with zero tooling commitment.
+              </p>
+            </article>
+            <article className="b2b-term-card">
+              <h3>Low-Volume Batch Runs (Qty 10–250+)</h3>
+              <p>
+                Repeatable nested-bed production for jigs, cable-routing blocks,
+                brackets, and branded hardware. Batch efficiencies and repeat
+                reorder pricing are built directly into your quote.
+              </p>
+            </article>
+            <article className="b2b-term-card">
+              <h3>Commercial Invoicing &amp; Confidentiality</h3>
+              <p>
+                Formal CAD quotes with GST invoicing for business accounts.
+                Proprietary files stay strictly confidential, with NDA
+                coordination available prior to CAD transfer.
+              </p>
+            </article>
+          </div>
+          <div className="note-panel" style={{ marginTop: "32px" }}>
+            <h2>How to get the fastest, most accurate RFQ</h2>
             <p>
-              Include dimensions, quantity, how the part will be used, your
-              preferred deadline and any available files or photos. Not sure
-              about material? We can discuss it.
+              Include STEP/STL files or dimensions, target quantity, operating
+              environment (load, temperature, outdoor/UV exposure), critical
+              mating tolerances, and your target delivery date.
             </p>
-            <h3>Need consulting or troubleshooting?</h3>
+            <h3>Need DFM consulting or polymer troubleshooting?</h3>
             <p>
-              Ask about material selection, design for manufacturing or process
-              questions. Consulting is quoted around your requirements.
+              We consult on polymer selection, orientation for mechanical load,
+              and print-vs-machining trade-offs. Engineering consultation is
+              scoped clearly alongside your project.
             </p>
           </div>
         </div>
@@ -249,9 +278,9 @@ export function Reviews() {
   return (
     <>
       <PageIntro
-        eyebrow="VERIFIED CUSTOMER FEEDBACK"
-        title="Confidence starts with real work."
-        description={`Rated ${summary.rating} out of 5 across ${totalPublic} public reviews on Google Business Profile, Etsy, and our online shop. Every testimonial below is published verbatim from real buyers and custom-fabrication clients.`}
+        eyebrow="VERIFIED CLIENT & CUSTOMER FEEDBACK"
+        title="Proven quality backed by verified reviews"
+        description={`Rated ${summary.rating} out of 5 across ${totalPublic} public reviews from custom-fabrication clients and studio buyers on Google Business Profile, Etsy, and our website.`}
       />
       <section className="section">
         <div className="container">

@@ -6,6 +6,7 @@ import "./index.css";
 import "./typography.css";
 import "./premium-rounded.css";
 import "./mobile-apple.css";
+import "./b2b-services.css";
 const root = document.getElementById("root")!;
 const app = (
   <React.StrictMode>

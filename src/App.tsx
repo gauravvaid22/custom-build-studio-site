@@ -91,6 +91,18 @@ function AppRoutes({ searchKey }: { searchKey: string }) {
 export default function App() {
   const location = useLocation();
   const previousPath = useRef(location.pathname);
+  const sectionType =
+    location.pathname.startsWith("/shop") || location.pathname.startsWith("/preview/christmas")
+      ? "shop"
+      : location.pathname === "/"
+        ? "home"
+        : ["/services", "/pricing", "/work", "/about", "/contact"].some(
+              (prefix) =>
+                location.pathname === prefix ||
+                location.pathname.startsWith(`${prefix}/`),
+            )
+          ? "b2b"
+          : "default";
   useEffect(() => {
     if (previousPath.current !== location.pathname) {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -116,8 +128,8 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Header />
-      <main id="main" tabIndex={-1}>
+      <Header sectionType={sectionType} />
+      <main id="main" tabIndex={-1} data-section={sectionType}>
         <AppRoutes searchKey={location.search} />
       </main>
       <Footer />

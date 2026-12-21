@@ -101,7 +101,15 @@ export function Brand() {
   );
 }
 
-function HeaderSearch({ mobileOpen = false, onCloseMobile }: { mobileOpen?: boolean; onCloseMobile?: () => void }) {
+function HeaderSearch({
+  mobileOpen = false,
+  onCloseMobile,
+  placeholder = "Search gifts, planters, designs…",
+}: {
+  mobileOpen?: boolean;
+  onCloseMobile?: () => void;
+  placeholder?: string;
+}) {
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -156,7 +164,7 @@ function HeaderSearch({ mobileOpen = false, onCloseMobile }: { mobileOpen?: bool
           type="search"
           className="header-search-input"
           aria-label="Search products and designs"
-          placeholder="Search gifts, planters, designs…"
+          placeholder={placeholder}
           value={query}
           onFocus={() => setIsOpen(true)}
           onChange={e => {
@@ -237,7 +245,22 @@ function HeaderSearch({ mobileOpen = false, onCloseMobile }: { mobileOpen?: bool
   );
 }
 
-export function Header() {
+const B2B_SUBNAV_LINKS = [
+  { to: "/services", label: "Overview", exact: true },
+  { to: "/services/3d-printing", label: "3D Printing" },
+  { to: "/services/fdm-3d-printing", label: "FDM Engineering" },
+  { to: "/services/resin-3d-printing", label: "MSLA Resin" },
+  { to: "/services/cad-design", label: "CAD Design" },
+  { to: "/services/3d-scanning", label: "3D Scanning" },
+  { to: "/pricing", label: "Pricing" },
+  { to: "/work", label: "Portfolio" },
+];
+
+export function Header({
+  sectionType = "default",
+}: {
+  sectionType?: "b2b" | "shop" | "home" | "default";
+}) {
   const { items } = useCart();
   const { collections } = useLiveCatalog();
   const [open, setOpen] = useState(false);
@@ -249,6 +272,7 @@ export function Header() {
   const modelDiscovery = useModelDiscovery();
   const departments = merchandising.departments.map(id => collections.find(collection => collection.id === id)).filter((collection): collection is (typeof collections)[number] => Boolean(collection));
   const cartCount = items.reduce((sum, item) => sum + item.quantity, 0);
+  const isB2B = sectionType === "b2b";
   useEffect(() => { setOpen(false); setSearchOpen(false); setActivePanel(null); }, [location.pathname, location.search]);
   useEffect(() => {
     const close = (event: KeyboardEvent) => {
@@ -263,13 +287,20 @@ export function Header() {
     return () => window.removeEventListener("keydown", close);
   }, []);
   return (
-    <header className={searchOpen ? "site-header has-mobile-search" : "site-header"}>
+    <header
+      className={searchOpen ? "site-header has-mobile-search" : "site-header"}
+      data-section={sectionType}
+    >
       <div className="container header-inner">
         <Brand />
-        <HeaderSearch mobileOpen={searchOpen} onCloseMobile={() => setSearchOpen(false)} />
+        <HeaderSearch
+          mobileOpen={searchOpen}
+          onCloseMobile={() => setSearchOpen(false)}
+          placeholder="Search shop products…"
+        />
         <div className="mobile-quick-paths" aria-label="Choose how to work with us">
-          <NavLink to="/shop" className={({ isActive }) => isActive || location.pathname.startsWith("/shop/") ? "is-current" : ""}>Shop products</NavLink>
           <NavLink to="/services" className={({ isActive }) => isActive || location.pathname.startsWith("/services/") ? "is-current" : ""}>Custom services</NavLink>
+          <NavLink to="/shop" className={({ isActive }) => isActive || location.pathname.startsWith("/shop/") ? "is-current" : ""}>Shop products</NavLink>
         </div>
         <div className="mobile-header-actions">
           <button
@@ -320,6 +351,19 @@ export function Header() {
           aria-label="Main navigation"
         >
           <div className="nav-group">
+            <NavLink to="/services" className={location.pathname.startsWith("/services") ? "active" : ""}>Custom services</NavLink>
+            <button type="button" className="nav-group-toggle" aria-label="Show custom services" aria-expanded={activePanel === "services"} aria-controls="services-navigation-panel" onClick={() => setActivePanel(activePanel === "services" ? null : "services")}>⌄</button>
+            <div id="services-navigation-panel" className={`nav-panel ${activePanel === "services" ? "is-open" : ""}`}>
+              <Link to="/services">All B2B Services</Link>
+              <Link to="/services/3d-printing">3D Printing · FDM &amp; Resin</Link>
+              <Link to="/services/cad-design">CAD Design &amp; Engineering</Link>
+              <Link to="/services/3d-scanning">3D Scanning &amp; Reverse Engineering</Link>
+              {modelDiscovery.enabled && modelDiscovery.placements.navigation && <Link to="/find-a-3d-model">Find a 3D model</Link>}
+              <Link to="/pricing">Commercial Pricing</Link>
+              <Link to="/contact">Request a Quote</Link>
+            </div>
+          </div>
+          <div className="nav-group">
             <NavLink to="/shop" className={location.pathname.startsWith("/shop") ? "active" : ""}>Shop</NavLink>
             <button type="button" className="nav-group-toggle" aria-label="Show shop categories" aria-expanded={activePanel === "shop"} aria-controls="shop-navigation-panel" onClick={() => setActivePanel(activePanel === "shop" ? null : "shop")}>⌄</button>
             <div id="shop-navigation-panel" className={`nav-panel ${activePanel === "shop" ? "is-open" : ""}`}>
@@ -333,63 +377,83 @@ export function Header() {
               <Link to="/shop/gifts-under-25">Gifts $25 &amp; under</Link>
             </div>
           </div>
-          <div className="nav-group">
-            <NavLink to="/services" className={location.pathname.startsWith("/services") ? "active" : ""}>Custom services</NavLink>
-            <button type="button" className="nav-group-toggle" aria-label="Show custom services" aria-expanded={activePanel === "services"} aria-controls="services-navigation-panel" onClick={() => setActivePanel(activePanel === "services" ? null : "services")}>⌄</button>
-            <div id="services-navigation-panel" className={`nav-panel ${activePanel === "services" ? "is-open" : ""}`}>
-              <Link to="/services/3d-printing">3D Printing · FDM &amp; Resin</Link>
-              <Link to="/services/cad-design">CAD Design</Link>
-              <Link to="/services/3d-scanning">3D Scanning</Link>
-              {modelDiscovery.enabled && modelDiscovery.placements.navigation && <Link to="/find-a-3d-model">Find a 3D model</Link>}
-              <Link to="/pricing">Service Pricing</Link>
-              <Link to="/contact">Request a quote</Link>
-            </div>
-          </div>
           <NavLink to="/work">Our work</NavLink>
           <NavLink to="/about">About</NavLink>
           <QuoteLink />
           <Link to="/shop/cart" className="nav-cart" aria-label={`Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}>Cart <span className="shop-cart-count">{cartCount}</span></Link>
         </nav>
       </div>
+      {isB2B && (
+        <div className="b2b-subnav" role="navigation" aria-label="B2B Custom Services navigation">
+          <div className="container b2b-subnav-inner">
+            <span className="b2b-subnav-label">B2B Custom Services</span>
+            {B2B_SUBNAV_LINKS.map((item) => {
+              const cleanPath = location.pathname.replace(/\/$/, "") || "/";
+              const active = item.exact
+                ? cleanPath === item.to
+                : cleanPath === item.to || cleanPath.startsWith(`${item.to}/`);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={active ? "b2b-subnav-link is-active" : "b2b-subnav-link"}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <Link to="/contact" className="b2b-subnav-link b2b-subnav-cta">
+              Request RFQ ↗
+            </Link>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
 export function Footer() {
-  const modelDiscovery = useModelDiscovery();
   const merchandising = useShopMerchandising();
   return (
     <footer className="site-footer">
-      <div className="container footer-grid">
+      <div className="container footer-grid footer-grid-b2b">
         <div>
           <Brand />
           <p>
-            Ideas made tangible.
-            <br />
-            Custom design & fabrication in Edmonton, Alberta.
+            Commercial 3D printing, CAD design &amp; 3D scanning in Edmonton,
+            Alberta.
           </p>
           <p className="small">
-            One-off projects. Prototypes. Small production runs.
+            Engineering prototypes, reverse-engineered MRO parts &amp;
+            low-volume batch production for Canadian business.
           </p>
         </div>
         <div>
-          <h2>Explore</h2>
-          <Link to="/services">Services</Link>
-          {modelDiscovery.enabled && modelDiscovery.placements.navigation && <Link to="/find-a-3d-model">Find a 3D model</Link>}
-          <Link to="/work">Our work</Link>
+          <h2>Custom Services (B2B)</h2>
+          <Link to="/services">Services overview</Link>
+          <Link to="/services/fdm-3d-printing">FDM engineering printing</Link>
+          <Link to="/services/resin-3d-printing">MSLA resin printing</Link>
+          <Link to="/services/cad-design">CAD design &amp; modeling</Link>
+          <Link to="/services/3d-scanning">3D scanning &amp; reverse engineering</Link>
+          <Link to="/work">Commercial portfolio</Link>
+          <Link to="/pricing">Rates &amp; batch quoting</Link>
+          <Link to="/about">About the studio</Link>
+        </div>
+        <div>
+          <h2>Studio Shop</h2>
           <Link to="/shop">Shop all products</Link>
           {merchandising.activeSeason === "christmas" && <Link to="/shop/christmas-special" style={{ color: "#d4af37", fontWeight: 600 }}>Christmas collection</Link>}
           {merchandising.activeSeason === "halloween" && <Link to="/shop/halloween-special" style={{ color: "#f97316", fontWeight: 600 }}>Halloween collection</Link>}
           <Link to="/shop/personalized-gifts">Lamps &amp; personalized gifts</Link>
-          <Link to="/shop/pet-accessories">Cat &amp; pet gifts</Link>
-          <Link to="/about">The studio</Link>
-          <Link to="/pricing">Pricing</Link>
-          <Link to="/reviews">Customer feedback</Link>
+          <Link to="/shop/planters">Planters &amp; pots</Link>
+          <Link to="/find-a-3d-model">Find a 3D model to print</Link>
+          <Link to="/reviews">Client feedback</Link>
+          <Link to="/shipping-returns">Shipping &amp; returns</Link>
         </div>
         <div>
-          <h2>Start a conversation</h2>
+          <h2>Start a Quote</h2>
           <a href={`mailto:${business.email}`}>{business.email}</a>
           <a href={`tel:${business.telephone}`}>{business.phone}</a>
-          <Link to="/contact">Request a quote ↗</Link>
+          <Link to="/contact">Request a B2B quote ↗</Link>
           <a href={business.googleProfile} target="_blank" rel="noreferrer">
             Read our Google reviews ↗
           </a>
@@ -405,9 +469,9 @@ export function Footer() {
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} Custom Build Studio</span>
-        <span>Edmonton, AB · Serving projects near and far</span>
+        <span>Edmonton, AB · Serving commercial clients across Canada</span>
         <Link to="/privacy">Privacy</Link>
-        <Link to="/shipping-returns">Shipping & returns</Link>
+        <Link to="/shipping-returns">Shipping &amp; returns</Link>
       </div>
     </footer>
   );
@@ -458,15 +522,18 @@ export function CallToAction() {
     <section className="cta-section">
       <div className="container cta-inner">
         <div>
-          <p className="eyebrow">LET’S MAKE IT HAPPEN</p>
+          <p className="eyebrow">COMMERCIAL QUOTING &amp; TECHNICAL REVIEW</p>
           <h2>
-            A file. A sketch.
+            Have CAD files, specs,{" "}
             <br />
-            Or just an idea.
+            or a part to replicate?
           </h2>
-          <p>Send us what you have. We’ll help work out the next step.</p>
+          <p>
+            Send your drawings, 3D files, or component photos for a direct DFM
+            review, material recommendation, and itemized project quote.
+          </p>
         </div>
-        <QuoteLink />
+        <QuoteLink>Request a B2B quote</QuoteLink>
         <span className="cta-index" aria-hidden="true">
           ↗
         </span>
@@ -475,6 +542,16 @@ export function CallToAction() {
   );
 }
 export type Project = (typeof projects)[number];
+export function projectProcessLabel(project: Project): string {
+  const hasScan = project.services.includes("3d-scanning");
+  const hasCad = project.services.includes("cad-design");
+  const hasPrint = project.services.includes("3d-printing");
+  if (hasScan && hasPrint) return "3D SCANNING & FDM";
+  if (hasScan) return "3D SCANNING";
+  if (hasCad && hasPrint) return "CAD & FDM PRINTING";
+  if (hasCad) return "CAD DESIGN";
+  return "FDM PRODUCTION";
+}
 export function ProjectCard({
   project,
   priority = false,
@@ -501,12 +578,12 @@ export function ProjectCard({
         </div>
         <div className="project-copy">
           <p className="project-meta">
-            {project.material} <span>FDM 3D PRINTING</span>
+            {project.material} <span>{projectProcessLabel(project)}</span>
           </p>
           <h3>{project.title}</h3>
           <p>{project.description}</p>
           <span className="text-link">
-            Explore project <Arrow />
+            View case study <Arrow />
           </span>
         </div>
       </Link>
@@ -515,21 +592,24 @@ export function ProjectCard({
 }
 export const steps = [
   [
-    "Send your idea",
-    "Share a photo, sketch, file or description. Tell us what it needs to do.",
+    "Submit specs",
+    "Share CAD files (STEP, STL, IGES), drawings, dimensions, or an existing component with operating requirements.",
   ],
   [
-    "Review & design",
-    "We discuss the approach, materials, cost and any design work needed.",
+    "DFM & review",
+    "We evaluate geometry, tolerances, mechanical/thermal loads, and recommend the right process and polymer.",
   ],
   [
-    "Approve the plan",
-    "Review the design and quote before manufacturing starts.",
+    "Formal quote",
+    "Approve an itemized CAD quote covering materials, lead time, quantity breaks, and any engineering scope.",
   ],
-  ["Make it", "Your agreed design becomes a finished 3D-printed part."],
   [
-    "Receive your project",
-    "We arrange pickup directly with you during your project, or discuss shipping for your finished work.",
+    "Production / CAD",
+    "We manufacture your parts in-house or deliver verified production-ready CAD and reverse-engineered models.",
+  ],
+  [
+    "QA & delivery",
+    "Finished components are inspected against agreed specs for local Edmonton pickup or Canada-wide shipping.",
   ],
 ];
 export function Process() {
@@ -538,9 +618,9 @@ export function Process() {
     <section className="section process-section" id="process">
       <div className="container">
         <SectionHeading
-          eyebrow="A CLEAR PATH FORWARD"
-          title="From idea to finished part."
-          description="You don’t need to know the manufacturing process. That’s what the conversation is for."
+          eyebrow="ENGINEERING & PRODUCTION WORKFLOW"
+          title="Structured delivery from technical review to finished part"
+          description="Direct communication from initial feasibility check through material selection, quoting, and repeatable fulfillment."
         />
         <div className="process-illustration" aria-hidden="true">
           <svg className="process-desktop" viewBox="0 0 1000 100" focusable="false">
@@ -568,47 +648,46 @@ export function Process() {
 export function FAQ() {
   const entries = [
     [
-      "Do you offer resin 3D printing?",
-      "Yes. Our Anycubic Photon P1 prints detailed miniatures, display models and prototypes in resin. Jobs start at $30 CAD, with material, supports, printing and cleanup considered in the final quote. Choose high-detail resin in the quote form, or ask us which process suits your part.",
+      "Do you handle both single prototypes and low-volume production runs?",
+      "Yes. We support single engineering validation parts and fit-check prototypes as well as repeatable small-batch production runs (tens to hundreds of parts), with volume pricing confirmed in your formal quote.",
     ],
     [
-      "Can I request just one part?",
-      "Yes. One-off parts, personal projects and small production runs are welcome. You don’t need a commercial order to get started.",
+      "Which engineering materials do you print for industrial applications?",
+      "Our FDM production covers PLA, PETG, ABS, ASA, and TPU alongside reinforced engineering polymers including PA6-CF, PA12, PA12-GF, PA12-CF, ASA-CF, PET-CF, Polycarbonate, PC-FR (flame-retardant), and PPS-CF. Tell us your load, temperature, UV, or chemical exposure so we can match the polymer.",
     ],
     [
-      "What if I don’t have a CAD file?",
-      "Send a sketch, photos, measurements or a description of your idea. We’ll review what you have and discuss any modeling or scanning needed.",
+      "Do you offer high-detail resin 3D printing for commercial prototypes?",
+      "Yes. Our Anycubic Photon P1 MSLA resin system produces smooth-surface appearance prototypes, compact enclosures, fine-feature test assemblies, and master patterns within a 223 × 126 × 230 mm nominal envelope. Jobs start at $30 CAD.",
     ],
     [
-      "Can you reproduce a broken or discontinued part?",
-      "Often, the original part can help establish the shape and dimensions. Send photos and explain how it is used so we can review whether scanning, modeling and reproduction are suitable.",
+      "Can you reverse-engineer a worn, broken, or discontinued OEM component?",
+      "Yes. Using 3D scanning and parametric CAD reconstruction, we capture physical geometry, restore worn features or update mounting clearances, and deliver editable STEP/IGES CAD files or finished replacement parts.",
     ],
     [
-      "How much will my project cost?",
-      "Size, complexity, material, quantity and design work all affect the quote. The pricing page provides starting points; your project is reviewed before a final price is agreed.",
+      "How do you handle proprietary CAD files and NDAs?",
+      "Client files are used exclusively for quoting and manufacturing your project. If your organization requires an NDA prior to transferring proprietary CAD assemblies or drawings, check the NDA option on our quote form and we will coordinate before file exchange.",
     ],
     [
-      "Do you work outside Edmonton?",
-      "We focus on Edmonton and surrounding communities. Projects elsewhere can be discussed when file sharing and shipping are practical.",
+      "Do you work with commercial clients outside Edmonton?",
+      "Yes. While we serve Edmonton and Alberta businesses directly with local pickup and regional support, we regularly review digital files, manufacture components, and ship commercial orders across Canada.",
     ],
   ];
   return (
     <section className="section">
       <div className="container faq-layout">
         <div>
-          <p className="eyebrow">GOOD QUESTIONS</p>
+          <p className="eyebrow">TECHNICAL &amp; COMMERCIAL FAQ</p>
           <h2>
-            Not sure where
+            Common project{" "}
             <br />
-            to start?
+            specifications
           </h2>
           <p>
-            Start with a conversation.
-            <br />
-            Technical files are optional.
+            Direct answers on materials, batch volume, reverse engineering, and
+            commercial quoting.
           </p>
           <Link className="text-link" to="/contact">
-            Talk about your project <Arrow />
+            Request a technical quote <Arrow />
           </Link>
         </div>
         <div className="faq-list">

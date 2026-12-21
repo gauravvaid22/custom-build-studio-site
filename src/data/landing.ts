@@ -5,18 +5,19 @@ export const printingPages: Service[] = [
     ...services[0],
     id: "fdm-3d-printing",
     name: "FDM 3D Printing",
+    short: "Structural & engineering polymer fabrication",
     intro:
-      "Custom FDM 3D printing in Edmonton with engineering filaments and a maximum 305 × 305 × 400 mm build envelope. Replacement parts, fixtures, enclosures and functional prototypes—from one part to a small run.",
+      "Commercial FDM 3D printing in Edmonton with carbon-fibre, glass-fibre, flame-retardant, and high-temperature filaments across a 305 × 305 × 400 mm build envelope. Built for MRO replacements, fixtures, enclosures, and bridge production runs.",
     description:
-      "FDM 3D printing in Edmonton up to 305 × 305 × 400 mm. Engineering filaments, functional parts and prototypes. Jobs from $20 CAD.",
+      "Large-format FDM printing in engineering polymers (PA6-CF, PA12-CF, PC-FR, ASA-CF, PPS-CF) for functional prototypes, fixtures, and repeatable small-batch production.",
     applications: [
-      "Replacement parts and custom brackets",
-      "Functional prototypes and fit-check models",
-      "Enclosures, fixtures and workshop accessories",
-      "One-off parts and small production runs",
+      "MRO replacement parts, structural brackets & gear mounts",
+      "Pre-machining fit-check & functional engineering prototypes",
+      "Electrical enclosures, cable routing modules & workshop jigs",
+      "Single validation parts through repeatable low-volume batch runs",
     ],
     materials:
-      "PLA, PETG, ABS, ASA, TPU and engineering polymers. We review load, heat, outdoor exposure, flexibility and print orientation before recommending a material. Layer lines and support marks are part of the process; discuss visible surfaces and fit requirements with us.",
+      "PA6-CF, PA12, PA12-GF, PA12-CF, ASA-CF, PET-CF, Polycarbonate, PC-FR, PPS-CF, ASA, ABS, PETG, TPU, and PLA. We review mechanical load, continuous operating temperature, UV/chemical exposure, and print orientation prior to production.",
   },
   {
     ...services[0],
@@ -24,23 +25,23 @@ export const printingPages: Service[] = [
     name: "Resin 3D Printing",
     image: null,
     alt: "",
-    short: "Fine detail, from model to finished print.",
+    short: "High-resolution MSLA prototypes & precision detail",
     intro:
-      "Resin 3D printing in Edmonton for miniatures, figurines, scale models and detailed prototypes. Our Anycubic Photon P1 brings fine textures and small features into focus. One-off projects welcome.",
+      "High-resolution MSLA resin 3D printing in Edmonton on our Anycubic Photon P1 for smooth-surface appearance prototypes, compact enclosures, fine-feature test models, and master patterns.",
     description:
-      "Detailed miniatures, figurines and prototypes with Photon P1 resin 3D printing in Edmonton. From $30 CAD per job. Request a project quote.",
+      "Fine-feature MSLA resin printing for visual validation prototypes, precision micro-enclosures, architectural scale models, and master patterns with crisp surface quality.",
     applications: [
-      "Miniatures, figurines and scale models",
-      "Detailed product prototypes and display models",
-      "Fine lettering and decorative textures",
-      "Jewelry appearance models and master patterns",
+      "Smooth-surface product appearance & visual validation prototypes",
+      "Compact electronics housings & fine-feature assemblies",
+      "Master patterns, casting appearance models & precision lettering",
+      "Architectural scale models, trade-show displays & detailed replicas",
     ],
     materials:
-      "Resin type and colour are confirmed per project. Standard resin is best approached as a detail and appearance material; loads, heat, flexibility and casting patterns require a suitability review. Washing, curing and support cleanup are considered in the quote.",
+      "Resin grade and colour are matched to each project. Standard photopolymers excel at fine detail and smooth aesthetics; parts requiring higher impact, heat, or casting compatibility undergo material review prior to printing. Washing, UV curing, and support removal are built into every quote.",
     bring:
-      "Send your STL or OBJ model, dimensions, quantity and intended use. STEP files, sketches and ideas are welcome too; any design or file preparation is quoted before work begins.",
+      "Submit STEP, STL, or OBJ files with required scale, quantity, surface-finish expectations, and operating context. Any file preparation or CAD adjustments are quoted transparently upfront.",
     outcome:
-      "We review scale, orientation, supports and material, confirm your quote, then print, wash, cure and clean up the agreed model.",
+      "Orientation, support strategy, and resin grade are confirmed with your quote, followed by printing, washing, curing, support cleanup, and inspection.",
   },
 ];
 export const allServices = [...services, ...printingPages];
@@ -55,50 +56,66 @@ export const serviceDetails: Record<
   { heading: string; price: string; pricing: string; faqs: [string, string][] }
 > = {
   "3d-printing": {
-    heading: "Custom 3D Printing in Edmonton",
+    heading: "Commercial 3D Printing in Edmonton",
     price: "FDM from $20 · Resin from $30 CAD",
     pricing:
-      "Choose a process around how your part will be used. Final pricing depends on material, size, quantity and preparation.",
+      "Process and polymer selection are matched to your part’s mechanical, thermal, and finish requirements. Final quotes reflect material, machine time, quantity breaks, and any DFM preparation.",
     faqs: [
       [
-        "Should I choose FDM or resin?",
-        "FDM is often a practical starting point for functional parts and material-specific needs. Resin suits small features, smooth surfaces and detailed models. Send your intended use if you are unsure.",
+        "Should our part be produced via FDM or MSLA resin?",
+        "Choose FDM when mechanical strength, thermal/UV resistance, larger dimensions (up to 305 × 305 × 400 mm), or reinforced engineering polymers (PA6-CF, PA12-CF, PC-FR, ASA-CF) are required. Choose MSLA resin for smooth surface finish, crisp lettering, compact enclosures, and intricate visual prototypes.",
+      ],
+      [
+        "Do you offer batch pricing for low-volume production runs?",
+        "Yes. We regularly print repeatable multi-unit arrays (such as jigs, wire-routing blocks, and exterior fleet badges). Include target quantity and reorder cadence in your RFQ so we can quote volume efficiency.",
+      ],
+      [
+        "How are tolerances and fit-critical dimensions handled?",
+        "Before production, we review mating clearances, print orientation, and shrinkage characteristics for the chosen polymer. Tell us which surfaces mate with hardware, bearings, or fasteners so we can optimize orientation and test critical fits.",
+      ],
+      [
+        "Can we execute an NDA before sending proprietary CAD files?",
+        "Yes. Check the NDA option on the quote form or note it in your email, and we will coordinate confidentiality terms prior to receiving full production assemblies.",
       ],
     ],
   },
   "fdm-3d-printing": {
-    heading: "FDM 3D Printing in Edmonton",
+    heading: "Industrial FDM 3D Printing in Edmonton",
     price: "From $20 CAD per job",
     pricing:
-      "Material, print time, supports and quantity determine the final price. Design changes and additional finishing are quoted separately.",
+      "Polymer grade, build time, support strategy, and batch quantity determine the final quote. CAD revisions, hardware inserts, or extra finishing are itemized separately.",
     faqs: [
       [
-        "Can you print a replacement for a broken part?",
-        "Often, yes. Send photos, dimensions and what the part does. A missing model may need CAD design or reverse engineering first. Suitability depends on the loads, fit and environment.",
+        "Can you print a replacement for a broken or obsolete OEM part?",
+        "Yes. Send photos, key dimensions, and the operating environment (heat, load, oil/UV exposure). If CAD does not exist, we can pair 3D scanning and CAD reconstruction before printing.",
       ],
       [
-        "Can I order just one print?",
-        "Yes. One-off projects and small runs are welcome. Share your file and quantity; we confirm feasibility and pricing before production.",
+        "What is the minimum or maximum order quantity?",
+        "There is no minimum order—we support single validation prototypes as well as small-batch bridge production runs. Quantity breaks are reflected directly in your formal quote.",
+      ],
+      [
+        "When should we specify carbon-fibre or flame-retardant filaments?",
+        "PA6-CF, PA12-CF, PET-CF, and ASA-CF offer markedly higher stiffness and heat deflection for brackets, mounts, and tooling. PC-FR is available for electrical routing and enclosures needing flame-retardant performance.",
       ],
     ],
   },
   "resin-3d-printing": {
-    heading: "Resin 3D Printing in Edmonton",
+    heading: "High-Detail MSLA Resin 3D Printing in Edmonton",
     price: "From $30 CAD per job",
     pricing:
-      "Resin volume, supports, print height and time, washing, curing and cleanup shape the quote. CAD design, specialty resin and additional finishing are quoted separately.",
+      "Resin volume, build height, support density, washing, UV curing, and cleanup determine the quote. Specialty resins, CAD prep, and post-finishing are quoted transparently upfront.",
     faqs: [
       [
-        "How large can a resin part be?",
-        "The Photon P1 has a nominal 223 × 126 × 230 mm build volume. Orientation, supports and clearance reduce the space available for a part. Send the model for review.",
+        "What is the maximum resin build envelope?",
+        "Our Photon P1 offers a 223 × 126 × 230 mm nominal build volume. Actual usable dimensions depend on optimal part angle, support placement, and clearance. Send your CAD file for a feasibility check.",
       ],
       [
-        "Is resin suitable for a functional part?",
-        "It depends on the resin and use. Tell us about load, heat and fit requirements. We may recommend FDM or a different material after reviewing the design.",
+        "Is MSLA resin suitable for load-bearing functional parts?",
+        "Standard photopolymers excel at surface quality and fine detail rather than heavy structural loads. Share your mechanical, thermal, and chemical requirements—we will recommend either an engineering resin or an FDM polymer like PA12-CF or ASA-CF.",
       ],
       [
-        "Will the model be ready to paint?",
-        "Washing, curing and support cleanup are considered in the quote. Support marks may need sanding, and painting or additional finishing must be agreed separately.",
+        "How are resin parts delivered after printing?",
+        "Standard quotes include washing, UV post-curing, and support removal. Light sanding of support contact points or custom surface finishing can be scoped separately if required for presentation or trade-show use.",
       ],
     ],
   },
@@ -106,15 +123,19 @@ export const serviceDetails: Record<
     heading: "3D Modeling & CAD Design in Edmonton",
     price: "$75 CAD / hour",
     pricing:
-      "Design scope, revisions and deliverable formats are agreed before work begins. Manufacturing is quoted separately.",
+      "Engineering scope, revision rounds, and required CAD file formats are agreed before work begins. Simple parts may be quoted at a fixed fee; fabrication is quoted separately.",
     faqs: [
       [
-        "Can you work from a sketch or an idea?",
-        "Yes. Send reference photos, a sketch and key dimensions. We clarify fit and function, then develop a model for your review.",
+        "Can you design directly from sketches, specs, or mating hardware?",
+        "Yes. Share dimensioned sketches, reference photos, or mating component specs. We clarify functional requirements and build parametric models for your review before any manufacturing.",
       ],
       [
-        "What files will I receive?",
-        "STEP, STL or IGES delivery can be agreed for your project. Tell us whether you need editable geometry, manufacturing files or a printed prototype.",
+        "Which CAD deliverable formats do we receive?",
+        "Standard deliverables include STEP, IGES, and manufacturing-ready STL/3MF files. Let us know if your team needs editable solid geometry for downstream CNC machining, tooling, or internal PLM archives.",
+      ],
+      [
+        "Do you review and optimize existing CAD files for 3D printing (DFM)?",
+        "Yes. We audit wall thicknesses, overhang geometry, fastener clearances, and print orientation to reduce part cost and improve structural performance prior to production.",
       ],
     ],
   },
@@ -122,15 +143,19 @@ export const serviceDetails: Record<
     heading: "3D Scanning & Reverse Engineering in Edmonton",
     price: "$75 CAD / hour",
     pricing:
-      "Scanning and model reconstruction depend on geometry, surface and the required detail. We review the part and agree scope before starting.",
+      "Scan capture and parametric CAD reconstruction depend on part complexity, surface finish, and required dimensional fidelity. Scope and deliverables are confirmed in advance.",
     faqs: [
       [
-        "Is a 3D scan ready to manufacture?",
-        "A scan captures surface geometry. It may need cleanup or CAD reconstruction before modification or manufacturing. We discuss that work in the quote.",
+        "Is a raw 3D scan immediately ready for manufacturing?",
+        "A raw scan outputs a dense surface mesh. For reliable tolerances, clean holes, flat mating planes, or modifications, we reconstruct clean parametric CAD geometry (STEP/IGES) from the scan data.",
       ],
       [
-        "Can you reproduce a discontinued part?",
-        "Send photos, approximate dimensions and the intended use. Condition, surface, hidden geometry and critical dimensions determine whether scanning and reconstruction are suitable.",
+        "Can you reproduce worn or discontinued OEM parts?",
+        "Yes. Send photos, approximate dimensions, and how the part operates. Even when tabs are cracked or worn down, we can scan the surviving geometry, rebuild missing features in CAD, and verify fit.",
+      ],
+      [
+        "Can you deliver CAD files only without printing?",
+        "Yes. Many commercial clients use our scanning and reverse-engineering service strictly to obtain verified STEP/IGES files for CNC machining, sheet metal, or internal documentation.",
       ],
     ],
   },
@@ -138,15 +163,15 @@ export const serviceDetails: Record<
     heading: "CNC Woodworking & Router Services in Edmonton",
     price: "From $100 CAD per project",
     pricing:
-      "Size, material, toolpaths, cutting time and finishing determine the quote. One-off signs, panels and custom pieces are welcome.",
+      "Sheet stock, dimensions, toolpaths, setup, and finishing determine the final quote for commercial signage, templates, panels, and millwork.",
     faqs: [
       [
-        "Do you accept small woodworking projects?",
-        "Yes. Custom signs, engraving, carvings, panels, templates and individual components are welcome. Send a sketch or reference image with dimensions.",
+        "Do you handle both one-off fixtures and commercial batch routing?",
+        "Yes. Commercial signage, routing templates, display panels, and repeat millwork components are quoted around your drawings and quantity.",
       ],
       [
-        "Which materials can I request?",
-        "MDF, plywood and hardwood projects can be discussed. Material, thickness, tool access and any finishing are confirmed before work begins.",
+        "Which sheet materials can be routed?",
+        "MDF, plywood, and hardwood stock can be quoted. Material grade, thickness, tooling access, and finishing are confirmed before cutting begins.",
       ],
     ],
   },

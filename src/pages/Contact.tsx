@@ -13,7 +13,13 @@ const UPLOAD_SLOTS = [1, 2, 3, 4, 5];
 export default function Contact() {
   const [params] = useSearchParams();
   const modelDiscovery = useModelDiscovery();
-  const [startingPoint, setStartingPoint] = useState<"link" | "file" | "idea">(params.get("start") === "link" ? "link" : params.get("start") === "file" ? "file" : "idea");
+  const [startingPoint, setStartingPoint] = useState<"link" | "file" | "idea">(
+    params.get("start") === "link"
+      ? "link"
+      : params.get("start") === "idea"
+        ? "idea"
+        : "file",
+  );
   const requested = params.get("service") || "";
   const initialService = quoteServices.some((s) => s.id === requested)
     ? requested
@@ -99,9 +105,10 @@ export default function Contact() {
       );
       return;
     }
+    const company = String(data.get("company") || "").trim();
     data.set(
       "subject",
-      `[Custom Build Studio] Quote request from ${String(data.get("name")).trim()}`,
+      `[Custom Build Studio] Quote request from ${String(data.get("name")).trim()}${company ? ` (${company})` : ""}`,
     );
     setError("");
     setStatus("sending");
@@ -129,23 +136,38 @@ export default function Contact() {
   return (
     <>
       <PageIntro
-        eyebrow="START YOUR PROJECT"
-        title="Let’s make something."
-        description="Tell us what you have in mind. A photo, sketch, file or rough idea is enough to start the conversation."
+        eyebrow="REQUEST FOR QUOTE (RFQ) · EDMONTON, AB"
+        title="Submit your project for technical review & quoting"
+        description="Attach CAD files (STEP, STL, IGES), technical drawings, or photos of an existing component. We review feasibility, polymer suitability, and batch pricing before production."
       />
       <section className="section contact-section">
         <div className="container contact-grid">
           <aside className="contact-aside">
-            <p className="eyebrow">A DIRECT CONVERSATION</p>
-            <h2>
-              Good projects start
-              <br />
-              with a few details.
-            </h2>
+            <p className="eyebrow">COMMERCIAL ENGINEERING REVIEW</p>
+            <h2>Direct technical support before production begins</h2>
             <p>
-              No technical file? No problem. Explain what you need and we’ll
-              help determine the next step.
+              Whether you have production-ready STEP assemblies or a worn OEM
+              part that requires 3D scanning and CAD reconstruction, you work
+              directly with our Edmonton studio.
             </p>
+            <ul className="b2b-rfq-assurance" aria-label="Commercial quoting assurances">
+              <li>
+                <strong>DFM &amp; Polymer Consultation</strong>
+                <span>Load, thermal, UV, and clearance review included before printing.</span>
+              </li>
+              <li>
+                <strong>Confidentiality &amp; NDA Support</strong>
+                <span>Request an NDA in the form prior to sending proprietary CAD assemblies.</span>
+              </li>
+              <li>
+                <strong>Commercial Quotes &amp; Volume Pricing</strong>
+                <span>Itemized CAD quotes with GST invoicing for single prototypes and batch runs.</span>
+              </li>
+              <li>
+                <strong>Local Pickup &amp; Canada-Wide Shipping</strong>
+                <span>Serving Edmonton industrial teams and commercial accounts across Canada.</span>
+              </li>
+            </ul>
             <div className="contact-links">
               <a href={`mailto:${business.email}`}>
                 <span>Email</span>
@@ -156,21 +178,17 @@ export default function Contact() {
                 {business.phone} ↗
               </a>
               <div>
-                <span>Based in</span>Edmonton, Alberta, Canada
+                <span>Facility</span>Edmonton, Alberta, Canada
               </div>
             </div>
             <div className="what-next">
-              <h3>What happens next?</h3>
+              <h3>Quoting workflow</h3>
               <ol>
-                <li>We review your idea and files.</li>
-                <li>We clarify the design, material and timing.</li>
-                <li>You receive a quote before work begins.</li>
+                <li>We review your CAD files, specs, or part photos for DFM feasibility.</li>
+                <li>We confirm polymer grade, tolerances, lead time, and quantity breaks.</li>
+                <li>You receive an itemized CAD quote before work begins.</li>
               </ol>
             </div>
-            <p className="small">
-              Outside Edmonton? Include your location so we can discuss shipping
-              where practical.
-            </p>
           </aside>
           <form
             suppressHydrationWarning
@@ -203,16 +221,16 @@ export default function Contact() {
               </label>
             </div>
             <div className="form-heading">
-              <h2>Request a quote</h2>
-              <p>Fields marked * are required.</p>
+              <h2>Request a B2B quote</h2>
+              <p>Fields marked * are required. No payment is taken with this request.</p>
             </div>
             <fieldset className="quote-start" id="quote-start" disabled={status === "sending"}>
-              <legend>What are you starting with?</legend>
+              <legend>Project input type</legend>
               <div className="quote-start-options">
                 {([
-                  ["link", "I found a model", "Send a webpage link"],
-                  ["file", "I have a file", "Upload your design"],
-                  ["idea", "I need some help", "Describe your idea"],
+                  ["file", "CAD / technical files", "Upload STEP, STL, IGES, DXF or PDF"],
+                  ["idea", "Design or reverse eng.", "Specs, sketch or physical part to scan"],
+                  ["link", "Shared file or link", "Drive, Dropbox, OneDrive or model URL"],
                 ] as const).map(([value, title, description]) => <label className="quote-start-choice" key={value}>
                   <input type="radio" name="starting-point" value={value} checked={startingPoint === value} onChange={() => {
                     setStartingPoint(value);
@@ -224,11 +242,11 @@ export default function Contact() {
               </div>
             </fieldset>
             <div className="quote-model-panel" hidden={startingPoint !== "link"}>
-              <label htmlFor="file-link">Model page or shared file link {startingPoint === "link" && "*"}
-                <input id="file-link" name="file-link" type="url" maxLength={2000} required={startingPoint === "link"} disabled={status === "sending"} placeholder="https://www.printables.com/model/…" aria-describedby="link-help" />
+              <label htmlFor="file-link">Shared file folder or model link {startingPoint === "link" && "*"}
+                <input id="file-link" name="file-link" type="url" maxLength={2000} required={startingPoint === "link"} disabled={status === "sending"} placeholder="https://drive.google.com/… or Dropbox / OneDrive link" aria-describedby="link-help" />
               </label>
-              <span className="field-help" id="link-help">Paste the model’s webpage, or a viewable Google Drive or Dropbox link. No download needed to start.</span>
-              {modelDiscovery.enabled && modelDiscovery.placements.quote && <details><summary>Still looking? Browse model libraries</summary><ModelLibraries compact /><p className="small">{modelDiscovery.helperText}</p><Link className="text-link" to="/find-a-3d-model" target="_blank" rel="noopener noreferrer">See how it works ↗</Link></details>}
+              <span className="field-help" id="link-help">Ideal for large CAD assemblies (&gt;7 MB): paste a Google Drive, Dropbox, OneDrive, or model page URL.</span>
+              {modelDiscovery.enabled && modelDiscovery.placements.quote && <details><summary>Looking for an existing open-source 3D model?</summary><ModelLibraries compact /><p className="small">{modelDiscovery.helperText}</p><Link className="text-link" to="/find-a-3d-model" target="_blank" rel="noopener noreferrer">Browse model libraries ↗</Link></details>}
             </div>
             <fieldset disabled={status === "sending"}>
               <legend className="sr-only">
@@ -236,7 +254,7 @@ export default function Contact() {
               </legend>
               <div className="form-grid">
                 <label htmlFor="name">
-                  Name *
+                  Contact Name *
                   <input
                     id="name"
                     name="name"
@@ -245,8 +263,18 @@ export default function Contact() {
                     maxLength={100}
                   />
                 </label>
+                <label htmlFor="company">
+                  Company / Organization <span>(optional)</span>
+                  <input
+                    id="company"
+                    name="company"
+                    autoComplete="organization"
+                    maxLength={120}
+                    placeholder="Company or team name"
+                  />
+                </label>
                 <label htmlFor="email">
-                  Email *
+                  Work Email *
                   <input
                     id="email"
                     name="email"
@@ -267,7 +295,7 @@ export default function Contact() {
                   />
                 </label>
                 <div className="form-field">
-                  <label htmlFor="service">Service *</label>
+                  <label htmlFor="service">Primary Service *</label>
                   <select
                     id="service"
                     name="service"
@@ -288,25 +316,36 @@ export default function Contact() {
                     </option>
                   </select>
                 </div>
+                <div className="form-field">
+                  <label htmlFor="project-type">Project Scope <span>(optional)</span></label>
+                  <select id="project-type" name="project-type" defaultValue="">
+                    <option value="">Select scope (optional)</option>
+                    <option value="prototype">Functional Prototype / Fit-Check</option>
+                    <option value="mro-replacement">MRO / Discontinued Part Replacement</option>
+                    <option value="small-batch">Low-Volume Batch Production (10–250+)</option>
+                    <option value="cad-reverse-eng">CAD Design / 3D Scan to STEP</option>
+                    <option value="other">Other Commercial Project</option>
+                  </select>
+                </div>
               </div>
               <label htmlFor="message">
-                Tell us about your project {startingPoint === "link" ? "(optional)" : "*"}
+                Technical requirements &amp; project overview {startingPoint === "link" ? "(optional)" : "*"}
                 <textarea
                   id="message"
                   name="message"
                   required={startingPoint !== "link"}
                   rows={5}
                   maxLength={6000}
-                  placeholder="What would you like to make? Include approximate size, how it will be used and anything it needs to fit."
+                  placeholder="Describe part function, operating loads, temperature or outdoor/chemical exposure, critical tolerances, and any mating hardware."
                 />
               </label>
               <div className="form-grid quote-model-details" hidden={startingPoint !== "link"}>
-                <label htmlFor="size-preference">Preferred size <span>(optional)</span><input id="size-preference" name="size-preference" maxLength={160} placeholder="Original size, about 15 cm, or not sure" /></label>
-                <label htmlFor="colour-preference">Preferred colour <span>(optional)</span><input id="colour-preference" name="colour-preference" maxLength={100} placeholder="e.g. black, or help me choose" /></label>
+                <label htmlFor="size-preference">Target dimensions / scale <span>(optional)</span><input id="size-preference" name="size-preference" maxLength={160} placeholder="e.g. As modeled (1:1), or target mm" /></label>
+                <label htmlFor="colour-preference">Finish / colour <span>(optional)</span><input id="colour-preference" name="colour-preference" maxLength={100} placeholder="e.g. Matte black, high-vis, or standard" /></label>
               </div>
               <div className="form-grid">
                 <label htmlFor="quantity">
-                  Quantity <span>(optional)</span>
+                  Quantity / Batch Size <span>(optional)</span>
                   <input
                     id="quantity"
                     name="quantity"
@@ -314,41 +353,49 @@ export default function Contact() {
                     min="1"
                     max="1000000"
                     step="1"
-                    placeholder="e.g. 1"
+                    placeholder="e.g. 1, 25, 100"
                   />
                 </label>
                 <label htmlFor="material">
-                  Material <span>(optional)</span>
+                  Preferred Polymer / Material <span>(optional)</span>
                   <input
                     id="material"
                     name="material"
                     maxLength={100}
-                    placeholder="Not sure is okay"
+                    placeholder="e.g. PA6-CF, PC-FR, ASA, PETG, or recommend"
                   />
                 </label>
                 <label htmlFor="deadline">
-                  Desired deadline <span>(optional)</span>
+                  Target Delivery Date <span>(optional)</span>
                   <input id="deadline" name="deadline" type="date" />
                 </label>
                 <label htmlFor="location">
-                  Location <span>(optional)</span>
+                  City / Shipping Destination <span>(optional)</span>
                   <input
                     id="location"
                     name="location"
                     autoComplete="address-level2"
                     maxLength={150}
-                    placeholder="City / shipping destination"
+                    placeholder="Edmonton pickup or city/province"
                   />
                 </label>
               </div>
+              <label className="rfq-nda-row" htmlFor="nda-requested">
+                <input id="nda-requested" name="nda-requested" type="checkbox" value="yes" />
+                <span>
+                  <strong>Confidential project — NDA requested prior to full file transfer</strong>
+                  <small>Check this box if your organization requires a signed NDA before uploading proprietary CAD assemblies.</small>
+                </span>
+              </label>
               <fieldset className="upload-box" hidden={startingPoint === "link"}>
                 <legend>
-                  Photos & files <span>(optional)</span>
+                  CAD files, drawings &amp; photos <span>(optional)</span>
                 </legend>
                 <p id="file-help">
-                  Attach up to 5 files, one per attachment (7 MB total). On a
-                  phone, choose “Browse” or “Files” to find STEP and STL files.
-                  For larger files, choose “I found a model” above and paste a shared file link.
+                  Attach up to 5 files (7 MB total: STEP, STL, IGES, 3MF, DXF,
+                  PDF, ZIP, or photos). For larger assemblies (&gt;7 MB), choose
+                  “Shared file or link” above to submit a Drive, Dropbox, or
+                  OneDrive URL.
                 </p>
                 {/* Netlify supports one file per named field. Keep all five
                     fields in static HTML for detection. Do not use multiple or

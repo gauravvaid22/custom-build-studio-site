@@ -5,6 +5,7 @@ import {
   CallToAction,
   PageIntro,
   ProjectCard,
+  projectProcessLabel,
   QuoteLink,
 } from "../components/Shared";
 import projects from "../data/projects.json";
@@ -19,9 +20,9 @@ export function Work() {
   return (
     <>
       <PageIntro
-        eyebrow="THE PORTFOLIO"
-        title="Proof is in the part."
-        description="Real work from Custom Build Studio. Explore custom components, reverse-engineered shapes and practical prototypes."
+        eyebrow="COMMERCIAL & ENGINEERING PORTFOLIO"
+        title="Proven fabrication & reverse-engineering work"
+        description="Production samples from Custom Build Studio in Edmonton—engineering polymer parts, flame-retardant batch arrays, fit-check prototypes, and scanned CAD reconstructions."
       />
       <section className="section portfolio-section">
         <div className="container">
@@ -107,8 +108,8 @@ export function ProjectDetail() {
                   <dd>{project.material}</dd>
                 </div>
                 <div>
-                  <dt>Manufacturing</dt>
-                  <dd>FDM 3D printing</dd>
+                  <dt>Process</dt>
+                  <dd>{projectProcessLabel(project)}</dd>
                 </div>
                 <div>
                   <dt>Services</dt>
@@ -127,12 +128,12 @@ export function ProjectDetail() {
                   printed piece is not presented as a road-use brake component.
                 </p>
               )}
-              <h2>Need something similar?</h2>
+              <h2>Need a similar component manufactured?</h2>
               <p>
-                Share your dimensions, application and the changes you need.
-                Your project will be quoted around its own requirements.
+                Share your CAD files, operating requirements, and target batch
+                quantity. Every project is reviewed and quoted around your specs.
               </p>
-              <QuoteLink service={project.services[0]} />
+              <QuoteLink service={project.services[0]}>Request a B2B quote</QuoteLink>
             </div>
           </div>
           {project.videoUrl && (
@@ -155,7 +156,7 @@ export function ProjectDetail() {
       </section>
       <section className="section work-section">
         <div className="container">
-          <h2>More from the studio</h2>
+          <h2>More commercial projects</h2>
           <div className="project-grid">
             {related.map((p) => (
               <ProjectCard project={p} key={p.id} />

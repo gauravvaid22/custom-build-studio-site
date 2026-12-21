@@ -116,42 +116,40 @@ export function getSeo(
       "Private customer-supplied production reference.",
     ],
     "/": [
-      "3D Printing, CAD & 3D Scanning Edmonton",
-      CHRISTMAS_PUBLIC_ENABLED
-        ? "FDM and resin 3D printing, CAD design, 3D scanning, plus locally crafted Christmas gifts, personalized photo lamps and holiday décor made in Edmonton."
-        : "FDM and resin 3D printing, CAD design, 3D scanning and locally crafted gifts and home décor made in Edmonton. Request a quote or shop online.",
+      "Commercial 3D Printing, CAD Design & 3D Scanning Edmonton",
+      "B2B FDM & MSLA resin 3D printing in engineering polymers, CAD design, 3D scanning, reverse engineering, and low-volume production in Edmonton, Alberta.",
     ],
     "/services": [
-      "Design & Fabrication Services in Edmonton",
-      "Explore custom FDM and resin 3D printing, CAD modeling, 3D scanning and reverse engineering services in Edmonton, Alberta.",
+      "Commercial 3D Printing, CAD & Reverse Engineering Services in Edmonton",
+      "B2B FDM and MSLA resin 3D printing, parametric CAD design, and 3D scanning in Edmonton. Prototypes, MRO replacements, and low-volume production runs.",
     ],
     "/work": [
-      "Custom Fabrication Project Portfolio",
-      "Explore real 3D printed parts, CAD-to-part projects and 3D scanning examples from Custom Build Studio in Edmonton.",
+      "Commercial Fabrication & Engineering Portfolio",
+      "Explore PA6-CF, PC-FR, ASA-CF, and Polycarbonate production parts, fit-check prototypes, and reverse-engineered components from Custom Build Studio in Edmonton.",
     ],
     "/about": [
-      "An Edmonton Design & Fabrication Studio",
-      "Meet Custom Build Studio: an owner-operated Edmonton studio connecting CAD design, 3D printing and scanning.",
+      "Edmonton Commercial Engineering & Fabrication Partner",
+      "Custom Build Studio connects parametric CAD design, 3D scanning, and engineering-grade additive manufacturing in Edmonton for Canadian businesses.",
     ],
     "/pricing": [
-      "Custom 3D Printing, CAD & Scanning Pricing",
-      "FDM printing from $20 CAD and resin printing from $30 CAD. Explore CAD and scanning rates in Edmonton. Final pricing confirmed per project.",
+      "Commercial 3D Printing, CAD & Scanning Pricing",
+      "Transparent baseline rates for industrial FDM printing (from $20 CAD), MSLA resin (from $30 CAD), CAD modeling & 3D scanning ($75/hr), and batch quoting.",
     ],
     "/products": [
       "Studio-Designed Products",
       "Explore studio-designed 3D printed accessories, including a MagSafe and Apple Watch charging stand. Contact us for availability and colours.",
     ],
     "/reviews": [
-      "Customer Feedback",
-      "Explore real work from Custom Build Studio and contact the Edmonton studio directly to discuss your project or share feedback.",
+      "Verified Client & Customer Feedback",
+      "Read verified reviews from commercial fabrication clients and studio buyers working with Custom Build Studio in Edmonton.",
     ],
     "/review": [
       "Leave a Review",
       "Share a quick review for your Custom Build Studio order or custom 3D printing project in Edmonton.",
     ],
     "/contact": [
-      "Request a Quote for Your Custom Project",
-      "Send a sketch, photo, CAD file or idea for custom 3D printing, modeling or scanning in Edmonton. One-off projects welcome.",
+      "Request a B2B Fabrication Quote (RFQ)",
+      "Submit STEP/STL files, technical drawings, or component photos for commercial 3D printing, CAD design, or 3D scanning in Edmonton. NDA available.",
     ],
     "/privacy": [
       "Privacy Information",
@@ -235,7 +233,7 @@ export const localBusiness = {
   logo: business.origin + "/favicon.ico",
   priceRange: "$–$$",
   description:
-    "Custom FDM and resin 3D printing, CAD design, 3D scanning, personalized photo lamps, self-watering planters, UV-resistant outdoor ASA hidden key holders, cat & pet lover gifts, wine holders, and console/desk docks crafted in Edmonton, Alberta.",
+    "Commercial FDM and MSLA resin 3D printing in engineering polymers (PA6-CF, PA12-CF, PC-FR, ASA-CF), parametric CAD design, 3D scanning, reverse engineering, low-volume production, plus studio-crafted finished products in Edmonton, Alberta.",
   telephone: business.telephone,
   email: business.email,
   image: business.origin + "/og-image.jpg",
@@ -267,7 +265,7 @@ export const localBusiness = {
   sameAs: [business.instagram, business.facebook, business.etsy, business.googleProfile],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Design, fabrication services & studio-crafted gifts",
+    name: "Commercial design & additive manufacturing services, plus studio-crafted products",
     itemListElement: [
       ...services.map((s) => ({
         "@type": "Offer",

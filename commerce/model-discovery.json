@@ -7,7 +7,7 @@
   "helperText": "Copy the model page link, then return here to request your quote. You don’t need to download the file first.",
   "permissionText": "We’ll check the model’s printing requirements and creator permissions before confirming your quote.",
   "responseTime": "",
-  "placements": { "home": true, "services": true, "printing": true, "quote": true, "navigation": true },
+  "placements": { "home": false, "services": false, "printing": false, "quote": true, "navigation": false },
   "libraries": [
     { "id": "makerworld", "name": "MakerWorld", "url": "https://makerworld.com/en", "description": "Creative designs, home accessories and printing projects.", "enabled": true },
     { "id": "printables", "name": "Printables", "url": "https://www.printables.com/", "description": "Practical parts, organizers and decorative models.", "enabled": true },
