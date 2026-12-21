@@ -101,10 +101,11 @@ export function Brand() {
   );
 }
 
-function HeaderSearch() {
+function HeaderSearch({ mobileOpen = false, onCloseMobile }: { mobileOpen?: boolean; onCloseMobile?: () => void }) {
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const { priceFor, nameFor } = useShopifyCatalog();
   const { products, collections } = useLiveCatalog();
   const navigate = useNavigate();
@@ -113,6 +114,12 @@ function HeaderSearch() {
   useEffect(() => {
     setIsOpen(false);
   }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      requestAnimationFrame(() => inputRef.current?.focus());
+    }
+  }, [mobileOpen]);
 
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
@@ -133,6 +140,7 @@ function HeaderSearch() {
     event.preventDefault();
     const trimmed = query.trim();
     setIsOpen(false);
+    onCloseMobile?.();
     if (!trimmed) {
       navigate("/shop/all#products");
       return;
@@ -141,13 +149,14 @@ function HeaderSearch() {
   }
 
   return (
-    <div className="header-search" ref={containerRef}>
+    <div className={mobileOpen ? "header-search is-mobile-open" : "header-search"} ref={containerRef}>
       <form className="header-search-form" role="search" onSubmit={handleSubmit}>
         <input
+          ref={inputRef}
           type="search"
           className="header-search-input"
           aria-label="Search products and designs"
-          placeholder="Search gifts, designs…"
+          placeholder="Search gifts, planters, designs…"
           value={query}
           onFocus={() => setIsOpen(true)}
           onChange={e => {
@@ -155,7 +164,10 @@ function HeaderSearch() {
             setIsOpen(true);
           }}
           onKeyDown={e => {
-            if (e.key === "Escape") setIsOpen(false);
+            if (e.key === "Escape") {
+              setIsOpen(false);
+              onCloseMobile?.();
+            }
           }}
         />
         {query && (
@@ -185,7 +197,7 @@ function HeaderSearch() {
                     key={item.id}
                     to={item.url}
                     className="header-search-item"
-                    onClick={() => setIsOpen(false)}
+                    onClick={() => { setIsOpen(false); onCloseMobile?.(); }}
                   >
                     <img src={item.thumb} alt={item.alt} width={44} height={44} loading="lazy" />
                     <span className="header-search-meta">
@@ -229,6 +241,7 @@ export function Header() {
   const { items } = useCart();
   const { collections } = useLiveCatalog();
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [activePanel, setActivePanel] = useState<"shop" | "services" | null>(null);
   const location = useLocation();
   const toggle = useRef<HTMLButtonElement>(null);
@@ -236,11 +249,12 @@ export function Header() {
   const modelDiscovery = useModelDiscovery();
   const departments = merchandising.departments.map(id => collections.find(collection => collection.id === id)).filter((collection): collection is (typeof collections)[number] => Boolean(collection));
   const cartCount = items.reduce((sum, item) => sum + item.quantity, 0);
-  useEffect(() => { setOpen(false); setActivePanel(null); }, [location.pathname]);
+  useEffect(() => { setOpen(false); setSearchOpen(false); setActivePanel(null); }, [location.pathname, location.search]);
   useEffect(() => {
     const close = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
+        setSearchOpen(false);
         setActivePanel(null);
         toggle.current?.focus();
       }
@@ -249,26 +263,54 @@ export function Header() {
     return () => window.removeEventListener("keydown", close);
   }, []);
   return (
-    <header className="site-header">
+    <header className={searchOpen ? "site-header has-mobile-search" : "site-header"}>
       <div className="container header-inner">
         <Brand />
-        <HeaderSearch />
+        <HeaderSearch mobileOpen={searchOpen} onCloseMobile={() => setSearchOpen(false)} />
         <div className="mobile-quick-paths" aria-label="Choose how to work with us">
           <NavLink to="/shop" className={({ isActive }) => isActive || location.pathname.startsWith("/shop/") ? "is-current" : ""}>Shop products</NavLink>
           <NavLink to="/services" className={({ isActive }) => isActive || location.pathname.startsWith("/services/") ? "is-current" : ""}>Custom services</NavLink>
         </div>
         <div className="mobile-header-actions">
+          <button
+            type="button"
+            className="mobile-search-toggle"
+            aria-label={searchOpen ? "Close search" : "Search products"}
+            aria-expanded={searchOpen}
+            onClick={() => {
+              setSearchOpen((prev) => !prev);
+              setOpen(false);
+            }}
+          >
+            {searchOpen ? (
+              <span aria-hidden="true">×</span>
+            ) : (
+              <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            )}
+          </button>
           <Link to="/shop/cart" className="mobile-header-cart" aria-label={`Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}>
-            Cart <span className="shop-cart-count">{cartCount}</span>
+            <svg className="mobile-cart-icon" viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 7h12l-1 13H7L6 7Z" />
+              <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+            </svg>
+            <span className="mobile-cart-label">Cart</span>
+            <span className="shop-cart-count">{cartCount}</span>
           </Link>
           <button
             ref={toggle}
             className="menu-toggle"
             aria-expanded={open}
             aria-controls="main-navigation"
-            onClick={() => setOpen(!open)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => {
+              setOpen(!open);
+              setSearchOpen(false);
+            }}
           >
-            {open ? "Close" : "Menu"}
+            <span className="menu-toggle-label">{open ? "Close" : "Menu"}</span>
             <span aria-hidden="true">{open ? "×" : "☰"}</span>
           </button>
         </div>

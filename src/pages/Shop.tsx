@@ -227,6 +227,7 @@ function AddProduct({
   variantId,
   onVariantChange,
   onColorSelect,
+  activePreviewThumb,
   formId,
   showStock = true,
 }: {
@@ -234,6 +235,7 @@ function AddProduct({
   variantId?: string;
   onVariantChange?: (id: string) => void;
   onColorSelect?: (imageIndex: number) => void;
+  activePreviewThumb?: { src: string; label?: string };
   formId?: string;
   showStock?: boolean;
 }) {
@@ -384,7 +386,13 @@ function AddProduct({
             Mix &amp; match colours <strong>({partSlots.length} pieces)</strong>
           </legend>
           <div className="shop-multi-toolbar">
-            <span className="shop-multi-hint">Choose any colour for each piece — click a swatch to preview it.</span>
+            {activePreviewThumb?.src && (
+              <div className="shop-multi-mobile-preview" aria-live="polite">
+                <img src={activePreviewThumb.src} alt="" width="40" height="40" />
+                <span>{activePreviewThumb.label || "Selected preview"}</span>
+              </div>
+            )}
+            <span className="shop-multi-hint">Choose any colour for each piece — tap a shade to preview it.</span>
             <div className="shop-multi-actions">
               {partSlots.length > 1 && (
                 <button
@@ -437,6 +445,8 @@ function AddProduct({
                           key={`${slot.key}-${opt.label}`}
                           className={`shop-color-swatch shop-color-swatch-compact${isSelected ? " is-selected" : ""}`}
                           aria-pressed={isSelected}
+                          aria-label={`${slot.label}: ${opt.label}`}
+                          title={opt.label}
                           onClick={() => {
                             setSlotColorIdxs((prev) => ({ ...prev, [slot.key]: idx }));
                             const targetIdx = resolveColorImageIndex(opt, slot.previewVariantId);
@@ -495,6 +505,8 @@ function AddProduct({
                   key={opt.label}
                   className={`shop-color-swatch${isSelected ? " is-selected" : ""}`}
                   aria-pressed={isSelected}
+                  aria-label={opt.label}
+                  title={opt.label}
                   onClick={() => {
                     setSelectedColorIdx(idx);
                     const targetIdx = resolveColorImageIndex(opt, selectedId);
@@ -514,7 +526,7 @@ function AddProduct({
               );
             })}
           </div>
-          <p className="shop-color-spool-note">Selected finish: <strong>{activeColor.spoolName}</strong> · Click any shade to preview it in a real space.</p>
+          <p className="shop-color-spool-note">Selected finish: <strong>{activeColor.spoolName}</strong> · Select any shade to preview it in a real space.</p>
         </fieldset>
       )}
       {customTextOpt && !hasSlotTextOptions && (
@@ -1277,6 +1289,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
               <p className="eyebrow">{product.category} / Made in Edmonton</p>
               <h1>{nameFor(product.id, product.name)}</h1>
               {"launchReady" in product && product.launchReady === false && <p className="note-panel" role="status">Preview only. This listing is being prepared; checkout is not open until its product details and fulfillment are confirmed.</p>}
+              <div className="shop-pdp-meta-row">
               <p className="shop-price">
                 {(() => {
                   const parentGroup = "listingGroup" in product && product.listingGroup ? catalogProduct(product.listingGroup) : null;
@@ -1320,6 +1333,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                   </>
                 )}
               </a>
+              </div>
               {product.shippingPriceMode==='per-order'&&<div className="note-panel bulk-delivery-savings"><strong>Mix & match — save on delivery</strong><p>{money(priceFor(selectedVariant.id,selectedVariant.priceCents))} CAD per item + {money(productShippingFee(product.id))} delivery once per order. Add more designs without another delivery charge.</p><div className="button-row">{[1,3,5].map(q=><span key={q}><strong>{q} {q===1?'item':'items'}</strong> · {money(q*priceFor(selectedVariant.id,selectedVariant.priceCents)+productShippingFee(product.id))} CAD</span>)}</div><small>Examples include delivery, before any applicable tax. Existing design choices stay the same.</small></div>}{!product.bundleOffers?.length && "groupedDesigns" in product && <ProductDesignPicker designs={product.groupedDesigns || []} selectedId={selectedVariant.id} onChange={chooseVariant} catalog={activeCatalog} showDropdown={Boolean(previewCatalog)} />}
               {!previewCatalog && "groupedDesigns" in product && product.groupedDesigns && (
                 <nav className="design-direct-links" aria-label={`${product.name} individual design pages`}>
@@ -1417,7 +1431,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                     />
                   );
                 }
-                return <AddProduct product={product} variantId={selectedVariant.id} onVariantChange={chooseVariant} onColorSelect={(imgIdx) => { const target = Math.min(galleryItems.length - 1, Math.max(0, videos.length + imgIdx)); pendingImageIndexRef.current = target; setIndex(target); }} formId="product-purchase-form" />;
+                return <AddProduct product={product} variantId={selectedVariant.id} onVariantChange={chooseVariant} onColorSelect={(imgIdx) => { const target = Math.min(galleryItems.length - 1, Math.max(0, videos.length + imgIdx)); pendingImageIndexRef.current = target; setIndex(target); }} activePreviewThumb={selectedImage ? { src: selectedImage.thumb || selectedImage.src, label: selectedDesign } : undefined} formId="product-purchase-form" />;
               })()}
               <ul className="shop-purchase-facts" aria-label="Purchase details">
                 <li>{previewOnly ? previewCatalog ? "Proposed price · $8.99 flat-rate Canadian shipping (free $80+)" : "Checkout setup pending" : mode === "pickup" ? "Free pickup in South Edmonton by appointment" : "$8.99 flat-rate tracked Canadian shipping ($19.99 YT/NT/NU) · FREE on orders $80+ CAD (or free South Edmonton pickup in cart)"}</li>
@@ -1763,9 +1777,10 @@ export function ShopCart() {
                       </label>
                       <button
                         className="text-link"
+                        aria-label={`Remove ${nameFor(product.id, product.name)}`}
                         onClick={() => setQuantity(item.lineId || item.id, 0)}
                       >
-                        Remove {nameFor(product.id, product.name)}
+                        Remove
                       </button>
                     </div>
                     <strong>{money(priceFor(product.id, product.priceCents) * item.quantity)}</strong>

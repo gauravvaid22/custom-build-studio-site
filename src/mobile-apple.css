@@ -1,0 +1,1175 @@
+/* ==========================================================================
+   Apple-Inspired Mobile Browsing Interface (Phone Viewports <= 760px)
+   Philosophy: Bigger frameless photography, smaller refined typography,
+   56px frosted-glass header, zero clutter, generous whitespace, zero desktop impact.
+   ========================================================================== */
+
+/* Mobile-only helper elements stay invisible on desktop (> 760px) */
+.mobile-search-toggle,
+.mobile-cart-icon,
+.media-stage-counter,
+.shop-multi-mobile-preview {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  /* 1. Refined Apple-scale mobile typography & colour tokens */
+  :root {
+    --text-body: 0.90625rem;         /* 14.5px crisp body */
+    --text-help: 0.78125rem;         /* 12.5px micro caption */
+    --text-label: 0.875rem;          /* 14px controls */
+    --text-card-title: 0.84375rem;   /* 13.5px sleek gallery title */
+    --text-collection-title: 1.25rem;
+    --text-page-title: 1.625rem;     /* 26px understated editorial H1 */
+    --leading-body: 1.52;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #1d1d1f;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+    padding-inline: 16px;
+    box-sizing: border-box;
+  }
+
+  p {
+    font-size: 0.90625rem;
+    line-height: 1.54;
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+
+  .section {
+    padding-block: 32px;
+  }
+
+  .section-heading {
+    margin-bottom: 18px;
+    gap: 6px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.4375rem;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+
+  .section-heading p {
+    font-size: 0.875rem;
+    color: #6e6e73;
+  }
+
+  /* 2. Single-Row 56px Frosted-Glass Sticky Header (178px -> 56px!) */
+  .site-header {
+    background: rgba(16, 20, 23, 0.88) !important;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .site-header .header-inner {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 8px !important;
+    min-height: 54px !important;
+    padding-block: 7px !important;
+  }
+
+  .site-header .brand {
+    gap: 8px;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+  }
+
+  .site-header .brand-mark {
+    width: 30px !important;
+    height: 33px !important;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .site-header .brand-mark img {
+    width: 102px !important;
+    height: 102px !important;
+    left: -8.3px !important;
+    top: -30.2px !important;
+  }
+
+  .site-header .brand-rule {
+    display: none;
+  }
+
+  /* Hide redundant mobile-quick-paths strip (available in Menu & Hero) */
+  .site-header .mobile-quick-paths {
+    display: none !important;
+  }
+
+  /* Compact frosted icon controls on right */
+  .mobile-header-actions {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px !important;
+    margin-left: auto;
+  }
+
+  .mobile-search-toggle {
+    display: inline-grid !important;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f5f5f7;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .mobile-header-cart {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+    height: 36px;
+    min-height: 36px !important;
+    padding: 0 10px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #f5f5f7 !important;
+    font-size: 0.78rem !important;
+  }
+
+  .mobile-cart-icon {
+    display: block !important;
+    flex-shrink: 0;
+  }
+
+  .mobile-cart-label {
+    display: none;
+  }
+
+  .mobile-header-cart .shop-cart-count {
+    min-width: 19px;
+    height: 19px;
+    font-size: 0.7rem;
+    padding: 0 5px;
+  }
+
+  .site-header .menu-toggle {
+    display: inline-grid !important;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    min-height: 36px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #f5f5f7 !important;
+    font-size: 1.05rem !important;
+  }
+
+  .menu-toggle-label {
+    display: none;
+  }
+
+  /* Collapsible mobile search sheet */
+  .site-header .header-search {
+    display: none !important;
+    order: 10;
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 8px 0 4px !important;
+  }
+
+  .site-header .header-search.is-mobile-open {
+    display: block !important;
+  }
+
+  .site-header .header-search-form {
+    min-height: 40px !important;
+  }
+
+  .site-header .header-search-input {
+    font-size: 16px !important; /* prevents iOS zoom on focus */
+    padding-block: 8px !important;
+  }
+
+  .site-header .header-search-input::-webkit-search-cancel-button,
+  .site-header .header-search-input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .site-header .header-search-dropdown {
+    border-radius: 14px;
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+  }
+
+  .site-header .main-nav.is-open {
+    order: 11;
+    width: 100%;
+    margin-top: 0 !important;
+    top: 100% !important;
+  }
+
+  /* 3. Slim Apple-Style Category Pill Bar */
+  .shop-nav {
+    padding-block: 8px !important;
+    gap: 0 !important;
+    border-bottom: 1px solid #ececef;
+  }
+
+  .shop-category-navigation {
+    --category-font-size: 0.8125rem;
+    --category-height: 34px;
+    --category-gap: 6px;
+  }
+
+  .shop-nav .shop-nav-collections {
+    padding: 2px 28px 2px 0 !important;
+    max-width: 100% !important;
+  }
+
+  .shop-nav .shop-nav-collections .shop-category-link {
+    padding: 0 13px !important;
+    min-height: 34px !important;
+    font-size: 0.8125rem !important;
+    font-weight: 500 !important;
+    border-color: #e2e4e8 !important;
+    background: #f5f5f7 !important;
+    color: #1d1d1f !important;
+  }
+
+  .shop-nav .shop-nav-collections .shop-category-link[aria-current] {
+    background: #1d1d1f !important;
+    border-color: #1d1d1f !important;
+    color: #ffffff !important;
+  }
+
+  .shop-category-link[aria-current] > span {
+    text-decoration: none !important;
+  }
+
+  .can-scroll-end .shop-category-scroll-cue {
+    display: none !important; /* clean gradient fade only, zero text overlap */
+  }
+
+  /* 4. Homepage Mobile Polish (Refined headings, bigger visuals, zero collisions) */
+  .hero {
+    padding-block: 22px 26px !important;
+  }
+
+  .hero-grid {
+    gap: 20px !important;
+  }
+
+  .hero h1,
+  .home-hero-title {
+    font-size: 2rem !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.028em !important;
+    margin-block: 8px 10px !important;
+  }
+
+  .hero-description {
+    font-size: 0.90625rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .hero-paths {
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .hero-path {
+    padding: 12px 14px !important;
+    border-radius: 12px !important;
+  }
+
+  .hero-path strong {
+    font-size: 0.92rem !important;
+  }
+
+  .hero-path small {
+    font-size: 0.78rem !important;
+  }
+
+  .hero-frame {
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .trust-strip .container {
+    gap: 6px 14px !important;
+    padding-block: 10px !important;
+    font-size: 0.76rem !important;
+  }
+
+  .home-shop-feature {
+    padding-block: 36px !important;
+  }
+
+  .home-shop-feature-grid {
+    gap: 24px !important;
+  }
+
+  .home-shop-copy h2 {
+    font-size: 1.75rem !important;      /* down from 50.7px! */
+    line-height: 1.12 !important;
+    letter-spacing: -0.025em !important;
+    margin: 6px 0 10px !important;
+  }
+
+  .home-shop-copy p {
+    font-size: 0.90625rem !important;
+    line-height: 1.52 !important;
+    margin: 0 0 16px !important;
+    color: rgba(245, 245, 247, 0.78);
+  }
+
+  .home-shop-copy .button {
+    border-radius: 999px !important;
+    min-height: 44px;
+    font-size: 0.875rem !important;
+    padding: 10px 18px !important;
+  }
+
+  .home-shop-points {
+    font-size: 0.8rem !important;
+    gap: 6px !important;
+    margin-top: 14px !important;
+  }
+
+  .home-shop-gallery {
+    grid-template-rows: minmax(330px, 1.35fr) minmax(205px, 0.85fr) !important;
+    gap: 10px !important;
+  }
+
+  .home-shop-tile {
+    border-radius: 14px !important;
+    min-height: 205px !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .home-shop-tile-main {
+    min-height: 330px !important;
+  }
+
+  .home-shop-tile-main strong {
+    font-size: 1.05rem !important;
+    line-height: 1.2 !important;
+  }
+
+  /* 5. Shop Hub & Collection Heroes: Photo FIRST, Compact Text Above Fold */
+  .shop-breadcrumbs {
+    padding-block: 8px 4px !important;
+    font-size: 0.75rem !important;
+  }
+
+  .shop-campaign-hero,
+  .shop-collection-hero,
+  .shop-category-hero {
+    padding-block: 14px 20px !important;
+  }
+
+  .shop-collection-hero > .container,
+  .shop-campaign-hero .shop-hero-grid {
+    display: flex !important;
+    flex-direction: column;
+    gap: 14px !important;
+  }
+
+  .shop-collection-hero-image,
+  .shop-campaign-hero .shop-hero-photo {
+    order: -1;
+    width: 100%;
+    max-width: none !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .shop-collection-hero-image,
+  .shop-collection-hero-image img {
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .shop-campaign-hero .shop-hero-photo img {
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .shop-campaign-hero .shop-hero-photo > span {
+    padding: 10px 14px !important;
+    font-size: 0.8125rem !important;
+  }
+
+  .shop-collection-hero h1,
+  .shop-campaign-hero h1 {
+    font-size: 1.5rem !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.022em !important;
+    margin: 4px 0 6px !important;
+    max-width: none !important;
+  }
+
+  .shop-collection-hero .lead,
+  .shop-collection-hero p:not(.eyebrow),
+  .shop-campaign-hero .lead {
+    font-size: 0.84375rem !important;
+    line-height: 1.48 !important;
+    color: #515154;
+    margin: 0 0 12px !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .shop-collection-hero .button,
+  .shop-campaign-hero .button {
+    border-radius: 999px !important;
+    min-height: 40px;
+    padding: 9px 18px !important;
+    font-size: 0.84375rem !important;
+  }
+
+  .shop-campaign-assurance {
+    font-size: 0.78rem !important;
+    margin-top: 8px !important;
+  }
+
+  /* Collapse 467px of stacked trust/shipping walls into compact single-line strips */
+  .shop-above-fold-trust {
+    padding-block: 8px !important;
+    border-bottom: 1px solid #ececef;
+  }
+
+  .shop-above-fold-trust-inner {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 8px !important;
+    padding-inline: 16px !important;
+  }
+
+  .shop-above-fold-trust-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shop-trust-pill {
+    flex: 0 0 auto;
+    padding: 7px 12px !important;
+    border-radius: 999px !important;
+    white-space: nowrap;
+  }
+
+  .shop-trust-pill strong {
+    font-size: 0.75rem !important;
+  }
+
+  .shop-trust-pill span {
+    display: none !important;
+  }
+
+  .delivery-assurance {
+    margin-block: 10px 4px !important;
+    padding: 9px 14px !important;
+    border-radius: 12px !important;
+    gap: 10px !important;
+  }
+
+  .delivery-assurance svg {
+    width: 20px !important;
+  }
+
+  .delivery-assurance strong {
+    font-size: 0.8125rem !important;
+    line-height: 1.3;
+  }
+
+  .delivery-assurance small {
+    display: none !important;
+  }
+
+  /* Avoid repeating the exact same shipping line right below hero/trust strip */
+  .shop-above-fold-trust + .delivery-assurance,
+  .shop-collection-hero ~ .shop-notice,
+  .shop-campaign-hero ~ .shop-notice {
+    display: none !important;
+  }
+
+  .shop-notice {
+    font-size: 0.75rem !important;
+    padding-block: 6px !important;
+    color: #6e6e73;
+  }
+
+  /* 6. Apple Frameless 2-Column 4:5 Product Gallery Cards (~72% Photo Ratio!) */
+  .shop-featured-section,
+  .shop-products-section {
+    padding-top: 16px !important;
+  }
+
+  .shop-grid,
+  .shop-under-section .shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px 12px !important;
+  }
+
+  .shop-card {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .shop-card-image {
+    aspect-ratio: 4 / 5 !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    background: #f5f5f7 !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  }
+
+  .shop-card-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    aspect-ratio: auto !important;
+  }
+
+  /* Pure unobstructed product photography: hide category badge over photos */
+  .shop-card .shop-badge {
+    display: none !important;
+  }
+
+  .shop-card .shop-sale-badge {
+    top: 8px;
+    left: 8px;
+    font-size: 0.65rem;
+    padding: 3px 7px;
+    border-radius: 999px;
+  }
+
+  .shop-card-body {
+    padding: 9px 2px 0 !important;
+    gap: 3px !important;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Strip repetitive micro-clutter & bulky per-card buttons */
+  .shop-card-body > .shop-stock,
+  .shop-card-body > .stock-status,
+  .shop-card-body > .eyebrow,
+  .shop-card-body > .small,
+  .shop-card-body > .button,
+  .shop-card-body > .shop-add {
+    display: none !important;
+  }
+
+  .shop-card h3 {
+    font-size: 0.84375rem !important;  /* 13.5px refined Apple card title */
+    font-weight: 600 !important;
+    line-height: 1.28 !important;
+    letter-spacing: -0.01em !important;
+    color: #1d1d1f !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .shop-card h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .shop-card .shop-price {
+    font-size: 0.84375rem !important;  /* 13.5px crisp tabular price */
+    font-weight: 500 !important;
+    color: #424245 !important;
+    line-height: 1.3 !important;
+    margin: 2px 0 0 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .shop-card .shop-price span {
+    font-size: 0.6875rem !important;
+    color: #6e6e73 !important;
+    font-weight: 400;
+  }
+
+  .shop-card .shop-regular-price {
+    font-size: 0.72rem !important;
+    margin: 0 !important;
+  }
+
+  /* Clean colour dots only on gallery cards */
+  .shop-card-swatches {
+    margin: 4px 0 0 !important;
+    gap: 5px !important;
+  }
+
+  .shop-card-dot {
+    width: 11px !important;
+    height: 11px !important;
+  }
+
+  .shop-card-swatch-text {
+    display: none !important;
+  }
+
+  /* Department collection tiles on /shop/ */
+  .shop-collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .shop-collection-card {
+    border-radius: 16px !important;
+    border: 0 !important;
+    min-height: 215px !important;
+    overflow: hidden;
+  }
+
+  .shop-collection-card > img {
+    height: 215px !important;
+    min-height: 215px !important;
+  }
+
+  .shop-collection-card::before {
+    display: none !important;
+  }
+
+  .shop-collection-overlay {
+    padding: 12px !important;
+    gap: 3px !important;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.78)) !important;
+  }
+
+  .shop-collection-overlay small {
+    font-size: 0.68rem !important;
+  }
+
+  .shop-collection-overlay strong {
+    font-size: 0.95rem !important;
+    line-height: 1.18 !important;
+  }
+
+  .shop-collection-overlay > span {
+    display: none !important;
+  }
+
+  /* 7. Apple Photo-First Full-Bleed Product Detail Page (PDP) */
+  .section:has(.shop-detail),
+  .shop-detail-section {
+    padding-top: 6px !important;
+    padding-bottom: 44px !important;
+  }
+
+  .shop-pdp-topbar {
+    margin-bottom: 8px !important;
+  }
+
+  .section:has(.shop-detail) .breadcrumb,
+  .shop-pdp-topbar .breadcrumb {
+    font-size: 0.72rem !important;
+    color: #6e6e73;
+    margin: 0 !important;
+  }
+
+  .shop-detail {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  /* PHOTO FIRST — Full-bleed edge-to-edge 390x390 square */
+  .shop-detail > div:first-child {
+    order: 0 !important;
+    width: 100% !important;
+  }
+
+  .shop-detail .media-stage {
+    margin-inline: -16px;
+    width: calc(100% + 32px);
+    aspect-ratio: 1 / 1;
+    background: #f5f5f7;
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  .shop-detail .media-stage img,
+  .shop-detail .media-stage video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Floating Apple frosted counter & compact expand button */
+  .media-stage-counter {
+    display: inline-flex !important;
+    align-items: center;
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(16, 20, 23, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+
+  .shop-detail .media-expand {
+    right: 12px;
+    bottom: 12px;
+    padding: 5px 11px !important;
+    min-height: 28px;
+    border-radius: 999px !important;
+    border: 0 !important;
+    background: rgba(255, 255, 255, 0.86) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #1d1d1f !important;
+    font-size: 0.72rem !important;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Hide clunky separate arrow control bar on phone (swipe + thumbnails + counter pill) */
+  .shop-detail > div:first-child .media-controls {
+    display: none !important;
+  }
+
+  .shop-design-indicator {
+    margin: 8px 0 4px !important;
+    font-size: 0.75rem !important;
+    color: #6e6e73;
+  }
+
+  .shop-design-indicator strong {
+    font-size: 0.75rem !important;
+    padding: 2px 8px;
+  }
+
+  .shop-thumbs,
+  .shop-thumbs-overview {
+    gap: 6px !important;
+    margin-top: 8px !important;
+    padding-bottom: 2px !important;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .shop-thumbs::-webkit-scrollbar,
+  .shop-thumbs-overview::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shop-thumbs button {
+    flex: 0 0 52px !important;
+    width: 52px !important;
+    height: 52px !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+    padding: 0 !important;
+  }
+
+  .shop-thumbs button img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+  }
+
+  .shop-detail > div:first-child > p.small {
+    display: none !important;
+  }
+
+  /* PDP Info Stack Order: Title & Inline Price+Rating (1) -> Purchase Form (2) -> Description & Details (3) */
+  .shop-detail-info {
+    display: contents !important;
+  }
+
+  .shop-detail-info > * {
+    order: 3 !important;
+    width: 100%;
+    margin-block: 0;
+  }
+
+  .shop-detail-info > .eyebrow {
+    display: none !important;
+  }
+
+  .shop-detail-info > h1 {
+    order: 1 !important;
+    font-size: 1.25rem !important;     /* 20px crisp Apple PDP title (down from 29.6px!) */
+    line-height: 1.24 !important;
+    letter-spacing: -0.02em !important;
+    color: #1d1d1f;
+    margin: 2px 0 0 !important;
+  }
+
+  .shop-detail-info > .shop-pdp-meta-row {
+    order: 1 !important;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #ececef;
+  }
+
+  .shop-pdp-meta-row .shop-price {
+    font-size: 1.1875rem !important;   /* 19px sleek price */
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    color: #1d1d1f;
+  }
+
+  .shop-pdp-meta-row .shop-price span {
+    font-size: 0.75rem !important;
+    color: #6e6e73;
+    font-weight: 500;
+  }
+
+  .shop-pdp-meta-row .shop-pdp-rating-pill {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    font-size: 0.75rem !important;
+    color: #515154 !important;
+    white-space: nowrap;
+  }
+
+  .shop-pdp-meta-row .shop-pdp-rating-pill .reviews-stars {
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+  }
+
+  .shop-pdp-meta-row .shop-pdp-rating-pill strong {
+    font-size: 0.75rem !important;
+    font-weight: 600;
+  }
+
+  .shop-pdp-meta-row .shop-pdp-rating-pill span:not(.reviews-stars) {
+    display: none !important; /* kills orphan wrapped middot line */
+  }
+
+  /* Purchase Controls ABOVE Description */
+  .shop-detail-info > .shop-add,
+  .shop-detail-info > .shop-design-picker,
+  .shop-detail-info > .mix-pack-order,
+  .shop-detail-info > .photo-print-order {
+    order: 2 !important;
+  }
+
+  .shop-detail-info > .lead {
+    order: 3 !important;
+    font-size: 0.875rem !important;
+    line-height: 1.56 !important;
+    color: #424245;
+    padding-top: 8px;
+    border-top: 1px solid #ececef;
+  }
+
+  /* Refined Variant Select & Apple Circular Colour Dots */
+  .shop-variant-select {
+    font-size: 0.8125rem !important;
+    font-weight: 600;
+    color: #1d1d1f;
+    gap: 5px;
+  }
+
+  .shop-variant-select select {
+    min-height: 44px;
+    border-radius: 12px !important;
+    border: 1px solid #d2d2d7 !important;
+    background-color: #ffffff;
+    font-size: 0.875rem !important;
+    padding: 8px 12px !important;
+  }
+
+  .shop-color-picker {
+    border: 1px solid #e5e5ea !important;
+    border-radius: 14px !important;
+    padding: 10px 12px !important;
+    background: #fbfbfd !important;
+    margin: 2px 0 !important;
+  }
+
+  .shop-color-picker legend {
+    font-size: 0.8125rem !important;
+    padding: 0 4px !important;
+  }
+
+  /* Single-row circular Apple iPhone finish dots! */
+  .shop-color-swatches,
+  .shop-color-swatches-compact {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 10px !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 3px 2px !important;
+    margin-top: 6px !important;
+  }
+
+  .shop-color-swatches::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shop-color-swatch,
+  .shop-color-swatch-compact {
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    justify-content: center !important;
+    border: 2px solid transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    flex: 0 0 auto;
+  }
+
+  .shop-color-swatch.is-selected,
+  .shop-color-swatch-compact.is-selected {
+    border-color: #1c4a35 !important;
+    background: #ffffff !important;
+    box-shadow: 0 0 0 1px rgba(28, 74, 53, 0.25) !important;
+  }
+
+  .shop-color-swatch .shop-color-dot,
+  .shop-color-swatch-compact .shop-color-dot {
+    width: 26px !important;
+    height: 26px !important;
+    border: 1.5px solid rgba(0, 0, 0, 0.2) !important;
+  }
+
+  .shop-color-swatch .shop-color-label {
+    display: none !important;
+  }
+
+  .shop-color-spool-note {
+    font-size: 0.72rem !important;
+    color: #6e6e73 !important;
+    margin-top: 6px !important;
+  }
+
+  /* Compact Multi-Piece Picker with Live Thumbnail Preview Chip */
+  .shop-multi-toolbar {
+    gap: 6px !important;
+    margin: 0 0 8px !important;
+  }
+
+  .shop-multi-hint {
+    display: none !important;
+  }
+
+  .shop-multi-mobile-preview {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .shop-multi-mobile-preview img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #d2d2d7;
+    flex-shrink: 0;
+  }
+
+  .shop-multi-mobile-preview span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #424245;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .shop-multi-action-btn {
+    padding: 4px 9px !important;
+    font-size: 0.7rem !important;
+  }
+
+  .shop-part-slots {
+    gap: 7px !important;
+  }
+
+  .shop-part-slot {
+    padding: 8px 10px !important;
+    border-radius: 11px !important;
+    border-color: #e5e5ea !important;
+  }
+
+  .shop-part-slot-head {
+    gap: 6px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .shop-part-badge {
+    width: 19px !important;
+    height: 19px !important;
+    font-size: 0.68rem !important;
+  }
+
+  .shop-part-slot-head strong {
+    font-size: 0.78rem !important;
+  }
+
+  .shop-part-picked {
+    font-size: 0.72rem !important;
+    padding: 2px 8px !important;
+  }
+
+  .shop-slot-text-field {
+    margin-top: 6px !important;
+    padding-top: 6px !important;
+  }
+
+  .shop-slot-text-field input[type="text"],
+  .shop-custom-text-field input[type="text"] {
+    font-size: 16px !important; /* prevents iOS focus zoom */
+    padding: 8px 10px !important;
+    border-radius: 10px !important;
+  }
+
+  /* Sleek Apple Pill Add-to-Cart Button */
+  .shop-add > button[type="submit"] {
+    border-radius: 999px !important;
+    min-height: 48px !important;
+    font-size: 0.9375rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+  }
+
+  .shop-add > label:has(input[type="number"]) {
+    font-size: 0.8125rem !important;
+  }
+
+  .shop-add input[type="number"] {
+    border-radius: 10px !important;
+    min-height: 40px;
+    font-size: 16px !important;
+  }
+
+  .shop-purchase-facts {
+    font-size: 0.78rem !important;
+    line-height: 1.45;
+    gap: 6px;
+  }
+
+  .shop-core-details {
+    font-size: 0.8125rem !important;
+  }
+
+  /* 8. Frosted-Glass Sticky Bottom Purchase Bar */
+  .shop-mobile-purchase {
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom)) !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06) !important;
+  }
+
+  .shop-mobile-purchase strong {
+    font-size: 0.8125rem !important;
+    color: #1d1d1f;
+    max-width: 50vw !important;
+  }
+
+  .shop-mobile-purchase small {
+    font-size: 0.78rem !important;
+    color: #515154 !important;
+    margin-top: 1px !important;
+  }
+
+  .shop-mobile-purchase .button {
+    border-radius: 999px !important;
+    min-height: 40px !important;
+    padding: 8px 16px !important;
+    font-size: 0.8125rem !important;
+  }
+
+  /* 9. Clean Mobile Cart Lines */
+  .shop-cart-line {
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding-block: 14px !important;
+  }
+
+  .shop-cart-line img {
+    width: 76px !important;
+    height: 76px !important;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .shop-cart-line h2 {
+    font-size: 0.90625rem !important;
+    line-height: 1.28 !important;
+  }
+
+  .shop-cart-attr-chip {
+    font-size: 0.72rem !important;
+    padding: 2px 7px !important;
+  }
+
+  .shop-cart-line .text-link {
+    min-height: 34px;
+    font-size: 0.8125rem;
+    color: #6e6e73;
+    border-bottom-color: #d2d2d7;
+  }
+}
