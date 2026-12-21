@@ -50,7 +50,8 @@ export function About() {
               production.
             </p>
             <p>
-              By combining large-format engineering FDM printing, high-detail
+              By combining industrial FDM printing (up to 305 × 305 × 400 mm),
+              high-detail
               MSLA resin, parametric CAD design, and 3D scanning in one facility,
               we eliminate handoff friction—whether you need a single fit-check
               prototype before CNC machining, an obsolete MRO replacement part,

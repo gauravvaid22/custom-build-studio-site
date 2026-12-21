@@ -9,7 +9,7 @@ export const printingPages: Service[] = [
     intro:
       "Commercial FDM 3D printing in Edmonton with carbon-fibre, glass-fibre, flame-retardant, and high-temperature filaments across a 305 × 305 × 400 mm build envelope. Built for MRO replacements, fixtures, enclosures, and bridge production runs.",
     description:
-      "Large-format FDM printing in engineering polymers (PA6-CF, PA12-CF, PC-FR, ASA-CF, PPS-CF) for functional prototypes, fixtures, and repeatable small-batch production.",
+      "Industrial FDM printing up to 305 × 305 × 400 mm in engineering polymers (PA6-CF, PA12-CF, PC-FR, ASA-CF, PPS-CF) for functional prototypes, fixtures, and repeatable small-batch production.",
     applications: [
       "MRO replacement parts, structural brackets & gear mounts",
       "Pre-machining fit-check & functional engineering prototypes",

@@ -497,7 +497,7 @@ function FdmCapabilities() {
     <div className="container detail-columns">
       <div>
         <p className="eyebrow">FDM 3D PRINTING / ENGINEERING POLYMERS</p>
-        <h2>Large-format FDM printing with engineering-grade polymers</h2>
+        <h2>Industrial FDM printing up to {content.fdmBuildVolume} in engineering polymers</h2>
         <p>From structural brackets and MRO replacements to workshop fixtures, enclosures, and functional validation prototypes, we match filament chemistry and layer orientation to your mechanical and thermal load requirements.</p>
         <div className="fdm-size"><span className="eyebrow">MAXIMUM BUILD ENVELOPE</span><p className="print-volume">{content.fdmBuildVolume}</p><p>Width × depth × height</p><p className="small">Usable part size depends on polymer, orientation, supports, and thermal management. Submit your STEP or STL file for a fit check.</p></div>
         <QuoteLink service="3d-printing">Request an FDM quote</QuoteLink>
