@@ -24,6 +24,12 @@ export default function Home() {
   const merchandising = useShopMerchandising();
   const coverProduct = products.find(product => product.id === feature.coverProduct) || products.find(product=>!('variantOf' in product) && !('listingGroup' in product))!;
   const shopTiles = [coverProduct, ...feature.featuredIds.filter(id => id !== coverProduct?.id).map(id => products.find(product => product.id === id)!).filter(Boolean)].filter((product): product is (typeof products)[number]=>Boolean(product)).slice(0, 3);
+  const tileDisplayName = (fullName: string, isMain: boolean) => {
+    const trimmed = fullName.trim();
+    if (isMain && trimmed.length <= 44) return trimmed;
+    const beforeDash = trimmed.split(/\s+—\s+/)[0]?.trim();
+    return beforeDash && beforeDash.length >= 10 ? beforeDash : trimmed;
+  };
 
   return (
     <>
@@ -121,10 +127,21 @@ export default function Home() {
             </ul>
           </div>
           <div className="home-shop-gallery" aria-label="Featured gifts and décor">
-            {shopTiles.map((product, index) => <Link className={`home-shop-tile${index === 0 ? " home-shop-tile-main" : ""}`} key={product.id} to={`/shop/${"listingGroup" in product ? product.listingGroup : product.id}/`}>
-              <img src={product.images[index === 0 ? feature.imageIndex : 0].src} alt={product.images[index === 0 ? feature.imageIndex : 0].alt} loading="lazy" width="900" height="900" />
-              <span><strong>{nameFor(product.id, product.name)}</strong><small>Explore this product ↗</small></span>
-            </Link>)}
+            {shopTiles.map((product, index) => {
+              const fullName = nameFor(product.id, product.name);
+              const shortName = tileDisplayName(fullName, index === 0);
+              return (
+                <Link
+                  className={`home-shop-tile${index === 0 ? " home-shop-tile-main" : ""}`}
+                  key={product.id}
+                  to={`/shop/${"listingGroup" in product ? product.listingGroup : product.id}/`}
+                  aria-label={fullName}
+                >
+                  <img src={product.images[index === 0 ? feature.imageIndex : 0].src} alt={product.images[index === 0 ? feature.imageIndex : 0].alt} loading="lazy" width="900" height="900" />
+                  <span><strong>{shortName}</strong><small>Explore this product ↗</small></span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

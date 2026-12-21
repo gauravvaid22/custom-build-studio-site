@@ -2412,3 +2412,27 @@ a.shop-trust-pill:focus-visible {
   font-weight: 600;
   line-height: 1.35;
 }
+
+/* Keep secondary homepage featured tiles crisp so product photos stay unobstructed */
+.home-shop-tile:not(.home-shop-tile-main)::after {
+  inset: 48% 0 0;
+  background: linear-gradient(transparent, rgba(3, 6, 8, 0.88));
+}
+.home-shop-tile:not(.home-shop-tile-main) > span {
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  gap: 2px;
+}
+.home-shop-tile:not(.home-shop-tile-main) strong {
+  font-size: clamp(0.86rem, 1.02vw, 0.98rem);
+  line-height: 1.22;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+.home-shop-tile:not(.home-shop-tile-main) small {
+  font-size: 0.76rem;
+}
