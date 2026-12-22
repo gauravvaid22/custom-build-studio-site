@@ -31,7 +31,7 @@ function isSeasonallyPublicProduct(product: (typeof products)[number]) {
   return !checkIds.some((id) => PURE_HALLOWEEN_PRODUCT_IDS.includes(id) || PURE_CHRISTMAS_PRODUCT_IDS.includes(id));
 }
 
-const publicProducts = products.filter((product) => !("variantOf" in product) && !product.purchaseOnly && product.launchReady !== false);
+const publicProducts = products.filter((product) => !("variantOf" in product) && !product.purchaseOnly && product.launchReady !== false && isSeasonallyPublicProduct(product));
 const browsingProducts = publicProducts.filter(product => !("listingGroup" in product) && isSeasonallyPublicProduct(product));
 const halloweenSpecialIds = collections.find((collection) => collection.id === "halloween")?.products || [];
 const canonical = (path: string) => business.origin + (path === "/" ? "/" : path.replace(/\/$/, "") + "/");
@@ -186,7 +186,7 @@ export function getSeo(
       customProducts.find((item) => item.id === collection.coverProduct)
     : undefined;
   const isDynamicallyPublic = Boolean(
-    (product && product.launchReady !== false && !product.purchaseOnly && !("variantOf" in product)) ||
+    (product && product.launchReady !== false && !product.purchaseOnly && !("variantOf" in product) && isSeasonallyPublicProduct(product)) ||
     (collection && (merchandising.hideOffSeasonProducts !== true || (CHRISTMAS_PUBLIC_ENABLED ? !["halloween", "masks-costumes"].includes(collection.id) : HALLOWEEN_PUBLIC_ENABLED ? collection.id !== "christmas" : !["halloween", "masks-costumes", "christmas", "seasonal"].includes(collection.id)))),
   );
   const customCollectionOg: Record<string, string> = {

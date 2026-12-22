@@ -93,6 +93,7 @@ export function searchCatalogAutocomplete(
   limit = 7,
   customProducts?: Product[],
   customCollections?: Collection[],
+  merchandising?: Merchandising,
 ): SearchAutocompleteItem[] {
   const q = normalize(query).trim();
   if (!q) return [];
@@ -106,7 +107,10 @@ export function searchCatalogAutocomplete(
   const collectMatches = (allowTrailingPrefix: boolean) => {
     const scored: { item: SearchAutocompleteItem; score: number }[] = [];
     for (const product of searchablePublicCatalog) {
-      if (!isProductVisibleInSeason(product.id)) continue;
+      if (
+        !isProductVisibleInSeason(product.id, merchandising) ||
+        ("listingGroup" in product && product.listingGroup && !isProductVisibleInSeason(product.listingGroup, merchandising))
+      ) continue;
       const displayName = nameFor ? nameFor(product.id, product.name) : product.name;
       if (!matchesProductSearch(product, q, displayName, activeCollections, allowTrailingPrefix)) continue;
 

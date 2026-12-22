@@ -1172,6 +1172,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
     setIndex(0);
   }, [id, searchParams]);
   if (!product || archived.includes(product.id)) return <><ShopNav/><section className="section container"><h1>This item is unavailable.</h1><Link className="button" to="/shop">Browse the shop</Link></section></>;
+  if (!previewCatalog && (!isProductVisibleInSeason(product.id, merchandising) || ("listingGroup" in product && product.listingGroup && !isProductVisibleInSeason(product.listingGroup, merchandising)))) return <Navigate to="/shop" replace />;
   if(product.purchaseOnly){const root=product.listingGroup || catalogProduct(product.variantOf || "")?.listingGroup;return <><ShopNav/><section className="section container"><h1>Choose the animals for your pack</h1><Link className="button" to={`/shop/${root || ""}`}>Build your pack →</Link></section></>;}
   if (product.id === "lithophane-table-lamp") return <><ShopNav /><ShopNotice /><LithophaneProduct /></>;
   const variants = variantsFor(product);

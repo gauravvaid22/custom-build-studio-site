@@ -116,6 +116,7 @@ function HeaderSearch({
   const inputRef = useRef<HTMLInputElement>(null);
   const { priceFor, nameFor } = useShopifyCatalog();
   const { products, collections } = useLiveCatalog();
+  const merchandising = useShopMerchandising();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -140,8 +141,8 @@ function HeaderSearch({
   }, []);
 
   const results = useMemo(
-    () => searchCatalogAutocomplete(query, priceFor, nameFor, 7, products, collections),
-    [query, priceFor, nameFor, products, collections],
+    () => searchCatalogAutocomplete(query, priceFor, nameFor, 7, products, collections, merchandising),
+    [query, priceFor, nameFor, products, collections, merchandising],
   );
 
   function handleSubmit(event: FormEvent) {
