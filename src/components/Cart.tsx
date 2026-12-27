@@ -260,19 +260,37 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                       ? item.attributes?.find((a) => a.key === "Design SKU")?.value
                       : undefined;
                   const visualProd = (designSku && products.find((p) => p.id === designSku)) || prod;
-                  const thumb = visualProd.images?.[0]?.thumb || visualProd.images?.[0]?.src;
+                  const colorAttr = item.attributes?.find((a) => a.key === "Colour")?.value;
+                  const matchedColorOpt = colorAttr
+                    ? visualProd.colorOptions?.find(
+                        (c) => c.spoolName === colorAttr || c.label === colorAttr,
+                      )
+                    : undefined;
+                  const colorImgIdx = matchedColorOpt?.variantImages?.[prod.id] ?? matchedColorOpt?.imageIndex;
+                  const chosenImg =
+                    typeof colorImgIdx === "number" && visualProd.images?.[colorImgIdx]
+                      ? visualProd.images[colorImgIdx]
+                      : visualProd.images?.[0];
+                  const thumb = chosenImg?.thumb || chosenImg?.src;
                   const designLabel =
                     item.attributes?.find((a) => a.key === "Holder design")?.value ||
                     item.attributes?.find((a) => a.key === "Holder designs")?.value;
                   const slotLabel = item.attributes?.find((a) => a.key === "Holder slot")?.value;
+                  const baseOptionAttr = item.attributes?.find((a) => a.key === "Base option")?.value;
+                  const metaParts = [
+                    colorAttr ? `Colour: ${colorAttr}` : "",
+                    baseOptionAttr ? `Base option: ${baseOptionAttr}` : "",
+                    slotLabel || "",
+                    designLabel || "",
+                  ].filter(Boolean);
                   return (
                     <div key={item.lineId || item.id} className="mini-cart-item">
                       {thumb && <img src={thumb} alt="" width="64" height="64" />}
                       <div className="mini-cart-item-info">
                         <strong>{prod.name}</strong>
-                        {(designLabel || slotLabel) && (
+                        {metaParts.length > 0 && (
                           <small className="mini-cart-item-meta">
-                            {[slotLabel, designLabel].filter(Boolean).join(" · ")}
+                            {metaParts.join(" · ")}
                           </small>
                         )}
                         <small>

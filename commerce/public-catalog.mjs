@@ -74,6 +74,62 @@ export function finalizePublicCatalog(rawSnapshot, baseline = defaultBaseline, a
       if (Array.isArray(base.colorOptions) && (!Array.isArray(p.colorOptions) || !p.colorOptions.length)) {
         p.colorOptions = structuredClone(base.colorOptions);
       }
+      const rootIdForColorSync = p.variantOf || p.id;
+      const MULTI_COLOR_ROSE_IDS = new Set([
+        'love-letters-photo-holder',
+        'rose-garden-photo-holder',
+        'rosy-heart-wine-holder',
+        'bloom-glow-tealight-holder',
+      ]);
+      if (MULTI_COLOR_ROSE_IDS.has(rootIdForColorSync)) {
+        if (Array.isArray(base.images) && base.images.length) {
+          const hasLegacyAlt = Array.isArray(p.images) && p.images.some(img => /Empty Love Letters|Heart-shaped sculpted red rose tealight|alternate heart-cut photograph|crimson LOVE/i.test(img?.alt || ''));
+          if (!Array.isArray(p.images) || p.images.length < base.images.length || hasLegacyAlt) {
+            p.images = structuredClone(base.images);
+          }
+        }
+        if (!p.seoEdited) {
+          if (base.description && /\$(?:15|19|21|35|43)\.99|crafted to order in rich Crimson Red|crimson PLA/i.test(p.description || '')) {
+            p.description = base.description;
+          }
+          if (base.included && /\$(?:15|19|21|35|43)\.99|finished crimson/i.test(p.included || '')) {
+            p.included = base.included;
+          }
+          if (base.notes && /in (?:deep )?crimson PLA/i.test(p.notes || '')) {
+            p.notes = base.notes;
+          }
+          if (base.seoDescription && /\$(?:15|19|21|35|43)\.99/i.test(p.seoDescription || '')) {
+            p.seoDescription = base.seoDescription;
+          }
+        }
+      }
+      const STALE_PRICE_COPY_IDS = new Set([
+        'can-holder-designs-ii',
+        'sign-and-sip-wine-cork-holder',
+        'spiral-stand-wine-holder',
+        'stacked-hearts-planter',
+        'attitude-check-planter',
+        'the-eyes-swap-planter',
+        'hikari-self-watering-planter',
+        'airy-scalloped-table-planter',
+        'personalized-name-minimal-planter',
+        'book-shaped-bookend-planter',
+        'cute-smiling-frog-planter',
+        'cute-kawaii-bunny-planter',
+        'cute-sitting-cat-planter',
+        'happy-star-sculptural-vase',
+      ]);
+      if (STALE_PRICE_COPY_IDS.has(rootIdForColorSync) && !p.seoEdited) {
+        if (base.description && /under \$(?:20|25) CAD|\$49\.99 CAD/i.test(p.description || '')) {
+          p.description = base.description;
+        }
+        if (base.included && /\$14\.99/.test(p.included || '')) {
+          p.included = base.included;
+        }
+        if (base.seoDescription && /\$(?:19|21|22|24|27|29|30|32|33|39|44|49|54|64)\.99/.test(p.seoDescription || '')) {
+          p.seoDescription = base.seoDescription;
+        }
+      }
       if (base.customTextOption && !p.customTextOption) {
         p.customTextOption = structuredClone(base.customTextOption);
       }

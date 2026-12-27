@@ -12,6 +12,20 @@ import products from "../data/catalog";
 import lithophaneFaqs from "../../commerce/lithophane-faqs.json";
 
 const productId = "lithophane-table-lamp";
+const BASE_POWER_OPTIONS = [
+  {
+    id: "usb",
+    label: "Wired USB",
+    orderValue: "Wired USB (inline switch)",
+    summary: "Integrated USB power cable with push-button inline on/off switch (plugs into any standard USB wall adapter or USB port).",
+  },
+  {
+    id: "battery",
+    label: "AAA Battery Operated",
+    orderValue: "AAA Battery Operated (3 × AAA batteries, not included)",
+    summary: "Cordless wooden LED base powered by 3 AAA batteries (batteries not included) — place anywhere without a cord.",
+  },
+] as const;
 const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"]);
 const maximumBytes = 25 * 1024 * 1024;
 
@@ -66,6 +80,8 @@ export function LithophaneProduct() {
   const { add, remainingFor } = useCart();
   const inputRef = useRef<HTMLInputElement>(null);
   const [imageIndex, setImageIndex] = useState(0);
+  const [baseOptionId, setBaseOptionId] = useState<(typeof BASE_POWER_OPTIONS)[number]["id"]>("usb");
+  const selectedBase = BASE_POWER_OPTIONS.find((opt) => opt.id === baseOptionId) || BASE_POWER_OPTIONS[0];
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState("");
   const [tipsOpen, setTipsOpen] = useState(false);
@@ -139,6 +155,7 @@ export function LithophaneProduct() {
       trackShopInteraction("personalization_upload", { item_id: productId });
       const absoluteReference = new URL(upload.referenceUrl, window.location.origin).href;
       const attributes = [
+        { key: "Base option", value: selectedBase.orderValue },
         { key: "Personalization photo", value: absoluteReference },
         { key: "Original filename", value: upload.name },
         ...(note.trim() ? [{ key: "Photo instructions", value: note.trim().slice(0, 500) }] : []),
@@ -188,12 +205,39 @@ export function LithophaneProduct() {
               <span>· Edmonton Made · Verified Reviews →</span>
             </Link>
             <ul className="shop-purchase-facts" aria-label="Purchase details">
-              <li>Wooden warm-white LED base and USB inline switch included</li>
+              <li>Wooden warm-white LED base included — choose Wired USB or cordless AAA Battery Operated (3 AAA batteries, not included)</li>
               <li>{product.leadTime}</li>
               <li>{mode === "pickup" ? "Free pickup in South Edmonton by appointment (+10% off next order)" : "FREE tracked Canadian shipping across provinces ($19.99 YT/NT/NU) — or free South Edmonton pickup in cart"}</li>
             </ul>
             {!product.available && <p className="lithophane-unavailable" role="status">Temporarily unavailable while new orders are prepared.</p>}
             <form id="lithophane-purchase-form" className="lithophane-order" onSubmit={submit}>
+              <div className="shop-color-picker" role="group" aria-labelledby="lithophane-base-heading">
+                <p id="lithophane-base-heading" style={{ margin: "0 0 10px", fontSize: "0.94rem", color: "#1c2430" }}>
+                  Base Option: <strong>{selectedBase.label}</strong>
+                </p>
+                <div className="shop-color-swatches" role="group" aria-label="Choose lamp base power option">
+                  {BASE_POWER_OPTIONS.map((opt) => {
+                    const isSelected = opt.id === baseOptionId;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        className={`shop-color-swatch${isSelected ? " is-selected" : ""}`}
+                        aria-pressed={isSelected}
+                        disabled={busy}
+                        onClick={() => {
+                          setBaseOptionId(opt.id);
+                          setAdded(false);
+                          trackShopInteraction("select_variant", { item_id: `${productId}:${opt.id}` });
+                        }}
+                      >
+                        <span className="shop-color-label">{opt.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="shop-color-spool-note">{selectedBase.summary}</p>
+              </div>
               <label
                 className={`lithophane-upload ${dragging ? "is-dragging" : ""}`}
                 onDragOver={(event) => { event.preventDefault(); setDragging(true); }}
@@ -228,7 +272,7 @@ export function LithophaneProduct() {
               {busy && <div className="lithophane-progress" role="status"><span style={{ width: `${progress}%` }} /><strong>Securely attaching your photo… {progress}%</strong></div>}
               {error && <p className="shop-checkout-error" role="alert">{error}</p>}
               <StockStatus ids={[productId]}/><button className="button" type="submit" disabled={!file || busy || !product.available || remainingFor(productId)<1}>{busy ? "Uploading photo…" : "Upload photo & add to cart"}</button>
-              {added && <div className="shop-added-confirmation" role="status"><strong>Photo attached and lamp added.</strong><Link to="/shop/cart">View cart →</Link></div>}
+              {added && <div className="shop-added-confirmation" role="status"><strong>Photo attached and lamp added ({selectedBase.label}).</strong><Link to="/shop/cart">View cart →</Link></div>}
               <p className="small">Your photo is stored under a private, unlisted reference for production and attached to the Shopify order.</p>
               {catalogEntry?.searchKeywords && catalogEntry.searchKeywords.length > 0 && (
                 <div className="product-search-tags" style={{ marginTop: "1.25rem" }}>

@@ -676,7 +676,7 @@ function ShopProductCard({ product, listId }: { product: Product; listId?: strin
           </div>
         )}
         {"personalization" in product ? (
-          <><p className="small">{product.addonPricing && multiPackOffer && multiPackSku ? `Your photo print included · 1–${product.addonPricing.maxQuantity} mix & match (+${money(product.addonPricing.extraPriceCents)}/extra)` : multiPackOffer ? `Your photo print included · Pick & choose 1 or ${multiPackOffer.quantity}` : "Your photo print included"}</p><Link className="button" to={`/shop/${product.id}`}>Personalize yours ↗</Link></>
+          <><p className="small">{product.addonPricing && multiPackOffer && multiPackSku ? `Your photo print included · 1–${product.addonPricing.maxQuantity} mix & match (+${money(product.addonPricing.extraPriceCents)}/extra)` : multiPackOffer ? `Your photo print included · Pick & choose 1 or ${multiPackOffer.quantity}` : "Your photo print included"}</p><Link className="button" to={`/shop/${product.id}`}>{product.colorOptions && product.colorOptions.length > 1 ? "Personalize & choose colour ↗" : "Personalize yours ↗"}</Link></>
         ) : product.customTextOption ? (
           <Link className="button" to={`/shop/${product.id}`}>Personalize &amp; choose colour ↗</Link>
         ) : managed ? (
@@ -1276,7 +1276,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
       (image) => "design" in image && image.design === label,
     );
     if (!("groupedDesigns" in product) && imageIndex >= 0) setIndex(mapPhotoIndex(imageIndex));
-    else setIndex(0);
+    else if (!product.colorOptions?.length) setIndex(0);
   };
   const isChristmasProduct = PURE_CHRISTMAS_PRODUCT_IDS.includes(product.id) || product.category === "Christmas décor" || Boolean(product.listingGroup && PURE_CHRISTMAS_PRODUCT_IDS.includes(product.listingGroup));
   const hasValentine3D = VALENTINE_3D_MODEL_IDS.has(product.id);
@@ -1528,7 +1528,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                     : product.id === "rose-garden-photo-holder"
                       ? {
                           label: "Polaroid-style desk photo print (~3.5 × 4.2 in)",
-                          sizeNote: "Printed, trimmed and fitted into the sculpted crimson rose slot",
+                          sizeNote: "Printed, trimmed and fitted into the sculpted rose slot",
                           cropNote: "Upload your original photo — we crop cleanly for the rose-garden stand.",
                           attributeSummary: `One Polaroid-style desk photo printed and fitted for ${selectedOptionLabel}`,
                         }
@@ -2041,7 +2041,18 @@ export function ShopCart() {
               items.map((item) => {
                 const product = products.find((p) => p.id === item.id)!;
                 const designSkuAttr = item.attributes?.find((a) => a.key === "Design SKU")?.value;
-                const visualProduct = (designSkuAttr && products.find((p) => p.id === designSkuAttr)) || product;
+                const baseVisualProduct = (designSkuAttr && products.find((p) => p.id === designSkuAttr)) || product;
+                const colorAttr = item.attributes?.find((a) => a.key === "Colour")?.value;
+                const matchedColorOpt = colorAttr
+                  ? baseVisualProduct.colorOptions?.find(
+                      (c) => c.spoolName === colorAttr || c.label === colorAttr,
+                    )
+                  : undefined;
+                const colorImgIdx = matchedColorOpt?.variantImages?.[product.id] ?? matchedColorOpt?.imageIndex;
+                const visualProduct =
+                  typeof colorImgIdx === "number" && baseVisualProduct.images?.[colorImgIdx]
+                    ? { ...baseVisualProduct, images: [baseVisualProduct.images[colorImgIdx], ...baseVisualProduct.images.filter((_, i) => i !== colorImgIdx)] }
+                    : baseVisualProduct;
                 const productRoute = product.listingGroup || catalogProduct(product.variantOf || "")?.listingGroup || product.variantOf || product.id;
                 return (
                   <article className="shop-cart-line" key={item.lineId || item.id}>

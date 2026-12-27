@@ -236,7 +236,14 @@ export function PhotoPrintOrder({
       {variants && variants.length > 0 && onVariantChange && (
         <label className="shop-variant-select">
           {variantLabel || "Style option"}
-          <select value={productId} disabled={busy} onChange={event => onVariantChange(event.target.value)}>
+          <select
+            value={productId}
+            disabled={busy}
+            onChange={event => {
+              onVariantChange(event.target.value);
+              if (activeColor) onColorSelect?.(activeColor.imageIndex, activeColor.hex);
+            }}
+          >
             {variants.map(option => (
               <option key={option.id} value={option.id}>
                 {option.label} — ${(option.priceCents / 100).toFixed(2)} CAD
@@ -249,9 +256,9 @@ export function PhotoPrintOrder({
       {colors.length > 0 && activeColor && (
         <fieldset className="shop-color-picker">
           <legend>
-            Overture Matte Colour: <strong>{activeColor.label}</strong>
+            Colour: <strong>{activeColor.label}</strong>
           </legend>
-          <div className="shop-color-swatches" role="group" aria-label="Choose Overture Matte filament shade">
+          <div className="shop-color-swatches" role="group" aria-label="Choose matte colour">
             {colors.map((opt, idx) => {
               const isSelected = idx === selectedColorIdx;
               return (
@@ -279,7 +286,7 @@ export function PhotoPrintOrder({
             })}
           </div>
           <p className="shop-color-spool-note">
-            Selected filament: <strong>{activeColor.spoolName}</strong> · Tap any shade to preview that exact colourway.
+            Selected finish: <strong>{activeColor.spoolName}</strong> · Tap any shade to preview that colourway.
           </p>
         </fieldset>
       )}
@@ -395,7 +402,7 @@ export function PhotoPrintOrder({
           disabled={busy}
           value={note}
           onChange={event => setNote(event.target.value)}
-          placeholder="Keep both faces in the crop, or specify preferred frame shade."
+          placeholder={colors.length > 0 ? "Keep both faces in the crop, or add any special framing note." : "Keep both faces in the crop, or specify preferred frame shade."}
         />
       </label>
 

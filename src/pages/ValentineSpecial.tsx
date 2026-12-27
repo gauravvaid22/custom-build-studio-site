@@ -365,7 +365,7 @@ const FRAME_VISUALIZER_STYLES = [
   },
   {
     id: "rose-garden-photo-holder",
-    label: "Rose Garden + Glass Bud Vase ($19.99)",
+    label: "Rose Garden + Glass Bud Vase ($24.99 / $26.99)",
     mode: "rose-vase" as const,
     slots: 1,
     hasNameplate: false,
@@ -373,7 +373,7 @@ const FRAME_VISUALIZER_STYLES = [
   },
   {
     id: "love-letters-photo-holder",
-    label: "LOVE Heart-Cut Frame ($18.99 / $37.99)",
+    label: "LOVE Heart-Cut Frame ($24.99 / $40.99)",
     mode: "love-heart" as const,
     slots: 1,
     hasNameplate: false,
