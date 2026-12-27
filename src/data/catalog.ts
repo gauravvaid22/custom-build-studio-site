@@ -13,6 +13,7 @@ export type PartColorSlot = {
 };
 export type CatalogProduct = {
  bundleOffers?:{quantity:number;sku:string;label?:string}[];purchaseOnly?:boolean;
+ addonPricing?:{sku:string;extraPriceCents:number;maxQuantity:number};
  mixPackConfig?:{allowSingle?:boolean;unitSingular?:string;unitPlural?:string;attributeKey?:string};
  seoTitle?:string;seoDescription?:string;titleSource?:string;searchKeywords?:string[];
  id:string; name:string; priceCents:number; category:string; material?:string; description:string; included:string; dimensions:string; notes:string;

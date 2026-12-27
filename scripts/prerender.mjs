@@ -207,7 +207,7 @@ const llmsFullLines = [
   "- Shipping across Canada: FREE tracked Canadian shipping across Canadian provinces ($19.99 YT/NT/NU) with no minimum order.",
   "- Local pickup: Free South Edmonton pickup by appointment (private address sent after payment) with a 10% thank-you promo code for the next order.",
   "- Upcoming 2027 Preview (`/shop/upcoming/`): 24 upcoming Edmonton-made designs previewed with 1-click email price requests (not yet open for direct checkout).",
-  "- Mix & Match Bundle Deals (Free Canadian Shipping Included): Personalized Photo Holders ($19.99 single or Pick Any 3 for $34.99, photo prints included); Hoodie & Jacket Can Holders Series II ($19.99 single or Any 2 for $24.99); Straw Topper & Tumbler Charm Sets (Any 2 for $19.99); Mini Safari Animal Figurines (5-Pack $29.99, 10-Pack $54.99).",
+  "- Mix & Match Bundle Deals (Free Canadian Shipping Included): Personalized Photo Holders ($19.99 for 1, $28.99 for 2, $34.99 for 3 — Best Value, and +$9.00 each additional holder up to 20, all photo prints included); Hoodie & Jacket Can Holders Series II ($19.99 single or Any 2 for $24.99); Straw Topper & Tumbler Charm Sets (Any 2 for $19.99); Mini Safari Animal Figurines (5-Pack $29.99, 10-Pack $54.99).",
   "",
   "## Complete Active Product Specifications",
   ...activeAllProducts.flatMap((product) => {

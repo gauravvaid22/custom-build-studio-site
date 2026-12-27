@@ -9658,8 +9658,8 @@
       "kind": "photo-print",
       "photoCount": 1
     },
-    "description": "Choose a floral, dinosaur, pet, or retro-camera desk photo holder. Upload your photo and we print, trim, and fit it for you in Edmonton. Order 1 for $19.99 CAD or save big with our Pick Any 3 Bundle for $34.99 CAD — free tracked Canadian shipping included.",
-    "included": "Your chosen 1 photo holder ($14.99) or pick-and-choose 3-holder pack ($19.99), each with a 2.5 × 2.5 inch photo printed, trimmed, and fitted before shipping.",
+    "description": "Choose any mix of our 13 floral, pet, dinosaur, or vintage-camera desk photo holders — we print, trim, and fit your 2.5 × 2.5 inch photos in Edmonton. 1 for $19.99, 2 for $28.99, 3 for $34.99 (Best Value!), and just +$9.00 for every additional holder with free tracked Canadian shipping.",
+    "included": "Your chosen personalized desk photo holders ($19.99 for 1 · $28.99 for 2 · $34.99 for 3 · +$9.00 each extra), each with a 2.5 × 2.5 inch photo printed, trimmed, and fitted before free Canadian shipping.",
     "dimensions": "Holder body: approximately 30 × 50 × 20 mm. The photo extends above the holder; these are not photo-print dimensions.",
     "notes": "Small decorative desktop keepsake, not a standard 4 × 6 inch frame. Photo is cropped to suit the holder. Similar colours to the reference photos; exact shades may vary. Desk version only; no magnets. Keep away from heat and moisture.",
     "images": [
@@ -9971,8 +9971,8 @@
     "shippingFeeCents": 0,
     "titleSource": "trained_algorithmic_media",
     "searchNamingVersion": "2026-10-13",
-    "seoTitle": "Personalized Desk Photo Holders (Print Included) — $19.99 or 3 for $34.99 Free Shipping",
-    "seoDescription": "Custom desk photo holders with your printed photo trimmed and fitted in Edmonton. $19.99 each or bundle any 3 for $34.99 CAD with free tracked Canadian shipping.",
+    "seoTitle": "Personalized Desk Photo Holders (Print Included) — $19.99 · 3 for $34.99 · +$9 Each Extra",
+    "seoDescription": "Custom desk photo holders with your printed photo trimmed & fitted in Edmonton. 1 for $19.99, 2 for $28.99, 3 for $34.99, +$9 each extra — free tracked Canadian shipping.",
     "searchKeywords": [
       "personalized photo frame",
       "custom picture holder",
@@ -9994,14 +9994,19 @@
       {
         "quantity": 3,
         "sku": "personalized-photo-holder-designs-mix-pack",
-        "label": "Any 3 holders — Best Value ($34.99)"
+        "label": "Any 3 holders"
       }
     ],
     "mixPackConfig": {
       "allowSingle": true,
       "unitSingular": "holder",
       "unitPlural": "holders",
-      "attributeKey": "Holder designs (3 for $34.99)"
+      "attributeKey": "Holder designs (Mix & Match)"
+    },
+    "addonPricing": {
+      "sku": "personalized-photo-holder-addon",
+      "extraPriceCents": 900,
+      "maxQuantity": 20
     }
   },
   {
@@ -10010,7 +10015,7 @@
     "category": "Personalized photo holders",
     "listingGroup": "personalized-photo-holder-designs",
     "purchaseOnly": true,
-    "description": "Pick & choose any 3 personalized desk photo holder designs for $19.99 CAD. Upload 1 photo for all three or up to 3 different photos — each 2.5 × 2.5 inch photo is printed, trimmed, and fitted before shipping.",
+    "description": "Pick & choose any 3 personalized desk photo holder designs for $34.99 CAD. Upload 1 photo for all three or up to 3 different photos — each 2.5 × 2.5 inch photo is printed, trimmed, and fitted before free tracked Canadian shipping.",
     "included": "Three personalized desk photo holders in your chosen designs, each with a 2.5 × 2.5 inch photo printed, trimmed, and fitted before shipping.",
     "dimensions": "Holder body: approximately 30 × 50 × 20 mm. The photo extends above the holder; these are not photo-print dimensions.",
     "notes": "Upload 1 photo to repeat across all 3 holders, or upload up to 3 different photos. Personalized orders are excluded from change-of-mind returns.",
@@ -10027,6 +10032,38 @@
     "personalization": {
       "photoCount": 3
     },
+    "images": [
+      {
+        "src": "/media/shop/personalized-photo-holder-designs/cover-photo.png",
+        "thumb": "/media/shop/personalized-photo-holder-designs/cover-photo.png",
+        "alt": "Personalized photo holders collection — four design examples",
+        "sourceFile": "COVER PHOTO.png"
+      },
+      {
+        "src": "/media/shop/daisy-duo-photo-frame/1-1200.webp",
+        "thumb": "/media/shop/daisy-duo-photo-frame/1-480.webp",
+        "alt": "Daisy Duo Personalized Photo Holder — photo display example",
+        "sourceFile": "1_883c83bd06.jpg"
+      }
+    ]
+  },
+  {
+    "id": "personalized-photo-holder-addon",
+    "shopifyHandle": "personalized-photo-holder-addon",
+    "name": "Personalized Photo Holder — Extra Holder Add-On (Photo Included)",
+    "category": "Personalized photo holders",
+    "priceCents": 900,
+    "basePriceCents": 900,
+    "purchaseOnly": true,
+    "personalization": {
+      "kind": "photo-print",
+      "photoCount": 1
+    },
+    "listingGroup": "personalized-photo-holder-designs",
+    "pickupPriceDifferenceCents": 0,
+    "dimensions": "Varies by selected holder design",
+    "included": "One additional personalized desk photo holder with one 2.5 × 2.5 inch (63.5 × 63.5 mm) photo printed, trimmed, and fitted.",
+    "description": "Additional personalized desk photo holder in your chosen design with your printed photo fitted. Ships free in the same box alongside your base holder or 3-pack.",
     "images": [
       {
         "src": "/media/shop/personalized-photo-holder-designs/cover-photo.png",

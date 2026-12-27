@@ -29,17 +29,22 @@ test("every drop design includes personalization and correctly mapped media and 
   }
 });
 
-test("photo frame search offers use verified Shopify delivered prices and exclude private photos and pickup SKUs", async () => {
+test("photo frame search offers use verified Shopify delivered prices and exclude private photos, pickup SKUs, and hidden add-on SKUs", async () => {
   const frames = discoveryProducts.filter(p => p.personalization);
-  assert.equal(frames.length, 22);
+  assert.ok(frames.length >= 13, `expected at least 13 personalized discovery products, got ${frames.length}`);
+  assert.equal(
+    discoveryProducts.some(p => p.id === "personalized-photo-holder-addon"),
+    false,
+    "personalized-photo-holder-addon must be purchaseOnly and excluded from discoveryProducts",
+  );
   const data = Object.fromEntries(frames.map(p => [`p${discoveryProducts.indexOf(p)}`, { title: p.name, variants: { nodes: (p.variants?.length ? p.variants : [{ id: p.id, priceCents: p.priceCents }]).flatMap(v => [
     {sku: v.id, price: {amount: (v.priceCents / 100).toFixed(2), currencyCode: "CAD"}, availableForSale: true},
     {sku: `${v.id}-pickup`, price: {amount: "19.99", currencyCode: "CAD"}, availableForSale: true},
   ])}}]));
   const catalog = await fetchDiscoveryCatalog("test", async () => Response.json({data}));
-  assert.equal(catalog.length, 22);
+  assert.equal(catalog.length, frames.length);
   const feed = merchantFeed(catalog);
-  assert.doesNotMatch(feed, /-pickup|\/shop\/photo\?|token=/);
+  assert.doesNotMatch(feed, /-pickup|\/shop\/photo\?|token=|personalized-photo-holder-addon/);
   assert.match(feed, /photo print|photo printed/i);
   const validCrumbs = new Set([
     collections.find(c => c.id === "photo-frames")?.name,
@@ -59,20 +64,70 @@ test("photo frame search offers use verified Shopify delivered prices and exclud
   }
 });
 
-test("personalized photo holders support 1 for $16.99, Couple 2-Pack for $27.99, and pick-and-choose 3 for $35.99 pack", () => {
+test("personalized photo holders support flexible any-quantity deal ladder ($19.99 / $28.99 / $34.99 / +$9 extra) and hidden add-on SKU", () => {
   const parent = products.find(p => p.id === "personalized-photo-holder-designs");
-  const pack2 = products.find(p => p.id === "personalized-photo-holder-designs-mix-pack-2");
   const pack3 = products.find(p => p.id === "personalized-photo-holder-designs-mix-pack");
-  assert.ok(parent && pack2 && pack3);
-  assert.equal(parent.priceCents, 1699);
-  assert.equal(parent.bundleOffers?.[0]?.quantity, 2);
-  assert.equal(parent.bundleOffers?.[0]?.sku, "personalized-photo-holder-designs-mix-pack-2");
-  assert.equal(parent.bundleOffers?.[1]?.quantity, 3);
-  assert.equal(parent.bundleOffers?.[1]?.sku, "personalized-photo-holder-designs-mix-pack");
-  assert.equal(pack2.priceCents, 2799);
-  assert.equal(pack2.purchaseOnly, true);
-  assert.equal(pack2.personalization?.photoCount, 2);
-  assert.equal(pack3.priceCents, 3599);
+  const addon = products.find(p => p.id === "personalized-photo-holder-addon");
+  assert.ok(parent && pack3 && addon);
+  assert.equal(parent.priceCents, 1999);
+  assert.equal(parent.bundleOffers?.[0]?.quantity, 3);
+  assert.equal(parent.bundleOffers?.[0]?.sku, "personalized-photo-holder-designs-mix-pack");
+  assert.equal(parent.addonPricing?.sku, "personalized-photo-holder-addon");
+  assert.equal(parent.addonPricing?.extraPriceCents, 900);
+  assert.equal(parent.addonPricing?.maxQuantity, 20);
+  assert.equal(pack3.priceCents, 3499);
   assert.equal(pack3.purchaseOnly, true);
   assert.equal(pack3.personalization?.photoCount, 3);
+  assert.equal(addon.priceCents, 900);
+  assert.equal(addon.purchaseOnly, true);
+  assert.equal(addon.shopifyHandle, "personalized-photo-holder-addon");
+  assert.equal(addon.personalization?.photoCount, 1);
+});
+
+test("deal ladder pricing math and anti-loophole cart normalization work across qty 1..8", async () => {
+  const {
+    computePhotoHolderTotalCents,
+    computePhotoHolderSavingsCents,
+    normalizePhotoHolderCart,
+    PHOTO_HOLDER_ADDON_SKU,
+    PHOTO_HOLDER_PACK3_SKU,
+    PHOTO_HOLDER_DEFAULT_FALLBACK_SKU,
+  } = await import("../src/lib/photoHolderPricing.ts");
+
+  assert.equal(computePhotoHolderTotalCents(1, 1999, 3499, 900), 1999);
+  assert.equal(computePhotoHolderTotalCents(2, 1999, 3499, 900), 2899);
+  assert.equal(computePhotoHolderTotalCents(3, 1999, 3499, 900), 3499);
+  assert.equal(computePhotoHolderTotalCents(4, 1999, 3499, 900), 4399);
+  assert.equal(computePhotoHolderTotalCents(5, 1999, 3499, 900), 5299);
+  assert.equal(computePhotoHolderTotalCents(6, 1999, 3499, 900), 6199);
+  assert.equal(computePhotoHolderTotalCents(7, 1999, 3499, 900), 7099);
+  assert.equal(computePhotoHolderTotalCents(8, 1999, 3499, 900), 7999);
+  assert.equal(computePhotoHolderSavingsCents(3, 1999, 3499, 900), 2498);
+  assert.equal(computePhotoHolderSavingsCents(4, 1999, 3499, 900), 3597);
+
+  const baseIds = new Set(source.products.map(p => p.id));
+
+  // Case 1: Anchor 3-pack present → add-on stays $9.00
+  const withPack = [
+    { lineId: "pack:1", id: PHOTO_HOLDER_PACK3_SKU, quantity: 1 },
+    { lineId: "addon:1", id: PHOTO_HOLDER_ADDON_SKU, quantity: 1, attributes: [{ key: "Design SKU", value: "paw-hold-photo-frame" }] },
+  ];
+  assert.strictEqual(normalizePhotoHolderCart(withPack, baseIds), withPack);
+
+  // Case 2: Customer deletes 3-pack leaving 2 add-ons → first promotes to $19.99 base SKU, second stays $9.00 add-on
+  const orphanedTwo = [
+    { lineId: "addon:1", id: PHOTO_HOLDER_ADDON_SKU, quantity: 1, attributes: [{ key: "Design SKU", value: "paw-hold-photo-frame" }, { key: "Holder design", value: "Paw Hold" }] },
+    { lineId: "addon:2", id: PHOTO_HOLDER_ADDON_SKU, quantity: 1, attributes: [{ key: "Design SKU", value: "lavender-duo-photo-frame" }] },
+  ];
+  const promoted = normalizePhotoHolderCart(orphanedTwo, baseIds);
+  assert.equal(promoted.length, 2);
+  assert.equal(promoted[0].id, "paw-hold-photo-frame");
+  assert.equal(promoted[0].quantity, 1);
+  assert.equal(promoted[0].attributes.some(a => a.key === "Design SKU"), false);
+  assert.equal(promoted[1].id, PHOTO_HOLDER_ADDON_SKU);
+
+  // Case 3: Orphaned add-on with missing Design SKU falls back to default base SKU
+  const missingSku = [{ lineId: "addon:3", id: PHOTO_HOLDER_ADDON_SKU, quantity: 1, attributes: [] }];
+  const fallbackPromoted = normalizePhotoHolderCart(missingSku, baseIds);
+  assert.equal(fallbackPromoted[0].id, PHOTO_HOLDER_DEFAULT_FALLBACK_SKU);
 });

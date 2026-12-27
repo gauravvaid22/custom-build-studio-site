@@ -39,12 +39,13 @@ export function finalizePublicCatalog(rawSnapshot, baseline = defaultBaseline, a
       if ((p.id === 'mini-safari-animal-figurines' || p.id === 'straw-topper-charm-designs' || p.id === 'personalized-photo-holder-designs' || p.id === 'can-holder-designs-ii') && base.bundleOffers?.length) {
         p.bundleOffers = structuredClone(base.bundleOffers);
         p.mixPackConfig = structuredClone(base.mixPackConfig);
+        if (base.addonPricing) p.addonPricing = structuredClone(base.addonPricing);
         p.priceCents = base.priceCents;
         p.basePriceCents = base.basePriceCents;
         p.shippingPriceMode = base.shippingPriceMode;
         p.shippingFeeCents = base.shippingFeeCents;
         p.pickupPriceDifferenceCents = base.pickupPriceDifferenceCents;
-        if (!p.seoEdited) {
+        if (!p.seoEdited || p.id === 'personalized-photo-holder-designs') {
           p.description = base.description;
           p.included = base.included;
           p.seoTitle = base.seoTitle;

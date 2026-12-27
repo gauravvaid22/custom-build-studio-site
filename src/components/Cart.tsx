@@ -1,16 +1,23 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLiveCatalog } from "../lib/catalogAvailability";
 import { trackShop } from "./Analytics";
 import { useShopifyCatalog } from "./ShopifyCatalog";
 import { useFulfillment } from "./Fulfillment";
 import { fulfillmentSku } from "../lib/shopify";
+import {
+  normalizePhotoHolderCart,
+  PHOTO_HOLDER_ADDON_SKU,
+  PHOTO_HOLDER_GROUP_ID,
+} from "../lib/photoHolderPricing";
 export type CartAttribute = { key: string; value: string };
 export type CartItem = { lineId?: string; id: string; quantity: number; attributes?: CartAttribute[] };
+export type CartBatchEntry = { id: string; quantity: number; attributes?: CartAttribute[] };
 type CartContextType = {
   items: CartItem[];
   setQuantity: (id: string, quantity: number) => void;
   add: (id: string, quantity: number, attributes?: CartAttribute[]) => boolean;
+  addBatch: (entries: CartBatchEntry[], summaryNotice?: string) => boolean;
   clear: () => void;
   notice: string;
   remainingFor:(id:string)=>number;
@@ -22,6 +29,7 @@ const CartContext = createContext<CartContextType>({
   items: [],
   setQuantity: () => {},
   add: () => false,
+  addBatch: () => false,
   clear: () => {},
   notice: "",
   remainingFor:()=>0,
@@ -38,6 +46,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [loaded, setLoaded] = useState(false),
     [notice, setNotice] = useState(""),
     [drawerOpen, setDrawerOpen] = useState(false);
+  const basePhotoHolderIds = useMemo(
+    () =>
+      new Set(
+        products
+          .filter(
+            (p) =>
+              "listingGroup" in p &&
+              p.listingGroup === PHOTO_HOLDER_GROUP_ID &&
+              !p.purchaseOnly &&
+              !("variantOf" in p),
+          )
+          .map((p) => p.id),
+      ),
+    [products],
+  );
   useEffect(() => {
     if (!catalogLoaded || !pendingEvents.length) return;
     for (const event of pendingEvents) {
@@ -49,21 +72,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem("cbs-cart-v1") || "[]");
-      if (Array.isArray(saved))
-        setItems(
-          saved
-            .filter(
-              (item: CartItem) =>
-                products.some((p) => p.id === item.id) &&
-                Number.isInteger(item.quantity) &&
-                item.quantity > 0 &&
-                item.quantity <= 20,
-            )
-            .filter(
-              (item: CartItem, index: number, array: CartItem[]) =>
-                array.findIndex((p) => (p.lineId || p.id) === (item.lineId || item.id)) === index,
-            ),
-        );
+      if (Array.isArray(saved)) {
+        const cleaned = saved
+          .filter(
+            (item: CartItem) =>
+              products.some((p) => p.id === item.id) &&
+              Number.isInteger(item.quantity) &&
+              item.quantity > 0 &&
+              item.quantity <= 20,
+          )
+          .filter(
+            (item: CartItem, index: number, array: CartItem[]) =>
+              array.findIndex((p) => (p.lineId || p.id) === (item.lineId || item.id)) === index,
+          );
+        setItems(normalizePhotoHolderCart(cleaned, basePhotoHolderIds));
+      }
     } catch {}
     setLoaded(true);
   }, []);
@@ -78,49 +101,105 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     if (!Number.isInteger(quantity) || quantity < 0 || quantity > 20) return;
     const line=items.find(item=>(item.lineId || item.id)===id);
     if(quantity>0 && line && quantity>Math.max(0,stockLimitFor(line.id)-items.filter(item=>(item.lineId || item.id)!==id && fulfillmentSku(item.id,mode)===fulfillmentSku(line.id,mode)).reduce((n,item)=>n+item.quantity,0))){setNotice("That quantity is no longer available. Refresh your cart to check stock.");return;}
-    setItems((current) =>
-      quantity === 0
-        ? current.filter((item) => (item.lineId || item.id) !== id)
-        : current.map((item) => ((item.lineId || item.id) === id ? { ...item, quantity } : item)),
-    );
-  };
-  const add = (id: string, quantity: number, attributes?: CartAttribute[]) => {
-    if (
-      !products.some((p) => p.id === id && !("launchReady" in p && p.launchReady === false)) ||
-      !Number.isInteger(quantity) ||
-      quantity < 1 ||
-      quantity > 20
-    )
-      return false;
-    if(quantity>remainingFor(id)){setNotice("That quantity is not available. Check the remaining stock or refresh your cart.");return false;}
-    // Different photos or animal selections must remain separate order lines.
-    const photo = attributes?.length;
-    const existingLine = items.find(item => item.id === id && JSON.stringify(item.attributes || []) === JSON.stringify(attributes || []));
-    const lineId = existingLine ? (existingLine.lineId || existingLine.id) : (photo ? `${id}:${crypto.randomUUID()}` : id);
-    const existing = existingLine?.quantity || 0;
-    if (existing + quantity > 20) return false;
+    let promoted = false;
     setItems((current) => {
-      const found = current.find((item) => (item.lineId || item.id) === lineId);
-      return found
-        ? current.map((item) =>
+      const rawNext =
+        quantity === 0
+          ? current.filter((item) => (item.lineId || item.id) !== id)
+          : current.map((item) => ((item.lineId || item.id) === id ? { ...item, quantity } : item));
+      const normalized = normalizePhotoHolderCart(rawNext, basePhotoHolderIds);
+      if (normalized !== rawNext) promoted = true;
+      return normalized;
+    });
+    if (promoted) {
+      setNotice("Updated your remaining photo holder to standard single-holder pricing ($19.99 CAD, free shipping included).");
+    }
+  };
+  const addBatch = (entries: CartBatchEntry[], summaryNotice?: string) => {
+    if (!entries.length) return false;
+    const requestedBySku = new Map<string, number>();
+    for (const entry of entries) {
+      if (
+        !products.some((p) => p.id === entry.id && !("launchReady" in p && p.launchReady === false)) ||
+        !Number.isInteger(entry.quantity) ||
+        entry.quantity < 1 ||
+        entry.quantity > 20
+      ) {
+        return false;
+      }
+      const sku = fulfillmentSku(entry.id, mode);
+      requestedBySku.set(sku, (requestedBySku.get(sku) || 0) + entry.quantity);
+    }
+    for (const entry of entries) {
+      const sku = fulfillmentSku(entry.id, mode);
+      const totalRequested = requestedBySku.get(sku) || 0;
+      if (totalRequested > remainingFor(entry.id)) {
+        setNotice("That quantity is not available. Check the remaining stock or refresh your cart.");
+        return false;
+      }
+    }
+    setItems((current) => {
+      let next = [...current];
+      for (const entry of entries) {
+        const photo = entry.attributes?.length;
+        const existingLine = next.find(
+          (item) =>
+            item.id === entry.id &&
+            JSON.stringify(item.attributes || []) === JSON.stringify(entry.attributes || []),
+        );
+        const lineId = existingLine
+          ? existingLine.lineId || existingLine.id
+          : photo
+            ? `${entry.id}:${crypto.randomUUID()}`
+            : entry.id;
+        if (existingLine) {
+          next = next.map((item) =>
             (item.lineId || item.id) === lineId
               ? {
                   ...item,
-                  quantity: Math.min(20, item.quantity + quantity),
-                  ...(attributes?.length ? { attributes } : item.attributes ? { attributes: item.attributes } : {}),
+                  quantity: Math.min(20, item.quantity + entry.quantity),
+                  ...(entry.attributes?.length
+                    ? { attributes: entry.attributes }
+                    : item.attributes
+                      ? { attributes: item.attributes }
+                      : {}),
                 }
               : item,
-          )
-        : [...current, { id, ...(photo ? { lineId } : {}), quantity, ...(attributes?.length ? { attributes } : {}) }];
+          );
+        } else {
+          next.push({
+            id: entry.id,
+            ...(photo ? { lineId } : {}),
+            quantity: entry.quantity,
+            ...(entry.attributes?.length ? { attributes: entry.attributes } : {}),
+          });
+        }
+      }
+      return normalizePhotoHolderCart(next, basePhotoHolderIds);
     });
-    setNotice(
-      `${products.find((p) => p.id === id)!.name} added to cart.`,
-    );
+    const firstProd = products.find((p) => p.id === entries[0].id);
+    setNotice(summaryNotice || `${firstProd?.name || "Item"} added to cart.`);
     setDrawerOpen(true);
-    if (catalogLoaded) trackShop("add_to_cart", [{id, quantity, priceCents: priceFor(id, products.find(p => p.id === id)!.priceCents)}], mode);
-    else setPendingEvents(events => [...events, { id, quantity, mode }]);
+    if (catalogLoaded) {
+      trackShop(
+        "add_to_cart",
+        entries.map((entry) => ({
+          id: entry.id,
+          quantity: entry.quantity,
+          priceCents: priceFor(entry.id, products.find((p) => p.id === entry.id)!.priceCents),
+        })),
+        mode,
+      );
+    } else {
+      setPendingEvents((events) => [
+        ...events,
+        ...entries.map((entry) => ({ id: entry.id, quantity: entry.quantity, mode })),
+      ]);
+    }
     return true;
   };
+  const add = (id: string, quantity: number, attributes?: CartAttribute[]) =>
+    addBatch([{ id, quantity, attributes }]);
   const subtotal = items.reduce((sum, item) => {
     const prod = products.find((p) => p.id === item.id);
     return sum + (prod ? priceFor(prod.id, prod.priceCents) * item.quantity : 0);
@@ -132,6 +211,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         items,
         setQuantity,
         add,
+        addBatch,
         clear: () => setItems([]),
         notice,
         remainingFor,
@@ -175,12 +255,26 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                 items.map((item) => {
                   const prod = products.find((p) => p.id === item.id);
                   if (!prod) return null;
-                  const thumb = prod.images?.[0]?.thumb || prod.images?.[0]?.src;
+                  const designSku =
+                    item.id === PHOTO_HOLDER_ADDON_SKU
+                      ? item.attributes?.find((a) => a.key === "Design SKU")?.value
+                      : undefined;
+                  const visualProd = (designSku && products.find((p) => p.id === designSku)) || prod;
+                  const thumb = visualProd.images?.[0]?.thumb || visualProd.images?.[0]?.src;
+                  const designLabel =
+                    item.attributes?.find((a) => a.key === "Holder design")?.value ||
+                    item.attributes?.find((a) => a.key === "Holder designs")?.value;
+                  const slotLabel = item.attributes?.find((a) => a.key === "Holder slot")?.value;
                   return (
                     <div key={item.lineId || item.id} className="mini-cart-item">
                       {thumb && <img src={thumb} alt="" width="64" height="64" />}
                       <div className="mini-cart-item-info">
                         <strong>{prod.name}</strong>
+                        {(designLabel || slotLabel) && (
+                          <small className="mini-cart-item-meta">
+                            {[slotLabel, designLabel].filter(Boolean).join(" · ")}
+                          </small>
+                        )}
                         <small>
                           Qty {item.quantity} · {money(priceFor(prod.id, prod.priceCents) * item.quantity)} CAD
                         </small>

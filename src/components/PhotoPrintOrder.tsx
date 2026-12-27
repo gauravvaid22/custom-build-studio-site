@@ -1,13 +1,21 @@
 import { StockStatus } from "./StockStatus";
 import { trackShopInteraction } from "./Analytics";
-import { FormEvent, useEffect, useState } from "react";
+import { DragEvent, FormEvent, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { type CatalogProduct } from "../data/catalog";
 import { useLiveCatalog } from "../lib/catalogAvailability";
-import { useCart, money } from "./Cart";
+import { useCart, money, type CartBatchEntry } from "./Cart";
 import { useShopifyCatalog } from "./ShopifyCatalog";
 import { uploadPhoto } from "./LithophaneProduct";
 import { consumeVisualizerHandoff } from "../lib/photoHandoff";
+import {
+  computePhotoHolderSavingsCents,
+  computePhotoHolderTotalCents,
+  PHOTO_HOLDER_ADDON_SKU,
+  PHOTO_HOLDER_GROUP_ID,
+  PHOTO_HOLDER_MAX_QTY,
+  PHOTO_HOLDER_PACK3_SKU,
+} from "../lib/photoHolderPricing";
 import frames from "../../commerce/photo-frames-source.json";
 
 export type PhotoPrintGuide = {
@@ -440,7 +448,7 @@ export function PhotoMixPackOrder({
   initialDesignId?: string;
 }) {
   const { products } = useLiveCatalog();
-  const { add, remainingFor } = useCart();
+  const { items, addBatch, remainingFor } = useCart();
   const { priceFor } = useShopifyCatalog();
 
   const cfg = product.mixPackConfig || {};
@@ -449,16 +457,21 @@ export function PhotoMixPackOrder({
   const attributeKey = cfg.attributeKey || "Holder designs";
   const offers = product.bundleOffers || [];
   const designs = product.groupedDesigns || [];
-  const packSizes = [1, ...offers.map(o => o.quantity)];
+  const addonCfg = product.addonPricing;
+  const maxQty = addonCfg?.maxQuantity || PHOTO_HOLDER_MAX_QTY;
+  const addonSku = addonCfg?.sku || PHOTO_HOLDER_ADDON_SKU;
+  const pack3Offer = offers.find((o) => o.quantity === 3) || offers[0];
+  const pack3Sku = pack3Offer?.sku || PHOTO_HOLDER_PACK3_SKU;
 
-  const [size, setSize] = useState<number>(initialDesignId ? 1 : (offers[0]?.quantity || 3));
   const [choices, setChoices] = useState<Record<string, number>>(() =>
-    initialDesignId && designs.some(d => d.id === initialDesignId)
+    initialDesignId && designs.some((d) => d.id === initialDesignId)
       ? { [initialDesignId]: 1 }
       : {},
   );
-  const [files, setFiles] = useState<(File | null)[]>([null, null, null]);
-  const [previews, setPreviews] = useState<string[]>(["", "", ""]);
+  const [photoMode, setPhotoMode] = useState<"same" | "different">("same");
+  const [slotFiles, setSlotFiles] = useState<Record<number, File | null>>({});
+  const [slotPreviews, setSlotPreviews] = useState<Record<number, string>>({});
+  const [draggingSlot, setDraggingSlot] = useState<number | null>(null);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -466,118 +479,348 @@ export function PhotoMixPackOrder({
   const [added, setAdded] = useState(false);
 
   useEffect(() => {
-    const urls = files.map(f => (f ? URL.createObjectURL(f) : ""));
-    setPreviews(urls);
+    setChoices(
+      initialDesignId && designs.some((d) => d.id === initialDesignId)
+        ? { [initialDesignId]: 1 }
+        : {},
+    );
+    setAdded(false);
+    setError("");
+  }, [initialDesignId]);
+
+  useEffect(() => {
+    const urls: Record<number, string> = {};
+    for (const [k, f] of Object.entries(slotFiles)) {
+      if (f) urls[Number(k)] = URL.createObjectURL(f);
+    }
+    setSlotPreviews(urls);
     return () => {
-      urls.forEach(u => {
+      Object.values(urls).forEach((u) => {
         if (u) URL.revokeObjectURL(u);
       });
     };
-  }, [files]);
+  }, [slotFiles]);
 
-  const count = Object.values(choices).reduce((a, b) => a + b, 0);
-  const offer = offers.find(o => o.quantity === size);
-  const pack = products.find(p => p.id === offer?.sku);
-  const chosenSingleDesign = designs.find(d => choices[d.id] === 1);
-  const singleProduct = products.find(p => p.id === chosenSingleDesign?.optionIds[0]);
-  const targetSku = size === 1 ? (singleProduct?.id || designs[0]?.optionIds[0] || product.id) : (offer?.sku || product.id);
-  const available = remainingFor(targetSku);
-  const singlePriceCents = singleProduct
-    ? priceFor(singleProduct.id, singleProduct.priceCents)
-    : priceFor(designs[0]?.optionIds[0] || product.id, product.priceCents);
-  const activePriceCents = size === 1
-    ? singlePriceCents
-    : (pack ? priceFor(pack.id, pack.priceCents) : priceFor(product.id, product.priceCents));
-
-  const pickFile = (slot: number, candidate?: File) => {
-    setAdded(false);
-    setError("");
-    if (candidate) {
-      if (!VALID_PHOTO_TYPES.includes(candidate.type.toLowerCase())) {
-        setError("Choose a JPG, PNG, WebP or HEIC photo.");
-        return;
-      }
-      if (candidate.size === 0 || candidate.size > 25 * 1024 * 1024) {
-        setError("Choose a photo between 1 byte and 25 MB.");
-        return;
+  const selectedSlots = useMemo(() => {
+    const list: { index: number; designId: string; optionId: string; label: string }[] = [];
+    for (const design of designs) {
+      const qty = choices[design.id] || 0;
+      const optionId = design.optionIds[0] || design.id;
+      for (let i = 0; i < qty; i++) {
+        list.push({
+          index: list.length,
+          designId: design.id,
+          optionId,
+          label: design.label,
+        });
       }
     }
-    setFiles(prev => prev.map((f, idx) => (idx === slot ? (candidate || null) : f)));
-  };
+    return list;
+  }, [designs, choices]);
+
+  const totalSelected = selectedSlots.length;
+
+  useEffect(() => {
+    if (totalSelected <= 1 && photoMode !== "same") {
+      setPhotoMode("same");
+    }
+  }, [totalSelected, photoMode]);
+
+  const basePhotoHolderIds = useMemo(
+    () =>
+      new Set(
+        products
+          .filter(
+            (p) =>
+              "listingGroup" in p &&
+              p.listingGroup === PHOTO_HOLDER_GROUP_ID &&
+              !p.purchaseOnly &&
+              !("variantOf" in p),
+          )
+          .map((p) => p.id),
+      ),
+    [products],
+  );
+
+  const hasCartAnchor = useMemo(
+    () =>
+      items.some(
+        (item) =>
+          item.quantity > 0 &&
+          (item.id === pack3Sku || basePhotoHolderIds.has(item.id)),
+      ),
+    [items, pack3Sku, basePhotoHolderIds],
+  );
+
+  const firstSingleProd =
+    products.find((p) => p.id === selectedSlots[0]?.optionId) ||
+    products.find((p) => p.id === designs[0]?.optionIds[0]);
+  const pack3Prod = products.find((p) => p.id === pack3Sku);
+  const addonProd = products.find((p) => p.id === addonSku);
+
+  const singlePriceCents = firstSingleProd
+    ? priceFor(firstSingleProd.id, firstSingleProd.priceCents)
+    : priceFor(product.id, product.priceCents);
+  const pack3PriceCents = pack3Prod
+    ? priceFor(pack3Prod.id, pack3Prod.priceCents)
+    : 3499;
+  const addonPriceCents = addonProd
+    ? priceFor(addonProd.id, addonProd.priceCents)
+    : addonCfg?.extraPriceCents || 900;
+
+  const standardTotalCents = computePhotoHolderTotalCents(
+    totalSelected,
+    singlePriceCents,
+    pack3PriceCents,
+    addonPriceCents,
+  );
+  const effectiveTotalCents =
+    totalSelected === 0
+      ? 0
+      : hasCartAnchor
+        ? totalSelected * addonPriceCents
+        : standardTotalCents;
+  const savingsCents = hasCartAnchor
+    ? Math.max(0, totalSelected * singlePriceCents - effectiveTotalCents)
+    : computePhotoHolderSavingsCents(
+        totalSelected,
+        singlePriceCents,
+        pack3PriceCents,
+        addonPriceCents,
+      );
+  const perHolderCents =
+    totalSelected > 0 ? Math.round(effectiveTotalCents / totalSelected) : singlePriceCents;
+  const step3DeltaCents = Math.max(0, pack3PriceCents - (singlePriceCents + addonPriceCents));
+
+  const primaryFile = slotFiles[0] || null;
+  const stockCheckIds =
+    totalSelected === 0
+      ? [designs[0]?.optionIds[0] || product.id]
+      : hasCartAnchor
+        ? [addonSku]
+        : totalSelected === 1
+          ? [selectedSlots[0].optionId]
+          : totalSelected === 2
+            ? [selectedSlots[0].optionId, addonSku]
+            : totalSelected === 3
+              ? [pack3Sku]
+              : [pack3Sku, addonSku];
+  const canFulfillStock = stockCheckIds.every((id) => remainingFor(id) >= 1);
 
   const updateChoice = (designId: string, nextVal: number, previewOptionId: string) => {
     setAdded(false);
     setError("");
-    if (size === 1) {
-      setChoices(nextVal > 0 ? { [designId]: 1 } : {});
-      if (nextVal > 0) onPreview(previewOptionId);
+    const current = choices[designId] || 0;
+    const maxAllowed = maxQty - totalSelected + current;
+    if (!Number.isInteger(nextVal) || nextVal < 0 || nextVal > maxAllowed) return;
+    setChoices((prev) => {
+      const next = { ...prev };
+      if (nextVal === 0) delete next[designId];
+      else next[designId] = nextVal;
+      return next;
+    });
+    if (nextVal > current) onPreview(previewOptionId);
+  };
+
+  const pickFile = (slot: number, candidate?: File) => {
+    setAdded(false);
+    setError("");
+    if (!candidate) {
+      setSlotFiles((prev) => {
+        const next = { ...prev };
+        delete next[slot];
+        return next;
+      });
       return;
     }
-    const current = choices[designId] || 0;
-    const maxAllowed = size - count + current;
-    if (Number.isInteger(nextVal) && nextVal >= 0 && nextVal <= maxAllowed) {
-      setChoices(prev => ({ ...prev, [designId]: nextVal }));
-      if (nextVal > current) onPreview(previewOptionId);
+    if (!VALID_PHOTO_TYPES.includes(candidate.type.toLowerCase())) {
+      setError("Choose a JPG, PNG, WebP or HEIC photo.");
+      return;
     }
+    if (candidate.size === 0 || candidate.size > 25 * 1024 * 1024) {
+      setError("Choose a photo between 1 byte and 25 MB.");
+      return;
+    }
+    setSlotFiles((prev) => ({ ...prev, [slot]: candidate }));
+  };
+
+  const handleDrop = (slot: number, event: DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    setDraggingSlot(null);
+    if (busy) return;
+    const dropped = event.dataTransfer.files?.[0];
+    if (dropped) pickFile(slot, dropped);
   };
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (busy) return;
-    if (count !== size) {
-      setError(`Choose exactly ${size} ${size === 1 ? unitSingular : unitPlural} before adding to cart.`);
+    if (totalSelected < 1) {
+      setError(`Choose at least 1 ${unitSingular} design before adding to cart.`);
       return;
     }
-    if (!files[0]) {
-      setError("Upload at least one photo before adding to cart.");
+    if (!primaryFile) {
+      setError("Upload your photo before adding to cart.");
       return;
     }
-    if (available < 1) {
-      setError("This option is currently out of stock.");
+    if (!canFulfillStock) {
+      setError("This quantity is currently out of stock.");
       return;
     }
+
     setBusy(true);
     setProgress(0);
     setError("");
     setAdded(false);
     try {
-      const selectedFiles = size === 1 ? [files[0]] : files.slice(0, size).filter((f): f is File => Boolean(f));
-      const uploadedList: { referenceUrl: string; name: string }[] = [];
-      for (let i = 0; i < selectedFiles.length; i++) {
-        const uploaded = await uploadPhoto(selectedFiles[i], pct => {
-          setProgress(Math.round(((i * 100) + pct) / selectedFiles.length));
-        });
-        uploadedList.push(uploaded);
+      const slotsToUpload: { slotIdx: number; file: File }[] = [];
+      if (photoMode === "same" || totalSelected === 1) {
+        slotsToUpload.push({ slotIdx: 0, file: primaryFile });
+      } else {
+        slotsToUpload.push({ slotIdx: 0, file: primaryFile });
+        for (let i = 1; i < totalSelected; i++) {
+          const f = slotFiles[i];
+          if (f) slotsToUpload.push({ slotIdx: i, file: f });
+        }
       }
-      trackShopInteraction("personalization_upload", { item_id: targetSku });
 
-      const summary = designs
-        .filter(d => choices[d.id])
-        .map(d => `${d.label} × ${choices[d.id]}`)
-        .join("; ");
+      const uploadedBySlot = new Map<number, { referenceUrl: string; name: string }>();
+      for (let i = 0; i < slotsToUpload.length; i++) {
+        const entry = slotsToUpload[i];
+        const uploaded = await uploadPhoto(entry.file, (pct) => {
+          setProgress(Math.round((i * 100 + pct) / slotsToUpload.length));
+        });
+        uploadedBySlot.set(entry.slotIdx, uploaded);
+      }
 
-      const attributes = [
-        ...(size > 1
-          ? [
-              { key: attributeKey, value: summary },
-              { key: "Pack size", value: `${size} ${unitPlural}` },
-            ]
-          : []),
-        { key: "Personalization photo", value: new URL(uploadedList[0].referenceUrl, window.location.origin).href },
-        ...(uploadedList[1] ? [{ key: "Personalization photo 2", value: new URL(uploadedList[1].referenceUrl, window.location.origin).href }] : []),
-        ...(uploadedList[2] ? [{ key: "Personalization photo 3", value: new URL(uploadedList[2].referenceUrl, window.location.origin).href }] : []),
-        { key: "Original filename", value: uploadedList.map(u => u.name).join(", ") },
-        {
-          key: "Included photo print",
-          value: size === 1
-            ? `One ${frames.photoPrint.widthInches} × ${frames.photoPrint.heightInches} inch photo printed, trimmed and fitted per holder`
-            : `${size} × (${frames.photoPrint.widthInches} × ${frames.photoPrint.heightInches} inch) photos printed, trimmed and fitted (${uploadedList.length === 1 ? "same photo in all " + size : uploadedList.length + " photos uploaded"})`,
-        },
-        ...(note.trim() ? [{ key: "Photo instructions", value: note.trim().slice(0, 500) }] : []),
-      ];
+      const primaryUploaded = uploadedBySlot.get(0)!;
+      const urlForSlot = (idx: number) => {
+        const u = photoMode === "different" ? uploadedBySlot.get(idx) || primaryUploaded : primaryUploaded;
+        return new URL(u.referenceUrl, window.location.origin).href;
+      };
+      const nameForSlot = (idx: number) => {
+        const u = photoMode === "different" ? uploadedBySlot.get(idx) || primaryUploaded : primaryUploaded;
+        return u.name;
+      };
 
-      if (!add(targetSku, 1, attributes)) {
-        throw new Error("Unable to add this item. Check your cart; the requested quantity is no longer available.");
+      const trimmedNote = note.trim().slice(0, 500);
+      const printSizeLabel = `${frames.photoPrint.widthInches} × ${frames.photoPrint.heightInches} inch`;
+
+      const buildAddonEntry = (
+        slot: (typeof selectedSlots)[number],
+        slotNumber: number,
+      ): CartBatchEntry => ({
+        id: addonSku,
+        quantity: 1,
+        attributes: [
+          { key: "Design SKU", value: slot.optionId },
+          { key: "Holder design", value: slot.label },
+          { key: "Holder slot", value: `Holder #${slotNumber} of ${totalSelected}` },
+          { key: "Personalization photo", value: urlForSlot(slotNumber - 1) },
+          { key: "Original filename", value: nameForSlot(slotNumber - 1) },
+          {
+            key: "Included photo print",
+            value: `One ${printSizeLabel} photo printed, trimmed and fitted`,
+          },
+          ...(trimmedNote ? [{ key: "Photo instructions", value: trimmedNote }] : []),
+        ],
+      });
+
+      const summarizeSubset = (subset: typeof selectedSlots) => {
+        const counts = new Map<string, number>();
+        for (const s of subset) counts.set(s.label, (counts.get(s.label) || 0) + 1);
+        return [...counts.entries()].map(([label, q]) => `${label} × ${q}`).join("; ");
+      };
+
+      const batchEntries: CartBatchEntry[] = [];
+
+      if (hasCartAnchor) {
+        selectedSlots.forEach((slot, idx) => {
+          batchEntries.push(buildAddonEntry(slot, idx + 1));
+        });
+      } else if (totalSelected === 1) {
+        batchEntries.push({
+          id: selectedSlots[0].optionId,
+          quantity: 1,
+          attributes: [
+            { key: "Personalization photo", value: urlForSlot(0) },
+            { key: "Original filename", value: nameForSlot(0) },
+            {
+              key: "Included photo print",
+              value: `One ${printSizeLabel} photo printed, trimmed and fitted per holder`,
+            },
+            ...(trimmedNote ? [{ key: "Photo instructions", value: trimmedNote }] : []),
+          ],
+        });
+      } else if (totalSelected === 2) {
+        batchEntries.push({
+          id: selectedSlots[0].optionId,
+          quantity: 1,
+          attributes: [
+            { key: "Holder slot", value: "Holder #1 of 2" },
+            { key: "Personalization photo", value: urlForSlot(0) },
+            { key: "Original filename", value: nameForSlot(0) },
+            {
+              key: "Included photo print",
+              value: `One ${printSizeLabel} photo printed, trimmed and fitted`,
+            },
+            ...(trimmedNote ? [{ key: "Photo instructions", value: trimmedNote }] : []),
+          ],
+        });
+        batchEntries.push(buildAddonEntry(selectedSlots[1], 2));
+      } else {
+        const baseThree = selectedSlots.slice(0, 3);
+        const packPhotoUrls = [urlForSlot(0), urlForSlot(1), urlForSlot(2)];
+        const uniquePackNames = [...new Set([nameForSlot(0), nameForSlot(1), nameForSlot(2)])];
+        const distinctPhoto2 = packPhotoUrls[1] !== packPhotoUrls[0] ? packPhotoUrls[1] : null;
+        const distinctPhoto3 =
+          packPhotoUrls[2] !== packPhotoUrls[0] && packPhotoUrls[2] !== packPhotoUrls[1]
+            ? packPhotoUrls[2]
+            : null;
+        const distinctCountInPack = 1 + (distinctPhoto2 ? 1 : 0) + (distinctPhoto3 ? 1 : 0);
+
+        batchEntries.push({
+          id: pack3Sku,
+          quantity: 1,
+          attributes: [
+            {
+              key: attributeKey,
+              value:
+                totalSelected > 3
+                  ? `${summarizeSubset(baseThree)} (Holders #1–3 of ${totalSelected})`
+                  : summarizeSubset(baseThree),
+            },
+            {
+              key: "Pack size",
+              value:
+                totalSelected > 3
+                  ? `3-pack base of ${totalSelected}-${unitSingular} set`
+                  : `3 ${unitPlural}`,
+            },
+            { key: "Personalization photo", value: packPhotoUrls[0] },
+            ...(distinctPhoto2 ? [{ key: "Personalization photo 2", value: distinctPhoto2 }] : []),
+            ...(distinctPhoto3 ? [{ key: "Personalization photo 3", value: distinctPhoto3 }] : []),
+            { key: "Original filename", value: uniquePackNames.join(", ") },
+            {
+              key: "Included photo print",
+              value: `3 × (${printSizeLabel}) photos printed, trimmed and fitted (${distinctCountInPack === 1 ? "same photo in all 3" : `${distinctCountInPack} distinct photos`})`,
+            },
+            ...(trimmedNote ? [{ key: "Photo instructions", value: trimmedNote }] : []),
+          ],
+        });
+
+        for (let i = 3; i < totalSelected; i++) {
+          batchEntries.push(buildAddonEntry(selectedSlots[i], i + 1));
+        }
+      }
+
+      trackShopInteraction("personalization_upload", { item_id: batchEntries[0].id });
+
+      const noticeMsg = `${totalSelected} personalized photo ${totalSelected === 1 ? unitSingular : unitPlural} (${money(effectiveTotalCents)} CAD) added to cart.`;
+      if (!addBatch(batchEntries, noticeMsg)) {
+        throw new Error(
+          "Unable to add this set. Check your cart; the requested quantity is no longer available.",
+        );
       }
       setAdded(true);
     } catch (failure) {
@@ -587,91 +830,165 @@ export function PhotoMixPackOrder({
     }
   }
 
+  const activeTier =
+    totalSelected === 0 ? 0 : totalSelected === 1 ? 1 : totalSelected === 2 ? 2 : totalSelected === 3 ? 3 : 4;
+  const visibleUploadSlots =
+    photoMode === "different" && totalSelected > 1
+      ? selectedSlots.map((slot, idx) => ({
+          slotIdx: idx,
+          title: `Holder #${idx + 1} — ${slot.label}`,
+          required: idx === 0,
+        }))
+      : [
+          {
+            slotIdx: 0,
+            title:
+              totalSelected > 1
+                ? `Your photo (printed for all ${totalSelected} holders)`
+                : "Your photo (2.5 × 2.5 in print included)",
+            required: true,
+          },
+        ];
+
   return (
     <form id="product-purchase-form" className="photo-print-order mix-pack-order" onSubmit={submit}>
       <div className="photo-print-steps" aria-label="How to personalize">
-        <span>① Pick 1, 2 or 3 designs</span>
+        <span>① Mix &amp; match 1–{maxQty} designs</span>
         <span>② Upload photo(s)</span>
-        <span>③ We print &amp; fit</span>
+        <span>③ We print, fit &amp; ship FREE</span>
       </div>
 
-      <fieldset>
-        <legend>Choose your pack</legend>
-        <div className="button-row">
-          {packSizes.map(q => {
-            const o = offers.find(item => item.quantity === q);
-            const p = products.find(item => item.id === o?.sku);
-            const offerPrice = q === 1 ? singlePriceCents : (p ? priceFor(p.id, p.priceCents) : product.priceCents);
-            return (
-              <button
-                type="button"
-                key={q}
-                aria-pressed={size === q}
-                disabled={busy}
-                className="button"
-                onClick={() => {
-                  setSize(q);
-                  setChoices(q === 1 && initialDesignId ? { [initialDesignId]: 1 } : {});
-                  setError("");
-                  setAdded(false);
-                }}
-              >
-                {q === 1 ? `1 ${unitSingular}` : o?.label || `Any ${q} ${unitPlural}`} · {money(offerPrice)}
-              </button>
-            );
-          })}
+      {/* Interactive Deal Ladder */}
+      <div className="photo-deal-ladder" role="region" aria-label="Mix and match bundle pricing">
+        <div className={`photo-deal-tier ${activeTier === 1 ? "is-active" : ""}`}>
+          <span className="photo-deal-qty">1 holder</span>
+          <strong>{money(singlePriceCents)}</strong>
+          <small>Free CA shipping</small>
         </div>
-        {size > 1 && (
-          <p className="small">
-            <strong>Best value — pick &amp; choose any {size} designs for {money(activePriceCents)} CAD!</strong> Mix different themes or pick duplicates.
-          </p>
-        )}
-      </fieldset>
+        <div className={`photo-deal-tier ${activeTier === 2 ? "is-active" : ""}`}>
+          <span className="photo-deal-qty">2 holders</span>
+          <strong>{money(singlePriceCents + addonPriceCents)}</strong>
+          <small>Save {money(singlePriceCents - addonPriceCents)}</small>
+        </div>
+        <div className={`photo-deal-tier is-featured ${activeTier === 3 ? "is-active" : ""}`}>
+          <span className="photo-deal-badge">★ Best Value</span>
+          <span className="photo-deal-qty">3 holders</span>
+          <strong>{money(pack3PriceCents)}</strong>
+          <small>{money(Math.round(pack3PriceCents / 3))}/ea · Save {money(3 * singlePriceCents - pack3PriceCents)}</small>
+        </div>
+        <div className={`photo-deal-tier ${activeTier === 4 ? "is-active" : ""}`}>
+          <span className="photo-deal-qty">4+ holders</span>
+          <strong>+{money(addonPriceCents)}/ea</strong>
+          <small>4 = {money(pack3PriceCents + addonPriceCents)} · 5 = {money(pack3PriceCents + 2 * addonPriceCents)}</small>
+        </div>
+      </div>
 
-      <fieldset>
-        <legend>
-          {size === 1 ? "Step 1 — Pick your design" : `Step 1 — Pick & choose any ${size} designs (${count} / ${size} selected)`}
-        </legend>
+      {/* Live Contextual Savings / Upsell Nudge */}
+      {hasCartAnchor ? (
+        <div className="photo-deal-nudge is-unlocked" role="status" aria-live="polite">
+          <strong>✓ Photo holder already in your cart!</strong> Every extra holder you add right now is just{" "}
+          <strong>{money(addonPriceCents)} CAD</strong> each (free shipping stays unlocked).
+        </div>
+      ) : totalSelected === 0 ? (
+        <div className="photo-deal-nudge" role="status" aria-live="polite">
+          Tap <strong>+</strong> on any design below to build your set — pick 1, 2, 3, 4, 5 or up to {maxQty} holders.
+        </div>
+      ) : totalSelected === 1 ? (
+        <div className="photo-deal-nudge" role="status" aria-live="polite">
+          <strong>1 holder selected ({money(singlePriceCents)} CAD)</strong> · Add a 2nd for +{money(addonPriceCents)}, or grab any{" "}
+          <strong>3 for {money(pack3PriceCents)}</strong> (save {money(3 * singlePriceCents - pack3PriceCents)}!).
+        </div>
+      ) : totalSelected === 2 ? (
+        <div className="photo-deal-nudge is-gold" role="status" aria-live="polite">
+          <strong>🔥 Only +{money(step3DeltaCents)} more to add a 3rd holder!</strong> Upgrade to 3 holders for{" "}
+          <strong>{money(pack3PriceCents)} CAD</strong> ({money(Math.round(pack3PriceCents / 3))} each) instead of 2 for{" "}
+          {money(singlePriceCents + addonPriceCents)}.
+        </div>
+      ) : totalSelected === 3 ? (
+        <div className="photo-deal-nudge is-unlocked" role="status" aria-live="polite">
+          <strong>✓ Best Value unlocked — 3 holders for {money(pack3PriceCents)} CAD</strong> (save {money(savingsCents)}!). Need 4, 5, or more? Every extra holder is just{" "}
+          <strong>+{money(addonPriceCents)}</strong>.
+        </div>
+      ) : (
+        <div className="photo-deal-nudge is-unlocked" role="status" aria-live="polite">
+          <strong>
+            ✓ {totalSelected} holders selected — {money(effectiveTotalCents)} CAD ({money(perHolderCents)} each)
+          </strong>{" "}
+          · You save <strong>{money(savingsCents)}</strong> + FREE tracked Canadian shipping!
+        </div>
+      )}
+
+      {/* Step 1 — Mix & Match Any Quantity Design Picker */}
+      <fieldset className="mix-pack-picker-fieldset">
+        <div className="mix-pack-legend-row">
+          <legend>
+            Step 1 — Pick your designs ({totalSelected} selected{totalSelected > 0 ? ` · ${money(effectiveTotalCents)} CAD` : ""})
+          </legend>
+          {totalSelected > 0 && (
+            <button
+              type="button"
+              className="text-link mix-pack-clear-btn"
+              disabled={busy}
+              onClick={() => {
+                setChoices({});
+                setAdded(false);
+                setError("");
+              }}
+            >
+              Clear all
+            </button>
+          )}
+        </div>
         <div className="mix-pack-grid">
-          {designs.map(design => {
-            const opt = products.find(p => p.id === design.optionIds[0]);
+          {designs.map((design) => {
+            const opt = products.find((p) => p.id === design.optionIds[0]);
             const qty = choices[design.id] || 0;
-            const thumb = opt?.images?.[0]?.thumb;
+            const thumb = opt?.images?.[0]?.thumb || opt?.images?.[0]?.src;
             return (
               <div
                 key={design.id}
                 className={`mix-pack-card ${qty > 0 ? "is-selected" : ""}`}
                 onClick={() => {
                   if (opt) onPreview(opt.id);
-                  if (size === 1) updateChoice(design.id, 1, opt?.id || design.optionIds[0]);
                 }}
               >
-                {thumb && <img src={thumb} alt={design.label} width={96} height={96} loading="lazy" />}
+                {thumb && (
+                  <img
+                    src={thumb}
+                    alt={design.label}
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                  />
+                )}
                 <div className="mix-pack-card-info">
                   <strong>{design.label}</strong>
-                  {size === 1 ? (
-                    <span className="small">{qty > 0 ? "✓ Selected" : "Tap to choose"}</span>
-                  ) : (
-                    <div className="mix-pack-stepper" onClick={e => e.stopPropagation()}>
-                      <button
-                        type="button"
-                        aria-label={`Remove one ${design.label}`}
-                        disabled={busy || qty === 0}
-                        onClick={() => updateChoice(design.id, qty - 1, opt?.id || design.optionIds[0])}
-                      >
-                        −
-                      </button>
-                      <span aria-live="polite">{qty}</span>
-                      <button
-                        type="button"
-                        aria-label={`Add one ${design.label}`}
-                        disabled={busy || count >= size}
-                        onClick={() => updateChoice(design.id, qty + 1, opt?.id || design.optionIds[0])}
-                      >
-                        +
-                      </button>
-                    </div>
-                  )}
+                  <span className="mix-pack-card-sub">
+                    {qty > 0 ? `${qty} in your set` : "Tap to preview"}
+                  </span>
+                </div>
+                <div className="mix-pack-stepper" onClick={(e) => e.stopPropagation()}>
+                  <button
+                    type="button"
+                    className="mix-pack-step-btn"
+                    aria-label={`Remove one ${design.label}`}
+                    disabled={busy || qty === 0}
+                    onClick={() => updateChoice(design.id, qty - 1, opt?.id || design.optionIds[0])}
+                  >
+                    −
+                  </button>
+                  <span className="mix-pack-qty-val" aria-live="polite">
+                    {qty}
+                  </span>
+                  <button
+                    type="button"
+                    className="mix-pack-step-btn"
+                    aria-label={`Add one ${design.label}`}
+                    disabled={busy || totalSelected >= maxQty}
+                    onClick={() => updateChoice(design.id, qty + 1, opt?.id || design.optionIds[0])}
+                  >
+                    +
+                  </button>
                 </div>
               </div>
             );
@@ -679,65 +996,104 @@ export function PhotoMixPackOrder({
         </div>
       </fieldset>
 
-      <strong>{size === 1 ? "Step 2 — Upload your photo (print included)" : `Step 2 — Upload 1 to ${size} photos (all ${size} prints included)`}</strong>
-      <figure className="photo-print-size-guide">
-        <svg viewBox="0 0 240 190" role="img" aria-label={`Square photo: ${frames.photoPrint.widthInches} by ${frames.photoPrint.heightInches} inches. Diagram not to scale.`}>
-          <rect x="60" y="48" width="120" height="120" rx="4" fill="currentColor" fillOpacity=".06" stroke="currentColor" strokeWidth="2" />
-          <path d="M60 34H180 M60 29V39 M180 29V39 M44 48V168 M39 48H49 M39 168H49" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          <text x="120" y="22" textAnchor="middle">{frames.photoPrint.widthInches} inches</text>
-          <text x="27" y="108" textAnchor="middle" transform="rotate(-90 27 108)">{frames.photoPrint.heightInches} inches</text>
-          <text x="120" y="106" textAnchor="middle">Your photo</text>
-          <text x="120" y="126" textAnchor="middle" fontSize="12">Square print</text>
-        </svg>
-        <figcaption>
-          <strong>{frames.photoPrint.widthInches} × {frames.photoPrint.heightInches} inch photo</strong>
-          <span>{frames.photoPrint.widthMm} × {frames.photoPrint.heightMm} mm · printed &amp; fitted</span>
-          <small>{size > 1 ? `Upload 1 photo for all ${size} holders, or up to ${size} separate photos.` : "Photo size, not holder size. Diagram not to scale."}</small>
-        </figcaption>
-      </figure>
+      {/* Step 2 — Styled Drag-and-Drop Photo Upload */}
+      <div className="photo-upload-section">
+        <div className="photo-upload-header">
+          <strong>
+            Step 2 — Upload your photo{totalSelected > 1 && photoMode === "different" ? "s" : ""} (print included)
+          </strong>
+          <small>
+            {frames.photoPrint.widthInches} × {frames.photoPrint.heightInches} in ({frames.photoPrint.widthMm} ×{" "}
+            {frames.photoPrint.heightMm} mm) square print — cropped, printed &amp; fitted in Edmonton.
+          </small>
+        </div>
 
-      <label className="photo-print-file">
-        {size === 1 ? "Your photo" : `Photo 1 (required — used for all ${size} if additional slots are left blank)`}
-        <input type="file" required disabled={busy} accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={e => pickFile(0, e.target.files?.[0])} />
-        <small>JPG, PNG, WebP or HEIC · up to 25 MB</small>
-      </label>
-      {previews[0] && (
-        <figure className="photo-print-preview">
-          <img src={previews[0]} alt="Photo 1 preview" />
-          <figcaption>Photo 1 · final crop may differ</figcaption>
-        </figure>
-      )}
+        {totalSelected > 1 && (
+          <div className="photo-upload-mode" role="group" aria-label="Choose how to assign photos to holders">
+            <button
+              type="button"
+              className={photoMode === "same" ? "is-active" : ""}
+              aria-pressed={photoMode === "same"}
+              disabled={busy}
+              onClick={() => setPhotoMode("same")}
+            >
+              Same photo in all {totalSelected} holders
+            </button>
+            <button
+              type="button"
+              className={photoMode === "different" ? "is-active" : ""}
+              aria-pressed={photoMode === "different"}
+              disabled={busy}
+              onClick={() => setPhotoMode("different")}
+            >
+              Different photo for each holder
+            </button>
+          </div>
+        )}
 
-      {size > 1 && (
-        <>
-          <label className="photo-print-file">
-            Photo 2 (optional — different photo for holder #2)
-            <input type="file" disabled={busy} accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={e => pickFile(1, e.target.files?.[0])} />
-            <small>Optional · leave blank to reuse Photo 1</small>
-          </label>
-          {previews[1] && (
-            <figure className="photo-print-preview">
-              <img src={previews[1]} alt="Photo 2 preview" />
-              <figcaption>Photo 2 · final crop may differ</figcaption>
-            </figure>
-          )}
-          {size >= 3 && (
-            <>
-              <label className="photo-print-file">
-                Photo 3 (optional — different photo for holder #3)
-                <input type="file" disabled={busy} accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={e => pickFile(2, e.target.files?.[0])} />
-                <small>Optional · leave blank to reuse Photo 1</small>
-              </label>
-              {previews[2] && (
-                <figure className="photo-print-preview">
-                  <img src={previews[2]} alt="Photo 3 preview" />
-                  <figcaption>Photo 3 · final crop may differ</figcaption>
-                </figure>
-              )}
-            </>
-          )}
-        </>
-      )}
+        <div className="photo-dropzone-list">
+          {visibleUploadSlots.map(({ slotIdx, title, required }) => {
+            const currentFile = slotFiles[slotIdx] || null;
+            const previewUrl = slotPreviews[slotIdx] || "";
+            const isDragging = draggingSlot === slotIdx;
+            return (
+              <div key={slotIdx} className={`photo-dropzone-wrap ${currentFile ? "has-file" : ""}`}>
+                <label
+                  className={`photo-dropzone ${isDragging ? "is-dragging" : ""} ${currentFile ? "has-preview" : ""}`}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    if (!busy) setDraggingSlot(slotIdx);
+                  }}
+                  onDragLeave={() => setDraggingSlot((prev) => (prev === slotIdx ? null : prev))}
+                  onDrop={(e) => handleDrop(slotIdx, e)}
+                >
+                  <input
+                    type="file"
+                    required={required && !currentFile}
+                    disabled={busy}
+                    accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/jpeg,image/png,image/webp,image/heic,image/heif"
+                    onChange={(e) => pickFile(slotIdx, e.target.files?.[0])}
+                  />
+                  {previewUrl ? (
+                    <div className="photo-dropzone-filled">
+                      <img src={previewUrl} alt={`${title} preview`} width={84} height={84} />
+                      <div className="photo-dropzone-meta">
+                        <strong>{title}</strong>
+                        <span>✓ {currentFile?.name}</span>
+                        <small>Click or drop a new image to replace · Final crop fitted to 2.5 × 2.5 in</small>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="photo-dropzone-empty">
+                      <span className="photo-dropzone-icon" aria-hidden="true">
+                        ↑
+                      </span>
+                      <div>
+                        <strong>{title}</strong>
+                        <span>
+                          {required
+                            ? "Click to choose or drag & drop your photo"
+                            : "Optional — leave blank to reuse Photo #1"}
+                        </span>
+                        <small>JPG, PNG, WebP or HEIC · up to 25 MB</small>
+                      </div>
+                    </div>
+                  )}
+                </label>
+                {currentFile && !busy && (
+                  <button
+                    type="button"
+                    className="text-link photo-dropzone-clear"
+                    onClick={() => pickFile(slotIdx, undefined)}
+                  >
+                    Remove photo
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
 
       <label>
         Photo instructions (optional)
@@ -746,35 +1102,59 @@ export function PhotoMixPackOrder({
           maxLength={500}
           disabled={busy}
           value={note}
-          onChange={e => setNote(e.target.value)}
-          placeholder={size > 1 ? "Example: Photo 1 in Daisy Duo, Photo 2 in Paw Hold." : "Keep both faces in the crop, for example."}
+          onChange={(e) => setNote(e.target.value)}
+          placeholder={
+            totalSelected > 1
+              ? "Example: Keep both faces centered, or any special notes for specific holders."
+              : "Keep both faces centered in the square crop, for example."
+          }
         />
       </label>
 
-      <StockStatus ids={[targetSku]} />
+      <StockStatus ids={stockCheckIds} />
       {busy && (
-        <div className="photo-upload-progress" role="progressbar" aria-label="Attaching your photo" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
+        <div
+          className="photo-upload-progress"
+          role="progressbar"
+          aria-label="Attaching your photo"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
+        >
           <span style={{ width: `${progress}%` }} />
-          <strong>Attaching your photo… {progress}%</strong>
+          <strong>Attaching your photo{photoMode === "different" && totalSelected > 1 ? "s" : ""}… {progress}%</strong>
         </div>
       )}
-      {error && <p className="shop-checkout-error" role="alert">{error}</p>}
-      <button className="button" disabled={!files[0] || count !== size || busy || available < 1} type="submit">
+      {error && (
+        <p className="shop-checkout-error" role="alert">
+          {error}
+        </p>
+      )}
+      <button
+        className="button photo-mix-submit-btn"
+        disabled={!primaryFile || totalSelected < 1 || busy || !canFulfillStock}
+        type="submit"
+      >
         {busy
-          ? "Uploading photo…"
-          : count !== size
-            ? `Choose ${size - count} more ${size - count === 1 ? unitSingular : unitPlural} (${count}/${size})`
-            : !files[0]
-              ? "Upload photo to continue"
-              : `Personalize & add ${size === 1 ? "1 holder" : `${size}-pack`} — ${money(activePriceCents)} CAD`}
+          ? `Uploading photo… ${progress}%`
+          : totalSelected < 1
+            ? `Pick at least 1 ${unitSingular} design above`
+            : !primaryFile
+              ? `Upload photo to add ${totalSelected} ${totalSelected === 1 ? unitSingular : unitPlural} (${money(effectiveTotalCents)} CAD)`
+              : `Personalize & add ${totalSelected} ${totalSelected === 1 ? unitSingular : unitPlural} — ${money(effectiveTotalCents)} CAD`}
       </button>
       {added && (
         <div className="shop-added-confirmation" role="status">
-          <strong>Photo attached · added to cart</strong>
-          <Link to="/shop/cart">View cart →</Link>
+          <strong>
+            Photo attached · {totalSelected} {totalSelected === 1 ? unitSingular : unitPlural} added to cart
+          </strong>
+          <Link to="/shop/cart">Review cart &amp; checkout →</Link>
         </div>
       )}
-      <p className="small">Your photo is attached to your order through a private, unlisted production reference. Personalized orders are excluded from change-of-mind returns.</p>
+      <p className="small">
+        Your photo is attached to your order through a private, unlisted production reference. Personalized orders are
+        excluded from change-of-mind returns.
+      </p>
     </form>
   );
 }

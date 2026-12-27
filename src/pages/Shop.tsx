@@ -210,11 +210,16 @@ function formatCartAttributeEntries(attributes?: { key: string; value: string }[
   let photoAdded = false;
   for (const attr of attributes) {
     if (!attr.key || !attr.value) continue;
+    if (attr.key === "Design SKU") continue;
     if (attr.key === "Personalization photo") {
       if (!photoAdded) {
         entries.push("✓ Personalization photo attached");
         photoAdded = true;
       }
+      continue;
+    }
+    if (/^Personalization photo \d+$/.test(attr.key)) {
+      entries.push(`✓ ${attr.key.replace("Personalization ", "")} attached`);
       continue;
     }
     if (attr.key === "Original filename") {
@@ -671,7 +676,7 @@ function ShopProductCard({ product, listId }: { product: Product; listId?: strin
           </div>
         )}
         {"personalization" in product ? (
-          <><p className="small">{multiPackOffer ? `Your photo print included · Pick & choose 1 or ${multiPackOffer.quantity}` : "Your photo print included"}</p><Link className="button" to={`/shop/${product.id}`}>Personalize yours ↗</Link></>
+          <><p className="small">{product.addonPricing && multiPackOffer && multiPackSku ? `Your photo print included · 1–${product.addonPricing.maxQuantity} mix & match (+${money(product.addonPricing.extraPriceCents)}/extra)` : multiPackOffer ? `Your photo print included · Pick & choose 1 or ${multiPackOffer.quantity}` : "Your photo print included"}</p><Link className="button" to={`/shop/${product.id}`}>Personalize yours ↗</Link></>
         ) : product.customTextOption ? (
           <Link className="button" to={`/shop/${product.id}`}>Personalize &amp; choose colour ↗</Link>
         ) : managed ? (
@@ -1408,12 +1413,14 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                   if (fixedOnlyOffer && fixedOnlySku) {
                     return <>{fixedOnlyOffer.quantity} for {money(priceFor(fixedOnlySku.id, fixedOnlySku.priceCents))} </>;
                   }
-                  const bundleOffer = product.bundleOffers?.[0];
+                  const bundleOffer = product.bundleOffers?.[0] || parentGroup?.bundleOffers?.[0];
                   const bundleSku = bundleOffer ? catalogProduct(bundleOffer.sku) : null;
+                  const addonOffer = product.addonPricing || parentGroup?.addonPricing;
                   if (bundleOffer && bundleSku && product.id !== "mini-safari-animal-figurines" && product.mixPackConfig?.allowSingle !== false) {
                     return (
                       <>
-                        {money(priceFor(selectedVariant.id, selectedVariant.priceCents))} · {bundleOffer.quantity} for {money(priceFor(bundleSku.id, bundleSku.priceCents))}{" "}
+                        {money(priceFor(selectedVariant.id, selectedVariant.priceCents))} · {bundleOffer.quantity} for {money(priceFor(bundleSku.id, bundleSku.priceCents))}
+                        {addonOffer ? ` · +${money(addonOffer.extraPriceCents)}/extra` : ""}{" "}
                       </>
                     );
                   }
@@ -1461,7 +1468,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                   </div>
                 </nav>
               )}
-              {!previewCatalog && "listingGroup" in product && product.listingGroup && (() => {
+              {!previewCatalog && "listingGroup" in product && product.listingGroup && product.listingGroup !== "personalized-photo-holder-designs" && (() => {
                 const siblings = activeCatalog
                   .filter(p => p.id !== product.id && "listingGroup" in p && p.listingGroup === product.listingGroup && !("variantOf" in p) && !p.purchaseOnly)
                   .slice(0, 6);
@@ -2033,11 +2040,13 @@ export function ShopCart() {
             ) : (
               items.map((item) => {
                 const product = products.find((p) => p.id === item.id)!;
+                const designSkuAttr = item.attributes?.find((a) => a.key === "Design SKU")?.value;
+                const visualProduct = (designSkuAttr && products.find((p) => p.id === designSkuAttr)) || product;
                 const productRoute = product.listingGroup || catalogProduct(product.variantOf || "")?.listingGroup || product.variantOf || product.id;
                 return (
                   <article className="shop-cart-line" key={item.lineId || item.id}>
                     <Link to={`/shop/${productRoute}`}>
-                      <ProductImage product={product} />
+                      <ProductImage product={visualProduct} />
                     </Link>
                     <div>
                       <h2>
