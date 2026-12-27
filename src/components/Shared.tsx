@@ -368,13 +368,16 @@ export function Header({
             <NavLink to="/shop" className={location.pathname.startsWith("/shop") ? "active" : ""}>Shop</NavLink>
             <button type="button" className="nav-group-toggle" aria-label="Show shop categories" aria-expanded={activePanel === "shop"} aria-controls="shop-navigation-panel" onClick={() => setActivePanel(activePanel === "shop" ? null : "shop")}>⌄</button>
             <div id="shop-navigation-panel" className={`nav-panel ${activePanel === "shop" ? "is-open" : ""}`}>
-              {merchandising.activeSeason === "christmas" ? (
+              {merchandising.activeSeason === "valentine" ? (
+                <Link to="/shop/valentine-special" style={{ color: "#be123c", fontWeight: 700 }}>💕 Valentine Special</Link>
+              ) : merchandising.activeSeason === "christmas" ? (
                 <Link to="/shop/christmas-special" style={{ color: "#d4af37", fontWeight: 700 }}>🎄 Christmas Special</Link>
               ) : merchandising.activeSeason === "halloween" ? (
                 <Link to="/shop/halloween-special" style={{ color: "#f97316", fontWeight: 700 }}>🎃 Halloween Special</Link>
               ) : null}
               <Link to="/shop/all">Shop all products</Link>
               {departments.filter(c => merchandising.hideOffSeasonProducts !== true || (merchandising.activeSeason === "christmas" ? !["halloween", "masks-costumes"].includes(c.id) : merchandising.activeSeason === "halloween" ? c.id !== "christmas" : !["halloween", "masks-costumes", "christmas", "seasonal"].includes(c.id))).map((collection) => <Link key={collection.id} to={`/shop/${collection.id}`}>{collection.name}</Link>)}
+              <Link to="/shop/upcoming">Upcoming designs (Preview)</Link>
               <Link to="/shop/gifts-under-25">Gifts $25 &amp; under</Link>
             </div>
           </div>
@@ -442,10 +445,11 @@ export function Footer() {
         <div>
           <h2>Studio Shop</h2>
           <Link to="/shop">Shop all products</Link>
-          {merchandising.activeSeason === "christmas" && <Link to="/shop/christmas-special" style={{ color: "#d4af37", fontWeight: 600 }}>Christmas collection</Link>}
-          {merchandising.activeSeason === "halloween" && <Link to="/shop/halloween-special" style={{ color: "#f97316", fontWeight: 600 }}>Halloween collection</Link>}
           <Link to="/shop/personalized-gifts">Lamps &amp; personalized gifts</Link>
+          <Link to="/shop/pet-accessories">Pets</Link>
+          <Link to="/shop/home-decor">Home &amp; Décor</Link>
           <Link to="/shop/planters">Planters &amp; pots</Link>
+          <Link to="/shop/upcoming">Upcoming designs (Preview)</Link>
           <Link to="/find-a-3d-model">Find a 3D model to print</Link>
           <Link to="/reviews">Client feedback</Link>
           <Link to="/shipping-returns">Shipping &amp; returns</Link>

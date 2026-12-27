@@ -156,10 +156,117 @@ export const selfWateringPlanterFaqs = [
   ],
 ];
 
+export const GLASS_TUBE_VASE_IDS = new Set([
+  "nobody-bloom-bud-vase",
+  "heart-bookend-bud-vase",
+  "rose-garden-photo-holder",
+]);
+
+export const PRINTED_PHOTO_KEEPSAKE_IDS = new Set([
+  "heart-instax-photo-gift-box",
+  "bloom-frame-magnetic-photo",
+  "amoline-heart-tray-polaroid",
+  "love-letters-photo-holder",
+  "personalized-photo-holder-designs",
+  "framed-with-love-magnetic-frame",
+  "puzzled-love-magnetic-collage",
+  "cat-ching-moments-photo-holder",
+  "heartstring-photo-holder",
+]);
+
+export const PROPOSAL_BOX_IDS = new Set([
+  "sweet-rose-ring-box",
+  "ripple-heart-ring-box",
+  "ripple-heart-gift-box",
+  "sweetheart-desk-proposal-box",
+]);
+
+export const AMBIENT_VALENTINE_LAMP_IDS = new Set([
+  "sunae-woven-stash-table-lamp",
+  "mailys-woven-table-lamp",
+  "heart-shadow-box-lamp",
+  "bloom-glow-tealight-holder",
+]);
+
+export const glassTubeVaseFaqs = [
+  [
+    "Can this bud vase hold real water and fresh Valentine roses without leaking?",
+    "Yes! Each vase includes a removable 20 × 150 mm clear glass water tube that holds water for fresh cut roses, tulips, or propagation stems while keeping bookshelves and wooden furniture 100% dry.",
+  ],
+  [
+    "What colours and materials is it crafted from?",
+    "We 3D-print each piece to order in our Edmonton studio using solid matte plant-based PLA bioplastic (never painted, so it will never chip or peel). Lift out the glass tube anytime to rinse under the tap.",
+  ],
+  [
+    "How much is Canadian shipping and local Edmonton pickup?",
+    "Tracked shipping across Canadian provinces is $8.99 CAD flat rate ($19.99 YT/NT/NU) and FREE on orders $80+ CAD. Free South Edmonton pickup by appointment is also available in the cart (+10% promo code for your next order).",
+  ],
+];
+
+export const printedPhotoKeepsakeFaqs = [
+  [
+    "Are my printed photographs really included and fitted before shipping?",
+    "Yes! Upload your photo right on this product page before clicking Add to Cart. We print, precision-trim, and fit your photograph(s) in our Edmonton studio so your gift arrives completely ready to unwrap.",
+  ],
+  [
+    "How do I send multiple photos for the 4-Photo Heart Box or Multi-Packs?",
+    "On the 4-Photo Heart Gift Box or multi-frame sets, upload your lead photo (or a 2×2 collage) on the page to place your order, then simply reply to your order confirmation email with any additional photos!",
+  ],
+  [
+    "What is the return policy and shipping cost across Canada?",
+    "Because your photographs and custom text are printed specifically for you, personalized photo orders are excluded from change-of-mind returns. Canadian tracked shipping is $8.99 flat rate (FREE $80+ CAD) or free South Edmonton pickup.",
+  ],
+];
+
+export const proposalBoxFaqs = [
+  [
+    "What ring sizes fit inside the proposal ring boxes?",
+    "Both our Sweet Rose Proposal Ring Vault and Lunfardo Ripple Screw-Click Heart Ring Box fit standard women's and men's engagement, promise, and wedding bands, while Sweet Rose and Ripple Heart Gift Box also hold earrings, necklaces, or truffles.",
+  ],
+  [
+    "Is the shipping box discreet so it won't spoil a Valentine surprise?",
+    "Yes! Orders ship in clean, protective studio outer packaging without revealing the ring box or surprise contents on the exterior shipping label.",
+  ],
+  [
+    "How fast does it ship in Canada or for Edmonton pickup?",
+    "Studio preparation takes 1–3 business days in Edmonton, followed by $8.99 flat-rate tracked Canadian shipping (free $80+ CAD) or free 24–48 hour South Edmonton pickup by appointment.",
+  ],
+];
+
+export const ambientValentineLampFaqs = [
+  [
+    "Are the LED light source and power cord included?",
+    "Yes! SUNAE and MAILYS arrive ready to plug in with an inline-switched E26 power cord and warm 2700K LED bulb included; Heart Shadow-Box includes switched warm USB LED lighting; and Bloom Glow includes warm CR2032 battery LED tealights.",
+  ],
+  [
+    "Is it safe to leave the lamp glowing all evening?",
+    "Yes, when used exclusively with low-heat LED lighting (included). Never use hot incandescent bulbs or open-flame wax candles with PLA bioplastic lighting.",
+  ],
+  [
+    "How does the hidden stash compartment on the SUNAE lamp work?",
+    "On the SUNAE Woven Table Lamp, a precision threaded secret container unscrews cleanly from underneath the sculpted pedestal base — ideal for hiding a proposal ring, watch, spare key, or handwritten love note!",
+  ],
+];
+
+export const horizonEdcFaqs = [
+  [
+    "Which wireless or MagSafe chargers fit the Horizon 3-in-1 EDC Dock?",
+    "The cable-routed charging pad recess fits standard ~56–60 mm circular MagSafe and Qi wireless charging pucks cleanly while concealing your phone cable underneath (wireless puck and phone cable not included).",
+  ],
+  [
+    "How does the free monogram personalization work?",
+    "Enter his initials or short name (up to 12 characters, e.g. J.M. or ALEX) in the Optional Monogram box before adding to cart — we 3D-print the lettering flush into the sliding valet lid using contrasting filament (zero vinyl stickers to peel!).",
+  ],
+  [
+    "How much is Canadian shipping?",
+    "Tracked shipping across Canadian provinces is $8.99 CAD flat rate (FREE on orders $80+ CAD), or select free South Edmonton pickup by appointment in your cart.",
+  ],
+];
+
 export function productFaqsFor(product, { lithophaneFaqs = [], vialCaseFaqs = [], holyWallArtFaqs = [] } = {}) {
   if (!product) return [];
   if (product.id === "lithophane-table-lamp") return lithophaneFaqs;
-  if (product.id === "kitty-pod-vial-case") return vialCaseFaqs;
+  if (["kitty-pod-vial-case", "tulip-bud-vial-case", "rose-bloom-vial-case"].includes(product.id)) return vialCaseFaqs;
   if (product.id === "christian-wall-art-designs" || product.listingGroup === "christian-wall-art-designs") {
     return holyWallArtFaqs;
   }
@@ -171,5 +278,11 @@ export function productFaqsFor(product, { lithophaneFaqs = [], vialCaseFaqs = []
   if (product.id === "book-shaped-bookend-planter") return bookendPlanterFaqs;
   if (["cute-smiling-frog-planter", "cute-kawaii-bunny-planter", "cute-sitting-cat-planter"].includes(product.id)) return critterPlanterFaqs;
   if (product.id === "happy-star-sculptural-vase") return starVaseFaqs;
+  if (GLASS_TUBE_VASE_IDS.has(product.id)) return glassTubeVaseFaqs;
+  if (PRINTED_PHOTO_KEEPSAKE_IDS.has(product.id) || product.listingGroup === "personalized-photo-holder-designs") return printedPhotoKeepsakeFaqs;
+  if (PROPOSAL_BOX_IDS.has(product.id)) return proposalBoxFaqs;
+  if (AMBIENT_VALENTINE_LAMP_IDS.has(product.id)) return ambientValentineLampFaqs;
+  if (["horizon-edc-charging-tray", "amare-heart-phone-stand"].includes(product.id)) return horizonEdcFaqs;
+  if (["nobody-valentine-couple", "nobody-loves-embrace", "rosy-heart-wine-holder", "stacked-hearts-planter"].includes(product.id)) return proposalBoxFaqs;
   return [];
 }

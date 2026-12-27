@@ -7,7 +7,7 @@
     "eyebrow": "ILLUMINATED & CUSTOM PHOTO KEEPSAKES",
     "heading": "Warm light. Real memories.",
     "description": "Custom 3D lithophane photo lamps, personalized desk photo holders with your printed photo fitted for you, and warm ambient wall lighting crafted in Edmonton.",
-    "seoDescription": "Shop custom 3D photo lithophane table lamps, personalized picture holders with your printed photo included, and sculptural LED lighting crafted in Edmonton with $8.99 flat-rate Canadian shipping (free $80+).",
+    "seoDescription": "Shop custom 3D photo lithophane table lamps, personalized picture holders with your printed photo included, and sculptural LED lighting crafted in Edmonton with free tracked Canadian shipping.",
     "coverProduct": "lithophane-table-lamp",
     "products": [
       "lithophane-table-lamp",
@@ -50,7 +50,7 @@
     "eyebrow": "ARCHITECTURAL WORKSPACE & CONSOLE DOCKS",
     "heading": "Purpose-built for your desk and console.",
     "description": "Fitted Original PS5 and PS5 Slim console stands and sculptural gaming controller holders printed to order in Edmonton.",
-    "seoDescription": "Upgrade your desk and gaming setup with fitted Original PS5 and PS5 Slim console stands and sculptural controller holders crafted in Edmonton with $8.99 flat-rate Canadian shipping (free $80+).",
+    "seoDescription": "Upgrade your desk and gaming setup with fitted Original PS5 and PS5 Slim console stands and sculptural controller holders crafted in Edmonton with free tracked Canadian shipping.",
     "coverProduct": "ps5-console-stand-designs",
     "products": [
       "ps5-console-stand-designs",
@@ -61,12 +61,12 @@
   {
     "id": "home-decor",
     "kind": "department",
-    "name": "Clever Home & Décor",
-    "shortName": "Clever Home",
-    "eyebrow": "FUNCTIONAL & SCULPTURAL HOME PIECES",
-    "heading": "Useful objects with more character.",
-    "description": "Functional travel and tabletop organizers, sculptural wall relief art, ambient wall lighting and conversation-starting entertaining pieces crafted in Edmonton.",
-    "seoDescription": "Explore functional and sculptural home décor crafted in Edmonton, including precision storage cases, ambient wall lights, relief wall plaques and entertaining pieces with $8.99 flat-rate Canadian shipping (free $80+).",
+    "name": "Home & Décor",
+    "shortName": "Home & Décor",
+    "eyebrow": "LAMPS, WINE HOLDERS, WALL ART & ORGANIZERS",
+    "heading": "Functional & sculptural home décor.",
+    "description": "Illuminated table lamps, sculptural wine bottle & cork holders, weatherproof outdoor hidden key safes, wall relief art, and tabletop organizers crafted in Edmonton with free tracked Canadian shipping.",
+    "seoDescription": "Shop functional home décor crafted in Edmonton: table lamps, countertop wine holders, outdoor hidden key safes, wall plaques, and organizers with free tracked Canadian shipping.",
     "coverProduct": "octopus-wine-bottle-holder",
     "products": [
       "kitty-pod-vial-case",
@@ -111,7 +111,7 @@
       "book-shaped-bookend-planter",
       "happy-star-sculptural-vase"
     ],
-    "seoTitle": "Clever Functional Home Décor, Organizers & Lighting — Made in Edmonton"
+    "seoTitle": "Home Décor, Lamps, Wine Holders, Wall Art & Key Hiders — Made in Edmonton"
   },
   {
     "id": "seasonal",
@@ -121,7 +121,7 @@
     "eyebrow": "FOR YOUR NEXT CELEBRATION",
     "heading": "Make the season your own.",
     "description": "Explore illuminated table lamps, kinetic trees, nativity pieces, character figurines and festive home accents made in Edmonton.",
-    "seoDescription": "Shop Canadian-made Christmas gifts and holiday décor crafted in Edmonton, including illuminated table lamps, kinetic spiral trees, nativity scenes and festive ornaments with $8.99 flat-rate Canadian shipping (free $80+).",
+    "seoDescription": "Shop Canadian-made Christmas gifts and holiday décor crafted in Edmonton, including illuminated table lamps, kinetic spiral trees, nativity scenes and festive ornaments with free tracked Canadian shipping.",
     "coverProduct": "endless-swirling-tree",
     "products": [
       "christian-wall-art-designs",
@@ -206,8 +206,8 @@
     "shortName": "$25 & under",
     "eyebrow": "SMALL GIFTS, BIG PERSONALITY",
     "heading": "Easy gifts at $25 CAD or less.",
-    "description": "A quick collection of locally printed characters and small gifts for birthdays, desks and just-because moments.",
-    "seoDescription": "Affordable gifts and stocking stuffers under $25 CAD including cute mini animals, articulated keychains and tumbler straw toppers.",
+    "description": "Affordable locally crafted gifts and multi-pack bundles at $25 CAD or less — all with free tracked Canadian shipping included.",
+    "seoDescription": "Shop affordable Canadian-made gifts and bundles $25 CAD and under: personalized photo holders, novelty can holders, tumbler straw toppers, and more with free tracked Canadian shipping.",
     "coverProduct": "mini-safari-animal-figurines",
     "products": [
       "mini-safari-animal-figurines",
@@ -232,7 +232,7 @@
     "shortName": "Photo holders",
     "eyebrow": "SMALL FRAMES / REAL MEMORIES",
     "heading": "A little home for your favourite photo.",
-    "description": "Choose a floral, dinosaur, camera or travel-inspired desk holder. Upload one photo and we print, trim and fit it for you. Small personalized gifts made in Edmonton, with $8.99 flat-rate Canadian shipping (free $80+).",
+    "description": "Choose a floral, dinosaur, camera or travel-inspired desk holder. Upload one photo and we print, trim and fit it for you. Small personalized gifts made in Edmonton, with free tracked Canadian shipping.",
     "seoDescription": "Personalized desk and tabletop photo holders for couples, babies, pets and memorials—your printed photograph is included and fitted before shipping.",
     "coverProduct": "personalized-photo-holder-designs",
     "products": [
@@ -249,8 +249,8 @@
     "shortName": "Console stands",
     "eyebrow": "YOUR CONSOLE / YOUR STYLE",
     "heading": "Give your PS5 a stand with character.",
-    "description": "Explore six sculptural PS5 console stands, from crescent moons to retro cityscapes. Choose your design and console model. Made in Edmonton, with $8.99 flat-rate Canadian shipping (free $80+ CAD) or local Edmonton pickup.",
-    "seoDescription": "Themed horizontal and vertical display stands fitted for Original PS5 and PS5 Slim consoles. Made in Edmonton with $8.99 flat-rate Canadian shipping (free $80+).",
+    "description": "Explore six sculptural PS5 console stands, from crescent moons to retro cityscapes. Choose your design and console model. Made in Edmonton, with free tracked Canadian shipping or local Edmonton pickup.",
+    "seoDescription": "Themed horizontal and vertical display stands fitted for Original PS5 and PS5 Slim consoles. Made in Edmonton with free tracked Canadian shipping.",
     "coverProduct": "ps5-console-stand-designs",
     "products": [
       "ps5-console-stand-designs"
@@ -280,8 +280,8 @@
     "shortName": "Tumbler accessories",
     "eyebrow": "SMALL DETAILS / BIG PERSONALITY",
     "heading": "Make your tumbler your own.",
-    "description": "Mix & match any 2 straw topper and cup-handle charm sets for $14.99 CAD with $8.99 flat-rate Canadian shipping (free $80+). Choose from six playful designs—repeats welcome. Cups and straws are not included.",
-    "seoDescription": "Shop decorative straw toppers and tumbler handle charm sets (2 for $14.99 CAD Mix & Match) made in Edmonton. Cat, panda, cow, octopus, dragon and reaper designs with $8.99 flat-rate Canadian shipping (free $80+).",
+    "description": "Mix & match any 2 straw topper and cup-handle charm sets for $19.99 CAD with free tracked Canadian shipping. Choose from six playful designs—repeats welcome. Cups and straws are not included.",
+    "seoDescription": "Shop decorative straw toppers and tumbler handle charm sets (2 for $19.99 CAD Mix & Match) made in Edmonton. Cat, panda, cow, octopus, dragon and reaper designs with free tracked Canadian shipping.",
     "coverProduct": "straw-topper-charm-designs",
     "products": [
       "straw-topper-charm-designs"
@@ -290,12 +290,12 @@
   {
     "id": "pet-accessories",
     "kind": "department",
-    "name": "Cat & Pet Gifts",
-    "shortName": "Cat & Pet",
-    "eyebrow": "FOR CATS, DOGS & PET PARENTS",
-    "heading": "Thoughtful pieces for pet lovers.",
-    "description": "Cat-inspired organizers, custom pet photo holders with your printed photo included, and fully assembled Paw Couture hats and costumes—crafted to order in Edmonton.",
-    "seoDescription": "Shop cat and dog lover gifts made in Edmonton: cat-silhouette travel organizers, custom pet photo holders with printed photo included, and Paw Couture pet hats with $8.99 flat-rate Canadian shipping (free $80+).",
+    "name": "Pets",
+    "shortName": "Pets",
+    "eyebrow": "FOR DOGS, CATS & PET LOVERS",
+    "heading": "Thoughtful pieces for dogs, cats & pet lovers.",
+    "description": "Pet hats and costumes for dogs and cats, custom pet photo holders with your printed photo included, and pet-lover organizers and planters—crafted to order in Edmonton with free tracked Canadian shipping.",
+    "seoDescription": "Shop dog and cat lover gifts made in Edmonton: Paw Couture pet hats & costumes, custom pet photo holders (print included), and pet organizers with free tracked Canadian shipping.",
     "coverProduct": "paw-couture-pet-costume-designs",
     "products": [
       "paw-couture-pet-costume-designs",
@@ -305,7 +305,7 @@
       "the-eyes-swap-planter",
       "cute-sitting-cat-planter"
     ],
-    "seoTitle": "Cat & Pet Lover Gifts, Organizers & Custom Pet Keepsakes — Made in Edmonton"
+    "seoTitle": "Pet Gifts & Accessories for Dogs, Cats & Pet Lovers — Made in Edmonton"
   },
   {
     "id": "pet-hats-costumes",
@@ -329,7 +329,7 @@
     "eyebrow": "CHRISTMAS COLLECTION · EDMONTON STUDIO",
     "heading": "Holiday warmth, crafted in small batches.",
     "description": "Illuminated table lamps, sculptural nativity pieces, kinetic trees, ornaments and festive table accents crafted in Edmonton.",
-    "seoDescription": "Shop Canadian-made Christmas gifts, illuminated holiday table lamps, nativity sculptures, ornaments and festive home décor crafted in Edmonton with $8.99 flat-rate Canadian shipping (free $80+).",
+    "seoDescription": "Shop Canadian-made Christmas gifts, illuminated holiday table lamps, nativity sculptures, ornaments and festive home décor crafted in Edmonton with free tracked Canadian shipping.",
     "coverProduct": "endless-swirling-tree",
     "products": [
       "christian-wall-art-designs",
@@ -366,8 +366,8 @@
     "shortName": "Planters",
     "eyebrow": "CURATED MATTE FINISH · SELF-WATERING, CERAMIC-FEEL & CHARACTER POTS",
     "heading": "Thoughtful planters for every shelf, sill & desk.",
-    "description": "Modern fluted Japandi self-watering planters, ceramic-feel scalloped table bowls with waterproof PETG liners, spill-proof bookend planters, personalized name herb pots, cute animal planters, and sculptural vases — crafted to order in Edmonton in matte plant-based PLA bioplastic ($8.99 flat-rate Canadian shipping, free $80+ CAD).",
-    "seoDescription": "Shop 11 Canadian-made planters crafted in Edmonton in matte PLA bioplastic: fluted self-watering pots, ceramic-feel scalloped planters, personalized name herb pots, bookend planters, cute frog/bunny/cat pots & sculptural vases. Free shipping $80+.",
+    "description": "Modern fluted Japandi self-watering planters, ceramic-feel scalloped table bowls with waterproof PETG liners, spill-proof bookend planters, personalized name herb pots, cute animal planters, and sculptural vases — crafted to order in Edmonton in matte plant-based PLA bioplastic (free tracked Canadian shipping, free $80+ CAD).",
+    "seoDescription": "Shop 11 Canadian-made planters crafted in Edmonton in matte PLA bioplastic: fluted self-watering pots, ceramic-feel scalloped planters, personalized name herb pots, bookend planters, cute frog/bunny/cat pots & sculptural vases. Free Canadian shipping.",
     "seoTitle": "Modern Self-Watering Planters, Cute Succulent Pots, Bookend Planters & Vases — Canada",
     "coverProduct": "hikari-self-watering-planter",
     "products": [

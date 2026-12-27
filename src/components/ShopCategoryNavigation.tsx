@@ -12,9 +12,16 @@ function directCategory(pathname: string, links: CategoryLink[]) {
   if (!destination) return null;
   if (destination === "all") return "all";
   if (links.some(link => link.id === destination)) return destination;
-  return Object.entries(subcollections).find(([, children]) => children.includes(destination))?.[0]
-    || (destination === "halloween-special" ? (links.some(l => l.id === "halloween-special") ? "halloween-special" : "seasonal") : null)
-    || (destination === "christmas-special" ? (links.some(l => l.id === "christmas-special") ? "christmas-special" : "christmas") : null);
+  if (destination === "valentine-special" || destination === "valentines-gifts") {
+    return links.some(l => l.id === "valentine-special") ? "valentine-special" : "personalized-gifts";
+  }
+  if (destination === "christmas-special" || destination === "christmas") {
+    return links.some(l => l.id === "christmas-special") ? "christmas-special" : "christmas";
+  }
+  if (destination === "halloween-special" || destination === "halloween") {
+    return links.some(l => l.id === "halloween-special") ? "halloween-special" : "seasonal";
+  }
+  return Object.entries(subcollections).find(([, children]) => children.includes(destination))?.[0] || null;
 }
 
 function productCategories(
@@ -28,6 +35,12 @@ function productCategories(
   if (!product) return [];
   const parentId = product.listingGroup || product.variantOf || product.id;
   const matched: string[] = [];
+  if (
+    links.some(link => link.id === "valentine-special") &&
+    collections.some(c => c.id === "valentines-gifts" && c.products.includes(parentId))
+  ) {
+    matched.push("valentine-special");
+  }
   if (
     links.some(link => link.id === "christmas-special") &&
     (PURE_CHRISTMAS_PRODUCT_IDS.includes(parentId) ||

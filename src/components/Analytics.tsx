@@ -13,12 +13,19 @@ const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim();
 const googleAdsId = import.meta.env.VITE_GOOGLE_ADS_ID?.trim();
 const quoteConversionId =
   import.meta.env.VITE_GOOGLE_ADS_QUOTE_CONVERSION_ID?.trim();
+const clarityId = import.meta.env.VITE_CLARITY_ID?.trim();
+const metaPixelId = import.meta.env.VITE_META_PIXEL_ID?.trim();
+const pinterestTagId = import.meta.env.VITE_PINTEREST_TAG_ID?.trim();
 
 declare global {
   interface Window {
     dataLayer?: IArguments[];
     gtag?: (...args: unknown[]) => void;
     cbsAnalyticsLoaded?: boolean;
+    cbsExtraTagsLoaded?: boolean;
+    fbq?: (...args: unknown[]) => void;
+    pintrk?: (...args: unknown[]) => void;
+    clarity?: (...args: unknown[]) => void;
   }
 }
 
@@ -110,7 +117,80 @@ function loadAnalytics() {
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId!)}`;
   script.dataset.cbsAnalytics = "true";
   document.head.appendChild(script);
+  loadExtraMarketingTags();
   return true;
+}
+
+function loadExtraMarketingTags() {
+  if (window.cbsExtraTagsLoaded || !production() || privateRoute() || analyticsTestMode()) return;
+  window.cbsExtraTagsLoaded = true;
+
+  // Microsoft Clarity (free heatmaps & session replays)
+  if (clarityId && /^[a-zA-Z0-9]{6,20}$/.test(clarityId)) {
+    const w = window as unknown as Record<string, unknown>;
+    w.clarity =
+      w.clarity ||
+      function (...args: unknown[]) {
+        ((w.clarity as { q?: unknown[][] }).q = (w.clarity as { q?: unknown[][] }).q || []).push(args);
+      };
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = `https://www.clarity.ms/tag/${encodeURIComponent(clarityId)}`;
+    document.head.appendChild(s);
+  }
+
+  // Meta Pixel (env-gated)
+  if (metaPixelId && /^\d{8,20}$/.test(metaPixelId)) {
+    const w = window as unknown as Record<string, unknown>;
+    if (!w.fbq) {
+      type FbqFn = ((...a: unknown[]) => void) & {
+        callMethod?: (...a: unknown[]) => void;
+        queue: unknown[][];
+        loaded: boolean;
+        version: string;
+        push: (...a: unknown[]) => void;
+      };
+      const fbqFn: FbqFn = Object.assign(
+        function (...args: unknown[]) {
+          if (fbqFn.callMethod) fbqFn.callMethod(...args);
+          else fbqFn.queue.push(args);
+        },
+        {
+          queue: [] as unknown[][],
+          loaded: true,
+          version: "2.0",
+          push: (...args: unknown[]) => fbqFn(...args),
+        },
+      );
+      w.fbq = fbqFn;
+      w._fbq = fbqFn;
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://connect.facebook.net/en_US/fbevents.js";
+      document.head.appendChild(s);
+    }
+    window.fbq?.("init", metaPixelId);
+    window.fbq?.("track", "PageView");
+  }
+
+  // Pinterest Tag (env-gated)
+  if (pinterestTagId && /^\d{8,20}$/.test(pinterestTagId)) {
+    const w = window as unknown as Record<string, unknown>;
+    if (!w.pintrk) {
+      const pintrkFn = function (...args: unknown[]) {
+        ((pintrkFn as { queue: unknown[][] }).queue).push(args);
+      } as ((...a: unknown[]) => void) & { queue: unknown[][]; version: string };
+      pintrkFn.queue = [];
+      pintrkFn.version = "3.0";
+      w.pintrk = pintrkFn;
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://s.pinimg.com/ct/core.js";
+      document.head.appendChild(s);
+    }
+    window.pintrk?.("load", pinterestTagId);
+    window.pintrk?.("page");
+  }
 }
 
 /** Preserve the anonymous storefront session at the hosted-checkout handoff.
@@ -162,16 +242,48 @@ export function trackShop(event: ShopEvent, lines: ShopLine[], fulfillment?: str
   if (!loadAnalytics()) return;
   const items = shopItems(lines);
   if (!items.length) return;
+  const value = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   window.gtag?.("event", event, {
     send_to: measurementId,
     currency: "CAD",
     ...(fulfillment ? { fulfillment_method: fulfillment } : {}),
-    value: items.reduce((sum, item) => sum + item.price * item.quantity, 0),
+    value,
     ...(listId ? { item_list_id: listId } : {}),
     items: items.map((item, index) => ({ ...item, ...(listId ? { item_list_id: listId, index } : {}) })),
     page_location: campaignLocation(),
     transport_type: "beacon",
   });
+  // Forward core retail remarketing signals to Google Ads, Meta Pixel & Pinterest Tag
+  if (validAdsId() && (event === "view_item" || event === "add_to_cart" || event === "begin_checkout")) {
+    window.gtag?.("event", event, {
+      send_to: googleAdsId,
+      value,
+      currency: "CAD",
+      items: items.map((item) => ({ id: item.item_id, google_business_vertical: "retail" })),
+    });
+  }
+  if (event === "view_item") {
+    window.fbq?.("track", "ViewContent", { content_ids: items.map(i => i.item_id), content_type: "product", value, currency: "CAD" });
+    window.pintrk?.("track", "pagevisit", { value, currency: "CAD", line_items: items.map(i => ({ product_id: i.item_id, product_price: i.price })) });
+  } else if (event === "add_to_cart") {
+    window.fbq?.("track", "AddToCart", { content_ids: items.map(i => i.item_id), content_type: "product", value, currency: "CAD" });
+    window.pintrk?.("track", "addtocart", { value, currency: "CAD", order_quantity: items.reduce((n, i) => n + i.quantity, 0), line_items: items.map(i => ({ product_id: i.item_id, product_quantity: i.quantity, product_price: i.price })) });
+  } else if (event === "begin_checkout") {
+    window.fbq?.("track", "InitiateCheckout", { content_ids: items.map(i => i.item_id), value, currency: "CAD" });
+  }
+}
+
+/** Market-research tracking for Upcoming Products 1-click price requests (never sends customer email). */
+export function trackUpcomingInterest(itemId: string, itemName: string, category: string) {
+  if (!loadAnalytics()) return;
+  window.gtag?.("event", "upcoming_interest", {
+    send_to: measurementId,
+    item_id: itemId,
+    item_name: itemName,
+    item_category: category,
+    page_location: campaignLocation(),
+  });
+  window.fbq?.("trackCustom", "UpcomingProductInterest", { content_ids: [itemId], content_name: itemName });
 }
 
 /** Only catalog identifiers, counts and controlled reason codes belong here. */

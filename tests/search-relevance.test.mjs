@@ -91,3 +91,27 @@ test("colloquial North American queries and 1-edit typos still return relevant p
   assert.ok(rankQuery("waterproof key box").some(p => ["house-number-stash", "lovebirds-secret", "sneaky-cat-plaque", "secret-doorway"].includes(p.id)), "Expected ASA key stashes for 'waterproof key box'");
   assert.ok(rankQuery("suculent pot").some(p => p.id === "attitude-check-planter" || p.id === "the-eyes-swap-planter"), "Expected planters for typo 'suculent pot'");
 });
+
+test("high-intent Valentine 2027 buyer queries surface gifts for him, proposal ring boxes, magnetic couples, and 4-photo boxes with zero dead ends", () => {
+  const forHim = rankQuery("valentine gift for him").map(p => p.id);
+  assert.ok(forHim.includes("horizon-edc-charging-tray"), `Expected horizon-edc-charging-tray in 'valentine gift for him', got ${forHim.slice(0, 5)}`);
+
+  const boyfriend = rankQuery("boyfriend edc valet tray").map(p => p.id);
+  assert.equal(boyfriend[0], "horizon-edc-charging-tray");
+
+  const ringBox = rankQuery("rose engagement ring box").map(p => p.id);
+  assert.equal(ringBox[0], "sweet-rose-ring-box");
+  assert.ok(rankQuery("proposal ring box").some(p => p.id === "sweet-rose-ring-box" || p.id === "ripple-heart-ring-box"));
+
+  const magneticCouple = rankQuery("magnetic couple sculpture").map(p => p.id);
+  assert.equal(magneticCouple[0], "nobody-valentine-couple");
+
+  const photoBox = rankQuery("4 photo heart gift box").map(p => p.id);
+  assert.equal(photoBox[0], "heart-instax-photo-gift-box");
+
+  const booktok = rankQuery("heart bookend vase").map(p => p.id);
+  assert.equal(booktok[0], "heart-bookend-bud-vase");
+
+  const fridgeFrame = rankQuery("magnetic rose fridge photo frame").map(p => p.id);
+  assert.equal(fridgeFrame[0], "bloom-frame-magnetic-photo");
+});

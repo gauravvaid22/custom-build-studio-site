@@ -6,7 +6,7 @@ export { defaults as merchandisingDefaults };
 const parents = new Map(products.filter(product => !("variantOf" in product)).map(product => [product.id, product]));
 const collectionIds = new Set(collections.map(collection => collection.id));
 const departmentIds = new Set(collections.filter(collection => collection.kind === "department").map(collection => collection.id));
-const specialDestinations = new Set(["all", "christmas-special", "halloween-special"]);
+const specialDestinations = new Set(["all", "christmas-special", "halloween-special", "valentine-special"]);
 
 export const PURE_HALLOWEEN_PRODUCT_IDS = [
   "pumpkin-head-halloween-mask",
@@ -123,6 +123,31 @@ export const SEASONAL_PRESETS = {
       ]
     }
   },
+  valentine: {
+    activeSeason: "valentine",
+    hideOffSeasonProducts: true,
+    campaign: {
+      enabled: true,
+      startDate: "2026-12-20",
+      endDate: "2027-02-15",
+      eyebrow: "VALENTINE'S DAY 2027 · CRAFTED IN EDMONTON",
+      title: "Crafted to be kept, not forgotten by Feb 15.",
+      description: "Magnetic ceramic-look couple sculptures, 4-photo heart gift boxes (printed photos fitted!), woven lamps with hidden ring stashes, and sleek EDC docks for him.",
+      coverProduct: "nobody-valentine-couple",
+      imageIndex: 0,
+      destination: "valentine-special",
+      buttonLabel: "Explore Valentine Special",
+      featuredTitle: "Signature Valentine 2027 keepsakes, made in Edmonton.",
+      featuredIds: [
+        "nobody-valentine-couple",
+        "heart-instax-photo-gift-box",
+        "sunae-woven-stash-table-lamp",
+        "sweet-rose-ring-box",
+        "horizon-edc-charging-tray",
+        "heart-bookend-bud-vase"
+      ]
+    }
+  },
   everyday: {
     activeSeason: "everyday",
     hideOffSeasonProducts: true,
@@ -130,9 +155,9 @@ export const SEASONAL_PRESETS = {
       enabled: false,
       startDate: "2026-01-01",
       endDate: "2026-12-31",
-      eyebrow: "CLEVER, FUNCTIONAL & PERSONALIZED · MADE IN EDMONTON",
+      eyebrow: "FREE TRACKED CANADIAN SHIPPING · MADE IN EDMONTON",
       title: "Thoughtful pieces for home, pets & your desk.",
-      description: "Illuminated photo keepsakes, cat & pet favourites, clever functional home décor, and fitted PS5 console stands—crafted to order in Edmonton with free tracked Canadian shipping.",
+      description: "Illuminated photo keepsakes, dog & cat pet favourites, functional home décor, and fitted PS5 console stands—crafted to order in Edmonton with free tracked Canadian shipping.",
       coverProduct: "lithophane-table-lamp",
       imageIndex: 0,
       destination: "personalized-gifts",
@@ -191,7 +216,7 @@ export function validateMerchandising(input) {
   if (!validDate(input.campaign.startDate) || !validDate(input.campaign.endDate) || input.campaign.endDate < input.campaign.startDate)
     reject("Choose valid campaign dates, with the last day on or after the first day.");
 
-  const activeSeason = input.activeSeason && ["christmas", "halloween", "everyday"].includes(input.activeSeason)
+  const activeSeason = input.activeSeason && ["christmas", "halloween", "valentine", "everyday"].includes(input.activeSeason)
     ? input.activeSeason
     : defaults.activeSeason || "everyday";
   const hideOffSeasonProducts = typeof input.hideOffSeasonProducts === "boolean"

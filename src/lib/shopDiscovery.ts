@@ -14,11 +14,11 @@ export const shopDepartments = staticCollections.filter(collection => collection
 export const parentProducts = staticProducts.filter(product => !("variantOf" in product) && !("listingGroup" in product));
 export const subcollections: Record<string, string[]> = {
   "gaming-desk": ["console-stands"],
-  "personalized-gifts": ["photo-frames", "roses-hearts-gifts"],
+  "personalized-gifts": ["photo-frames", "roses-hearts-gifts", "valentines-gifts"],
   "collectibles": ["can-holders", "tumbler-accessories"],
   "pet-accessories": ["pet-hats-costumes", "photo-frames"],
-  "home-decor": ["hidden-stash-decor", "wine-holders", "roses-hearts-gifts"],
-  seasonal: defaults.activeSeason === "halloween" ? ["halloween", "masks-costumes"] : defaults.activeSeason === "christmas" ? ["christmas"] : [],
+  "home-decor": ["hidden-stash-decor", "wine-holders", "roses-hearts-gifts", "valentines-gifts"],
+  seasonal: defaults.activeSeason === "halloween" ? ["halloween", "masks-costumes"] : defaults.activeSeason === "christmas" ? ["christmas"] : defaults.activeSeason === "valentine" ? ["valentines-gifts"] : [],
 };
 
 export function isProductVisibleInSeason(productId: string, merchandising?: Merchandising): boolean {
@@ -31,7 +31,7 @@ export function isProductVisibleInSeason(productId: string, merchandising?: Merc
   if (activeSeason === "halloween") {
     return !PURE_CHRISTMAS_PRODUCT_IDS.includes(productId);
   }
-  if (activeSeason === "everyday") {
+  if (activeSeason === "everyday" || activeSeason === "valentine") {
     return !PURE_HALLOWEEN_PRODUCT_IDS.includes(productId) && !PURE_CHRISTMAS_PRODUCT_IDS.includes(productId);
   }
   return true;

@@ -84,7 +84,7 @@ export function ShopDisplayAdmin({ adminKey }: { adminKey: string }) {
 
   const feature = activeShopFeature(value);
 
-  function applyPreset(season: "christmas" | "halloween" | "everyday") {
+  function applyPreset(season: "christmas" | "halloween" | "valentine" | "everyday") {
     const preset = SEASONAL_PRESETS[season];
     if (!preset) return;
     setValue(prev => ({
@@ -121,7 +121,7 @@ export function ShopDisplayAdmin({ adminKey }: { adminKey: string }) {
     </div>
 
     <div className="shop-display-status">
-      <strong>Active Season: {value.activeSeason === "christmas" ? "🎄 Christmas Special" : value.activeSeason === "halloween" ? "🎃 Halloween Special" : "🏠 Everyday Studio"}</strong>
+      <strong>Active Season: {value.activeSeason === "valentine" ? "💕 Valentine Special" : value.activeSeason === "christmas" ? "🎄 Christmas Special" : value.activeSeason === "halloween" ? "🎃 Halloween Special" : "🏠 Everyday Studio"}</strong>
       <span>Campaign: “{feature.title}” · Destination: {feature.destination}</span>
       <Link to="/shop" target="_blank">View shop ↗</Link>
     </div>
@@ -138,6 +138,16 @@ export function ShopDisplayAdmin({ adminKey }: { adminKey: string }) {
           <p className="small">Select the current active season for the website. You can toggle back to Halloween next October in one click.</p>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12, margin: "12px 0" }}>
+            <button
+              type="button"
+              className={`button ${value.activeSeason === "valentine" ? "" : "secondary"}`}
+              style={{ textAlign: "left", padding: "12px 16px", borderColor: value.activeSeason === "valentine" ? "#be123c" : undefined }}
+              onClick={() => applyPreset("valentine")}
+            >
+              <strong>💕 Valentine Special</strong>
+              <div className="small" style={{ opacity: 0.85, marginTop: 4 }}>Interactive 3D Valentine showcase, Gift Matcher &amp; $80 bundle builder</div>
+            </button>
+
             <button
               type="button"
               className={`button ${value.activeSeason === "christmas" ? "" : "secondary"}`}

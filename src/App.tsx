@@ -1,10 +1,11 @@
 import { lazy, Suspense, useEffect, useRef } from "react";
 import ChristmasPreview from "./pages/ChristmasPreview";
+import ValentineSpecial from "./pages/ValentineSpecial";
 import { Routes, Route, Navigate, useLocation, useParams } from "react-router-dom";
 import { Header, Footer } from "./components/Shared";
 import Analytics from "./components/Analytics";
 import Seo from "./components/Seo";
-import { CHRISTMAS_PUBLIC_ENABLED } from "./data/seo";
+import { CHRISTMAS_PUBLIC_ENABLED, VALENTINE_PUBLIC_ENABLED } from "./data/seo";
 import Home from "./pages/Home";
 import StorePolicy from "./pages/StorePolicy";
 import { Services, ServiceDetail } from "./pages/Services";
@@ -19,6 +20,7 @@ import { ShopifyCatalogProvider } from "./components/ShopifyCatalog";
 import { SiteContentProvider } from "./components/SiteContent";
 import { PremiumMotion } from "./components/PremiumMotion";
 import { UploadedPhotoViewer } from "./components/LithophaneProduct";
+import { UpcomingProductsPage } from "./components/UpcomingProducts";
 import { Shop, ShopSale, HalloweenSpecial, ShopCollection, ShopProduct, ShopCart, Checkout, OrderConfirmation, ShopAdmin } from "./pages/Shop";
 import {
   About,
@@ -45,6 +47,7 @@ function AppRoutes({ searchKey }: { searchKey: string }) {
   return (
     <Routes>
       {(import.meta.env.DEV || import.meta.env.VITE_CHRISTMAS_PREVIEW === "true") && <Route path="/preview/christmas/:id?" element={<Suspense fallback={<p className="container section">Preparing a little Christmas magic…</p>}><ChristmasPreview /></Suspense>} />}
+      {import.meta.env.DEV && <Route path="/preview/valentine" element={<ValentineSpecial />} />}
       <Route path="/" element={<Home />} />
       <Route path="/services" element={<Services />} />
       <Route path="/find-a-3d-model" element={<FindModel />} />
@@ -57,8 +60,14 @@ function AppRoutes({ searchKey }: { searchKey: string }) {
       <Route path="/shop" element={<Shop />} />
       {shopCollections.map(collection => <Route key={collection.id} path={`/shop/${collection.id}`} element={<ShopCollection id={collection.id} />} />)}
       <Route path="/shop/all" element={<ShopCollection id="all" />} />
+      <Route path="/shop/upcoming" element={<UpcomingProductsPage />} />
       <Route path="/shop/sale" element={<ShopSale />} />
       <Route path="/shop/halloween-special" element={<HalloweenSpecial />} />
+      {VALENTINE_PUBLIC_ENABLED ? (
+        <Route path="/shop/valentine-special" element={<ValentineSpecial />} />
+      ) : (
+        <Route path="/shop/valentine-special" element={<Navigate to="/shop/valentines-gifts" replace />} />
+      )}
       {CHRISTMAS_PUBLIC_ENABLED ? (
         <Route
           path="/shop/christmas-special/:id?"

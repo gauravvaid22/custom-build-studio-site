@@ -33,9 +33,8 @@
 .b2b-subnav-inner {
   display: flex;
   align-items: center;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  gap: 6px;
   padding-block: 10px;
 }
 
@@ -46,11 +45,11 @@
 .b2b-subnav-label {
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--b2b-accent-dark);
-  padding-right: 14px;
-  margin-right: 6px;
+  padding-right: 12px;
+  margin-right: 4px;
   border-right: 1px solid #303940;
   white-space: nowrap;
   flex-shrink: 0;
@@ -59,12 +58,13 @@
 .b2b-subnav-link {
   display: inline-flex;
   align-items: center;
-  padding: 6px 12px;
+  padding: 5px 10px;
   border-radius: var(--b2b-radius-sm);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: #cfd6da;
   white-space: nowrap;
+  flex-shrink: 0;
   transition: background 0.16s ease, color 0.16s ease;
 }
 

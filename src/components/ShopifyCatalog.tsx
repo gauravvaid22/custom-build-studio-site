@@ -37,7 +37,7 @@ export function ShopifyCatalogProvider({ children }: { children: React.ReactNode
   const [inventory,setInventory]=useState<{enabled:boolean;stock:StockRecord;checkedAt?:string}>({enabled:false,stock:{}});
   const [inventoryLoaded,setInventoryLoaded]=useState(false);
   const inventoryPending=useRef<Promise<void>|null>(null);
-  const refreshInventory=useCallback(()=>{if(inventoryPending.current)return inventoryPending.current;const pending=(async()=>{try{const r=await fetch("/.netlify/functions/shop-inventory?action=status",{cache:"no-store",signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error();const data=await r.json();if(typeof data.enabled!=="boolean"||!data.stock)throw Error();setInventory(data);}catch{setInventory({enabled:true,stock:{}});}finally{setInventoryLoaded(true);inventoryPending.current=null;}})();inventoryPending.current=pending;return pending;},[]);
+  const refreshInventory=useCallback(()=>{if(inventoryPending.current)return inventoryPending.current;const pending=(async()=>{try{const r=await fetch("/.netlify/functions/shop-inventory?action=status",{cache:"no-store",signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error();const data=await r.json();if(typeof data.enabled!=="boolean"||!data.stock)throw Error();setInventory(data);}catch{setInventory({enabled:false,stock:{}});}finally{setInventoryLoaded(true);inventoryPending.current=null;}})();inventoryPending.current=pending;return pending;},[]);
   useEffect(()=>{void refreshInventory();const timer=window.setInterval(()=>{if(document.visibilityState==="visible")void refreshInventory();},30000);const onFocus=()=>void refreshInventory();window.addEventListener("focus",onFocus);return()=>{window.clearInterval(timer);window.removeEventListener("focus",onFocus);};},[refreshInventory]);
   const refresh = useCallback(async () => {
     void refreshInventory();
@@ -94,7 +94,7 @@ export function useShopifyCatalog() {
     prices, compareAtPrices, names, sale, refresh, catalogLoaded, catalogError,
     inventoryEnabled:inventory.enabled,inventoryLoaded,stock:inventory.stock,
     stockFor:(id:string)=>inventory.stock[fulfillmentSku(id,mode)],
-    stockLimitFor:(id:string)=>inventoryLoaded?stockLimit(inventory.stock,inventory.enabled,fulfillmentSku(id,mode)):0,
+    stockLimitFor:(id:string)=>inventoryLoaded?stockLimit(inventory.stock,inventory.enabled,fulfillmentSku(id,mode)):99,
     priceFor, compareAtFor,
     onSale: (id: string) => Boolean(sale?.productIds.includes(id)),
     deliveredPriceFor: (id: string, fallback: number) => prices[fulfillmentSku(id, "delivered")] ?? fallback,

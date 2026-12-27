@@ -1,12 +1,14 @@
 import type {StockRecord} from "../../commerce/stock-limits.mjs";
 import { allServices as services, serviceDetails } from "./landing";
 import projects from "./projects.json";
-import { business, reviewSummary } from "./business";
+import { business, reviewSummary, verifiedReviews } from "./business";
 import products from "./catalog";
 import collections from "../../commerce/collections.json";
+import upcomingProducts from "../../commerce/upcoming-products.json";
 import headphoneSearch from "../../commerce/headphone-search.json";
 import maskSearch from "../../commerce/mask-search.json";
 import christmasFaqs from "../../commerce/christmas-faqs.json";
+import valentineFaqs from "../../commerce/valentine-faqs.json";
 import lithophaneFaqs from "../../commerce/lithophane-faqs.json";
 import vialCaseFaqs from "../../commerce/vial-case-faqs.json";
 import holyWallArtFaqs from "../../commerce/holy-wall-art-faqs.json";
@@ -17,6 +19,7 @@ import { PURE_HALLOWEEN_PRODUCT_IDS, PURE_CHRISTMAS_PRODUCT_IDS } from "../../co
 
 export const CHRISTMAS_PUBLIC_ENABLED = merchandising.activeSeason === "christmas" || merchandising.hideOffSeasonProducts !== true;
 export const HALLOWEEN_PUBLIC_ENABLED = merchandising.activeSeason === "halloween" || merchandising.hideOffSeasonProducts !== true;
+export const VALENTINE_PUBLIC_ENABLED = merchandising.activeSeason === "valentine" || merchandising.hideOffSeasonProducts !== true;
 
 function isSeasonallyPublicProduct(product: (typeof products)[number]) {
   if (!merchandising.hideOffSeasonProducts) return true;
@@ -47,8 +50,10 @@ export const publicRoutes = [
   "/products",
   "/shop",
   "/shop/all",
+  "/shop/upcoming",
   ...(HALLOWEEN_PUBLIC_ENABLED ? ["/shop/halloween-special"] : []),
   ...(CHRISTMAS_PUBLIC_ENABLED ? ["/shop/christmas-special"] : []),
+  ...(VALENTINE_PUBLIC_ENABLED ? ["/shop/valentine-special"] : []),
   ...collections
     .filter(c => merchandising.hideOffSeasonProducts !== true || (CHRISTMAS_PUBLIC_ENABLED ? !["halloween", "masks-costumes"].includes(c.id) : HALLOWEEN_PUBLIC_ENABLED ? c.id !== "christmas" : !["halloween", "masks-costumes", "christmas", "seasonal"].includes(c.id)))
     .map((collection) => `/shop/${collection.id}`),
@@ -75,16 +80,20 @@ export function getSeo(
     "/find-a-3d-model": ["Find a 3D Model to Print | Edmonton Printing Quotes", "Explore MakerWorld, Printables, Thingiverse and Cults3D, then send a model link to Custom Build Studio for a custom 3D printing quote in Edmonton."],
     "/shipping-returns": ["Shipping & Returns", "Canadian shipping rates shown before checkout, Edmonton pickup by appointment and 30-day unused standard-product returns. Read Custom Build Studio shop policies."],
     "/shop": [
-      "Clever Home, Planters, Cat & Pet Gifts, Photo Lamps & Console Docks — Edmonton",
-      "Shop personalized photo lamps, cute self-watering planters, cat & pet gifts, outdoor ASA hidden key holders, wine holders, and PS5 stands crafted in Edmonton. $8.99 flat-rate Canadian shipping · Free $80+.",
+      "Home & Décor, Planters, Pets, Photo Lamps & Gaming Docks — Free Canadian Shipping",
+      "Shop personalized photo lamps, self-watering planters, dog & cat pet gifts, outdoor ASA hidden key holders, wine holders, and PS5 stands crafted in Edmonton with FREE tracked Canadian shipping.",
     ],
     "/shop/all": [
-      "Shop All Lamps, Planters, Cat & Pet Gifts, Home Décor & Gaming Docks — Edmonton",
+      "Shop All Lamps, Planters, Pets, Home & Décor & Gaming Docks — Edmonton",
       CHRISTMAS_PUBLIC_ENABLED
-        ? "Browse every finished product from Custom Build Studio, including personalized photo gifts, holiday table lamps, Christmas décor, planters, figurines and gaming accessories. Made in Edmonton."
+        ? "Browse every finished product from Custom Build Studio, including personalized photo gifts, holiday table lamps, Christmas décor, planters, figurines and gaming accessories with free Canadian shipping."
         : HALLOWEEN_PUBLIC_ENABLED
-          ? "Browse every finished product from Custom Build Studio, including personalized gifts, planters, figurines, gaming accessories, home décor and wearable masks. Made in Edmonton."
-          : "Browse every finished product from Custom Build Studio: personalized photo lamps, cute self-watering planters, cat & pet lover gifts, outdoor ASA key hiders, wine holders, and PS5 console stands made in Edmonton.",
+          ? "Browse every finished product from Custom Build Studio, including personalized gifts, planters, figurines, gaming accessories, home décor and wearable masks with free Canadian shipping."
+          : "Browse every finished product from Custom Build Studio: personalized photo lamps, self-watering planters, dog & cat pet gifts, home décor, outdoor ASA key hiders, wine holders, and PS5 stands with FREE Canadian shipping.",
+    ],
+    "/shop/upcoming": [
+      "Upcoming 2027 Designs Preview — Request Pricing & Early Access",
+      "Preview 24 upcoming Edmonton-made lamps, keepsakes, planters, and gifts before launch. Click any design to get pricing emailed directly to you.",
     ],
     "/shop/sale": [
       "Current Shop Sale",
@@ -97,6 +106,10 @@ export function getSeo(
     "/shop/christmas-special": [
       "Christmas Gifts Made in Edmonton — Holiday Table Lamps, Nativity Scenes & Ornaments",
       "Shop small-batch Christmas gifts made in Edmonton: glowing nativity table lamps, Christmas villages, spiral holiday trees, white-and-gold trinket trays and cute ornaments with free tracked Canadian shipping.",
+    ],
+    "/shop/valentine-special": [
+      "Valentine's Day 2027 Gifts Made in Edmonton — Custom Photo Keepsakes, Couple Sculptures, Lamps & Gifts for Him",
+      "Interactive Valentine's Day 2027 Special: 4-photo heart gift boxes (printed photos fitted!), magnetic couple sculptures, glass-tube rose vases, hidden-stash woven lamps & EDC trays for him. Free shipping $80+ or free Edmonton pickup.",
     ],
     "/shop/cart": ["Your Cart", "Review your physical 3D-printed products."],
     "/shop/checkout": [
@@ -116,8 +129,8 @@ export function getSeo(
       "Private customer-supplied production reference.",
     ],
     "/": [
-      "Commercial 3D Printing, CAD Design & 3D Scanning Edmonton",
-      "B2B FDM & MSLA resin 3D printing in engineering polymers, CAD design, 3D scanning, reverse engineering, and low-volume production in Edmonton, Alberta.",
+      "Custom 3D Printing, CAD, 3D Scanning & Free-Shipping Shop — Edmonton",
+      "Shop Edmonton-crafted photo lamps, planters, pet gifts & home décor with FREE tracked Canadian shipping — plus commercial B2B 3D printing, CAD design & 3D scanning.",
     ],
     "/services": [
       "Commercial 3D Printing, CAD & Reverse Engineering Services in Edmonton",
@@ -165,8 +178,8 @@ export function getSeo(
   const maskSeo = product && maskSearch[product.id as keyof typeof maskSearch];
   const entry = isLithophaneLamp
     ? [
-        "Personalized Photo Lamp with Wooden Base (Custom 3D Lithophane) — Canada",
-        "Turn your favourite photo into a glowing personalized photo lamp with a warm LED wooden base. Crafted in Edmonton — $8.99 flat-rate Canadian shipping (free $80+) or free South Edmonton pickup.",
+        "Personalized Photo Lamp with Wooden Base (Custom 3D Lithophane) — Free Canadian Shipping",
+        "Turn your favourite photo into a glowing personalized photo lamp with a warm LED wooden base. Crafted in Edmonton with FREE tracked Canadian shipping or free South Edmonton pickup.",
       ]
     : product
     ? [product.seoTitle || product.titleSource ? searchTitle(product) : maskSeo?.title || headphoneSeo?.title || product.name, product.seoDescription || product.titleSource ? searchDescription(product) : maskSeo?.description || headphoneSeo?.description || searchDescription(product)]
@@ -193,6 +206,7 @@ export function getSeo(
     "hidden-stash-decor": "/media/shop/_collections/hidden-stash-decor-4x3-1440.webp",
     "wine-holders": "/media/shop/_collections/wine-holders-4x3-1440.webp",
     "roses-hearts-gifts": "/media/shop/_collections/roses-hearts-gifts-4x3-1440.webp",
+    "valentines-gifts": "/media/shop/_collections/valentine-special-4x3-1440.webp",
     "planters": "/media/shop/_collections/planters-studio-4x3-1440.webp",
   };
   const rawTitle = String(entry[0] || "").replace(/\s*—\s*Custom Gift & Home Decor\s*$/i, "").trim();
@@ -219,8 +233,8 @@ export function getSeo(
     url: canonical(page),
     ogType: product ? ("product" as const) : ("website" as const),
     productPriceAmount: product && Number.isInteger(ogPriceCents) ? ((ogPriceCents as number) / 100).toFixed(2) : undefined,
-    image: new URL((product?.images[0]?.src || (collection && customCollectionOg[collection.id]) || collectionCoverProduct?.images[0]?.src || (page === "/shop/christmas-special" ? "/media/shop/endless-swirling-tree/owner-green-v3-0-1200.webp" : page === "/shop/halloween-special" ? "/media/shop/candlelight-pumpkins-table-lamp/1-1200.webp" : "/og-image.jpg")), business.origin).href,
-    imageAlt: product?.images[0]?.alt || (collection ? `${collection.name} from Custom Build Studio` : page === "/shop/christmas-special" ? "Spiral Tabletop Christmas Tree from the Christmas Collection" : page === "/shop/halloween-special" ? "Candlelight Pumpkins Table Lamp from the Halloween Special" : "Custom Build Studio design and fabrication project"),
+    image: new URL((product?.images[0]?.src || (collection && customCollectionOg[collection.id]) || collectionCoverProduct?.images[0]?.src || (page === "/shop/valentine-special" ? "/media/shop/_collections/valentine-special-4x3-1440.webp" : page === "/shop/christmas-special" ? "/media/shop/endless-swirling-tree/owner-green-v3-0-1200.webp" : page === "/shop/halloween-special" ? "/media/shop/candlelight-pumpkins-table-lamp/1-1200.webp" : "/og-image.jpg")), business.origin).href,
+    imageAlt: product?.images[0]?.alt || (collection ? `${collection.name} from Custom Build Studio` : page === "/shop/valentine-special" ? "Valentine's Day 2027 Custom Photo Keepsakes, Magnetic Couple Sculptures & Woven Lamps from Custom Build Studio" : page === "/shop/christmas-special" ? "Spiral Tabletop Christmas Tree from the Christmas Collection" : page === "/shop/halloween-special" ? "Candlelight Pumpkins Table Lamp from the Halloween Special" : "Custom Build Studio design and fabrication project"),
     noindex: (!publicRoutes.includes(page) && !isDynamicallyPublic) || page === "/privacy",
   };
 }
@@ -230,10 +244,10 @@ export const localBusiness = {
   "@id": business.origin + "/#business",
   name: business.name,
   url: business.origin,
-  logo: business.origin + "/favicon.ico",
+  logo: business.origin + "/media/logo.webp",
   priceRange: "$–$$",
   description:
-    "Commercial FDM and MSLA resin 3D printing in engineering polymers (PA6-CF, PA12-CF, PC-FR, ASA-CF), parametric CAD design, 3D scanning, reverse engineering, low-volume production, plus studio-crafted finished products in Edmonton, Alberta.",
+    "Commercial FDM and MSLA resin 3D printing in engineering polymers (PA6-CF, PA12-CF, PC-FR, ASA-CF), parametric CAD design, 3D scanning, reverse engineering, low-volume production, plus Edmonton-crafted gifts, home décor, planters and pet accessories with free tracked Canadian shipping.",
   telephone: business.telephone,
   email: business.email,
   image: business.origin + "/og-image.jpg",
@@ -243,6 +257,25 @@ export const localBusiness = {
     addressRegion: "AB",
     addressCountry: "CA",
   },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 53.5461,
+    longitude: -113.4938,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Saturday"],
+      opens: "10:00",
+      closes: "16:00",
+    },
+  ],
   contactPoint: {
     "@type": "ContactPoint",
     telephone: business.telephone,
@@ -258,6 +291,12 @@ export const localBusiness = {
     bestRating: "5",
     worstRating: "1",
   },
+  review: verifiedReviews.map((rev) => ({
+    "@type": "Review",
+    author: { "@type": "Person", name: rev.name },
+    reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
+    reviewBody: rev.text,
+  })),
   areaServed: [
     { "@type": "City", name: "Edmonton" },
     { "@type": "Country", name: "Canada" },
@@ -287,6 +326,26 @@ export const localBusiness = {
             },
           ]
         : []),
+      ...(VALENTINE_PUBLIC_ENABLED
+        ? [
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "ProductCollection",
+                name: "Valentine's Day 2027 Gifts, Custom Photo Keepsakes, Couple Sculptures & Gifts for Him Made in Edmonton",
+                url: business.origin + "/shop/valentine-special/",
+              },
+            },
+          ]
+        : []),
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "ProductCollection",
+          name: "Valentine's Day & Romantic Rose & Heart Gifts Made in Edmonton",
+          url: business.origin + "/shop/valentines-gifts/",
+        },
+      },
       {
         "@type": "Offer",
         itemOffered: {
@@ -383,15 +442,15 @@ export function getStructuredData(
               },
               shippingRate: {
                 "@type": "MonetaryAmount",
-                value: (priceCents as number) >= 8000 ? "0.00" : "8.99",
+                value: "0.00",
                 currency: "CAD",
               },
               deliveryTime: {
                 "@type": "ShippingDeliveryTime",
                 handlingTime: {
                   "@type": "QuantitativeValue",
-                  minValue: 1,
-                  maxValue: 3,
+                  minValue: p.id === "lithophane-table-lamp" ? 4 : 1,
+                  maxValue: p.id === "lithophane-table-lamp" ? 6 : 3,
                   unitCode: "DAY",
                 },
                 transitTime: {
@@ -448,6 +507,8 @@ export function getStructuredData(
       variants.length ? {
         "@type": "ProductGroup", name: product.name, description: product.description,
         productGroupID: product.id, url: canonical(page),
+        brand: { "@type": "Brand", name: business.name },
+        image: product.images.map(image => new URL(image.src, business.origin).href),
         ...(groupColors ? { color: groupColors.length === 1 ? groupColors[0] : groupColors } : {}),
         variesBy: [product.variantLabel === "Design" ? "https://schema.org/pattern" : "https://schema.org/size"],
         hasVariant: variants
@@ -495,16 +556,51 @@ export function getStructuredData(
         : []),
     ] };
   }
+  if (page === "/shop/upcoming") {
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          name: "Upcoming 2027 Designs Preview — Custom Build Studio",
+          description: getSeo("/shop/upcoming").description,
+          url: canonical("/shop/upcoming"),
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: upcomingProducts.length,
+            itemListElement: upcomingProducts.map((item, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: item.name,
+              url: `${canonical("/shop/upcoming")}#${item.id}`,
+            })),
+          },
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: canonical("/") },
+            { "@type": "ListItem", position: 2, name: "Shop", item: canonical("/shop") },
+            { "@type": "ListItem", position: 3, name: "Upcoming Designs", item: canonical("/shop/upcoming") },
+          ],
+        },
+      ],
+    };
+  }
   const christmasSpecial = page === "/shop/christmas-special";
-  if (page === "/shop" || page === "/shop/all" || collection || halloweenSpecial || christmasSpecial) {
+  const valentineSpecial = page === "/shop/valentine-special";
+  if (page === "/shop" || page === "/shop/all" || collection || halloweenSpecial || christmasSpecial || valentineSpecial) {
     const baseListed = christmasSpecial
       ? (customCollections.find(c => c.id === "christmas")?.products.map((id) => activePublicProducts.find((product) => product.id === id)).filter(Boolean) || [])
+      : valentineSpecial
+      ? (customCollections.find(c => c.id === "valentines-gifts")?.products.map((id) => activePublicProducts.find((product) => product.id === id)).filter(Boolean) || [])
       : halloweenSpecial
       ? activeHalloweenIds.map((id) => activePublicProducts.find((product) => product.id === id)).filter(Boolean)
       : collection
       ? collection.products.map((id) => activePublicProducts.find((product) => product.id === id)).filter(Boolean)
       : activeBrowsingProducts;
     const isChristmasHub = christmasSpecial || collection?.id === "christmas";
+    const isValentineHub = valentineSpecial || collection?.id === "valentines-gifts" || collection?.id === "roses-hearts-gifts";
     const listedProducts = isChristmasHub
       ? [...new Map(
           baseListed.flatMap(entry => {
@@ -518,6 +614,8 @@ export function getStructuredData(
       : baseListed;
     const faqEntries = isChristmasHub
       ? christmasFaqs
+      : isValentineHub
+        ? valentineFaqs
       : collection?.id === "headphone-stands"
         ? headphoneSearch.faqs
         : collection?.id === "planters"
@@ -528,8 +626,8 @@ export function getStructuredData(
       "@graph": [
         {
           "@type": "CollectionPage",
-          name: christmasSpecial ? "Christmas Gifts & Holiday Décor Made in Edmonton" : halloweenSpecial ? "Halloween Special" : collection?.name || (page === "/shop/all" ? "Shop All Products" : "Unique Gifts & Décor, Made in Edmonton"),
-          description: (christmasSpecial || halloweenSpecial) ? getSeo(page).description : collection?.seoDescription || getSeo("/shop").description,
+          name: christmasSpecial ? "Christmas Gifts & Holiday Décor Made in Edmonton" : valentineSpecial ? "Valentine's Day 2027 Interactive Gift Special — Made in Edmonton" : halloweenSpecial ? "Halloween Special" : collection?.name || (page === "/shop/all" ? "Shop All Products" : "Unique Gifts & Décor, Made in Edmonton"),
+          description: (christmasSpecial || halloweenSpecial || valentineSpecial) ? getSeo(page).description : collection?.seoDescription || getSeo("/shop").description,
           url: canonical(page),
           mainEntity: {
             "@type": "ItemList",
@@ -562,7 +660,7 @@ export function getStructuredData(
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: canonical("/") },
             { "@type": "ListItem", position: 2, name: "Shop", item: canonical("/shop") },
-            ...(collection || halloweenSpecial || christmasSpecial || page === "/shop/all" ? [{ "@type": "ListItem", position: 3, name: christmasSpecial ? "Christmas Special" : halloweenSpecial ? "Halloween Special" : collection?.name || "Shop All Products", item: canonical(page) }] : []),
+            ...(collection || halloweenSpecial || christmasSpecial || valentineSpecial || page === "/shop/all" ? [{ "@type": "ListItem", position: 3, name: christmasSpecial ? "Christmas Special" : valentineSpecial ? "Valentine's Day 2027 Special" : halloweenSpecial ? "Halloween Special" : collection?.name || "Shop All Products", item: canonical(page) }] : []),
           ],
         },
       ],
@@ -571,6 +669,32 @@ export function getStructuredData(
   const service = services.find((s) => page === `/services/${s.id}`);
   if (!service) {
     if (page === "/") {
+      const homeFaqs: [string, string][] = [
+        [
+          "Do you handle both single prototypes and low-volume production runs?",
+          "Yes. We support single engineering validation parts and fit-check prototypes as well as repeatable small-batch production runs (tens to hundreds of parts), with volume pricing confirmed in your formal quote.",
+        ],
+        [
+          "Which engineering materials do you print for industrial applications?",
+          "Our FDM production covers PLA, PETG, ABS, ASA, and TPU alongside reinforced engineering polymers including PA6-CF, PA12, PA12-GF, PA12-CF, ASA-CF, PET-CF, Polycarbonate, PC-FR (flame-retardant), and PPS-CF.",
+        ],
+        [
+          "Do you offer high-detail resin 3D printing for commercial prototypes?",
+          "Yes. Our Anycubic Photon P1 MSLA resin system produces smooth-surface appearance prototypes, compact enclosures, fine-feature test assemblies, and master patterns within a 223 × 126 × 230 mm nominal envelope. Jobs start at $30 CAD.",
+        ],
+        [
+          "Can you reverse-engineer a worn, broken, or discontinued OEM component?",
+          "Yes. Using 3D scanning and parametric CAD reconstruction, we capture physical geometry, restore worn features or update mounting clearances, and deliver editable STEP/IGES CAD files or finished replacement parts.",
+        ],
+        [
+          "How do you handle proprietary CAD files and NDAs?",
+          "Client files are used exclusively for quoting and manufacturing your project. If your organization requires an NDA prior to transferring proprietary CAD assemblies or drawings, check the NDA option on our quote form.",
+        ],
+        [
+          "Do you work with commercial clients outside Edmonton?",
+          "Yes. While we serve Edmonton and Alberta businesses directly with local pickup and regional support, we regularly review digital files, manufacture components, and ship commercial orders across Canada.",
+        ],
+      ];
       return {
         "@context": "https://schema.org",
         "@graph": [
@@ -586,11 +710,20 @@ export function getStructuredData(
               "query-input": "required name=search_term_string",
             },
           },
+          {
+            "@type": "FAQPage",
+            mainEntity: homeFaqs.map(([q, a]) => ({
+              "@type": "Question",
+              name: q,
+              acceptedAnswer: { "@type": "Answer", text: a },
+            })),
+          },
         ],
       };
     }
     return localBusiness;
   }
+  const detail = serviceDetails[service.id];
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -598,12 +731,22 @@ export function getStructuredData(
       {
         "@type": "Service",
         "@id": business.origin + page + "#service",
-        name: serviceDetails[service.id].heading,
+        name: detail.heading,
         description: service.intro,
         url: business.origin + page,
         provider: { "@id": business.origin + "/#business" },
-        areaServed: { "@type": "City", name: "Edmonton" },
+        areaServed: [
+          { "@type": "City", name: "Edmonton" },
+          { "@type": "AdministrativeArea", name: "Alberta" },
+          { "@type": "Country", name: "Canada" },
+        ],
         serviceType: service.name,
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "CAD",
+          description: detail.price,
+          url: business.origin + "/contact/",
+        },
       },
       {
         "@type": "BreadcrumbList",
@@ -628,6 +771,18 @@ export function getStructuredData(
           },
         ],
       },
+      ...(detail.faqs?.length
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: detail.faqs.map(([q, a]) => ({
+                "@type": "Question",
+                name: q,
+                acceptedAnswer: { "@type": "Answer", text: a },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 }

@@ -22,9 +22,10 @@
     "hidden-stash-decor",
     "wine-holders",
     "roses-hearts-gifts",
+    "valentines-gifts",
     "planters"
   ],
   "shippingCountry": "CA",
-  "shippingPrice": "8.99",
-  "freeShippingThreshold": "80.00"
+  "shippingPrice": "0.00",
+  "freeShippingThreshold": "0.00"
 }

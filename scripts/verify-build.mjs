@@ -80,16 +80,23 @@ assert(
   ),
 );
 assert((await readFile(join(root, "shop/sale/index.html"), "utf8")).includes("noindex,follow"));
+const upcomingHtml = await readFile(join(root, "shop/upcoming/index.html"), "utf8");
+assert(upcomingHtml.includes('name="upcoming-interest"'), "Upcoming page missing Netlify upcoming-interest form");
+assert(upcomingHtml.includes('data-netlify="true"'), "Upcoming page missing data-netlify attribute");
+const redirectsFile = await readFile(join(root, "_redirects"), "utf8");
+assert(redirectsFile.includes("/shop/endless-swirling-tree /shop/ 302"), "dist/_redirects missing off-season seasonal 302 redirect");
 const llms = await readFile(join(root, "llms.txt"), "utf8");
 assert(llms.includes("# Custom Build Studio"), "llms.txt missing title");
 assert(llms.includes("https://custombuildstudio.ca/shop/lithophane-table-lamp/"), "llms.txt missing lithophane lamp");
+assert(llms.includes("https://custombuildstudio.ca/shop/upcoming/"), "llms.txt missing upcoming preview link");
 assert(llms.includes("https://custombuildstudio.ca/shop/straw-topper-charm-designs/"), "llms.txt missing straw topper group");
 assert(llms.includes("https://custombuildstudio.ca/llms-full.txt"), "llms.txt missing llms-full.txt link");
 assert(!/\/shop\/(admin|photo|order|cart|checkout)(?:\/|\?|\)|$)/i.test(llms), "llms.txt must never expose private/system routes");
 const llmsFull = await readFile(join(root, "llms-full.txt"), "utf8");
 assert(llmsFull.includes("# Custom Build Studio"), "llms-full.txt missing title");
 assert(llmsFull.includes("UV-Resistant Outdoor ASA"), "llms-full.txt missing ASA outdoor specs");
-assert(llmsFull.includes("3 for $19.99"), "llms-full.txt missing 3 for $19.99 photo holder pack");
+assert(llmsFull.includes("FREE tracked Canadian shipping"), "llms-full.txt missing Free Canadian shipping");
+assert(llmsFull.includes("3 for $34.99"), "llms-full.txt missing 3 for $34.99 photo holder bundle");
 assert(!/\/shop\/(admin|photo|order|cart|checkout)(?:\/|\?|\)|$)/i.test(llmsFull), "llms-full.txt must never expose private/system routes");
 const robots = await readFile(join(root, "robots.txt"), "utf8");
 assert(robots.includes("Sitemap: https://custombuildstudio.ca/sitemap.xml"), "robots.txt missing Sitemap");

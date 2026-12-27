@@ -10,6 +10,8 @@ const NON_PRODUCT_SLUGS = new Set([
   "sale",
   "christmas-special",
   "halloween-special",
+  "valentine-special",
+  "valentines-gifts",
   "personalized-gifts",
   "collectibles",
   "gaming-desk",

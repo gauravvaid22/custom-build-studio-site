@@ -45,9 +45,35 @@ for (const route of [...publicRoutes, "/thank-you", "/404", "/review", "/shop/sa
     path,
     template
       .replace(/<title>.*?<\/title>/, head)
-      .replace("<!--app-html-->", render(route)),
+      .replace(
+        '<div id="root"><!--app-html--></div>',
+        `<div id="root" data-prerender-route="${escape(route)}">${render(route)}</div>`,
+      ),
   );
 }
+// Auto-generate clean server-side 302 redirects for hidden off-season seasonal product slugs
+const baseRedirects = await readFile("public/_redirects", "utf8");
+const allCatalogForRedirects = JSON.parse(await readFile("commerce/products.json", "utf8"));
+const merchandisingForRedirects = JSON.parse(await readFile("commerce/shop-merchandising.json", "utf8"));
+const publicRouteLookup = new Set(publicRoutes);
+const offSeasonSlugs = merchandisingForRedirects.hideOffSeasonProducts
+  ? allCatalogForRedirects
+      .filter((p) => !p.variantOf && !p.purchaseOnly)
+      .filter((p) => {
+        const ids = [p.id, p.listingGroup].filter(Boolean);
+        const isSeasonal = ids.some((id) => PURE_HALLOWEEN_PRODUCT_IDS.includes(id) || PURE_CHRISTMAS_PRODUCT_IDS.includes(id));
+        return isSeasonal && !publicRouteLookup.has(`/shop/${p.id}`);
+      })
+      .map((p) => p.id)
+  : [];
+const seasonalRedirectBlock = [
+  "# Auto-generated non-forced 302 redirects for hidden off-season holiday product slugs",
+  ...offSeasonSlugs.flatMap((slug) => [`/shop/${slug} /shop/ 302`, `/shop/${slug}/ /shop/ 302`]),
+].join("\n");
+const finalRedirects = baseRedirects.includes("/* /404.html 404")
+  ? baseRedirects.replace("/* /404.html 404", `${seasonalRedirectBlock}\n/* /404.html 404`)
+  : `${baseRedirects.trimEnd()}\n${seasonalRedirectBlock}\n`;
+await writeFile("dist/_redirects", finalRedirects);
 const routes = publicRoutes.filter((route) => !getSeo(route).noindex);
 const catalog = JSON.parse(await readFile("commerce/products.json", "utf8"));
 const buildDate = new Date().toISOString().slice(0, 10);
@@ -137,15 +163,18 @@ const llmsLines = [
   "",
   "## Shipping, Local Pickup & Policies",
   "- Currency & Origin: All prices in CAD, crafted and shipped from Edmonton, Alberta, Canada (zero cross-border US duties/tariffs for Canadian orders).",
-  "- Canadian Shipping: $8.99 CAD flat-rate tracked shipping across Canadian provinces ($19.99 YT/NT/NU) — FREE tracked shipping on orders $80+ CAD. Typical studio prep 1–3 business days + 2–7 business days tracked transit (4–6 business days prep for personalized photo lamps).",
+  "- Canadian Shipping: FREE tracked Canadian shipping across Canadian provinces ($19.99 YT/NT/NU) with no minimum order. Typical studio prep 1–3 business days + 2–7 business days tracked transit (4–6 business days prep for personalized photo lamps).",
   `- Local Pickup: ${deliveryPolicy.pickupRegion || "South Edmonton"} pickup by appointment available in the cart (free, $0 shipping${deliveryPolicy.pickupRewardEnabled ? `; ${deliveryPolicy.pickupRewardPercent}% thank-you promo code toward next order included upon collection` : ""}).`,
   "- Returns: 30-day return window on unused standard items; personalized photo items are custom-made and excluded from change-of-mind returns.",
   "- Machine-Readable Feeds & Full Specs: [Full AI Catalog (llms-full.txt)](https://custombuildstudio.ca/llms-full.txt) | [Google Merchant XML Feed](https://custombuildstudio.ca/google-products.xml) | [Sitemap](https://custombuildstudio.ca/sitemap.xml) | [Shipping & Returns](https://custombuildstudio.ca/shipping-returns/)",
   "",
+  "## Upcoming 2027 Designs Preview (Request Pricing & Early Access)",
+  "- [Upcoming Products Preview](https://custombuildstudio.ca/shop/upcoming/): Preview 24 upcoming Edmonton-made designs (photo keepsakes, couple sculptures, bud vases, woven lamps, and desk docks) before launch—tap any piece to request pricing and early access directly by email.",
+  "",
   "## Shop Collections",
   ...activeCollections.map((c) => `- [${c.name}](https://custombuildstudio.ca/shop/${c.id}/): ${c.seoDescription || c.description}`),
   "",
-  "## Active Everyday Product Catalog & Mix-and-Match Deals",
+  "## Active Everyday Product Catalog & Mix-and-Match Bundle Deals",
   ...activeTopProducts.map((product) => {
     const price = formatProductPriceSummary(product);
     const summary = String(product.seoDescription || product.description || "").replace(/\s+/g, " ").trim().slice(0, 180);
@@ -153,7 +182,7 @@ const llmsLines = [
   }),
   "",
   "## Seasonal Editions",
-  "- Seasonal Christmas & Halloween collections return to the storefront in season; direct links remain available in the XML sitemap and custom seasonal orders are available year-round by quote.",
+  "- Off-season Christmas & Halloween collections stay hidden in the background between seasons and return next holiday season; custom seasonal orders remain available year-round by quote.",
   "",
   "## Commercial 3D Printing, CAD & Reverse Engineering Services (B2B · Edmonton, AB)",
   "- [B2B Services Overview](https://custombuildstudio.ca/services/): Commercial FDM & MSLA resin 3D printing, parametric CAD modeling, 3D scanning, and low-volume production in Edmonton for Canadian business.",
@@ -175,9 +204,10 @@ const llmsFullLines = [
   "- Physical finished 3D-printed products only (no digital STL files sold).",
   "- Outdoor hidden key holders (`house-number-stash`, `lovebirds-secret`, `sneaky-cat-plaque`, `secret-doorway`) are printed in UV-resistant outdoor ASA plastic (NOT PLA or PETG). Exact shades may vary slightly from reference photos.",
   "- Modern Planters & Pots Collection (`/shop/planters/`): 11 Canadian-made planters crafted in Edmonton in matte plant-based PLA bioplastic, including the wickless fluted Hikari Self-Watering Planter, ceramic-feel Scalloped Cloud Coffee Table Planter (with waterproof PETG inner liner & saucer), Personalized Name Desk & Herb Planter (custom raised 3D nameplate included), Book-Shaped Bookshelf Bookend Planter (spill-proof detachable water reservoir + mix-and-match 2-Book & 3-Book sets), Cute Smiling Frog / Kawaii Bunny / Sitting Cat succulent pots, and Happy Star 4-Tier Sculptural Vase.",
-  "- Shipping across Canada: $8.99 CAD flat-rate tracked shipping for Canadian provinces ($19.99 YT/NT/NU), FREE tracked shipping on orders $80+ CAD.",
+  "- Shipping across Canada: FREE tracked Canadian shipping across Canadian provinces ($19.99 YT/NT/NU) with no minimum order.",
   "- Local pickup: Free South Edmonton pickup by appointment (private address sent after payment) with a 10% thank-you promo code for the next order.",
-  "- Mix & Match Deals: Personalized Photo Holders (1 for $14.99 or Pick & Choose Any 3 for $19.99, photo prints included); Hoodie & Jacket Can Holders Series II (1 for $14.99 or Any 2 for $19.99); Straw Topper & Tumbler Charm Sets (Any 2 for $14.99); Mini Safari Animal Figurines ($2.99 each, 5 for $24.99, 10 for $49.99).",
+  "- Upcoming 2027 Preview (`/shop/upcoming/`): 24 upcoming Edmonton-made designs previewed with 1-click email price requests (not yet open for direct checkout).",
+  "- Mix & Match Bundle Deals (Free Canadian Shipping Included): Personalized Photo Holders ($19.99 single or Pick Any 3 for $34.99, photo prints included); Hoodie & Jacket Can Holders Series II ($19.99 single or Any 2 for $24.99); Straw Topper & Tumbler Charm Sets (Any 2 for $19.99); Mini Safari Animal Figurines (5-Pack $29.99, 10-Pack $54.99).",
   "",
   "## Complete Active Product Specifications",
   ...activeAllProducts.flatMap((product) => {

@@ -190,7 +190,7 @@ export function LithophaneProduct() {
             <ul className="shop-purchase-facts" aria-label="Purchase details">
               <li>Wooden warm-white LED base and USB inline switch included</li>
               <li>{product.leadTime}</li>
-              <li>{mode === "pickup" ? "Free pickup in South Edmonton by appointment (+10% off next order)" : "$8.99 flat-rate tracked Canadian shipping ($19.99 YT/NT/NU) · FREE on orders $80+ CAD (or free South Edmonton pickup in cart)"}</li>
+              <li>{mode === "pickup" ? "Free pickup in South Edmonton by appointment (+10% off next order)" : "FREE tracked Canadian shipping across provinces ($19.99 YT/NT/NU) — or free South Edmonton pickup in cart"}</li>
             </ul>
             {!product.available && <p className="lithophane-unavailable" role="status">Temporarily unavailable while new orders are prepared.</p>}
             <form id="lithophane-purchase-form" className="lithophane-order" onSubmit={submit}>
@@ -276,8 +276,8 @@ export function LithophaneProduct() {
             ))}
           </div>
           <div className="note-panel lithophane-cross-link">
-            <strong>Looking for a smaller personalized photo gift under $35 CAD?</strong>
-            <p>Explore our <Link to="/shop/personalized-photo-holder-designs/">Personalized Desk Photo Holders (print included)</Link> — crafted in Edmonton with free tracked Canadian shipping.</p>
+            <strong>Looking for a smaller personalized photo gift?</strong>
+            <p>Explore our <Link to="/shop/personalized-photo-holder-designs/">Personalized Desk Photo Holders (print included)</Link> — $19.99 each or bundle any 3 for $34.99 CAD with free tracked Canadian shipping.</p>
           </div>
         </section>
       </div>

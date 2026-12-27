@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useLiveCatalog } from "../lib/catalogAvailability";
 import { trackShop } from "./Analytics";
 import { useShopifyCatalog } from "./ShopifyCatalog";
@@ -13,6 +14,9 @@ type CartContextType = {
   clear: () => void;
   notice: string;
   remainingFor:(id:string)=>number;
+  drawerOpen: boolean;
+  openDrawer: () => void;
+  closeDrawer: () => void;
 };
 const CartContext = createContext<CartContextType>({
   items: [],
@@ -21,6 +25,9 @@ const CartContext = createContext<CartContextType>({
   clear: () => {},
   notice: "",
   remainingFor:()=>0,
+  drawerOpen: false,
+  openDrawer: () => {},
+  closeDrawer: () => {},
 });
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const { products } = useLiveCatalog();
@@ -29,7 +36,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const { mode } = useFulfillment();
   const [items, setItems] = useState<CartItem[]>([]),
     [loaded, setLoaded] = useState(false),
-    [notice, setNotice] = useState("");
+    [notice, setNotice] = useState(""),
+    [drawerOpen, setDrawerOpen] = useState(false);
   useEffect(() => {
     if (!catalogLoaded || !pendingEvents.length) return;
     for (const event of pendingEvents) {
@@ -108,15 +116,111 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setNotice(
       `${products.find((p) => p.id === id)!.name} added to cart.`,
     );
+    setDrawerOpen(true);
     if (catalogLoaded) trackShop("add_to_cart", [{id, quantity, priceCents: priceFor(id, products.find(p => p.id === id)!.priceCents)}], mode);
     else setPendingEvents(events => [...events, { id, quantity, mode }]);
     return true;
   };
+  const subtotal = items.reduce((sum, item) => {
+    const prod = products.find((p) => p.id === item.id);
+    return sum + (prod ? priceFor(prod.id, prod.priceCents) * item.quantity : 0);
+  }, 0);
+  const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
   return (
     <CartContext.Provider
-      value={{ items, setQuantity, add, clear: () => setItems([]), notice,remainingFor }}
+      value={{
+        items,
+        setQuantity,
+        add,
+        clear: () => setItems([]),
+        notice,
+        remainingFor,
+        drawerOpen,
+        openDrawer: () => setDrawerOpen(true),
+        closeDrawer: () => setDrawerOpen(false),
+      }}
     >
       {children}
+      {drawerOpen && (
+        <div
+          className="mini-cart-backdrop"
+          role="presentation"
+          onMouseDown={() => setDrawerOpen(false)}
+        >
+          <aside
+            className="mini-cart-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Your shopping cart"
+            onMouseDown={(e) => e.stopPropagation()}
+          >
+            <div className="mini-cart-header">
+              <div>
+                <strong>Your Cart ({totalCount})</strong>
+                <small>✓ FREE tracked Canadian shipping included</small>
+              </div>
+              <button
+                type="button"
+                className="mini-cart-close"
+                aria-label="Close cart drawer"
+                onClick={() => setDrawerOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="mini-cart-items">
+              {items.length === 0 ? (
+                <p className="small">Your cart is empty.</p>
+              ) : (
+                items.map((item) => {
+                  const prod = products.find((p) => p.id === item.id);
+                  if (!prod) return null;
+                  const thumb = prod.images?.[0]?.thumb || prod.images?.[0]?.src;
+                  return (
+                    <div key={item.lineId || item.id} className="mini-cart-item">
+                      {thumb && <img src={thumb} alt="" width="64" height="64" />}
+                      <div className="mini-cart-item-info">
+                        <strong>{prod.name}</strong>
+                        <small>
+                          Qty {item.quantity} · {money(priceFor(prod.id, prod.priceCents) * item.quantity)} CAD
+                        </small>
+                      </div>
+                      <button
+                        type="button"
+                        className="text-link"
+                        onClick={() => setQuantity(item.lineId || item.id, 0)}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+            <div className="mini-cart-footer">
+              <div className="mini-cart-subtotal">
+                <span>Subtotal (Free CA Shipping)</span>
+                <strong>{money(subtotal)} CAD</strong>
+              </div>
+              <p className="small">Edmonton local pickup (+10% off next order) available in cart.</p>
+              <Link
+                to="/shop/cart"
+                className="button mini-cart-checkout-btn"
+                onClick={() => setDrawerOpen(false)}
+              >
+                Review Cart &amp; Checkout →
+              </Link>
+              <button
+                type="button"
+                className="text-link"
+                onClick={() => setDrawerOpen(false)}
+              >
+                Continue shopping
+              </button>
+            </div>
+          </aside>
+        </div>
+      )}
     </CartContext.Provider>
   );
 }

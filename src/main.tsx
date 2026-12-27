@@ -15,5 +15,10 @@ const app = (
     </BrowserRouter>
   </React.StrictMode>
 );
-if (root.children.length) hydrateRoot(root, app);
+const normPath = (p: string) => p.replace(/\/$/, "") || "/";
+const prerenderedRoute = root.getAttribute("data-prerender-route");
+const canHydrate =
+  root.children.length > 0 &&
+  (!prerenderedRoute || normPath(prerenderedRoute) === normPath(window.location.pathname));
+if (canHydrate) hydrateRoot(root, app);
 else createRoot(root).render(app);

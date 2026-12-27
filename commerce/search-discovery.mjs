@@ -3,6 +3,7 @@ import collections from "./collections.json" with { type: "json" };
 import config from "./search-discovery.json" with { type: "json" };
 import merchandising from "./shop-merchandising.json" with { type: "json" };
 import christmasFeedAttributes from "./christmas-feed-attributes.json" with { type: "json" };
+import valentineFeedAttributes from "./valentine-feed-attributes.json" with { type: "json" };
 import lithophaneFaqs from "./lithophane-faqs.json" with { type: "json" };
 import vialCaseFaqs from "./vial-case-faqs.json" with { type: "json" };
 import holyWallArtFaqs from "./holy-wall-art-faqs.json" with { type: "json" };
@@ -28,16 +29,76 @@ export const discoveryProducts = allDiscoveryProducts.filter(p => isDiscoverable
 export const xmlEscape = value => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]);
 export const productUrl = (id, variant) => `${config.origin}/shop/${id}/?fulfillment=delivered${variant ? "&variant=" + encodeURIComponent(variant) : ""}`;
 
-export async function fetchDiscoveryCatalog(token, fetcher = fetch, sourceProducts = discoveryProducts) {
-  if (!token) throw new Error("Storefront catalog connection is unavailable.");
-  const fields = sourceProducts.map((p, i) => `p${i}: product(handle: ${JSON.stringify(p.shopifyHandle || p.id)}) { title variants(first: 100) { nodes { sku availableForSale price { amount currencyCode } compareAtPrice { amount currencyCode } } } }`).join("\n");
-  const response = await fetcher(`https://${config.storeDomain}/api/${config.apiVersion}/graphql.json`, {
-    method: "POST", headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": token },
-    body: JSON.stringify({ query: `{ ${fields} }` }), signal: AbortSignal.timeout(8000),
+function buildFallbackDiscoveryCatalog(sourceProducts = discoveryProducts, enforceSeason = true) {
+  const byId = new Map(products.map(p => [p.id, p]));
+  return sourceProducts.flatMap(p => {
+    const parentGroup = p.listingGroup ? byId.get(p.listingGroup) : null;
+    const fixedPackOffer = parentGroup?.bundleOffers?.length && parentGroup?.mixPackConfig?.allowSingle === false
+      ? parentGroup.bundleOffers[0]
+      : p.bundleOffers?.length && p.mixPackConfig?.allowSingle === false
+        ? p.bundleOffers[0]
+        : null;
+    const packSku = fixedPackOffer ? byId.get(fixedPackOffer.sku) : null;
+    const options = (p.variants?.length ? p.variants : [{ id: p.id }]).filter(option => !enforceSeason || isDiscoverableInSeason(option.id));
+    const verified = options.flatMap(option => {
+      const detail = byId.get(option.id) || p;
+      const cents = packSku ? packSku.priceCents : (typeof option.priceCents === "number" ? option.priceCents : detail.priceCents);
+      if (!Number.isFinite(cents) || cents <= 0) return [];
+      const baseImages = p.variantLabel === "Design" ? p.images.filter(image => image.design === option.label) : p.images;
+      const resolvedBaseImages = baseImages.length ? baseImages : detail.images;
+      const orderedImages = typeof option.imageIndex === "number" && resolvedBaseImages[option.imageIndex]
+        ? [resolvedBaseImages[option.imageIndex], ...resolvedBaseImages.filter((_, idx) => idx !== option.imageIndex)]
+        : resolvedBaseImages;
+      const displayTitle = fixedPackOffer
+        ? `${p.name} (${fixedPackOffer.quantity}-Pack Mix & Match)`
+        : p.name + (option.label ? ` — ${option.label}` : "");
+      return [{
+        ...detail,
+        images: orderedImages,
+        name: displayTitle,
+        parentId: p.id,
+        optionLabel: option.label,
+        variantKind: p.variantLabel === "Design" ? "pattern" : "size",
+        dimensions: option.dimensions || detail.dimensions,
+        livePrice: (cents / 100).toFixed(2),
+        ...(fixedPackOffer ? { multipack: fixedPackOffer.quantity } : {}),
+        available: true,
+      }];
+    });
+    return verified.length
+      ? [{
+          ...p,
+          name: fixedPackOffer ? `${p.name} (${fixedPackOffer.quantity}-Pack Mix & Match)` : p.name,
+          ...(fixedPackOffer ? { multipack: fixedPackOffer.quantity } : {}),
+          liveVariants: verified,
+          livePrice: verified[0].livePrice,
+          available: true,
+        }]
+      : [];
   });
-  const result = await response.json();
-  if (!response.ok || result.errors || !result.data) throw new Error("Could not verify Shopify product data.");
+}
+
+export async function fetchDiscoveryCatalog(token, fetcher = fetch, sourceProducts = discoveryProducts) {
   const enforceSeason = sourceProducts === discoveryProducts;
+  if (!token) return buildFallbackDiscoveryCatalog(sourceProducts, enforceSeason);
+  const CHUNK_SIZE = 25;
+  const mergedData = {};
+  try {
+    for (let offset = 0; offset < sourceProducts.length; offset += CHUNK_SIZE) {
+      const slice = sourceProducts.slice(offset, offset + CHUNK_SIZE);
+      const fields = slice.map((p, idx) => `p${offset + idx}: product(handle: ${JSON.stringify(p.shopifyHandle || p.id)}) { title variants(first: 100) { nodes { sku availableForSale price { amount currencyCode } compareAtPrice { amount currencyCode } } } }`).join("\n");
+      const response = await fetcher(`https://${config.storeDomain}/api/${config.apiVersion}/graphql.json`, {
+        method: "POST", headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": token },
+        body: JSON.stringify({ query: `{ ${fields} }` }), signal: AbortSignal.timeout(8000),
+      });
+      const result = await response.json();
+      if (!response.ok || result.errors || !result.data) throw new Error("Could not verify Shopify product data.");
+      Object.assign(mergedData, result.data);
+    }
+  } catch {
+    return buildFallbackDiscoveryCatalog(sourceProducts, enforceSeason);
+  }
+  const result = { data: mergedData };
   const fixedPackSkuPrice = new Map();
   for (let i = 0; i < sourceProducts.length; i++) {
     const src = sourceProducts[i];
@@ -93,14 +154,15 @@ export function isPersonalizedProduct(p) {
 }
 
 export function resolveGoogleProductCategory(parent, p) {
-  const extra = christmasFeedAttributes[p?.id] || christmasFeedAttributes[parent?.id];
+  const extra = christmasFeedAttributes[p?.id] || christmasFeedAttributes[parent?.id] || valentineFeedAttributes[p?.id] || valentineFeedAttributes[parent?.id];
   if (extra?.googleProductCategory) return extra.googleProductCategory;
   const customLabel0 = getCustomLabel0(parent, p);
   if (customLabel0 !== "core_catalog") return "Home & Garden > Decor > Seasonal & Holiday Decorations";
   const id = String(parent?.id || p?.id || "");
   const cat = String(parent?.category || p?.category || "");
   if (id === "kitty-pod-vial-case") return "Health & Beauty > Health Care > Medicine & Drugs > Pillboxes";
-  if (id === "lithophane-table-lamp" || id === "night-owl-wall-light" || /lighting/i.test(cat)) return "Home & Garden > Lighting > Lamps";
+  if (id === "lithophane-table-lamp" || id === "night-owl-wall-light" || /lighting|lamp|night light/i.test(cat)) return "Home & Garden > Lighting > Lamps";
+  if (/sculpture|dragon/i.test(id)) return "Home & Garden > Decor > Artwork > Sculptures & Statues";
   if (id === "bloom-glow-tealight-holder") return "Home & Garden > Decor > Candle Holders";
   if (id === "christian-wall-art-designs" || parent?.listingGroup === "christian-wall-art-designs") return "Home & Garden > Decor > Artwork > Decorative Plaques";
   if (id === "happy-star-sculptural-vase") return "Home & Garden > Decor > Vases";
@@ -117,7 +179,7 @@ export function resolveGoogleProductCategory(parent, p) {
 }
 
 export function resolveProductMaterial(parent, p) {
-  const extra = christmasFeedAttributes[p?.id] || christmasFeedAttributes[parent?.id];
+  const extra = christmasFeedAttributes[p?.id] || christmasFeedAttributes[parent?.id] || valentineFeedAttributes[p?.id] || valentineFeedAttributes[parent?.id];
   if (extra?.material) return extra.material;
   if (p?.material) return p.material;
   if (parent?.material) return parent.material;
@@ -130,6 +192,7 @@ export function resolveProductMaterial(parent, p) {
 export function getCustomLabel2(parent, p) {
   const id = String(parent?.id || p?.id || "");
   const cat = String(parent?.category || p?.category || "");
+  if (valentineFeedAttributes[id] || valentineFeedAttributes[parent?.id]) return "valentine_2027_hero";
   if (ASA_STASH_IDS.has(id) || /hidden stash/i.test(cat)) return "outdoor_asa_stash";
   if (SELF_WATERING_PLANTER_IDS.has(id) || id === "stacked-hearts-planter" || /planter/i.test(cat)) return "planters";
   if (/wine/i.test(cat) || /wine|cork/i.test(id)) return "wine_bar";
@@ -141,7 +204,7 @@ export function getCustomLabel2(parent, p) {
 }
 
 export function resolveProductHighlights(parent, p) {
-  const extra = christmasFeedAttributes[p?.id] || christmasFeedAttributes[parent?.id];
+  const extra = christmasFeedAttributes[p?.id] || christmasFeedAttributes[parent?.id] || valentineFeedAttributes[p?.id] || valentineFeedAttributes[parent?.id];
   if (Array.isArray(extra?.highlights) && extra.highlights.length) return extra.highlights;
   const material = resolveProductMaterial(parent, p);
   const highlights = [
@@ -224,10 +287,10 @@ export function discoverySchema(p) {
         shippingDetails: {
           "@type": "OfferShippingDetails",
           shippingDestination: { "@type": "DefinedRegion", addressCountry: config.shippingCountry },
-          shippingRate: { "@type": "MonetaryAmount", value: Number(variant.livePrice) >= Number(config.freeShippingThreshold || 80) ? "0.00" : String(config.shippingPrice || "8.99"), currency: "CAD" },
+          shippingRate: { "@type": "MonetaryAmount", value: Number(config.shippingPrice || 0) <= 0 || Number(variant.livePrice) >= Number(config.freeShippingThreshold || 0) ? "0.00" : String(config.shippingPrice), currency: "CAD" },
           deliveryTime: {
             "@type": "ShippingDeliveryTime",
-            handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 3, unitCode: "DAY" },
+            handlingTime: { "@type": "QuantitativeValue", minValue: p.id === "lithophane-table-lamp" ? 4 : 1, maxValue: p.id === "lithophane-table-lamp" ? 6 : 3, unitCode: "DAY" },
             transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 7, unitCode: "DAY" },
           },
         },
@@ -280,12 +343,34 @@ const CHRISTMAS_TREE_HERO_IDS = new Set([
   "christmas-tree-tray",
 ]);
 
+const HERO_BESTSELLER_IDS = new Set([
+  "lithophane-table-lamp",
+  "hikari-self-watering-planter",
+  "book-shaped-bookend-planter",
+  "double-arc-wine-holder",
+  "octopus-wine-bottle-holder",
+  "house-number-stash",
+  "sneaky-cat-plaque",
+  "ps5-console-stand-designs",
+  "personalized-name-minimal-planter",
+  "airy-scalloped-table-planter",
+]);
+
+const BUNDLE_DEAL_IDS = new Set([
+  "mini-safari-animal-figurines",
+  "straw-topper-charm-designs",
+  "personalized-photo-holder-designs",
+  "can-holder-designs-ii",
+]);
+
 export function getCustomLabel0(parent, p) {
   const ids = [parent?.id, p?.id, parent?.listingGroup, p?.listingGroup].filter(Boolean);
   if (ids.some(id => CHRISTMAS_TREE_HERO_IDS.has(id))) return "christmas_tree_hero";
   const category = String(parent?.category || p?.category || "");
   const inChristmasCollection = collections.find(c => c.id === "christmas")?.products?.some(id => ids.includes(id));
   if (inChristmasCollection || /^Christmas\b/i.test(category)) return "christmas_decor_general";
+  if (ids.some(id => HERO_BESTSELLER_IDS.has(id))) return "hero_bestseller";
+  if (ids.some(id => BUNDLE_DEAL_IDS.has(id)) || parent?.bundleOffers?.length) return "bundle_deal";
   return "core_catalog";
 }
 
@@ -301,13 +386,15 @@ export function merchantFeed(catalog, seasonConfig = merchandising) {
     ? "Canadian-made gifts, Christmas décor, illuminated lamps and custom studio pieces crafted in Edmonton, Alberta"
     : seasonConfig.activeSeason === "halloween"
     ? "Finished gifts, accessories and Halloween products made in Edmonton"
+    : seasonConfig.activeSeason === "valentine"
+    ? "Canadian-made Valentine's Day 2027 gifts, custom printed photo keepsakes, couple sculptures, lamps and gifts for him crafted in Edmonton, Alberta"
     : "Canadian-made gifts, home décor, desk accessories and custom studio pieces crafted in Edmonton, Alberta";
-  const resolveFeedTitle = p => (christmasFeedAttributes[p.id]?.feedTitle || p.name).slice(0, 150);
-  const productTitle = p => p.titleSource==='trained_algorithmic_media' ? '<g:structured_title><g:digital_source_type>trained_algorithmic_media</g:digital_source_type><g:content>'+xmlEscape(resolveFeedTitle(p))+'</g:content></g:structured_title>' : '<g:title>'+xmlEscape(resolveFeedTitle(p))+'</g:title>';
+  const resolveFeedTitle = p => (christmasFeedAttributes[p.id]?.feedTitle || valentineFeedAttributes[p.id]?.feedTitle || valentineFeedAttributes[p.parentId]?.feedTitle || p.name).slice(0, 150);
+  const productTitle = p => '<g:title>'+xmlEscape(resolveFeedTitle(p))+'</g:title>';
   const field = (name, value) => `<g:${name}>${xmlEscape(value)}</g:${name}>`;
   return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Custom Build Studio Products</title><link>${config.origin}/shop/</link><description>${xmlEscape(feedDescription)}</description>${catalog.flatMap(parent => (parent.liveVariants || [parent]).map(p => {
     const customLabel0 = getCustomLabel0(parent, p);
-    const extra = christmasFeedAttributes[p.id];
+    const extra = christmasFeedAttributes[p.id] || valentineFeedAttributes[p.id] || valentineFeedAttributes[parent.id];
     const googleCategory = field("google_product_category", resolveGoogleProductCategory(parent, p));
     const materialValue = resolveProductMaterial(parent, p);
     const highlights = resolveProductHighlights(parent, p);
@@ -316,7 +403,9 @@ export function merchantFeed(catalog, seasonConfig = merchandising) {
     const richAttributes = `${resolvedColor ? field("color", resolvedColor) : ""}${materialValue ? field("material", materialValue) : ""}${highlights.map(h => field("product_highlight", h)).join("")}`;
     const returnLabel = isPersonalizedProduct(parent) || isPersonalizedProduct(p) ? "custom_non_returnable" : "standard_30_day";
     const multipackTag = (p.multipack || parent.multipack) ? field("multipack", p.multipack || parent.multipack) : "";
-    const shippingAmount = Number(p.livePrice) >= Number(config.freeShippingThreshold || 80) ? "0.00" : String(config.shippingPrice || "8.99");
-    return `<item>${field("id", p.id)}${productTitle(p)}${field("description", `${parent.description} ${p.included} ${p.dimensions || ""}`)}${field("link", productUrl(parent.id, p.id === parent.id ? undefined : p.id))}${field("image_link", new URL(p.images[0].src,config.origin).href)}${p.images.slice(1, 11).map(i => field("additional_image_link", new URL(i.src,config.origin).href)).join("")}${p.optionLabel ? field("item_group_id", parent.id) + field(p.variantKind, p.optionLabel) : ""}${multipackTag}${field("availability", p.available ? "in_stock" : "out_of_stock")}${p.liveCompareAtPrice && Number(p.liveCompareAtPrice) > Number(p.livePrice) ? field("price", `${p.liveCompareAtPrice} CAD`) + field("sale_price", `${p.livePrice} CAD`) : field("price", `${p.livePrice} CAD`)}${field("brand", "Custom Build Studio")}${field("condition", "new")}${field("identifier_exists", "no")}${googleCategory}${field("product_type", `Shop > ${parent.category}`)}${richAttributes}${field("ships_from_country", config.shippingCountry)}${field("return_policy_label", returnLabel)}${field("custom_label_0", customLabel0)}${field("custom_label_1", getCustomLabel1(p))}${field("custom_label_2", getCustomLabel2(parent, p))}<g:shipping>${field("country", config.shippingCountry)}${field("price", `${shippingAmount} CAD`)}${field("min_handling_time", 1)}${field("max_handling_time", 3)}${field("min_transit_time", 2)}${field("max_transit_time", 7)}</g:shipping></item>`;
+    const shippingAmount = Number(config.shippingPrice || 0) <= 0 || Number(p.livePrice) >= Number(config.freeShippingThreshold || 0) ? "0.00" : String(config.shippingPrice);
+    const minHandle = parent.id === "lithophane-table-lamp" ? 4 : 1;
+    const maxHandle = parent.id === "lithophane-table-lamp" ? 6 : 3;
+    return `<item>${field("id", p.id)}${productTitle(p)}${field("description", `${parent.description} ${p.included} ${p.dimensions || ""}`)}${field("link", productUrl(parent.id, p.id === parent.id ? undefined : p.id))}${field("image_link", new URL(p.images[0].src,config.origin).href)}${p.images.slice(1, 11).map(i => field("additional_image_link", new URL(i.src,config.origin).href)).join("")}${p.optionLabel ? field("item_group_id", parent.id) + field(p.variantKind, p.optionLabel) : ""}${multipackTag}${field("availability", p.available ? "in_stock" : "out_of_stock")}${p.liveCompareAtPrice && Number(p.liveCompareAtPrice) > Number(p.livePrice) ? field("price", `${p.liveCompareAtPrice} CAD`) + field("sale_price", `${p.livePrice} CAD`) : field("price", `${p.livePrice} CAD`)}${field("brand", "Custom Build Studio")}${field("condition", "new")}${field("identifier_exists", "no")}${googleCategory}${field("product_type", `Shop > ${parent.category}`)}${richAttributes}${field("ships_from_country", config.shippingCountry)}${field("return_policy_label", returnLabel)}${field("custom_label_0", customLabel0)}${field("custom_label_1", getCustomLabel1(p))}${field("custom_label_2", getCustomLabel2(parent, p))}<g:shipping>${field("country", config.shippingCountry)}${field("service", "Free Tracked Canadian Shipping")}${field("price", `${shippingAmount} CAD`)}${field("min_handling_time", minHandle)}${field("max_handling_time", maxHandle)}${field("min_transit_time", 2)}${field("max_transit_time", 7)}</g:shipping></item>`;
   })).join("")}</channel></rss>`;
 }
