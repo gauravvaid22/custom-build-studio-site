@@ -102,6 +102,21 @@ export function finalizePublicCatalog(rawSnapshot, baseline = defaultBaseline, a
     if (p.id === 'rosy-heart-wine-holder' && typeof p.description === 'string' && /Overture Red/i.test(p.description)) {
       p.description = p.description.replace(/rich Overture Red/gi, 'rich Crimson Red');
     }
+    if (p.id === 'book-shaped-bookend-planter' || p.id === 'book-shaped-bookend-planter-library-3pc') {
+      const stripPromo = (s) => typeof s === 'string'
+        ? s.replace(/\s*[·—-]\s*Free Shipping!/gi, '').replace(/\$54\.99/g, '$59.99').replace(/\$82\.99/g, '$87.99').trim()
+        : s;
+      p.name = stripPromo(p.name);
+      p.description = stripPromo(p.description);
+      p.included = stripPromo(p.included);
+      p.seoTitle = stripPromo(p.seoTitle);
+      p.seoDescription = stripPromo(p.seoDescription);
+      if (Array.isArray(p.variants)) {
+        for (const v of p.variants) {
+          if (typeof v.label === 'string') v.label = stripPromo(v.label);
+        }
+      }
+    }
     if (Array.isArray(p.images)) {
       for (const img of p.images) {
         if (img?.src && /reference view/i.test(img.alt || '') && baselineAltBySrc.has(img.src)) {
