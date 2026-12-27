@@ -1,5 +1,5 @@
 // Shopify is the stock ledger. These settings contain defaults, never a second stock count.
-export const inventoryDefaults = () => ({version:1,enabled:false,locationId:'',defaultQuantity:3,lowStockThreshold:1,overrides:{'mini-safari-animal-figurines-mix-pack-10':20}});
+export const inventoryDefaults = () => ({version:1,enabled:false,locationId:'',defaultQuantity:3,lowStockThreshold:1,overrides:{'mini-safari-animal-figurines-mix-pack-10':20,'personalized-photo-holder-addon':50}});
 export function validateInventorySettings(input) {
   const value={...inventoryDefaults(),...input};
   if(typeof value.enabled!=='boolean' || !/^$|^gid:\/\/shopify\/Location\/\d+$/.test(value.locationId))throw Error('Choose a Shopify inventory location.');

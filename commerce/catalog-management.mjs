@@ -132,6 +132,11 @@ export function compileCatalog(baseProducts, baseCollections, documents, archive
   }
   let added=true;
   while(added) {added=false;for(const p of all.values()) if(!blocked.has(p.id) && (blocked.has(p.listingGroup)||blocked.has(p.variantOf))) {blocked.add(p.id);added=true;}}
+  for (const baseProd of baseProducts) {
+    if (baseProd.purchaseOnly && baseProd.listingGroup && !blocked.has(baseProd.listingGroup) && !blocked.has(baseProd.id) && !all.has(baseProd.id)) {
+      all.set(baseProd.id, structuredClone(baseProd));
+    }
+  }
   for (const p of [...all.values()]) if (blocked.has(p.id)) all.delete(p.id);
   for (const p of [...all.values()]) if (p.groupedDesigns) {
     const valid = p.groupedDesigns.filter(d => all.has(d.id));
