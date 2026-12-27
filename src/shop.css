@@ -3015,6 +3015,14 @@ a.shop-trust-pill:focus-visible {
   color: #065f46;
 }
 
+.photo-print-order,
+.photo-print-order fieldset,
+.mix-pack-picker-fieldset {
+  min-width: 0;
+  min-inline-size: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
 .mix-pack-picker-fieldset {
   margin: 0 !important;
   padding: 14px !important;
@@ -3046,14 +3054,14 @@ a.shop-trust-pill:focus-visible {
 .mix-pack-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
 }
 .mix-pack-card {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-columns: 60px minmax(0, 1fr);
   align-items: center;
   gap: 10px;
-  padding: 8px 10px;
+  padding: 9px 10px;
   border: 1.5px solid #dbe4ea;
   border-radius: 10px;
   background: #ffffff;
@@ -3069,27 +3077,34 @@ a.shop-trust-pill:focus-visible {
   background: #edf6f1;
 }
 .mix-pack-card img {
-  width: 56px;
-  height: 56px;
-  border-radius: 7px;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
   object-fit: cover;
   background: #f1f5f9;
   flex-shrink: 0;
+}
+.mix-pack-card-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 .mix-pack-card-info {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 .mix-pack-card-info strong {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   line-height: 1.25;
   color: #0f172a;
+  word-break: normal;
   overflow-wrap: break-word;
 }
 .mix-pack-card-sub {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: #475569;
 }
 .mix-pack-card.is-selected .mix-pack-card-sub {
@@ -3098,7 +3113,7 @@ a.shop-trust-pill:focus-visible {
 }
 .mix-pack-card .mix-pack-stepper {
   margin-top: 0;
-  gap: 4px;
+  gap: 6px;
   flex-shrink: 0;
 }
 .mix-pack-card .mix-pack-step-btn {

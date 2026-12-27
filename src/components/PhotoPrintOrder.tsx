@@ -944,6 +944,7 @@ export function PhotoMixPackOrder({
             const opt = products.find((p) => p.id === design.optionIds[0]);
             const qty = choices[design.id] || 0;
             const thumb = opt?.images?.[0]?.thumb || opt?.images?.[0]?.src;
+            const shortLabel = design.label.replace(/\s+Personalized Photo Holder$/i, "").trim() || design.label;
             return (
               <div
                 key={design.id}
@@ -961,34 +962,36 @@ export function PhotoMixPackOrder({
                     loading="lazy"
                   />
                 )}
-                <div className="mix-pack-card-info">
-                  <strong>{design.label}</strong>
-                  <span className="mix-pack-card-sub">
-                    {qty > 0 ? `${qty} in your set` : "Tap to preview"}
-                  </span>
-                </div>
-                <div className="mix-pack-stepper" onClick={(e) => e.stopPropagation()}>
-                  <button
-                    type="button"
-                    className="mix-pack-step-btn"
-                    aria-label={`Remove one ${design.label}`}
-                    disabled={busy || qty === 0}
-                    onClick={() => updateChoice(design.id, qty - 1, opt?.id || design.optionIds[0])}
-                  >
-                    −
-                  </button>
-                  <span className="mix-pack-qty-val" aria-live="polite">
-                    {qty}
-                  </span>
-                  <button
-                    type="button"
-                    className="mix-pack-step-btn"
-                    aria-label={`Add one ${design.label}`}
-                    disabled={busy || totalSelected >= maxQty}
-                    onClick={() => updateChoice(design.id, qty + 1, opt?.id || design.optionIds[0])}
-                  >
-                    +
-                  </button>
+                <div className="mix-pack-card-body">
+                  <div className="mix-pack-card-info">
+                    <strong>{shortLabel}</strong>
+                    <span className="mix-pack-card-sub">
+                      {qty > 0 ? `${qty} selected` : "Tap to preview"}
+                    </span>
+                  </div>
+                  <div className="mix-pack-stepper" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      type="button"
+                      className="mix-pack-step-btn"
+                      aria-label={`Remove one ${design.label}`}
+                      disabled={busy || qty === 0}
+                      onClick={() => updateChoice(design.id, qty - 1, opt?.id || design.optionIds[0])}
+                    >
+                      −
+                    </button>
+                    <span className="mix-pack-qty-val" aria-live="polite">
+                      {qty}
+                    </span>
+                    <button
+                      type="button"
+                      className="mix-pack-step-btn"
+                      aria-label={`Add one ${design.label}`}
+                      disabled={busy || totalSelected >= maxQty}
+                      onClick={() => updateChoice(design.id, qty + 1, opt?.id || design.optionIds[0])}
+                    >
+                      +
+                    </button>
+                  </div>
                 </div>
               </div>
             );

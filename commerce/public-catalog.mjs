@@ -52,6 +52,14 @@ export function finalizePublicCatalog(rawSnapshot, baseline = defaultBaseline, a
           p.seoDescription = base.seoDescription;
         }
       }
+      if (p.listingGroup === 'personalized-photo-holder-designs' && base.priceCents) {
+        p.priceCents = base.priceCents;
+        if (base.basePriceCents) p.basePriceCents = base.basePriceCents;
+        if (p.id === 'personalized-photo-holder-designs-mix-pack' || p.id === 'personalized-photo-holder-addon') {
+          p.description = base.description;
+          p.included = base.included;
+        }
+      }
       if (!p.seoEdited) {
         if (base.seoTitle && (!p.seoTitle || p.seoTitle === p.name || p.seoTitle.startsWith('Luminous Christmas Tree LED Lantern —') || p.seoTitle.includes('Green & White Holiday Mantel'))) {
           p.seoTitle = base.seoTitle;
