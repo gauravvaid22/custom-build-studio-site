@@ -88,6 +88,7 @@ assert(redirectsFile.includes("/shop/endless-swirling-tree /shop/ 302"), "dist/_
 const llms = await readFile(join(root, "llms.txt"), "utf8");
 assert(llms.includes("# Custom Build Studio"), "llms.txt missing title");
 assert(llms.includes("https://custombuildstudio.ca/shop/lithophane-table-lamp/"), "llms.txt missing lithophane lamp");
+assert(llms.includes("Valentine's Day"), "llms.txt missing Valentine's Day gift section");
 assert(llms.includes("https://custombuildstudio.ca/shop/upcoming/"), "llms.txt missing upcoming preview link");
 assert(llms.includes("https://custombuildstudio.ca/shop/straw-topper-charm-designs/"), "llms.txt missing straw topper group");
 assert(llms.includes("https://custombuildstudio.ca/llms-full.txt"), "llms.txt missing llms-full.txt link");
@@ -97,7 +98,12 @@ assert(llmsFull.includes("# Custom Build Studio"), "llms-full.txt missing title"
 assert(llmsFull.includes("UV-Resistant Outdoor ASA"), "llms-full.txt missing ASA outdoor specs");
 assert(llmsFull.includes("FREE tracked Canadian shipping"), "llms-full.txt missing Free Canadian shipping");
 assert(llmsFull.includes("3 for $34.99"), "llms-full.txt missing 3 for $34.99 photo holder bundle");
+assert(llmsFull.includes("Search Tags & Gift Occasions:"), "llms-full.txt missing Search Tags & Gift Occasions");
 assert(!/\/shop\/(admin|photo|order|cart|checkout)(?:\/|\?|\)|$)/i.test(llmsFull), "llms-full.txt must never expose private/system routes");
+const lampHtml = await readFile(join(root, "shop/lithophane-table-lamp/index.html"), "utf8");
+assert(!lampHtml.includes("230 mm"), "lithophane-table-lamp HTML still contains stale 230 mm height");
+assert(lampHtml.includes("additionalProperty") && lampHtml.includes("Valentine's Day"), "lithophane-table-lamp HTML missing structured Gift Occasions / additionalProperty");
+assert(!/name="description" content="[^"]*…"/.test(lampHtml), "lithophane-table-lamp meta description should not be truncated");
 const robots = await readFile(join(root, "robots.txt"), "utf8");
 assert(robots.includes("Sitemap: https://custombuildstudio.ca/sitemap.xml"), "robots.txt missing Sitemap");
 if (!robots.includes("Disallow: /\n")) {

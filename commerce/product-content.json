@@ -5,56 +5,56 @@
     "priceCents": 7499,
     "available": true,
     "leadTime": "Made to order. Allow 4–6 business days before shipping.",
-    "details": "Base and cylinder diameter: 100 mm\nApproximate overall height: 230 mm\nWooden base with warm-white internal LED\nChoice of Wired USB (inline switch) or cordless AAA Battery Operated base (3 AAA batteries, not included)\nFine 0.12 mm layer height for photographic detail",
+    "details": "Base and cylinder diameter: 100 mm (fixed)\nFinished height varies naturally with your photo's aspect ratio\nClosed flat top cap glows warm amber when lit · matte white when off\nFlush pale natural wooden base with warm-white internal LED\nChoice of Wired USB (inline switch) or cordless AAA Battery Operated base (3 AAA batteries, not included)\nFine 0.12 mm layer height for photographic detail",
     "images": [
       {
-        "id": "family-bedside-example",
-        "src": "/media/shop/lithophane-table-lamp/6-1200.webp",
-        "thumb": "/media/shop/lithophane-table-lamp/6-480.webp",
-        "alt": "Personalization example showing a glowing family photograph lamp on a bedroom side table",
-        "concept": true
-      },
-      {
-        "id": "real-lifestyle",
+        "id": "couple-bedside-lit",
         "src": "/media/shop/lithophane-table-lamp/1-1200.webp",
         "thumb": "/media/shop/lithophane-table-lamp/1-480.webp",
-        "alt": "Real cylindrical lithophane lamp glowing on a dark walnut bedside table",
-        "concept": false
+        "alt": "Compact 100 mm personalized couple photo lamp glowing warm sepia on an oak bedside nightstand beside folded eyeglasses and a paperback book — flush pale wood base, thin printed top rim, and white USB cord",
+        "concept": true
       },
       {
-        "id": "real-lit-front",
+        "id": "couple-bedside-unlit",
         "src": "/media/shop/lithophane-table-lamp/2-1200.webp",
         "thumb": "/media/shop/lithophane-table-lamp/2-480.webp",
-        "alt": "Illuminated cylindrical lithophane lamp displayed on a walnut console in a modern living room",
-        "concept": false
+        "alt": "Unlit morning daylight view of the exact same bedside nightstand lamp switched off beside eyeglasses and a paperback book, showing pure white-on-white embossed 3D-printed PLA relief and flush pale wooden base",
+        "concept": true
       },
       {
-        "id": "real-entryway-display",
+        "id": "mug-phone-scale",
         "src": "/media/shop/lithophane-table-lamp/3-1200.webp",
         "thumb": "/media/shop/lithophane-table-lamp/3-480.webp",
-        "alt": "Illuminated cylindrical lithophane lamp on a refined entryway console",
-        "concept": false
+        "alt": "True tabletop size comparison showing the compact 100 mm personalized walking-couple photo lamp right beside a standard ceramic coffee mug and smartphone on a wooden table",
+        "concept": true
       },
       {
-        "id": "real-daylight-display",
+        "id": "cordless-bookshelf-pet",
         "src": "/media/shop/lithophane-table-lamp/4-1200.webp",
         "thumb": "/media/shop/lithophane-table-lamp/4-480.webp",
-        "alt": "Illuminated cylindrical lithophane lamp in a bright modern bedroom",
-        "concept": false
+        "alt": "Cordless AAA battery-operated personalized golden retriever photo lamp sitting on a wooden bookshelf visibly shorter than standing hardcover novels beside a potted plant with no power cord",
+        "concept": true
       },
       {
-        "id": "real-illuminated-detail",
+        "id": "in-hand-scale-wedding",
         "src": "/media/shop/lithophane-table-lamp/5-1200.webp",
         "thumb": "/media/shop/lithophane-table-lamp/5-480.webp",
-        "alt": "Illuminated close detail of the real lithophane relief surface and pale wooden base",
-        "concept": false
+        "alt": "Real-scale view of one adult hand comfortably cradling the entire compact 100 mm glowing wedding photo lamp by its pale wooden base over a wooden table",
+        "concept": true
       },
       {
-        "id": "landscape-relief-example",
+        "id": "craft-base-detail",
+        "src": "/media/shop/lithophane-table-lamp/6-1200.webp",
+        "thumb": "/media/shop/lithophane-table-lamp/6-480.webp",
+        "alt": "Close-up detail of the pale unfinished beech wooden base with clean mid-height round cord exit hole, white USB cable, bumpy 3D-printed embossed side edge, and softly diffused translucent PLA lakeshore glow",
+        "concept": true
+      },
+      {
+        "id": "wooden-base-options",
         "src": "/media/shop/lithophane-table-lamp/7-1200.webp",
         "thumb": "/media/shop/lithophane-table-lamp/7-480.webp",
-        "alt": "Personalization example showing an illuminated mountain landscape relief in close detail",
-        "concept": true
+        "alt": "Side-by-side view of both pale natural wooden LED lamp base options: Wired USB base with recessed center LED and mid-wall cord hole on the left, and cordless 3xAAA battery base underside with battery door and sliding ON/OFF switch on the right",
+        "concept": false
       }
     ]
   }

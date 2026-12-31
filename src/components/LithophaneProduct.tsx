@@ -120,6 +120,11 @@ export function LithophaneProduct() {
   };
   const displayedPrice = priceFor(productId, product.priceCents);
   const activeImage = product.images[imageIndex] || product.images[0];
+  const litPairIndex = product.images.findIndex((img) => img.id === "couple-bedside-lit");
+  const unlitPairIndex = product.images.findIndex((img) => img.id === "couple-bedside-unlit");
+  const hasLitUnlitPair = litPairIndex >= 0 && unlitPairIndex >= 0;
+  const isUnlitView = Boolean(activeImage?.id?.includes("unlit"));
+  const isDaylightHardwareView = activeImage?.id === "wooden-base-options";
   const details = useMemo(() => product.details.split("\n").filter(Boolean), [product.details]);
 
   useEffect(() => {
@@ -223,11 +228,38 @@ export function LithophaneProduct() {
         </nav>
         <div className="lithophane-hero">
           <div className="lithophane-visual-column">
-            <div className="lithophane-hero-media is-lit">
+            <div className={`lithophane-hero-media${isUnlitView || isDaylightHardwareView ? " is-unlit" : " is-lit"}`}>
               <GalleryImage mediaKey={activeImage.src}><img src={activeImage.src} alt={activeImage.alt} /></GalleryImage>
-              {activeImage.concept && <span className="lithophane-concept-label">Personalization example</span>}
+              {activeImage.concept && (
+                <span className="lithophane-concept-label">
+                  {isUnlitView ? "Daylight unlit · example" : "Lit example · 100 mm lamp"}
+                </span>
+              )}
+              {isDaylightHardwareView && (
+                <span className="lithophane-concept-label">Wired USB &amp; Cordless AAA bases</span>
+              )}
               <div className="lithophane-glow" aria-hidden="true" />
             </div>
+            {hasLitUnlitPair && (
+              <div className="lithophane-light-toggle" role="group" aria-label="Compare lamp switched on vs switched off in daylight">
+                <button
+                  type="button"
+                  className={!isUnlitView && imageIndex === litPairIndex ? "is-active" : ""}
+                  aria-pressed={!isUnlitView && imageIndex === litPairIndex}
+                  onClick={() => setImageIndex(litPairIndex)}
+                >
+                  Lights On · Warm Glow
+                </button>
+                <button
+                  type="button"
+                  className={isUnlitView ? "is-active" : ""}
+                  aria-pressed={isUnlitView}
+                  onClick={() => setImageIndex(unlitPairIndex)}
+                >
+                  Lights Off · White Relief
+                </button>
+              </div>
+            )}
             <div className="lithophane-media-controls">
               <div className="shop-thumbs" aria-label="Product showcase images">
                 {product.images.map((image, index) => (

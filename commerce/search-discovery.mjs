@@ -157,7 +157,7 @@ export function resolveGoogleProductCategory(parent, p) {
   const extra = christmasFeedAttributes[p?.id] || christmasFeedAttributes[parent?.id] || valentineFeedAttributes[p?.id] || valentineFeedAttributes[parent?.id];
   if (extra?.googleProductCategory) return extra.googleProductCategory;
   const customLabel0 = getCustomLabel0(parent, p);
-  if (customLabel0 !== "core_catalog") return "Home & Garden > Decor > Seasonal & Holiday Decorations";
+  if (customLabel0.startsWith("christmas_")) return "Home & Garden > Decor > Seasonal & Holiday Decorations";
   const id = String(parent?.id || p?.id || "");
   const cat = String(parent?.category || p?.category || "");
   if (id === "kitty-pod-vial-case") return "Health & Beauty > Health Care > Medicine & Drugs > Pillboxes";
@@ -213,6 +213,10 @@ export function resolveProductHighlights(parent, p) {
   ];
   if (parent?.customTextOption || p?.customTextOption) {
     highlights.push("Custom 3D-printed nameplate included — enter your name or herb label directly on the product page");
+  } else if ((parent?.id || p?.id) === "lithophane-table-lamp") {
+    highlights.push("100 mm cylindrical 3D lithophane lamp — matte-white relief when off, glowing warm photo when lit");
+    highlights.push("Includes pale natural wooden warm-white LED base — choose Wired USB or Cordless 3xAAA Battery");
+    highlights.push("Thoughtful personalized gift for Valentine's Day, anniversaries, weddings, birthdays & pet memorials");
   } else if (isPersonalizedProduct(parent) || isPersonalizedProduct(p)) {
     highlights.push("Custom photo personalization included — upload your photo directly on the product page");
   } else if (SELF_WATERING_PLANTER_IDS.has(parent?.id || p?.id)) {
@@ -280,6 +284,18 @@ export function discoverySchema(p) {
       ...(colorLabels ? { color: colorLabels.length === 1 ? colorLabels[0] : colorLabels } : {}),
       image: variant.images.map(i => new URL(i.src,config.origin).href),
       ...(p.searchKeywords?.length ? { keywords: p.searchKeywords.join(", ") } : {}),
+      ...(p.id === "lithophane-table-lamp"
+        ? {
+            additionalProperty: [
+              { "@type": "PropertyValue", name: "Diameter", value: "100 mm (fixed)" },
+              { "@type": "PropertyValue", name: "Height", value: "Varies naturally with uploaded photo aspect ratio" },
+              { "@type": "PropertyValue", name: "Base Power Options", value: "Wired USB (inline switch) or Cordless AAA Battery Operated (3 x AAA, not included)" },
+              { "@type": "PropertyValue", name: "Print Resolution", value: "0.12 mm layer height" },
+              { "@type": "PropertyValue", name: "Light Effect", value: "Matte-white embossed 3D relief when off; warm sepia-ivory photographic glow when lit" },
+              { "@type": "PropertyValue", name: "Gift Occasions", value: "Valentine's Day, Anniversary, Wedding, Birthday, Mother's Day, Father's Day, Couple Gift, Pet Memorial" },
+            ],
+          }
+        : {}),
       ...(variant.optionLabel ? { [variant.variantKind]: variant.optionLabel } : {}),
       offers: { "@type": "Offer", url, priceCurrency: "CAD", price: variant.livePrice,
         availability: variant.available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",

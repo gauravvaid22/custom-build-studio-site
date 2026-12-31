@@ -178,8 +178,8 @@ export function getSeo(
   const maskSeo = product && maskSearch[product.id as keyof typeof maskSearch];
   const entry = isLithophaneLamp
     ? [
-        "Personalized Photo Lamp with Wooden Base (Custom 3D Lithophane) — Free Canadian Shipping",
-        "Turn your favourite photo into a glowing personalized photo lamp with a warm LED wooden base. Crafted in Edmonton with FREE tracked Canadian shipping or free South Edmonton pickup.",
+        "Personalized Photo Lamp with Wooden Base — Valentine's & Custom Photo Gift",
+        "Turn a couple, family, wedding or pet photo into a glowing 100 mm wooden-base photo lamp (USB or battery). Valentine's & personal gift. Free CA shipping.",
       ]
     : product
     ? [product.seoTitle || product.titleSource ? searchTitle(product) : maskSeo?.title || headphoneSeo?.title || product.name, product.seoDescription || product.titleSource ? searchDescription(product) : maskSeo?.description || headphoneSeo?.description || searchDescription(product)]
@@ -471,6 +471,7 @@ export function getStructuredData(
         "@type": "Product",
         name: p.name,
         sku: p.id,
+        category: p.category,
         description: `${p.description} ${p.included} Made to order in Edmonton.`,
         brand: {
           "@type": "Brand",
@@ -481,6 +482,18 @@ export function getStructuredData(
         material,
         ...(colorLabels ? { color: colorLabels.length === 1 ? colorLabels[0] : colorLabels } : {}),
         ...(p.searchKeywords?.length ? { keywords: p.searchKeywords.join(", ") } : {}),
+        ...(p.id === "lithophane-table-lamp"
+          ? {
+              additionalProperty: [
+                { "@type": "PropertyValue", name: "Diameter", value: "100 mm (fixed)" },
+                { "@type": "PropertyValue", name: "Height", value: "Varies naturally with uploaded photo aspect ratio" },
+                { "@type": "PropertyValue", name: "Base Power Options", value: "Wired USB (inline switch) or Cordless AAA Battery Operated (3 × AAA, not included)" },
+                { "@type": "PropertyValue", name: "Print Resolution", value: "0.12 mm layer height" },
+                { "@type": "PropertyValue", name: "Light Effect", value: "Matte-white embossed 3D relief when off; warm sepia-ivory photographic glow when lit" },
+                { "@type": "PropertyValue", name: "Gift Occasions", value: "Valentine's Day, Anniversary, Wedding, Birthday, Mother's Day, Father's Day, Couple Gift, Pet Memorial" },
+              ],
+            }
+          : {}),
         ...(offers ? { offers } : {}),
       };
     };
@@ -510,6 +523,7 @@ export function getStructuredData(
         brand: { "@type": "Brand", name: business.name },
         image: product.images.map(image => new URL(image.src, business.origin).href),
         ...(groupColors ? { color: groupColors.length === 1 ? groupColors[0] : groupColors } : {}),
+        ...(product.searchKeywords?.length ? { keywords: product.searchKeywords.join(", ") } : {}),
         variesBy: [product.variantLabel === "Design" ? "https://schema.org/pattern" : "https://schema.org/size"],
         hasVariant: variants
           .map(variant => {

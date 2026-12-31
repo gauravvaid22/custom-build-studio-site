@@ -264,11 +264,14 @@ export function createShop({
     const found = await store.get("config/product-content");
     const savedLamp = found?.data?.["lithophane-table-lamp"] || {};
     const defaultLamp = defaultProductContent["lithophane-table-lamp"];
-    const legacyConceptGallery = Array.isArray(savedLamp.images) &&
-      savedLamp.images.length === 2 &&
-      savedLamp.images.every((image) => image?.concept === true);
-    const legacyDimensions = typeof savedLamp.details === "string" &&
-      savedLamp.details.includes("Approximate height: 170 mm");
+    const legacyConceptGallery = Array.isArray(savedLamp.images) && (
+      (savedLamp.images.length === 2 && savedLamp.images.every((image) => image?.concept === true)) ||
+      savedLamp.images.some((image) => image?.id === "family-bedside-example" || image?.id === "real-lifestyle")
+    );
+    const legacyDimensions = typeof savedLamp.details === "string" && (
+      savedLamp.details.includes("Approximate height: 170 mm") ||
+      savedLamp.details.includes("Approximate overall height: 230 mm")
+    );
     return {
       ...defaultProductContent,
       ...(found?.data || {}),

@@ -6174,52 +6174,57 @@
     "personalized": true,
     "description": "Turn a favourite photograph into a warm, dimensional light. The cylindrical shade appears as an elegant embossed white sculpture when unlit, then reveals the image through soft light and shadow when switched on.",
     "included": "One personalized cylindrical lithophane lamp with your choice of Wired USB (inline switch) or cordless AAA Battery Operated wooden warm-white LED base (3 AAA batteries, not included). Customer photo must be supplied before checkout.",
-    "dimensions": "Base and cylinder diameter: 100 mm. Approximate overall height: 230 mm.",
-    "notes": "Made from your uploaded photograph at a fine 0.12 mm layer height and finished with a wooden base. Concept images demonstrate the intended effect; your finished lamp will use the photo you provide.",
+    "dimensions": "Base and cylinder diameter: 100 mm. Finished height varies naturally with your photo's aspect ratio.",
+    "notes": "Made from your uploaded photograph at a fine 0.12 mm layer height with a closed glowing top cap and flush pale wooden base. Example photos reflect the finished lamp style and proportions; your finished lamp will use the photo you provide.",
     "images": [
-      {
-        "src": "/media/shop/lithophane-table-lamp/6-1200.webp",
-        "thumb": "/media/shop/lithophane-table-lamp/6-480.webp",
-        "alt": "Personalization example showing a glowing family photograph lamp on a bedroom side table",
-        "concept": true,
-        "sourceFile": "AI-generated personalization example"
-      },
       {
         "src": "/media/shop/lithophane-table-lamp/1-1200.webp",
         "thumb": "/media/shop/lithophane-table-lamp/1-480.webp",
-        "alt": "Real cylindrical lithophane lamp glowing on a dark walnut bedside table",
-        "sourceFile": "Owner-supplied product photo with background styling"
+        "alt": "Compact 100 mm personalized couple photo lamp glowing warm sepia on an oak bedside nightstand beside folded eyeglasses and a paperback book — flush pale wood base, thin printed top rim, and white USB cord",
+        "concept": true,
+        "sourceFile": "True-scale raw-camera personalization example (lit bedside hero)"
       },
       {
         "src": "/media/shop/lithophane-table-lamp/2-1200.webp",
         "thumb": "/media/shop/lithophane-table-lamp/2-480.webp",
-        "alt": "Illuminated cylindrical lithophane lamp displayed on a walnut console in a modern living room",
-        "sourceFile": "Owner-supplied Photo 3 with background styling"
+        "alt": "Unlit morning daylight view of the exact same bedside nightstand lamp switched off beside eyeglasses and a paperback book, showing pure white-on-white embossed 3D-printed PLA relief and flush pale wooden base",
+        "concept": true,
+        "sourceFile": "True-scale raw-camera personalization example (unlit daylight pair)"
       },
       {
         "src": "/media/shop/lithophane-table-lamp/3-1200.webp",
         "thumb": "/media/shop/lithophane-table-lamp/3-480.webp",
-        "alt": "Illuminated cylindrical lithophane lamp on a refined entryway console",
-        "sourceFile": "Owner-supplied Photo 4 with background styling"
+        "alt": "True tabletop size comparison showing the compact 100 mm personalized walking-couple photo lamp right beside a standard ceramic coffee mug and smartphone on a wooden table",
+        "concept": true,
+        "sourceFile": "True-scale raw-camera personalization example (mug & smartphone scale)"
       },
       {
         "src": "/media/shop/lithophane-table-lamp/4-1200.webp",
         "thumb": "/media/shop/lithophane-table-lamp/4-480.webp",
-        "alt": "Illuminated cylindrical lithophane lamp in a bright modern bedroom",
-        "sourceFile": "Owner-supplied Photo 2 with background styling"
+        "alt": "Cordless AAA battery-operated personalized golden retriever photo lamp sitting on a wooden bookshelf visibly shorter than standing hardcover novels beside a potted plant with no power cord",
+        "concept": true,
+        "sourceFile": "True-scale raw-camera personalization example (cordless bookshelf scale)"
       },
       {
         "src": "/media/shop/lithophane-table-lamp/5-1200.webp",
         "thumb": "/media/shop/lithophane-table-lamp/5-480.webp",
-        "alt": "Illuminated close detail of the real lithophane relief surface and pale wooden base",
-        "sourceFile": "Owner-supplied Photo 1 with background styling"
+        "alt": "Real-scale view of one adult hand comfortably cradling the entire compact 100 mm glowing wedding photo lamp by its pale wooden base over a wooden table",
+        "concept": true,
+        "sourceFile": "True-scale raw-camera personalization example (in-hand scale)"
+      },
+      {
+        "src": "/media/shop/lithophane-table-lamp/6-1200.webp",
+        "thumb": "/media/shop/lithophane-table-lamp/6-480.webp",
+        "alt": "Close-up detail of the pale unfinished beech wooden base with clean mid-height round cord exit hole, white USB cable, bumpy 3D-printed embossed side edge, and softly diffused translucent PLA lakeshore glow",
+        "concept": true,
+        "sourceFile": "True-scale raw-camera personalization example (accurate wired base & PLA craft detail)"
       },
       {
         "src": "/media/shop/lithophane-table-lamp/7-1200.webp",
         "thumb": "/media/shop/lithophane-table-lamp/7-480.webp",
-        "alt": "Personalization example showing an illuminated mountain landscape relief in close detail",
-        "concept": true,
-        "sourceFile": "AI-generated personalization example"
+        "alt": "Side-by-side view of both pale natural wooden LED lamp base options: Wired USB base with recessed center LED and mid-wall cord hole on the left, and cordless 3xAAA battery base underside with battery door and sliding ON/OFF switch on the right",
+        "concept": false,
+        "sourceFile": "Hardware-accurate studio photo of Wired USB and AAA Battery wooden bases"
       }
     ],
     "productionReviewed": false,
@@ -6229,32 +6234,31 @@
     "pricingSchemaVersion": 2,
     "pickupPriceDifferenceCents": 0,
     "shippingFeeCents": 0,
-    "seoTitle": "Personalized Photo Lamp with Wooden Base",
+    "seoTitle": "Personalized Photo Lamp with Wooden Base — Valentine's & Custom Photo Gift",
     "titleSource": "trained_algorithmic_media",
     "searchNamingVersion": "2026-10-13",
-    "seoDescription": "Turn your favourite family, couple, wedding, baby or pet photo into a glowing custom photo lamp with a warm wooden LED base. Made in Edmonton with free tracked Canadian shipping.",
+    "seoDescription": "Turn a couple, family, wedding or pet photo into a glowing 100 mm wooden-base photo lamp (USB or battery). Valentine's & personal gift. Free CA shipping.",
     "searchKeywords": [
-      "custom lamp",
-      "personalized lamp",
-      "custom photo lamp",
-      "personalized picture night light",
-      "photo night light",
-      "custom bedside lamp",
-      "anniversary photo gift",
-      "memorial photo lamp",
+      "personalized photo lamp",
+      "custom photo lamp canada",
+      "3d lithophane photo lamp",
+      "valentine's day photo gift",
+      "personalized valentine gift canada",
+      "romantic couple photo lamp",
+      "custom wooden base photo lamp",
+      "usb or battery photo lamp",
+      "cordless photo night light",
+      "anniversary photo gift canada",
+      "wedding photo keepsake lamp",
+      "birthday personalized photo gift",
+      "mother's day photo lamp",
+      "father's day photo lamp",
+      "pet memorial photo lamp",
+      "custom bedside photo lamp",
       "personalized gifts edmonton",
-      "lithophane lamp",
-      "home decor",
-      "shelf decor",
-      "tabletop centerpiece",
-      "decorative gift",
-      "gifts and decor",
-      "home décor",
-      "personalized",
-      "photo",
-      "lamp",
-      "wooden",
-      "base"
+      "lithophane table lamp",
+      "custom night light canada",
+      "home decor gift"
     ]
   },
   {
@@ -9971,23 +9975,22 @@
     "shippingFeeCents": 0,
     "titleSource": "trained_algorithmic_media",
     "searchNamingVersion": "2026-10-13",
-    "seoTitle": "Personalized Desk Photo Holders (Print Included) — $19.99 · 3 for $34.99 · +$9 Each Extra",
-    "seoDescription": "Custom desk photo holders with your printed photo trimmed & fitted in Edmonton. 1 for $19.99, 2 for $28.99, 3 for $34.99, +$9 each extra — free tracked Canadian shipping.",
+    "seoTitle": "Personalized Desk Photo Holders (Print Included) — Valentine's & Custom Gift · $19.99 / 3 for $34.99",
+    "seoDescription": "Custom desk photo holders with your printed photo trimmed & fitted in Edmonton. Valentine's, couple, family & pet gifts: 1 for $19.99, 3 for $34.99. Free CA shipping.",
     "searchKeywords": [
-      "personalized photo frame",
-      "custom picture holder",
-      "desk photo stand",
-      "printed photo gift",
-      "custom family gift",
-      "personalized gifts",
-      "home decor",
-      "personalized photo holders",
-      "personalized",
-      "photo",
-      "holders",
-      "choose",
-      "your",
-      "gifts and decor"
+      "personalized photo holder",
+      "custom picture holder with print",
+      "valentine's day photo gift",
+      "personalized valentine gift under 20",
+      "couple desk photo frame canada",
+      "anniversary photo stand",
+      "printed photo gift canada",
+      "birthday personalized photo gift",
+      "mother's day photo holder",
+      "pet photo desk stand",
+      "memorial picture holder",
+      "custom family gift edmonton",
+      "personalized gifts canada"
     ],
     "shippingPriceMode": "included",
     "bundleOffers": [
@@ -16344,13 +16347,15 @@
     "seoDescription": "Sculpted rose desk photo stand in 4 matte colours with your uploaded photo printed & fitted ($24.99), or add the included glass bud vase tube ($26.99; flower not included).",
     "searchKeywords": [
       "personalized rose photo holder",
+      "valentine's day photo gift",
+      "personalized valentine gift canada",
       "photo holder with glass bud vase",
       "custom couple picture stand",
       "printed photo gift under 25",
       "romantic desk photo frame",
-      "anniversary gift for girlfriend",
-      "mothers day photo bud vase",
-      "custom photo gift Canada",
+      "anniversary gift for girlfriend or boyfriend",
+      "mother's day photo bud vase",
+      "custom photo gift canada",
       "Rose Garden Photo Holder"
     ],
     "images": [
@@ -16594,13 +16599,14 @@
     "seoDescription": "Sculpted rose LOVE frame with your uploaded photo heart-trimmed and fitted inside. Small ($24.99) or Large ($40.99) in 4 matte colours — custom couple gift made in Edmonton.",
     "searchKeywords": [
       "personalized LOVE photo frame",
+      "valentine's day photo gift",
+      "personalized valentine gift canada",
       "heart cutout couple photo frame",
       "red rose LOVE picture holder",
-      "anniversary photo gift Canada",
+      "anniversary photo gift canada",
       "custom printed photo frame",
       "wedding gift couple photo",
-      "romantic nightstand frame",
-      "gift for wife or husband",
+      "romantic gift for wife or husband",
       "Love Letters Photo Holder"
     ],
     "images": [

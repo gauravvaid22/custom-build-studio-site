@@ -1077,13 +1077,20 @@
 .lithophane-page .breadcrumb a { color: #f4ece2; }
 .lithophane-hero { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(360px, .96fr); gap: clamp(24px, 4.5vw, 64px); align-items: start; }
 .lithophane-visual-column { min-width: 0; position: sticky; top: 84px; }
-.lithophane-hero-media { position: relative; isolation: isolate; overflow: hidden; min-height: 480px; background: #1f1a17; border: 1px solid rgba(245, 185, 113, .22); box-shadow: 0 32px 90px rgba(0,0,0,.44); transition: filter .45s ease, box-shadow .45s ease; }
-.lithophane-hero-media img { width: 100%; height: 100%; min-height: 480px; object-fit: cover; display: block; transition: filter .45s ease, transform .6s ease, opacity .45s ease; }
+.lithophane-hero-media { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1 / 1; max-height: 600px; background: #1f1a17; border: 1px solid rgba(245, 185, 113, .22); border-radius: 14px; box-shadow: 0 32px 90px rgba(0,0,0,.44); transition: filter .45s ease, box-shadow .45s ease, border-color .35s ease; }
+.lithophane-hero-media .gallery-frame { height: 100%; width: 100%; }
+.lithophane-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: filter .45s ease, transform .6s ease, opacity .45s ease; }
 .lithophane-hero-media.is-lit { box-shadow: 0 34px 110px rgba(245,158,11,.2), 0 32px 90px rgba(0,0,0,.44); }
+.lithophane-hero-media.is-unlit { border-color: rgba(236, 228, 218, .3); box-shadow: 0 24px 64px rgba(0,0,0,.42); }
 .lithophane-glow { position: absolute; z-index: -1; width: 54%; aspect-ratio: 1; right: 4%; bottom: 5%; border-radius: 50%; background: rgba(251,191,36,.24); filter: blur(70px); opacity: 0; transition: opacity .45s ease; }
 .is-lit .lithophane-glow { opacity: 1; }
-.lithophane-concept-label { position: absolute; left: 18px; bottom: 18px; background: rgba(18,14,12,.88); border: 1px solid rgba(245,185,113,.3); color: #fff8ee; padding: 8px 11px; font-size: .73rem; letter-spacing: .09em; text-transform: uppercase; }
-.lithophane-media-controls { display: flex; justify-content: flex-start; gap: 20px; align-items: center; margin-top: 14px; }
+.lithophane-concept-label { position: absolute; left: 16px; bottom: 16px; background: rgba(18,14,12,.88); border: 1px solid rgba(245,185,113,.3); border-radius: 999px; color: #fff8ee; padding: 6px 12px; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+.lithophane-light-toggle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.lithophane-light-toggle button { min-height: 44px; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(245, 185, 113, .26); background: rgba(255, 245, 232, .05); color: #ece4da; font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; transition: background .2s ease, border-color .2s ease, color .2s ease; }
+.lithophane-light-toggle button:hover { border-color: rgba(245, 185, 113, .55); background: rgba(255, 245, 232, .1); }
+.lithophane-light-toggle button.is-active { background: #f5b971; border-color: #f5b971; color: #161311; }
+.lithophane-light-toggle button:focus-visible { outline: 2px solid #f5b971; outline-offset: 2px; }
+.lithophane-media-controls { display: flex; justify-content: flex-start; gap: 20px; align-items: center; margin-top: 12px; }
 .lithophane-page .shop-thumbs { margin: 0; }
 .lithophane-summary { padding-top: 0; }
 .lithophane-page .eyebrow, .lithophane-page .small { color: #c7b8a8; }
@@ -1238,7 +1245,7 @@
 @media (max-width: 980px) {
   .lithophane-hero { grid-template-columns: 1fr; }
   .lithophane-visual-column { position: relative; top: auto; }
-  .lithophane-hero-media, .lithophane-hero-media img { min-height: min(76vw, 620px); }
+  .lithophane-hero-media { max-height: none; }
   .lithophane-spec-grid { grid-template-columns: repeat(2, 1fr); }
   .lithophane-steps ol { grid-template-columns: 1fr; }
   .lithophane-steps li + li { padding-left: 0; border-left: 0; }
@@ -1247,7 +1254,7 @@
   .lithophane-page { padding-top: 42px; }
   .lithophane-summary h1 { font-size: clamp(2.45rem, 13vw, 3.6rem); }
   .lithophane-media-controls { align-items: flex-start; flex-direction: column; }
-  .lithophane-hero-media, .lithophane-hero-media img { min-height: 104vw; }
+  .lithophane-hero-media { aspect-ratio: 1 / 1; }
   .lithophane-explainer { grid-template-columns: 1fr; gap: 18px; padding: 26px 22px; }
   .lithophane-spec-grid { grid-template-columns: 1fr; }
   .lithophane-spec-grid div { min-height: 112px; }
