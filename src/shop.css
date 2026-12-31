@@ -479,7 +479,7 @@
 .shop-collection-hero-image img { width: 100%; height: 100%; min-height: 480px; object-fit: cover; }
 .shop-collection-hero-image img.photo-frame-collection-cover { object-fit: contain; background: #f5f1e8; }
 .shop-collection-hero-image img.shop-overview-cover,
-.shop-collection-card > img.shop-overview-cover { object-fit: contain; }
+.shop-collection-card > img.shop-overview-cover { object-fit: cover; object-position: center; }
 .shop-collection-toolbar { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 30px; }
 .shop-collection-toolbar label { display: grid; gap: 7px; font-size: .8rem; font-weight: 700; }
 .shop-collection-toolbar select { min-width: 205px; padding: 12px 36px 12px 12px; border: 1px solid #9da9a1; background: white; font: inherit; }
@@ -930,7 +930,7 @@
 .shop-nav { justify-content: flex-start; }
 .shop-nav-collections { justify-content: flex-start; margin-left: auto; min-width: 0; flex-wrap: wrap; }
 .shop-hub-hero { padding: 52px 0; }
-.shop-hub-hero .shop-hero-photo img { max-height: 460px; }
+.shop-hub-hero .shop-hero-photo img { aspect-ratio: 4 / 3; max-height: 490px; object-position: center 40%; }
 .shop-collections-section { padding-block: 70px 60px; }
 .shop-collection-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .shop-collection-card, .shop-collection-card > img { min-height: 300px; }

@@ -845,7 +845,7 @@ function CollectionTiles({ ids, compact = false }: { ids: string[]; compact?: bo
     })}
   </div>;
 }
-const CUSTOM_COLLECTION_COVERS: Record<string, { src: string; alt: string }> = {
+const CUSTOM_COLLECTION_COVERS: Record<string, { src: string; alt: string; objectPosition?: string }> = {
   "hidden-stash-decor": {
     src: "/media/shop/_collections/hidden-stash-decor-4x3-1440.webp",
     alt: "Outdoor Hidden Key Holders crafted in UV-resistant outdoor ASA — house number key safes, cat welcome plaques, lovebirds and miniature fairy doors",
@@ -857,6 +857,7 @@ const CUSTOM_COLLECTION_COVERS: Record<string, { src: string; alt: string }> = {
   "pet-accessories": {
     src: "/media/shop/party-hat-pet-costume/1-1200.webp",
     alt: "Cat wearing a sculpted Happy Purr-day birthday party hat in warm studio lighting",
+    objectPosition: "50% 28%",
   },
   "home-decor": {
     src: "/media/shop/_collections/wine-holders-4x3-1440.webp",
@@ -874,7 +875,7 @@ const CUSTOM_COLLECTION_COVERS: Record<string, { src: string; alt: string }> = {
 function CollectionCover({ collectionId, product, large = false }: { collectionId: string; product: Product; large?: boolean }) {
   if (collectionId === "photo-frames") return <img className="photo-frame-collection-cover" src="/media/shop/personalized-photo-holder-designs/cover-photo-1200.webp" srcSet="/media/shop/personalized-photo-holder-designs/cover-photo-480.webp 480w, /media/shop/personalized-photo-holder-designs/cover-photo-1200.webp 1200w" sizes="(max-width: 700px) 90vw, 45vw" alt="Four personalized photo holder styles with sample photos" loading={large ? "eager" : "lazy"} decoding="async" width="565" height="753" />;
   const customCover = CUSTOM_COLLECTION_COVERS[collectionId];
-  if (customCover) return <img src={customCover.src} alt={customCover.alt} loading={large ? "eager" : "lazy"} decoding="async" width="1440" height="1080" />;
+  if (customCover) return <img src={customCover.src} alt={customCover.alt} style={customCover.objectPosition ? { objectPosition: customCover.objectPosition } : undefined} loading={large ? "eager" : "lazy"} decoding="async" width="1440" height="1080" />;
   return <ProductImage product={product} large={large} />;
 }
 function StudioProof() {
