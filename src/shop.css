@@ -3281,10 +3281,10 @@ a.shop-trust-pill:focus-visible {
 /* ==========================================================================
    Flexible Any-Quantity Photo Holder Builder, Sticky PDP Gallery & Dropzones
    ========================================================================== */
-@media (min-width: 960px) {
+@media (min-width: 761px) {
   .shop-detail > :first-child {
     position: sticky;
-    top: 96px;
+    top: 88px;
     align-self: start;
   }
 }
@@ -3408,44 +3408,72 @@ a.shop-trust-pill:focus-visible {
   gap: 10px;
 }
 .mix-pack-card {
-  display: grid;
-  grid-template-columns: 60px minmax(0, 1fr);
-  align-items: center;
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
   padding: 9px 10px;
   border: 1.5px solid #dbe4ea;
   border-radius: 10px;
   background: #ffffff;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
   min-width: 0;
 }
 .mix-pack-card:hover {
   border-color: #94a3b8;
 }
+.mix-pack-card.is-previewing {
+  border-color: #0f766e;
+  background: #f3fbfa;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.1);
+}
 .mix-pack-card.is-selected {
   border-color: #173c35;
   background: #edf6f1;
 }
-.mix-pack-card img {
+.mix-pack-card.is-selected.is-previewing {
+  border-color: #173c35;
+  box-shadow: 0 0 0 2px rgba(23, 60, 53, 0.18), 0 4px 12px rgba(23, 60, 53, 0.1);
+}
+.mix-pack-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.mix-pack-card-trigger {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 8px;
+  min-width: 0;
+}
+.mix-pack-card-trigger:focus-visible {
+  outline: 2px solid #173c35;
+  outline-offset: 3px;
+}
+.mix-pack-card-trigger img {
   width: 60px;
   height: 60px;
   border-radius: 8px;
   object-fit: cover;
   background: #f1f5f9;
   flex-shrink: 0;
-}
-.mix-pack-card-body {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: block;
 }
 .mix-pack-card-info {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
 }
 .mix-pack-card-info strong {
   font-size: 0.88rem;
@@ -3455,29 +3483,227 @@ a.shop-trust-pill:focus-visible {
   overflow-wrap: break-word;
 }
 .mix-pack-card-sub {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
+  line-height: 1.3;
   color: #475569;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
 }
 .mix-pack-card.is-selected .mix-pack-card-sub {
   color: #173c35;
   font-weight: 600;
 }
+.mix-pack-card-hint {
+  font-weight: 500;
+  color: #475569;
+}
+.mix-pack-preview-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #173c35;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
 .mix-pack-card .mix-pack-stepper {
   margin-top: 0;
+  padding-left: 70px;
   gap: 6px;
   flex-shrink: 0;
+  justify-content: flex-start;
 }
 .mix-pack-card .mix-pack-step-btn {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 8px;
 }
+.mix-pack-card .mix-pack-step-btn:focus-visible {
+  outline: 2px solid #173c35;
+  outline-offset: 2px;
+}
 .mix-pack-qty-val {
-  min-width: 20px;
+  min-width: 22px;
   text-align: center;
   font-size: 0.9rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: #0f172a;
+}
+
+/* Inline preview drawer for single-column mobile/tablet where main gallery sits above */
+.mix-pack-inline-preview {
+  display: none;
+}
+@media (max-width: 760px) {
+  .mix-pack-card {
+    padding: 12px;
+  }
+  .mix-pack-card-main {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mix-pack-card-trigger {
+    width: 100%;
+    min-height: 60px;
+  }
+  .mix-pack-card-info strong {
+    font-size: 0.94rem;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .mix-pack-card .mix-pack-stepper {
+    padding-left: 70px;
+    gap: 8px;
+  }
+  .mix-pack-card .mix-pack-step-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+    font-size: 1.15rem;
+  }
+  .mix-pack-inline-preview {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #d5e0dc;
+    animation: mixPackInlineReveal 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .mix-pack-inline-preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .mix-pack-inline-preview-head > div {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .mix-pack-inline-preview-head strong {
+    font-size: 0.9rem;
+    color: #0f172a;
+  }
+  .mix-pack-inline-preview-head small {
+    font-size: 0.76rem;
+    color: #475569;
+  }
+  .mix-pack-inline-close {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mix-pack-inline-close:focus-visible {
+    outline: 2px solid #173c35;
+    outline-offset: 2px;
+  }
+  .mix-pack-inline-stage {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #101614;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+  }
+  .mix-pack-inline-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .mix-pack-inline-counter {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.76);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .mix-pack-inline-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(15, 23, 42, 0.68);
+    color: #ffffff;
+    font: inherit;
+    font-size: 1.35rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .mix-pack-inline-nav.is-prev {
+    left: 8px;
+  }
+  .mix-pack-inline-nav.is-next {
+    right: 8px;
+  }
+  .mix-pack-inline-thumbs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    overscroll-behavior-x: contain;
+  }
+  .mix-pack-inline-thumbs button {
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background: #eef0ed;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .mix-pack-inline-thumbs button[aria-pressed="true"] {
+    border-color: #173c35;
+  }
+  .mix-pack-inline-thumbs img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+@keyframes mixPackInlineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mix-pack-inline-preview {
+    animation: none;
+  }
 }
 
 .photo-upload-section {
@@ -3640,10 +3866,6 @@ a.shop-trust-pill:focus-visible {
   }
   .mix-pack-grid {
     grid-template-columns: 1fr;
-  }
-  .mix-pack-card .mix-pack-step-btn {
-    width: 34px;
-    height: 34px;
   }
   .photo-upload-mode {
     grid-template-columns: 1fr;

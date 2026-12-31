@@ -458,10 +458,12 @@ export function PhotoMixPackOrder({
   product,
   onPreview,
   initialDesignId,
+  activePreviewId,
 }: {
   product: CatalogProduct;
   onPreview: (id: string) => void;
   initialDesignId?: string;
+  activePreviewId?: string;
 }) {
   const { products } = useLiveCatalog();
   const { items, addBatch, remainingFor } = useCart();
@@ -493,6 +495,9 @@ export function PhotoMixPackOrder({
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
   const [added, setAdded] = useState(false);
+  const [inlinePreviewDesignId, setInlinePreviewDesignId] = useState<string | null>(null);
+  const [inlinePhotoIdx, setInlinePhotoIdx] = useState(0);
+  const [inlineTouchStartX, setInlineTouchStartX] = useState<number | null>(null);
 
   useEffect(() => {
     setChoices(
@@ -500,6 +505,8 @@ export function PhotoMixPackOrder({
         ? { [initialDesignId]: 1 }
         : {},
     );
+    setInlinePreviewDesignId(null);
+    setInlinePhotoIdx(0);
     setAdded(false);
     setError("");
   }, [initialDesignId]);
@@ -635,7 +642,13 @@ export function PhotoMixPackOrder({
       else next[designId] = nextVal;
       return next;
     });
-    if (nextVal > current) onPreview(previewOptionId);
+    if (nextVal > current) {
+      onPreview(previewOptionId);
+      if (inlinePreviewDesignId && inlinePreviewDesignId !== designId) {
+        setInlinePreviewDesignId(designId);
+        setInlinePhotoIdx(0);
+      }
+    }
   };
 
   const pickFile = (slot: number, candidate?: File) => {
@@ -957,41 +970,83 @@ export function PhotoMixPackOrder({
         </div>
         <div className="mix-pack-grid">
           {designs.map((design) => {
-            const opt = products.find((p) => p.id === design.optionIds[0]);
+            const opt = products.find((p) => p.id === design.optionIds[0]) || products.find((p) => p.id === design.id);
+            const previewOptionId = opt?.id || design.optionIds[0] || design.id;
             const qty = choices[design.id] || 0;
             const thumb = opt?.images?.[0]?.thumb || opt?.images?.[0]?.src;
             const shortLabel = design.label.replace(/\s+Personalized Photo Holder$/i, "").trim() || design.label;
+            const isPreviewing = Boolean(
+              activePreviewId &&
+                (activePreviewId === design.id ||
+                  activePreviewId === previewOptionId ||
+                  design.optionIds.includes(activePreviewId)),
+            );
+            const previewImages = opt?.images || [];
+            const isInlineOpen = inlinePreviewDesignId === design.id && previewImages.length > 0;
+            const safePhotoIdx = previewImages.length ? Math.min(inlinePhotoIdx, previewImages.length - 1) : 0;
+            const activeInlinePhoto = previewImages[safePhotoIdx];
+            const sizeSummary = opt?.dimensions
+              ?.replace(/^Holder body:\s*approximately\s*/i, "Approx. ")
+              .replace(/^Holder body:\s*/i, "")
+              .replace(/\.\s*The photo extends.*$/i, "")
+              .trim();
             return (
               <div
                 key={design.id}
-                className={`mix-pack-card ${qty > 0 ? "is-selected" : ""}`}
-                onClick={() => {
-                  if (opt) onPreview(opt.id);
-                }}
+                className={`mix-pack-card ${qty > 0 ? "is-selected" : ""} ${isPreviewing ? "is-previewing" : ""} ${isInlineOpen ? "is-inline-open" : ""}`}
               >
-                {thumb && (
-                  <img
-                    src={thumb}
-                    alt={design.label}
-                    width={64}
-                    height={64}
-                    loading="lazy"
-                  />
-                )}
-                <div className="mix-pack-card-body">
-                  <div className="mix-pack-card-info">
-                    <strong>{shortLabel}</strong>
-                    <span className="mix-pack-card-sub">
-                      {qty > 0 ? `${qty} selected` : "Tap to preview"}
+                <div className="mix-pack-card-main">
+                  <button
+                    type="button"
+                    className="mix-pack-card-trigger"
+                    aria-pressed={isPreviewing}
+                    aria-expanded={isInlineOpen}
+                    aria-label={`Preview ${shortLabel} photos${qty > 0 ? ` (${qty} selected)` : ""}`}
+                    onClick={() => {
+                      onPreview(previewOptionId);
+                      setInlinePreviewDesignId((prev) => (prev === design.id ? null : design.id));
+                      setInlinePhotoIdx(0);
+                    }}
+                  >
+                    {thumb && (
+                      <img
+                        src={thumb}
+                        alt=""
+                        width={60}
+                        height={60}
+                        loading="lazy"
+                      />
+                    )}
+                    <span className="mix-pack-card-info">
+                      <strong>{shortLabel}</strong>
+                      <span className="mix-pack-card-sub">
+                        {qty > 0 ? (
+                          isPreviewing ? (
+                            <>
+                              <span>{qty} selected</span>
+                              <span className="mix-pack-preview-tag">Previewing</span>
+                            </>
+                          ) : (
+                            <>
+                              <span>{qty} selected</span>
+                              <span className="mix-pack-card-hint">Tap to preview</span>
+                            </>
+                          )
+                        ) : isPreviewing ? (
+                          <span className="mix-pack-preview-tag">Previewing</span>
+                        ) : (
+                          "Tap to preview"
+                        )}
+                      </span>
                     </span>
-                  </div>
-                  <div className="mix-pack-stepper" onClick={(e) => e.stopPropagation()}>
+                  </button>
+                  <div className="mix-pack-stepper">
                     <button
                       type="button"
                       className="mix-pack-step-btn"
                       aria-label={`Remove one ${design.label}`}
                       disabled={busy || qty === 0}
-                      onClick={() => updateChoice(design.id, qty - 1, opt?.id || design.optionIds[0])}
+                      onClick={() => updateChoice(design.id, qty - 1, previewOptionId)}
                     >
                       −
                     </button>
@@ -1003,12 +1058,101 @@ export function PhotoMixPackOrder({
                       className="mix-pack-step-btn"
                       aria-label={`Add one ${design.label}`}
                       disabled={busy || totalSelected >= maxQty}
-                      onClick={() => updateChoice(design.id, qty + 1, opt?.id || design.optionIds[0])}
+                      onClick={() => updateChoice(design.id, qty + 1, previewOptionId)}
                     >
                       +
                     </button>
                   </div>
                 </div>
+                {isInlineOpen && activeInlinePhoto && (
+                  <div
+                    className="mix-pack-inline-preview"
+                    role="region"
+                    aria-label={`${shortLabel} photo preview`}
+                  >
+                    <div className="mix-pack-inline-preview-head">
+                      <div>
+                        <strong>{shortLabel}</strong>
+                        {sizeSummary && <small>{sizeSummary}</small>}
+                      </div>
+                      <button
+                        type="button"
+                        className="mix-pack-inline-close"
+                        onClick={() => setInlinePreviewDesignId(null)}
+                        aria-label={`Close ${shortLabel} preview`}
+                      >
+                        Hide ×
+                      </button>
+                    </div>
+                    <div
+                      className="mix-pack-inline-stage"
+                      onTouchStart={(e) => setInlineTouchStartX(e.touches[0].clientX)}
+                      onTouchEnd={(e) => {
+                        if (inlineTouchStartX !== null && previewImages.length > 1) {
+                          const delta = e.changedTouches[0].clientX - inlineTouchStartX;
+                          if (Math.abs(delta) > 40) {
+                            setInlinePhotoIdx(
+                              (safePhotoIdx + (delta < 0 ? 1 : -1) + previewImages.length) %
+                                previewImages.length,
+                            );
+                          }
+                        }
+                        setInlineTouchStartX(null);
+                      }}
+                    >
+                      <img
+                        key={activeInlinePhoto.src}
+                        src={activeInlinePhoto.src}
+                        alt={activeInlinePhoto.alt || `${shortLabel} photo ${safePhotoIdx + 1}`}
+                        loading="eager"
+                      />
+                      {previewImages.length > 1 && (
+                        <>
+                          <span className="mix-pack-inline-counter" aria-live="polite">
+                            {safePhotoIdx + 1} / {previewImages.length}
+                          </span>
+                          <button
+                            type="button"
+                            className="mix-pack-inline-nav is-prev"
+                            aria-label={`Previous ${shortLabel} photo`}
+                            onClick={() =>
+                              setInlinePhotoIdx(
+                                (safePhotoIdx - 1 + previewImages.length) % previewImages.length,
+                              )
+                            }
+                          >
+                            ‹
+                          </button>
+                          <button
+                            type="button"
+                            className="mix-pack-inline-nav is-next"
+                            aria-label={`Next ${shortLabel} photo`}
+                            onClick={() =>
+                              setInlinePhotoIdx((safePhotoIdx + 1) % previewImages.length)
+                            }
+                          >
+                            ›
+                          </button>
+                        </>
+                      )}
+                    </div>
+                    {previewImages.length > 1 && (
+                      <div className="mix-pack-inline-thumbs" aria-label={`${shortLabel} angles`}>
+                        {previewImages.map((img, idx) => (
+                          <button
+                            key={img.src}
+                            type="button"
+                            aria-label={`View ${shortLabel} photo ${idx + 1}`}
+                            aria-pressed={safePhotoIdx === idx}
+                            onClick={() => setInlinePhotoIdx(idx)}
+                          >
+                            <img src={img.thumb || img.src} alt="" width={48} height={48} loading="lazy" />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             );
           })}

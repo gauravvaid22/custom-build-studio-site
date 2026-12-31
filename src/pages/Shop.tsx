@@ -1241,6 +1241,15 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
   const id = previewId || routeId;
   const [searchParams, setSearchParams] = useSearchParams();
   const product = activeCatalog.find((p) => p.id === id);
+  const parentPack = product && "listingGroup" in product && product.listingGroup ? catalogProduct(product.listingGroup) : null;
+  const useParentPhotoPack = Boolean(parentPack?.bundleOffers?.length && "personalization" in parentPack);
+  const useParentPack = Boolean(parentPack?.bundleOffers?.length && (parentPack?.mixPackConfig?.allowSingle === false || parentPack?.id === "can-holder-designs-ii"));
+  const galleryProduct = (useParentPhotoPack || useParentPack) && parentPack ? parentPack : product;
+  const isChildPackPage = Boolean(product && galleryProduct && galleryProduct.id !== product.id);
+  const defaultChildOptionId = isChildPackPage && product && galleryProduct && "groupedDesigns" in galleryProduct
+    ? (galleryProduct.groupedDesigns?.find(design => design.id === product.id || design.optionIds.includes(product.id))?.optionIds[0] || product.id)
+    : "";
+  const galleryVariants = galleryProduct ? variantsFor(galleryProduct) : [];
   const [index, setIndex] = useState(0);
   const [pdpStageMode, setPdpStageMode] = useState<"photos" | "3d">("photos");
   const [pdp3dSwatch, setPdp3dSwatch] = useState<StudioSwatch | null>(null);
@@ -1271,39 +1280,57 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
       setPdp3dSwatch(null);
     }
     const requested = searchParams.get("variant") || "";
-    const matchedVariant = product ? variantsFor(product).find(v => v.id === requested) : undefined;
-    const valid = Boolean(matchedVariant);
-    setSelectedVariantId(valid ? requested : "");
-    setShowAllDesigns(!valid);
+    if (requested === "all") {
+      setSelectedVariantId("");
+      setShowAllDesigns(true);
+      setIndex(0);
+      return;
+    }
+    const matchedVariant = galleryProduct ? variantsFor(galleryProduct).find(v => v.id === requested) : undefined;
+    const matchedGrouped = galleryProduct && "groupedDesigns" in galleryProduct
+      ? galleryProduct.groupedDesigns?.find(design => design.id === requested || design.optionIds.includes(requested))
+      : undefined;
+    const valid = Boolean(matchedVariant || matchedGrouped);
+    if (valid) {
+      setSelectedVariantId(matchedVariant?.id || matchedGrouped?.optionIds[0] || requested);
+      setShowAllDesigns(false);
+    } else if (isChildPackPage && defaultChildOptionId) {
+      setSelectedVariantId(defaultChildOptionId);
+      setShowAllDesigns(false);
+    } else {
+      setSelectedVariantId("");
+      setShowAllDesigns(true);
+    }
     if (pendingImageIndexRef.current !== null) {
       setIndex(pendingImageIndexRef.current);
       pendingImageIndexRef.current = null;
       return;
     }
-    if (valid && product && matchedVariant) {
-      const nextGallery = productGallery(product, requested, activeCatalog);
+    if (valid && galleryProduct && matchedVariant) {
+      const nextGallery = productGallery(galleryProduct, matchedVariant.id, activeCatalog);
       const mapPhotoIndex = (photoIdx: number) =>
         nextGallery.images.length > 0 && photoIdx === 0 ? 0 : nextGallery.videos.length + photoIdx;
       if (typeof matchedVariant.imageIndex === "number") {
         setIndex(mapPhotoIndex(matchedVariant.imageIndex));
         return;
       }
-      const photo = product.images.findIndex(image => "design" in image && image.design === matchedVariant.label);
+      const photo = galleryProduct.images.findIndex(image => "design" in image && image.design === matchedVariant.label);
       if (photo >= 0) {
         setIndex(mapPhotoIndex(photo));
         return;
       }
     }
     setIndex(0);
-  }, [id, searchParams]);
+  }, [id, searchParams, galleryProduct?.id, isChildPackPage, defaultChildOptionId]);
   if (!product || archived.includes(product.id)) return <><ShopNav/><section className="section container"><h1>This item is unavailable.</h1><Link className="button" to="/shop">Browse the shop</Link></section></>;
   if (!previewCatalog && (!isProductVisibleInSeason(product.id, merchandising) || ("listingGroup" in product && product.listingGroup && !isProductVisibleInSeason(product.listingGroup, merchandising)))) return <Navigate to="/shop" replace />;
   if(product.purchaseOnly){const root=product.listingGroup || catalogProduct(product.variantOf || "")?.listingGroup;return <><ShopNav/><section className="section container"><h1>Choose the animals for your pack</h1><Link className="button" to={`/shop/${root || ""}`}>Build your pack →</Link></section></>;}
   if (product.id === "lithophane-table-lamp") return <div className="lithophane-dark-shell"><ShopNav showFulfillment={false} /><LithophaneProduct /></div>;
-  const variants = variantsFor(product);
-  const selectedVariant = catalogProduct(selectedVariantId || variants[0]?.id || product.id) || product;
-  const mediaProduct = "groupedDesigns" in product ? catalogProduct(product.groupedDesigns?.find(design => design.optionIds.includes(selectedVariant.id))?.id || "") || selectedVariant : product;
-  const gallery = productGallery(product, showAllDesigns ? "" : selectedVariantId, activeCatalog);
+  const variants = galleryVariants;
+  const activePreviewId = showAllDesigns ? "" : (selectedVariantId || (isChildPackPage ? defaultChildOptionId : ""));
+  const selectedVariant = catalogProduct(activePreviewId || variants[0]?.id || product.id) || product;
+  const mediaProduct = galleryProduct && "groupedDesigns" in galleryProduct ? catalogProduct(galleryProduct.groupedDesigns?.find(design => design.optionIds.includes(selectedVariant.id))?.id || "") || selectedVariant : product;
+  const gallery = productGallery(galleryProduct || product, activePreviewId, activeCatalog);
   const images = gallery.images;
   const videos = gallery.videos;
   const leadWithPhoto = images.length > 0;
@@ -1331,21 +1358,29 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
       : undefined);
   const chooseVariant = (variantId: string) => {
     trackShopInteraction("select_variant", { item_id: variantId });
-    setSelectedVariantId(variantId);
+    const targetProduct = galleryProduct || product;
+    const matchedGrouped = "groupedDesigns" in targetProduct
+      ? targetProduct.groupedDesigns?.find(design => design.id === variantId || design.optionIds.includes(variantId))
+      : undefined;
+    const resolvedId = matchedGrouped && !variants.some(v => v.id === variantId)
+      ? (matchedGrouped.optionIds[0] || variantId)
+      : variantId;
+    setPdpStageMode("photos");
+    setSelectedVariantId(resolvedId);
     setShowAllDesigns(false);
-    setSearchParams({ variant: variantId, ...(previewCatalog ? { analytics_test: "1" } : {}) }, { replace: true, preventScrollReset: true });
-    const matched = variants.find((variant) => variant.id === variantId);
+    setSearchParams({ variant: resolvedId, ...(previewCatalog ? { analytics_test: "1" } : {}) }, { replace: true, preventScrollReset: true });
+    const matched = variants.find((variant) => variant.id === resolvedId);
     const mapPhotoIndex = (photoIdx: number) => (leadWithPhoto && photoIdx === 0 ? 0 : videos.length + photoIdx);
-    if (!("groupedDesigns" in product) && matched && typeof matched.imageIndex === "number") {
+    if (!("groupedDesigns" in targetProduct) && matched && typeof matched.imageIndex === "number") {
       setIndex(mapPhotoIndex(matched.imageIndex));
       return;
     }
     const label = matched?.label;
-    const imageIndex = product.images.findIndex(
+    const imageIndex = targetProduct.images.findIndex(
       (image) => "design" in image && image.design === label,
     );
-    if (!("groupedDesigns" in product) && imageIndex >= 0) setIndex(mapPhotoIndex(imageIndex));
-    else if (!product.colorOptions?.length) setIndex(0);
+    if (!("groupedDesigns" in targetProduct) && imageIndex >= 0) setIndex(mapPhotoIndex(imageIndex));
+    else if (!targetProduct.colorOptions?.length) setIndex(0);
   };
   const isChristmasProduct = PURE_CHRISTMAS_PRODUCT_IDS.includes(product.id) || product.category === "Christmas décor" || Boolean(product.listingGroup && PURE_CHRISTMAS_PRODUCT_IDS.includes(product.listingGroup));
   const hasValentine3D = VALENTINE_3D_MODEL_IDS.has(product.id);
@@ -1418,7 +1453,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
               {!hasValentine3D && <Managed3DViewer onlyUploaded modelId={selectedVariantId || product.id} productName={selectedVariant.name} poster={selectedVariant.images[0]?.src}/>}
               {gallery.designCount > 0 && <div className="shop-gallery-scope">
                 <span>{gallery.overview ? `Explore all ${gallery.designCount} designs` : "Selected design photos"}</span>
-                {gallery.overview ? <span className="small">Browse photos · choose below ↓</span> : <button type="button" className="text-link" onClick={() => { setIndex(0); setShowAllDesigns(true); }}>Show all designs</button>}
+                {gallery.overview ? <span className="small">Browse photos · choose below ↓</span> : <button type="button" className="text-link" onClick={() => { setIndex(0); setShowAllDesigns(true); setSelectedVariantId(""); const nextParams = new URLSearchParams(searchParams); if (isChildPackPage) nextParams.set("variant", "all"); else nextParams.delete("variant"); setSearchParams(nextParams, { replace: true, preventScrollReset: true }); }}>Show all designs</button>}
               </div>}
               {selectedDesign && (
                 <p className="shop-design-indicator" role="status">
@@ -1569,13 +1604,10 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                 );
               })()}
               {(() => {
-                const parentPack = "listingGroup" in product && product.listingGroup ? catalogProduct(product.listingGroup) : null;
-                const useParentPhotoPack = Boolean(parentPack?.bundleOffers?.length && "personalization" in parentPack);
-                const useParentPack = Boolean(parentPack?.bundleOffers?.length && (parentPack?.mixPackConfig?.allowSingle === false || parentPack?.id === "can-holder-designs-ii"));
-                if (product.bundleOffers?.length && "personalization" in product) return <PhotoMixPackOrder product={product} onPreview={chooseVariant} />;
-                if (useParentPhotoPack && parentPack) return <PhotoMixPackOrder product={parentPack} initialDesignId={product.id} onPreview={chooseVariant} />;
-                if (product.bundleOffers?.length) return <MixPackOrder product={product} onPreview={chooseVariant} />;
-                if (useParentPack && parentPack) return <MixPackOrder product={parentPack} initialDesignId={product.id} onPreview={chooseVariant} />;
+                if (product.bundleOffers?.length && "personalization" in product) return <PhotoMixPackOrder product={product} activePreviewId={activePreviewId} onPreview={chooseVariant} />;
+                if (useParentPhotoPack && parentPack) return <PhotoMixPackOrder product={parentPack} initialDesignId={product.id} activePreviewId={activePreviewId} onPreview={chooseVariant} />;
+                if (product.bundleOffers?.length) return <MixPackOrder product={product} activePreviewId={activePreviewId} onPreview={chooseVariant} />;
+                if (useParentPack && parentPack) return <MixPackOrder product={parentPack} initialDesignId={product.id} activePreviewId={activePreviewId} onPreview={chooseVariant} />;
                 if ("personalization" in product) {
                   const standaloneVariants = !("groupedDesigns" in product) ? variantsFor(product) : [];
                   const selectedOptionLabel = standaloneVariants.find(v => v.id === selectedVariant.id)?.label || selectedVariant.name;

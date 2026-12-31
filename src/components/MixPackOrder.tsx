@@ -9,10 +9,12 @@ export function MixPackOrder({
   product,
   onPreview,
   initialDesignId,
+  activePreviewId,
 }: {
   product: CatalogProduct;
   onPreview: (id: string) => void;
   initialDesignId?: string;
+  activePreviewId?: string;
 }) {
   const { products } = useLiveCatalog();
   const { add, remainingFor } = useCart();
@@ -136,11 +138,16 @@ export function MixPackOrder({
             const p = products.find((item) => item.id === d.id);
             const qty = choices[d.id] || 0;
             const maxAllowed = size - count + qty;
+            const isPreviewing = Boolean(
+              activePreviewId &&
+                (activePreviewId === d.id || d.optionIds.includes(activePreviewId)),
+            );
             return (
-              <label key={d.id} className={qty > 0 ? "is-selected" : undefined}>
+              <label key={d.id} className={[qty > 0 ? "is-selected" : "", isPreviewing ? "is-previewing" : ""].filter(Boolean).join(" ") || undefined}>
                 <button
                   type="button"
                   className="mix-pack-photo"
+                  aria-pressed={isPreviewing}
                   onClick={() => onPreview(d.optionIds[0])}
                   aria-label={`View ${d.label} photos`}
                 >
