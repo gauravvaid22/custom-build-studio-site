@@ -22,6 +22,10 @@
 /google-products.xml /.netlify/functions/shop-discovery?format=xml 200
 # Non-forced (no !) 302 fallbacks redirect archived seasonal hubs to /shop/ off-season,
 # while automatically serving prerendered seasonal pages whenever that season is active.
+/shop/valentine-special /shop/roses-hearts-gifts/ 302
+/shop/valentine-special/* /shop/roses-hearts-gifts/ 302
+/shop/valentines-gifts /shop/roses-hearts-gifts/ 302
+/shop/valentines-gifts/ /shop/roses-hearts-gifts/ 302
 /shop/christmas-special /shop/ 302
 /shop/christmas-special/* /shop/ 302
 /shop/christmas /shop/ 302

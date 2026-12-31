@@ -53,6 +53,9 @@ export function finalizePublicCatalog(rawSnapshot, baseline = defaultBaseline, a
           p.searchKeywords = base.searchKeywords;
         }
       }
+      if (p.id === 'night-owl-wall-light' && Array.isArray(p.images) && p.images[0]?.src?.endsWith('/night-owl-wall-light/1-1200.webp') && Array.isArray(base.images) && base.images.length) {
+        p.images = structuredClone(base.images);
+      }
       if ((p.id === 'personalized-photo-holder-designs' || p.id === 'love-letters-photo-holder' || p.id === 'rose-garden-photo-holder') && Array.isArray(base.searchKeywords) && base.searchKeywords.length) {
         p.searchKeywords = base.searchKeywords;
       }

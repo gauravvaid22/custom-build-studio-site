@@ -5435,16 +5435,16 @@
     "notes": "Sold as a complete finished light. Wall mounting method and battery or power requirements should be confirmed from the finished production unit before fulfillment.",
     "images": [
       {
-        "src": "/media/shop/night-owl-wall-light/1-1200.webp",
-        "thumb": "/media/shop/night-owl-wall-light/1-480.webp",
-        "alt": "Night Owl Wall Light illuminated on a wall",
-        "sourceFile": "Night_Owl_Wall_L_Ight_1_2387fce658.jpg"
-      },
-      {
         "src": "/media/shop/night-owl-wall-light/2-1200.webp",
         "thumb": "/media/shop/night-owl-wall-light/2-480.webp",
-        "alt": "Night Owl Wall Light product view",
+        "alt": "Night Owl Wall Light glowing on a wall with projected wing light beams",
         "sourceFile": "Night_Owl_Wall_L_Ight_6_35bfbbdbe9.jpg"
+      },
+      {
+        "src": "/media/shop/night-owl-wall-light/1-1200.webp",
+        "thumb": "/media/shop/night-owl-wall-light/1-480.webp",
+        "alt": "Night Owl Wall Light unlit front sculpted shell view",
+        "sourceFile": "Night_Owl_Wall_L_Ight_1_2387fce658.jpg"
       }
     ],
     "video": "/media/shop/night-owl-wall-light/night-owl-wall-light.webm",

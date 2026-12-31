@@ -51,24 +51,24 @@ export default function Home() {
           <div className="hero-copy">
             <p className="eyebrow">
               <span className="orange-line" />
-              EDMONTON DESIGN &amp; FABRICATION STUDIO · CANADA-WIDE
+              EDMONTON GIFT &amp; FABRICATION STUDIO · CANADA-WIDE
             </p>
             <h1 className="home-hero-title">
-              Custom 3D Fabrication &amp;{" "}
-              <span>Edmonton-Crafted Goods</span>
+              Personalized Gifts &amp;{" "}
+              <span>Custom 3D Fabrication</span>
             </h1>
             <p className="hero-description">
-              Shop ready-to-ship photo lamps, planters, pet gifts &amp; home
-              décor with <strong>FREE tracked Canadian shipping</strong>—or
-              partner with our Edmonton studio for B2B 3D printing, CAD design,
-              and 3D scanning.
+              Thoughtful personalized gifts, birthday surprises, Valentine’s Day
+              keepsakes &amp; everyday finds with{" "}
+              <strong>FREE tracked Canadian shipping</strong>—plus commercial
+              3D printing, CAD design &amp; 3D scanning in Edmonton.
             </p>
             <div className="hero-paths" aria-label="Choose what you need">
               <Link className="hero-path hero-path-primary" to="/shop">
                 <span className="hero-path-icon" aria-hidden="true">◇</span>
                 <span>
-                  <strong>Studio Product Shop</strong>
-                  <small>FREE Canadian shipping · Photo lamps, planters, pets &amp; décor</small>
+                  <strong>Studio Gift Shop</strong>
+                  <small>FREE Canadian shipping · Personalized, birthday &amp; Valentine’s gifts</small>
                 </span>
                 <Arrow />
               </Link>
@@ -88,13 +88,15 @@ export default function Home() {
           </div>
           <div className="hero-visual">
             <div className="hero-frame">
-              <Photo
-                src="/images/work/pa6cf-gear-mount-1.jpg"
-                alt="Custom Build Studio’s PA6-CF printed gear and motor mount assembly"
-                priority
-                sizes="(max-width: 800px) 100vw, 52vw"
+              <img
+                src="/media/shop/_collections/roses-hearts-gifts-4x3-1440.webp"
+                alt="Sculpted crimson rose heart wine holder and personalized LOVE couple photo frame on sunlit oak"
+                width="1440"
+                height="1080"
+                decoding="async"
+                {...({ fetchpriority: "high" } as Record<string, string>)}
               />
-              <span className="frame-label">EDMONTON STUDIO · PA6-CF &amp; CUSTOM GOODS</span>
+              <span className="frame-label">EDMONTON STUDIO · PERSONALIZED &amp; VALENTINE’S GIFTS</span>
               <span className="frame-cross" aria-hidden="true">
                 +
               </span>
@@ -157,6 +159,7 @@ export default function Home() {
             <h2 id="home-shop-title">{feature.title}</h2>
             <p>{feature.description}</p>
             <div className="home-shop-category-pills" aria-label="Shop categories">
+              <Link to="/shop/roses-hearts-gifts/">Valentine’s &amp; Roses</Link>
               <Link to="/shop/personalized-gifts/">Lamps &amp; Photo</Link>
               <Link to="/shop/planters/">Planters</Link>
               <Link to="/shop/pet-accessories/">Pets</Link>
@@ -183,7 +186,10 @@ export default function Home() {
               const fullName = nameFor(product.id, product.name);
               const shortName = tileDisplayName(fullName, index === 0);
               const rawImg = product.images[index === 0 ? feature.imageIndex : 0] || product.images[0];
-              const imgSrc = rawImg?.thumb || rawImg?.src || "";
+              const imgSrc = index === 0 ? (rawImg?.src || rawImg?.thumb || "") : (rawImg?.thumb || rawImg?.src || "");
+              const imgSrcSet = rawImg?.thumb && rawImg?.src && rawImg.thumb !== rawImg.src
+                ? `${rawImg.thumb} 480w, ${rawImg.src} 1200w`
+                : undefined;
               const cardPrice = lowestProductPrice(product, priceFor);
               const hasVariants = "variants" in product && Array.isArray(product.variants) && product.variants.length > 1;
               return (
@@ -196,6 +202,8 @@ export default function Home() {
                   {imgSrc && (
                     <img
                       src={imgSrc}
+                      srcSet={imgSrcSet}
+                      sizes={index === 0 ? "(max-width: 800px) 100vw, 40vw" : "(max-width: 800px) 50vw, 22vw"}
                       alt={rawImg?.alt || fullName}
                       loading={index < 2 ? "eager" : "lazy"}
                       width="900"

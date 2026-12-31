@@ -15,20 +15,20 @@
   "decorativeMotion": true,
   "fallback": {
     "eyebrow": "FREE TRACKED CANADIAN SHIPPING · MADE IN EDMONTON",
-    "title": "Thoughtful pieces for home, pets & your desk.",
-    "description": "Personalized photo lamps, dog & cat pet gifts, home décor, self-watering planters, and fitted PS5 console stands—crafted to order in Edmonton with free tracked Canadian shipping included.",
-    "coverProduct": "lithophane-table-lamp",
+    "title": "Personalized gifts, birthday finds & Valentine’s keepsakes.",
+    "description": "Custom photo lamps, printed desk photo holders, sculpted crimson rose & heart keepsakes, cute planters, and pet gifts—crafted to order in Edmonton for birthdays, anniversaries, Valentine’s Day, and every occasion.",
+    "coverProduct": "love-letters-photo-holder",
     "imageIndex": 0,
     "destination": "personalized-gifts",
-    "buttonLabel": "Explore lamps & photo gifts",
-    "featuredTitle": "Studio favourites across our core collections.",
+    "buttonLabel": "Explore personalized & Valentine’s gifts",
+    "featuredTitle": "Most-gifted pieces for birthdays, Valentine’s & everyday moments.",
     "featuredIds": [
       "lithophane-table-lamp",
-      "hikari-self-watering-planter",
-      "book-shaped-bookend-planter",
+      "rose-garden-photo-holder",
+      "love-letters-photo-holder",
       "personalized-photo-holder-designs",
-      "ps5-console-stand-designs",
-      "double-arc-wine-holder"
+      "personalized-name-minimal-planter",
+      "hikari-self-watering-planter"
     ]
   },
   "campaign": {

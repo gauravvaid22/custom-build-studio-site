@@ -854,9 +854,17 @@ const CUSTOM_COLLECTION_COVERS: Record<string, { src: string; alt: string }> = {
     src: "/media/shop/_collections/wine-holders-4x3-1440.webp",
     alt: "Wine Holders & Bar Décor collection on a warm dining sideboard — sculptural bottle stands and decorative wine cork collectors",
   },
+  "pet-accessories": {
+    src: "/media/shop/party-hat-pet-costume/1-1200.webp",
+    alt: "Cat wearing a sculpted Happy Purr-day birthday party hat in warm studio lighting",
+  },
+  "home-decor": {
+    src: "/media/shop/_collections/wine-holders-4x3-1440.webp",
+    alt: "Home & Décor collection on a warm dining sideboard — sculptural red wine rack and decorative barrel cork collector",
+  },
   "roses-hearts-gifts": {
     src: "/media/shop/_collections/roses-hearts-gifts-4x3-1440.webp",
-    alt: "Roses & Hearts Gifts collection in rich crimson — sculpted rose wine holder, personalized photo frames and glowing LED tealight holders",
+    alt: "Roses & Hearts Gifts collection on sunlit oak — crimson sculpted rose heart wine holder and personalized LOVE couple photo frame",
   },
   "planters": {
     src: "/media/shop/_collections/planters-studio-4x3-1440.webp",
@@ -917,7 +925,7 @@ export function Shop() {
     </div>
     <section className="section shop-featured-section" id="featured"><div className="container"><div className="section-heading"><div><p className="eyebrow">FEATURED RIGHT NOW</p><h2>{feature.featuredTitle}</h2></div><Link className="text-link" to="/shop/all">See all products →</Link></div><ProductGrid listed={featured} listId="shop_featured" /></div></section>
     {sale && <section className="container shop-sale-feature shop-sale-feature-compact" aria-label="Current shop sale"><div><p className="eyebrow">{sale.percentage}% OFF · LIMITED TIME</p><h2>{sale.title}</h2><Link className="button" to={merchandising.activeSeason === "christmas" && sale.collectionId === "christmas" ? "/shop/christmas-special/" : "/shop/sale"}>{merchandising.activeSeason === "christmas" && sale.collectionId === "christmas" ? `Shop ${sale.percentage}% off Christmas ↗` : "Explore sale products ↗"}</Link></div></section>}
-    <section className="section shop-collections-section" id="collections"><div className="container"><div className="section-heading"><div><p className="eyebrow">SHOP BY DEPARTMENT</p><h2>Home &amp; Décor, planters, pets &amp; gifts.</h2></div><p>Explore lamps &amp; photo keepsakes, cute planters, dog &amp; cat pet gifts, outdoor ASA key hiders, wine holders, and workspace docks.</p></div><CollectionTiles ids={[...merchandising.departments, ...collections.filter(c=>c.kind==="department"&&!merchandising.departments.includes(c.id)&&!originalCategoryIds.includes(c.id)&&(!["everyday","valentine"].includes(merchandising.activeSeason)||c.id!=="seasonal")).map(c=>c.id)]} /><div className="shop-collection-shortcuts"><Link to="/shop/all">Browse all {visibleEvergreenCount} products ↗</Link><Link to="/shop/photo-frames">Personalized photo holders ↗</Link><Link to="/shop/hidden-stash-decor">Outdoor ASA key holders ↗</Link><Link to="/shop/wine-holders">Wine holders &amp; bar ↗</Link><Link to="/shop/console-stands">PS5 console stands ↗</Link><Link to="/shop/upcoming">Upcoming 2027 preview ↗</Link></div></div></section>
+    <section className="section shop-collections-section" id="collections"><div className="container"><div className="section-heading"><div><p className="eyebrow">SHOP BY DEPARTMENT</p><h2>Personalized gifts, Valentine’s finds, planters &amp; more.</h2></div><p>Explore photo lamps, custom frames, birthday &amp; Valentine’s Day gifts, cute planters, pet gifts, wine holders, and desk docks.</p></div><CollectionTiles ids={[...merchandising.departments, ...collections.filter(c=>c.kind==="department"&&!merchandising.departments.includes(c.id)&&!originalCategoryIds.includes(c.id)&&(!["everyday","valentine"].includes(merchandising.activeSeason)||c.id!=="seasonal")).map(c=>c.id)]} /><div className="shop-collection-shortcuts"><Link to="/shop/roses-hearts-gifts">Valentine’s &amp; Roses ↗</Link><Link to="/shop/photo-frames">Personalized photo holders ↗</Link><Link to="/shop/gifts-under-25">Gifts $25 &amp; under ↗</Link><Link to="/shop/all">Browse all {visibleEvergreenCount} products ↗</Link><Link to="/shop/hidden-stash-decor">Outdoor ASA key holders ↗</Link><Link to="/shop/wine-holders">Wine holders &amp; bar ↗</Link><Link to="/shop/console-stands">PS5 console stands ↗</Link><Link to="/shop/upcoming">Upcoming 2027 preview ↗</Link></div></div></section>
     {merchandising.showBudgetGifts && budget.length > 0 && <section className="section shop-under-section"><div className="container"><div className="section-heading"><div><p className="eyebrow">LITTLE GIFTS / $25 & UNDER</p><h2>Small gifts. Easy choices.</h2></div><Link className="text-link" to="/shop/gifts-under-25">Explore gifts $25 & under →</Link></div><ProductGrid listed={budget} listId="shop_budget_gifts" /></div></section>}
     <UpcomingTeaserStrip />
     {adminRows.filter(row=>row.enabled&&(!row.startAt||Date.now()>=Date.parse(row.startAt))&&(!row.endAt||Date.now()<Date.parse(row.endAt))).map(row=><section className="section" key={row.id}><div className="container"><div className="section-heading"><div><h2>{row.title}</h2><p>{row.description}</p></div></div>{row.kind!=="information"&&<ProductGrid listed={row.productIds.map(id => catalogProduct(id, products)).filter((p):p is Product=>Boolean(p))} listId={`admin_row_${row.id}`}/>}</div></section>)}
@@ -1070,8 +1078,8 @@ export function ShopCollection({ id }: { id: string }) {
     shortName: "Shop all",
     eyebrow: "THE COMPLETE COLLECTION",
     heading: "Find your next favourite.",
-    description: "Explore every finished product made by Custom Build Studio, from useful accessories to personalized gifts and seasonal pieces.",
-    seoDescription: "Browse all finished Custom Build Studio products made in Edmonton, including gifts, home décor, gaming accessories, figurines and holiday pieces.",
+    description: "Explore every finished product made by Custom Build Studio — personalized photo gifts, birthday surprises, Valentine’s Day keepsakes, planters, pet gifts, and home décor.",
+    seoDescription: "Browse all finished Custom Build Studio products made in Edmonton: personalized photo lamps, birthday gifts, Valentine’s Day keepsakes, planters, pet gifts, and home décor.",
     coverProduct: "lithophane-table-lamp",
     products: evergreenProducts.filter(p => isProductVisibleInSeason(p.id, merchandising)).map((product) => product.id),
     kind: "curated",
