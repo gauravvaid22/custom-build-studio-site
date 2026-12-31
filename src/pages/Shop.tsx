@@ -857,7 +857,7 @@ const CUSTOM_COLLECTION_COVERS: Record<string, { src: string; alt: string; objec
   "pet-accessories": {
     src: "/media/shop/party-hat-pet-costume/1-1200.webp",
     alt: "Cat wearing a sculpted Happy Purr-day birthday party hat in warm studio lighting",
-    objectPosition: "50% 28%",
+    objectPosition: "50% 40%",
   },
   "home-decor": {
     src: "/media/shop/_collections/wine-holders-4x3-1440.webp",
