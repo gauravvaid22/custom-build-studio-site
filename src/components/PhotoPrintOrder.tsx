@@ -153,8 +153,17 @@ export function PhotoPrintOrder({
 
   async function submit(event: FormEvent) {
     event.preventDefault();
+    if (busy || available < 1) return;
     const activeFiles = files.slice(0, slotCount).filter((f): f is File => Boolean(f));
-    if (!files[0] || activeFiles.length === 0 || busy || !Number.isInteger(quantity) || quantity < 1 || quantity > Math.min(20, available)) {
+    if (!files[0] || activeFiles.length === 0) {
+      setError("Please upload a photo above before adding this personalized item to your cart.");
+      const firstInput = document.querySelector<HTMLInputElement>("#product-purchase-form .photo-print-file input[type='file']");
+      firstInput?.closest(".photo-print-slot-group")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      firstInput?.focus();
+      return;
+    }
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > Math.min(20, available)) {
+      setError(`Choose a quantity between 1 and ${Math.min(20, available)}.`);
       return;
     }
     setBusy(true);
@@ -220,7 +229,7 @@ export function PhotoPrintOrder({
   }
 
   return (
-    <form id="product-purchase-form" className="photo-print-order" onSubmit={submit}>
+    <form id="product-purchase-form" className="photo-print-order" onSubmit={submit} noValidate>
       <div className="photo-print-steps" aria-label="How to personalize">
         <span>① Choose your option</span>
         <span>② Upload {slotCount > 1 ? `1–${slotCount} photos` : "your photo"}</span>
@@ -431,7 +440,7 @@ export function PhotoPrintOrder({
         </div>
       )}
       {error && <p className="shop-checkout-error" role="alert">{error}</p>}
-      <button className="button" disabled={!files[0] || busy || available < 1} type="submit">
+      <button className="button" disabled={busy || available < 1} type="submit">
         {busy ? "Uploading photo…" : "Personalize & add to cart"}
       </button>
       {added && (

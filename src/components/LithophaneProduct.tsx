@@ -9,6 +9,7 @@ import { money, useCart } from "./Cart";
 import { useProductContent } from "./SiteContent";
 import { useShopifyCatalog } from "./ShopifyCatalog";
 import products from "../data/catalog";
+import { business, reviewSummary, verifiedReviews } from "../data/business";
 import lithophaneFaqs from "../../commerce/lithophane-faqs.json";
 
 const productId = "lithophane-table-lamp";
@@ -79,6 +80,10 @@ export function LithophaneProduct() {
   const product={...content,name:nameFor(productId,catalogEntry?.name || content.name)};
   const { add, remainingFor } = useCart();
   const inputRef = useRef<HTMLInputElement>(null);
+  const uploadBoxRef = useRef<HTMLLabelElement>(null);
+  const tipsTriggerRef = useRef<HTMLButtonElement>(null);
+  const tipsModalRef = useRef<HTMLElement>(null);
+  const tipsCloseRef = useRef<HTMLButtonElement>(null);
   const [imageIndex, setImageIndex] = useState(0);
   const [baseOptionId, setBaseOptionId] = useState<(typeof BASE_POWER_OPTIONS)[number]["id"]>("usb");
   const selectedBase = BASE_POWER_OPTIONS.find((opt) => opt.id === baseOptionId) || BASE_POWER_OPTIONS[0];
@@ -87,6 +92,7 @@ export function LithophaneProduct() {
   const [tipsOpen, setTipsOpen] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [note, setNote] = useState("");
+  const [quantity, setQuantity] = useState(1);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
@@ -123,6 +129,40 @@ export function LithophaneProduct() {
     return () => URL.revokeObjectURL(url);
   }, [file]);
 
+  useEffect(() => {
+    if (!tipsOpen) return;
+    const prev = document.activeElement as HTMLElement | null;
+    requestAnimationFrame(() => tipsCloseRef.current?.focus());
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        setTipsOpen(false);
+        return;
+      }
+      if (event.key === "Tab" && tipsModalRef.current) {
+        const focusables = tipsModalRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown, true);
+      (tipsTriggerRef.current || prev)?.focus();
+    };
+  }, [tipsOpen]);
+
   const chooseFile = (next?: File) => {
     setError("");
     setAdded(false);
@@ -144,9 +184,15 @@ export function LithophaneProduct() {
     chooseFile(event.dataTransfer.files[0]);
   };
 
+  const maxQty = Math.max(1, Math.min(5, remainingFor(productId) || 5));
+
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    if (!file || busy || !product.available) return;
+    if (busy || !product.available || remainingFor(productId) < 1) return;
+    if (!file) {
+      inputRef.current?.click();
+      return;
+    }
     setBusy(true);
     setProgress(0);
     setError("");
@@ -160,7 +206,7 @@ export function LithophaneProduct() {
         { key: "Original filename", value: upload.name },
         ...(note.trim() ? [{ key: "Photo instructions", value: note.trim().slice(0, 500) }] : []),
       ];
-      if (!add(productId, 1, attributes)) throw new Error("Unable to add the lamp to your cart.");
+      if (!add(productId, quantity, attributes)) throw new Error("Unable to add the lamp to your cart.");
       setAdded(true);
     } catch (uploadError) {
       setError((uploadError as Error).message);
@@ -173,7 +219,7 @@ export function LithophaneProduct() {
     <section className="section lithophane-page">
       <div className="container">
         <nav className="breadcrumb" aria-label="Breadcrumb">
-          <Link to="/">Home</Link> / <Link to="/shop/">Gifts &amp; Décor</Link> / {product.name}
+          <Link to="/">Home</Link> / <Link to="/shop/">Shop</Link> / {product.name}
         </nav>
         <div className="lithophane-hero">
           <div className="lithophane-visual-column">
@@ -199,30 +245,25 @@ export function LithophaneProduct() {
             <p className="lead">{product.description}</p>
             <p className="shop-price">{money(displayedPrice)} <span>CAD</span></p>
             {compareAtFor(productId) && <p className="shop-regular-price"><strong className="shop-sale-inline">{sale?.percentage}% OFF</strong> Regular {money(compareAtFor(productId)!)} CAD</p>}
-            <Link className="shop-pdp-rating-pill" to="/reviews">
+            <a className="shop-pdp-rating-pill" href="#studio-reviews">
               <span className="reviews-stars" aria-hidden="true">★★★★★</span>
-              <strong>5.0 Studio Rating</strong>
-              <span>· Edmonton Made · Verified Reviews →</span>
-            </Link>
-            <ul className="shop-purchase-facts" aria-label="Purchase details">
-              <li>Wooden warm-white LED base included — choose Wired USB or cordless AAA Battery Operated (3 AAA batteries, not included)</li>
-              <li>{product.leadTime}</li>
-              <li>{mode === "pickup" ? "Free pickup in South Edmonton by appointment (+10% off next order)" : "FREE tracked Canadian shipping across provinces ($19.99 YT/NT/NU) — or free South Edmonton pickup in cart"}</li>
-            </ul>
+              <strong>{reviewSummary.rating} Studio Rating</strong>
+              <span>· {reviewSummary.totalCount} Verified Reviews ↓</span>
+            </a>
             {!product.available && <p className="lithophane-unavailable" role="status">Temporarily unavailable while new orders are prepared.</p>}
             <form id="lithophane-purchase-form" className="lithophane-order" onSubmit={submit}>
-              <div className="shop-color-picker" role="group" aria-labelledby="lithophane-base-heading">
-                <p id="lithophane-base-heading" style={{ margin: "0 0 10px", fontSize: "0.94rem", color: "#1c2430" }}>
+              <div className="lithophane-base-picker" role="group" aria-labelledby="lithophane-base-heading">
+                <p id="lithophane-base-heading" className="lithophane-base-heading">
                   Base Option: <strong>{selectedBase.label}</strong>
                 </p>
-                <div className="shop-color-swatches" role="group" aria-label="Choose lamp base power option">
+                <div className="lithophane-base-options" role="group" aria-label="Choose lamp base power option">
                   {BASE_POWER_OPTIONS.map((opt) => {
                     const isSelected = opt.id === baseOptionId;
                     return (
                       <button
                         key={opt.id}
                         type="button"
-                        className={`shop-color-swatch${isSelected ? " is-selected" : ""}`}
+                        className={`lithophane-base-option${isSelected ? " is-selected" : ""}`}
                         aria-pressed={isSelected}
                         disabled={busy}
                         onClick={() => {
@@ -231,14 +272,16 @@ export function LithophaneProduct() {
                           trackShopInteraction("select_variant", { item_id: `${productId}:${opt.id}` });
                         }}
                       >
-                        <span className="shop-color-label">{opt.label}</span>
+                        <span className="lithophane-base-option-label">{opt.label}</span>
                       </button>
                     );
                   })}
                 </div>
-                <p className="shop-color-spool-note">{selectedBase.summary}</p>
+                <p className="lithophane-base-note">{selectedBase.summary}</p>
               </div>
               <label
+                ref={uploadBoxRef}
+                tabIndex={-1}
                 className={`lithophane-upload ${dragging ? "is-dragging" : ""}`}
                 onDragOver={(event) => { event.preventDefault(); setDragging(true); }}
                 onDragLeave={() => setDragging(false)}
@@ -250,7 +293,7 @@ export function LithophaneProduct() {
                 <small>{file ? `${(file.size / 1024 / 1024).toFixed(1)} MB · Ready to preview` : "JPG, PNG, WebP or HEIC · up to 25 MB"}</small>
               </label>
               <div className="lithophane-photo-tools">
-                <button type="button" className="text-link" onClick={() => setTipsOpen(true)}>Best photo tips</button>
+                <button ref={tipsTriggerRef} type="button" className="text-link" onClick={() => setTipsOpen(true)}>Best photo tips</button>
                 <span>Ideal: wide 16:9 or panoramic image</span>
               </div>
               <div className="lithophane-share-bar">
@@ -267,25 +310,28 @@ export function LithophaneProduct() {
                 </div>
               )}
               <label className="lithophane-note">Photo instructions or preferred crop (optional)
+                <small className="lithophane-note-help">Tell us who or what to keep centred if you want any background cropped out.</small>
                 <textarea value={note} maxLength={500} rows={3} onChange={(event) => setNote(event.target.value)} placeholder="Example: keep both people centred; crop out the background on the left." />
               </label>
               {busy && <div className="lithophane-progress" role="status"><span style={{ width: `${progress}%` }} /><strong>Securely attaching your photo… {progress}%</strong></div>}
               {error && <p className="shop-checkout-error" role="alert">{error}</p>}
-              <StockStatus ids={[productId]}/><button className="button" type="submit" disabled={!file || busy || !product.available || remainingFor(productId)<1}>{busy ? "Uploading photo…" : "Upload photo & add to cart"}</button>
-              {added && <div className="shop-added-confirmation" role="status"><strong>Photo attached and lamp added ({selectedBase.label}).</strong><Link to="/shop/cart">View cart →</Link></div>}
-              <p className="small">Your photo is stored under a private, unlisted reference for production and attached to the Shopify order.</p>
-              {catalogEntry?.searchKeywords && catalogEntry.searchKeywords.length > 0 && (
-                <div className="product-search-tags" style={{ marginTop: "1.25rem" }}>
-                  <p className="small" style={{ marginBottom: "0.5rem" }}><strong>Popular search &amp; gift tags:</strong></p>
-                  <div className="design-direct-links-grid">
-                    {catalogEntry.searchKeywords.slice(0, 8).map((tag) => (
-                      <Link key={tag} to={`/shop/all?q=${encodeURIComponent(tag)}#products`} className="design-direct-link-chip">
-                        #{tag}
-                      </Link>
-                    ))}
-                  </div>
+              <div className="lithophane-qty-row">
+                <span className="lithophane-qty-label">Quantity</span>
+                <div className="mini-cart-stepper lithophane-stepper" role="group" aria-label="Lamp quantity">
+                  <button type="button" aria-label="Decrease lamp quantity" disabled={busy || quantity <= 1} onClick={() => setQuantity((q) => Math.max(1, q - 1))}>−</button>
+                  <span aria-live="polite">{quantity}</span>
+                  <button type="button" aria-label="Increase lamp quantity" disabled={busy || quantity >= maxQty} onClick={() => setQuantity((q) => Math.min(maxQty, q + 1))}>+</button>
                 </div>
-              )}
+                <small className="lithophane-qty-note">Multiple copies use the same uploaded photo.</small>
+              </div>
+              <StockStatus ids={[productId]}/><button className="button lithophane-submit-btn" type="submit" disabled={busy || !product.available || remainingFor(productId)<1}>{busy ? "Uploading photo…" : file ? "Upload photo & add to cart" : "Choose your photo to continue"}</button>
+              {added && <div className="shop-added-confirmation" role="status"><strong>Photo attached and {quantity > 1 ? `${quantity} lamps` : "lamp"} added ({selectedBase.label}).</strong><Link to="/shop/cart">View cart →</Link></div>}
+              <ul className="shop-purchase-facts" aria-label="Purchase details">
+                <li>Wooden warm-white LED base included — choose Wired USB or cordless AAA Battery Operated (3 AAA batteries, not included)</li>
+                <li>{product.leadTime}</li>
+                <li>{mode === "pickup" ? "Free pickup in South Edmonton by appointment (+10% off next order)" : "FREE tracked Canadian shipping across provinces ($19.99 YT/NT/NU) — or free South Edmonton pickup in cart"}</li>
+              </ul>
+              <p className="small">Your photo is stored under a private, unlisted reference for production and attached to the Shopify order.</p>
             </form>
           </div>
         </div>
@@ -293,8 +339,7 @@ export function LithophaneProduct() {
         <section className="lithophane-explainer lithophane-scroll-in">
           <div><p className="eyebrow">THE EFFECT</p><h2>White sculpture by day.<br />A photograph in light.</h2></div>
           <p>Variable wall thickness translates the light and dark values in your photograph into warm gradients. Thicker areas block more light; thinner areas glow brighter, revealing the image when the lamp is switched on.</p>
-          <MobilePurchaseBar name={product.name} priceCents={displayedPrice} targetId="lithophane-purchase-form" chooseOptions />
-    </section>
+        </section>
 
         <section className="lithophane-spec-grid lithophane-scroll-in" aria-label="Product specifications">
           {details.map((detail, index) => <div key={detail}><span>{String(index + 1).padStart(2, "0")}</span><strong>{detail}</strong></div>)}
@@ -307,6 +352,35 @@ export function LithophaneProduct() {
             <li><span>02</span><div className="lithophane-step-icon"><StepIcon type="make" /></div><div><strong>Precision production</strong><p>We prepare the crop, manufacture the shade at a fine 0.12 mm layer height, and assemble it with the wooden LED base.</p></div></li>
             <li><span>03</span><div className="lithophane-step-icon"><StepIcon type="ship" /></div><div><strong>{mode === "pickup" ? "Collect your keepsake" : "Free tracked shipping"}</strong><p>{mode === "pickup" ? "We email your pickup time and private South Edmonton address after ordering." : "Every lamp is hand-inspected in Edmonton, then shipped to your door anywhere in Canada at no extra charge."}</p></div></li>
           </ol>
+        </section>
+
+        <section className="lithophane-reviews lithophane-scroll-in" id="studio-reviews" aria-labelledby="lithophane-reviews-heading">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">★★★★★ {reviewSummary.rating} / 5.0 · {reviewSummary.totalCount} VERIFIED REVIEWS</p>
+              <h2 id="lithophane-reviews-heading">What buyers say about our studio &amp; photo lamps</h2>
+            </div>
+            <div className="lithophane-reviews-links">
+              <Link className="text-link" to="/reviews">All studio reviews →</Link>
+              <a className="text-link" href={business.etsyReviews} target="_blank" rel="noreferrer">Etsy ({reviewSummary.etsyCount}) ↗</a>
+              <a className="text-link" href={business.googleProfile} target="_blank" rel="noreferrer">Google ({reviewSummary.googleCount}) ↗</a>
+            </div>
+          </div>
+          <div className="lithophane-reviews-grid">
+            {verifiedReviews.slice(0, 3).map((rev) => (
+              <blockquote className="lithophane-review-card" key={rev.id}>
+                <div className="lithophane-review-top">
+                  <span className="reviews-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                  <span className="lithophane-review-badge">{rev.platform}</span>
+                </div>
+                <p>“{rev.text}”</p>
+                <footer>
+                  <strong>{rev.name}</strong>
+                  <small>{rev.context}</small>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
         </section>
 
         <section className="lithophane-faq lithophane-scroll-in" aria-label="Personalized photo lamp questions">
@@ -325,11 +399,12 @@ export function LithophaneProduct() {
           </div>
         </section>
       </div>
+      <MobilePurchaseBar name={product.name} priceCents={displayedPrice} targetId="lithophane-purchase-form" chooseOptions />
 
       {tipsOpen && (
         <div className="lithophane-modal-backdrop" role="presentation" onMouseDown={() => setTipsOpen(false)}>
-          <section className="lithophane-modal" role="dialog" aria-modal="true" aria-labelledby="photo-tips-title" onMouseDown={(event) => event.stopPropagation()}>
-            <button type="button" aria-label="Close photo tips" onClick={() => setTipsOpen(false)}>×</button>
+          <section ref={tipsModalRef} className="lithophane-modal" role="dialog" aria-modal="true" aria-labelledby="photo-tips-title" onMouseDown={(event) => event.stopPropagation()}>
+            <button ref={tipsCloseRef} type="button" aria-label="Close photo tips" onClick={() => setTipsOpen(false)}>×</button>
             <p className="eyebrow">PHOTO CHECKLIST</p>
             <h2 id="photo-tips-title">Choose a photo with clear light and shape.</h2>
             <ul>

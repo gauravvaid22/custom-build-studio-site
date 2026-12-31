@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef } from "react";
 import ChristmasPreview from "./pages/ChristmasPreview";
 import ValentineSpecial from "./pages/ValentineSpecial";
 import { Routes, Route, Navigate, useLocation, useParams } from "react-router-dom";
-import { Header, Footer } from "./components/Shared";
+import { Header, B2BSubnav, Footer } from "./components/Shared";
 import Analytics from "./components/Analytics";
 import Seo from "./components/Seo";
 import { CHRISTMAS_PUBLIC_ENABLED, VALENTINE_PUBLIC_ENABLED } from "./data/seo";
@@ -100,12 +100,17 @@ function AppRoutes({ searchKey }: { searchKey: string }) {
 export default function App() {
   const location = useLocation();
   const previousPath = useRef(location.pathname);
+  const searchParams = new URLSearchParams(location.search);
+  const isPersonalContact =
+    location.pathname.replace(/\/$/, "") === "/contact" &&
+    (searchParams.get("start") === "link" || searchParams.get("mode") === "personal");
   const sectionType =
     location.pathname.startsWith("/shop") || location.pathname.startsWith("/preview/christmas")
       ? "shop"
       : location.pathname === "/"
         ? "home"
-        : ["/services", "/pricing", "/work", "/about", "/contact"].some(
+        : !isPersonalContact &&
+            ["/services", "/pricing", "/work", "/about", "/contact"].some(
               (prefix) =>
                 location.pathname === prefix ||
                 location.pathname.startsWith(`${prefix}/`),
@@ -138,6 +143,7 @@ export default function App() {
         Skip to content
       </a>
       <Header sectionType={sectionType} />
+      {sectionType === "b2b" && <B2BSubnav />}
       <main id="main" tabIndex={-1} data-section={sectionType}>
         <AppRoutes searchKey={location.search} />
       </main>

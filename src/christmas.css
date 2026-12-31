@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap");
 
 .xmas-root,
 .xmas-page,
@@ -26,7 +26,7 @@
     radial-gradient(circle at 84% 12%, rgba(190, 41, 56, 0.1), transparent 34%),
     linear-gradient(180deg, #fdf9f2 0%, #f8efe0 52%, #fcf7ee 100%);
   color: var(--ink);
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-family-ui);
   overflow-x: clip;
 }
 
@@ -650,7 +650,7 @@
 }
 
 .xmas-stage-price strong small {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-family-ui);
   font-size: 0.74rem;
   font-weight: 700;
   color: var(--ink-muted);
@@ -1262,7 +1262,7 @@
 }
 
 .xmas-card-price-block strong span {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-family-ui);
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--ink-muted);
@@ -1403,7 +1403,7 @@
 }
 
 .xmas-price-line span {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-family-ui);
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--ink-muted);
@@ -1902,7 +1902,7 @@
   .xmas-real3d-interactive-bar { padding: 10px; }
   .xmas-review-strip { font-size: .73rem; gap: 8px; }
   .xmas-floating-tilt-card { animation: none; touch-action: pan-y; }
-  .xmas-touch-tilt-hint { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 12px; font-family: "Plus Jakarta Sans", sans-serif; font-size: .72rem; font-weight: 600; color: var(--pine-deep); background: #f5ecd9; border: 1px solid #cf9b3c55; border-radius: 14px; margin-bottom: 12px; }
+  .xmas-touch-tilt-hint { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 12px; font-family: var(--font-family-ui); font-size: .72rem; font-weight: 600; color: var(--pine-deep); background: #f5ecd9; border: 1px solid #cf9b3c55; border-radius: 14px; margin-bottom: 12px; }
   .xmas-touch-tilt-hint span { font-size: 1.2rem; }
   .xmas-real3d-touch-guide { display: block; margin: 0; padding: 10px 12px; background: #183c30; color: #fff9ec; font-size: .73rem; line-height: 1.5; text-align: center; }
   .xmas-detail-3d-info .xmas-detail-3d-tips { display: none; }
@@ -2292,8 +2292,7 @@
   padding: 0.75rem 0.95rem;
   border-radius: 14px;
   background: rgba(255, 250, 240, 0.94);
-  border: 1px solid rgba(161, 33, 45, 0.28);
-  border-left: 4px solid #8f1a25;
+  border: 1.5px solid rgba(143, 26, 37, 0.42);
   color: var(--ink);
   font-size: 0.88rem;
   line-height: 1.5;
@@ -2346,7 +2345,7 @@
 }
 
 .xmas-ornament-was {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-family-ui);
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--ink-muted);

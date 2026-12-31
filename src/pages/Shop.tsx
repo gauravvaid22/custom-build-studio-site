@@ -151,7 +151,6 @@ export function ShopNav({ showFulfillment = true }: { showFulfillment?: boolean 
         ...(merchandising.activeSeason === "halloween" ? [{ id: "halloween-special", label: "🎃 Halloween Special" }] : []),
         { id: "all", label: "Shop all" },
         ...departments.filter(c => merchandising.hideOffSeasonProducts !== true || (merchandising.activeSeason === "christmas" ? !["halloween", "masks-costumes"].includes(c!.id) : merchandising.activeSeason === "halloween" ? c!.id !== "christmas" : !["halloween", "masks-costumes", "christmas", "seasonal"].includes(c!.id))).map(collection => ({ id: collection!.id, label: collection!.shortName })),
-        { id: "upcoming", label: "Upcoming" },
         ...(sale ? [{ id: "sale", label: `${sale.percentage}% off`, sale: true }] : []),
         { id: "gifts-under-25", label: "$25 & under" },
       ]} />
@@ -368,37 +367,83 @@ function AddProduct({
       }}
     >
       {variants.length > 0 && !("groupedDesigns" in product) && (
-        <label className="shop-variant-select">
-          {variantLabel}
-          <select
-            value={selectedId}
-            onChange={(event) => {
-              const nextVariantId = event.target.value;
-              onVariantChange?.(nextVariantId);
-              const matchedVariant = variants.find((v) => v.id === nextVariantId);
-              if (matchedVariant?.partSlots?.length && typeof matchedVariant.imageIndex === "number") {
-                onColorSelect?.(matchedVariant.imageIndex);
-                return;
-              }
-              const colorVariantIdx = activeColor?.variantImages?.[nextVariantId];
-              if (typeof colorVariantIdx === "number") {
-                onColorSelect?.(colorVariantIdx);
-              } else if (matchedVariant && typeof matchedVariant.imageIndex === "number") {
-                onColorSelect?.(matchedVariant.imageIndex);
-              } else {
-                const fallbackIdx = resolveColorImageIndex(activeColor, nextVariantId);
-                if (typeof fallbackIdx === "number") onColorSelect?.(fallbackIdx);
-              }
-            }}
-            aria-label={`${variantLabel} for ${nameFor(product.id, product.name)}`}
-          >
-            {variants.map((variant) => (
-              <option key={variant.id} value={variant.id}>
-                {variant.label} · {money(priceFor(variant.id, variant.priceCents))}
-              </option>
-            ))}
-          </select>
-        </label>
+        variants.length <= 4 ? (
+          <fieldset className="shop-variant-cards-group">
+            <legend>{variantLabel}</legend>
+            <div className="shop-variant-cards" role="radiogroup" aria-label={`${variantLabel} for ${nameFor(product.id, product.name)}`}>
+              {variants.map((variant) => {
+                const isSelected = variant.id === selectedId;
+                const shortLabel = variant.label.split(/\s+—\s+/)[0]?.trim() || variant.label;
+                const subLabel = variant.label.includes(" — ") ? variant.label.split(/\s+—\s+/).slice(1).join(" · ") : "";
+                return (
+                  <button
+                    key={variant.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    className={`shop-variant-card${isSelected ? " is-selected" : ""}`}
+                    onClick={() => {
+                      const nextVariantId = variant.id;
+                      onVariantChange?.(nextVariantId);
+                      const matchedVariant = variants.find((v) => v.id === nextVariantId);
+                      if (matchedVariant?.partSlots?.length && typeof matchedVariant.imageIndex === "number") {
+                        onColorSelect?.(matchedVariant.imageIndex);
+                        return;
+                      }
+                      const colorVariantIdx = activeColor?.variantImages?.[nextVariantId];
+                      if (typeof colorVariantIdx === "number") {
+                        onColorSelect?.(colorVariantIdx);
+                      } else if (matchedVariant && typeof matchedVariant.imageIndex === "number") {
+                        onColorSelect?.(matchedVariant.imageIndex);
+                      } else {
+                        const fallbackIdx = resolveColorImageIndex(activeColor, nextVariantId);
+                        if (typeof fallbackIdx === "number") onColorSelect?.(fallbackIdx);
+                      }
+                    }}
+                  >
+                    <span className="shop-variant-card-top">
+                      <strong>{shortLabel}</strong>
+                      <span className="shop-variant-card-price">{money(priceFor(variant.id, variant.priceCents))}</span>
+                    </span>
+                    {subLabel && <small>{subLabel}</small>}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+        ) : (
+          <label className="shop-variant-select">
+            {variantLabel}
+            <select
+              value={selectedId}
+              onChange={(event) => {
+                const nextVariantId = event.target.value;
+                onVariantChange?.(nextVariantId);
+                const matchedVariant = variants.find((v) => v.id === nextVariantId);
+                if (matchedVariant?.partSlots?.length && typeof matchedVariant.imageIndex === "number") {
+                  onColorSelect?.(matchedVariant.imageIndex);
+                  return;
+                }
+                const colorVariantIdx = activeColor?.variantImages?.[nextVariantId];
+                if (typeof colorVariantIdx === "number") {
+                  onColorSelect?.(colorVariantIdx);
+                } else if (matchedVariant && typeof matchedVariant.imageIndex === "number") {
+                  onColorSelect?.(matchedVariant.imageIndex);
+                } else {
+                  const fallbackIdx = resolveColorImageIndex(activeColor, nextVariantId);
+                  if (typeof fallbackIdx === "number") onColorSelect?.(fallbackIdx);
+                }
+              }}
+              aria-label={`${variantLabel} for ${nameFor(product.id, product.name)}`}
+            >
+              {variants.map((variant) => (
+                <option key={variant.id} value={variant.id}>
+                  {variant.label} · {money(priceFor(variant.id, variant.priceCents))}
+                </option>
+              ))}
+            </select>
+          </label>
+        )
       )}
       {showStock && colorOptions.length > 0 && partSlots.length > 0 && (
         <fieldset className="shop-color-picker shop-multi-color-picker">
@@ -657,13 +702,17 @@ function ShopProductCard({ product, listId }: { product: Product; listId?: strin
         <p className="eyebrow">Made in Edmonton</p>
         <h3><Link to={`/shop/${product.id}`}>{displayName}</Link></h3>
         <p className="shop-price">
-          {fixedPackOffer ? `${fixedPackOffer.quantity} for ` : hasPriceRange ? "From " : ""}{money(cardPrice)}{" "}
-          {multiPackOffer && multiPackSku && product.id !== "mini-safari-animal-figurines" ? `· ${multiPackOffer.quantity} for ${money(priceFor(multiPackSku.id, multiPackSku.priceCents))} ` : ""}
-          <span>CAD</span>
+          {fixedPackOffer ? `${fixedPackOffer.quantity} for ` : hasPriceRange ? "From " : ""}{money(cardPrice)}
+          {multiPackOffer && multiPackSku && product.id !== "mini-safari-animal-figurines" ? (
+            <>{" · "}<span className="shop-price-bundle">{multiPackOffer.quantity} for {money(priceFor(multiPackSku.id, multiPackSku.priceCents))}&nbsp;<span>CAD</span></span></>
+          ) : (
+            <>&nbsp;<span>CAD</span></>
+          )}
         </p>
-        {regularPrice && <p className="shop-regular-price">Regular {money(regularPrice)} CAD</p>}{product.shippingPriceMode==='per-order'&&<p className="small"><strong>Mix & match</strong> · {money(productShippingFee(product.id))} delivery once per order</p>}
+        {regularPrice && <p className="shop-regular-price">Regular {money(regularPrice)}&nbsp;CAD</p>}{product.shippingPriceMode==='per-order'&&<p className="small"><strong>Mix & match</strong> · {money(productShippingFee(product.id))} delivery once per order</p>}
         {product.colorOptions && product.colorOptions.length > 0 && (
-          <div className="shop-card-swatches" aria-label={`${product.colorOptions.length} colour ${product.colorOptions.length === 1 ? "option" : "options"}`}>
+          <div className="shop-card-swatches">
+            <span className="sr-only">{`${product.colorOptions.length} colour ${product.colorOptions.length === 1 ? "option" : "options"}`}</span>
             <span className="shop-card-dots" aria-hidden="true">
               {product.colorOptions.map((c) => (
                 <span key={c.label} className="shop-card-dot" style={{ background: c.hex }} title={c.label} />
@@ -676,15 +725,33 @@ function ShopProductCard({ product, listId }: { product: Product; listId?: strin
           </div>
         )}
         {"personalization" in product ? (
-          <><p className="small">{product.addonPricing && multiPackOffer && multiPackSku ? `Your photo print included · 1–${product.addonPricing.maxQuantity} mix & match (+${money(product.addonPricing.extraPriceCents)}/extra)` : multiPackOffer ? `Your photo print included · Pick & choose 1 or ${multiPackOffer.quantity}` : "Your photo print included"}</p><Link className="button" to={`/shop/${product.id}`}>{product.colorOptions && product.colorOptions.length > 1 ? "Personalize & choose colour ↗" : "Personalize yours ↗"}</Link></>
+          <>
+            <p className="shop-card-mobile-perk">Photo print included</p>
+            <p className="small">{product.addonPricing && multiPackOffer && multiPackSku ? `Your photo print included · 1–${product.addonPricing.maxQuantity} mix & match (+${money(product.addonPricing.extraPriceCents)}/extra)` : multiPackOffer ? `Your photo print included · Pick & choose 1 or ${multiPackOffer.quantity}` : "Your photo print included"}</p>
+            <Link className="button" to={`/shop/${product.id}`}>{product.colorOptions && product.colorOptions.length > 1 ? "Personalize & choose colour ↗" : "Personalize yours ↗"}</Link>
+          </>
         ) : product.customTextOption ? (
-          <Link className="button" to={`/shop/${product.id}`}>Personalize &amp; choose colour ↗</Link>
+          <>
+            <p className="shop-card-mobile-perk">Custom name included</p>
+            <Link className="button" to={`/shop/${product.id}`}>Personalize &amp; choose colour ↗</Link>
+          </>
         ) : managed ? (
-          <Link className="button" to={`/shop/${product.id}`}>{managed.available ? "Personalize yours ↗" : "View details ↗"}</Link>
+          <>
+            <p className="shop-card-mobile-perk">Custom photo · LED base</p>
+            <Link className="button" to={`/shop/${product.id}`}>{managed.available ? "Personalize yours ↗" : "View details ↗"}</Link>
+          </>
         ) : fixedPackOffer ? (
-          <><p className="small">Bundle deal · mix &amp; match any {fixedPackOffer.quantity} · Free Canadian shipping</p><Link className="button" to={`/shop/${product.id}`}>Pick any {fixedPackOffer.quantity} for {money(cardPrice)} ↗</Link></>
+          <>
+            <p className="shop-card-mobile-perk">Bundle · mix &amp; match {fixedPackOffer.quantity}</p>
+            <p className="small">Bundle deal · mix &amp; match any {fixedPackOffer.quantity} · Free Canadian shipping</p>
+            <Link className="button" to={`/shop/${product.id}`}>Pick any {fixedPackOffer.quantity} for {money(cardPrice)} ↗</Link>
+          </>
         ) : multiPackOffer && multiPackSku && product.id !== "mini-safari-animal-figurines" ? (
-          <><p className="small">Pick &amp; choose 1 or {multiPackOffer.quantity} designs</p><Link className="button" to={`/shop/${product.id}`}>Choose designs ↗</Link></>
+          <>
+            <p className="shop-card-mobile-perk">1 or {multiPackOffer.quantity}-pack bundle</p>
+            <p className="small">Pick &amp; choose 1 or {multiPackOffer.quantity} designs</p>
+            <Link className="button" to={`/shop/${product.id}`}>Choose designs ↗</Link>
+          </>
         ) : variantsFor(product).length ? (
           <Link className="button" to={`/shop/${product.id}`}>
             {product.colorOptions && product.colorOptions.length > 1
@@ -699,7 +766,9 @@ function ShopProductCard({ product, listId }: { product: Product; listId?: strin
           </Link>
         ) : product.colorOptions && product.colorOptions.length > 1 ? (
           <Link className="button" to={`/shop/${product.id}`}>Choose colour ↗</Link>
-        ) : <AddProduct product={product} showStock={false} />}
+        ) : (
+          <Link className="button" to={`/shop/${product.id}`}>View details &amp; buy ↗</Link>
+        )}
       </div>
     </article>
   );
@@ -718,10 +787,12 @@ function BenefitIcon({ type }: { type: string }) {
 function ShopBenefits() {
   const { mode } = useFulfillment();
   const content = useSiteContent();
+  const turnaround = content.productionTime.replace(/Usually /i, "");
+  const formattedTurnaround = turnaround.charAt(0).toUpperCase() + turnaround.slice(1);
   return (
     <div className="shop-benefits" aria-label="Shopping benefits">
-      <div><BenefitIcon type="local"/><span><strong>Made in Edmonton</strong><small>Prepared locally</small></span></div>
-      <div><BenefitIcon type="made"/><span><strong>Prepared locally</strong><small>{content.productionTime.replace(/Usually /, "")}</small></span></div>
+      <div><BenefitIcon type="local"/><span><strong>Made in Edmonton</strong><small>Small-batch studio craft</small></span></div>
+      <div><BenefitIcon type="made"/><span><strong>Fast turnaround</strong><small>{formattedTurnaround}</small></span></div>
       <div><BenefitIcon type="checkout"/><span><strong>Secure checkout</strong><small>Powered by Shopify</small></span></div>
       <div><BenefitIcon type="shipping"/><span><strong>{mode === "pickup" ? "Edmonton pickup" : "Tracked shipping"}</strong><small>{mode === "pickup" ? "By appointment" : "Across Canada"}</small></span></div>
     </div>
@@ -821,7 +892,7 @@ export function Shop() {
   return <>
     <ShopNav showFulfillment={false} />
     <section className="shop-hero shop-hub-hero shop-campaign-hero" aria-labelledby="shop-campaign-title"><div className="container shop-hero-grid">
-      <div className="shop-campaign-copy"><p className="eyebrow">{feature.eyebrow}</p><h1 id="shop-campaign-title">{feature.title}</h1><p className="lead">{feature.description}</p><Link className="button" to={`/shop/${feature.destination}/`}>{feature.buttonLabel} ↗</Link><p className="shop-campaign-assurance"><BenefitIcon type={mode === "pickup" ? "local" : "shipping"} />{mode === "pickup" ? "Edmonton pickup by appointment" : content.shippingMessage}</p></div>
+      <div className="shop-campaign-copy"><p className="eyebrow">{feature.eyebrow}</p><h1 id="shop-campaign-title">{feature.title}</h1><p className="lead">{feature.description}</p><Link className="button" to={`/shop/${feature.destination}/`}>{feature.buttonLabel} ↗</Link><p className="shop-campaign-assurance"><BenefitIcon type={mode === "pickup" ? "local" : "shipping"} />{mode === "pickup" ? "Edmonton pickup by appointment" : "Crafted to order in Edmonton · Ready in 2–3 business days"}</p></div>
       {cover && <Link to={`/shop/${cover.id}/`} className="shop-hero-photo" onClick={() => trackShop("select_item", [{ id: cover.id, quantity: 1, priceCents: lowestProductPrice(cover, priceFor) }], mode, "shop_campaign")}><ProductImage product={cover} index={feature.imageIndex} large /><span><strong>{nameFor(cover.id, cover.name)}</strong><small>Explore this product ↗</small></span></Link>}
     </div></section>
     <div className="shop-above-fold-trust" aria-label="Studio craftsmanship and review highlights">
@@ -844,16 +915,14 @@ export function Shop() {
         </Link>
       </div>
     </div>
-    <FulfillmentSelector compact />
     <section className="section shop-featured-section" id="featured"><div className="container"><div className="section-heading"><div><p className="eyebrow">FEATURED RIGHT NOW</p><h2>{feature.featuredTitle}</h2></div><Link className="text-link" to="/shop/all">See all products →</Link></div><ProductGrid listed={featured} listId="shop_featured" /></div></section>
     {sale && <section className="container shop-sale-feature shop-sale-feature-compact" aria-label="Current shop sale"><div><p className="eyebrow">{sale.percentage}% OFF · LIMITED TIME</p><h2>{sale.title}</h2><Link className="button" to={merchandising.activeSeason === "christmas" && sale.collectionId === "christmas" ? "/shop/christmas-special/" : "/shop/sale"}>{merchandising.activeSeason === "christmas" && sale.collectionId === "christmas" ? `Shop ${sale.percentage}% off Christmas ↗` : "Explore sale products ↗"}</Link></div></section>}
-    <section className="section shop-collections-section" id="collections"><div className="container"><div className="section-heading"><div><p className="eyebrow">SHOP BY DEPARTMENT</p><h2>Home &amp; Décor, planters, pets &amp; gifts.</h2></div><p>Explore lamps &amp; photo keepsakes, cute planters, dog &amp; cat pet gifts, outdoor ASA key hiders, wine holders, and workspace docks.</p></div><CollectionTiles ids={[...merchandising.departments, ...collections.filter(c=>c.kind==="department"&&!merchandising.departments.includes(c.id)&&!originalCategoryIds.includes(c.id)&&(!["everyday","valentine"].includes(merchandising.activeSeason)||c.id!=="seasonal")).map(c=>c.id)]} /><div className="shop-collection-shortcuts"><Link to="/shop/upcoming">✨ Upcoming 2027 preview ↗</Link><Link to="/shop/all">Browse all {visibleEvergreenCount} products ↗</Link><Link to="/shop/pet-accessories">Pets (dogs &amp; cats) ↗</Link><Link to="/shop/home-decor">Home &amp; Décor ↗</Link><Link to="/shop/planters">Planters &amp; pots ↗</Link><Link to="/shop/hidden-stash-decor">Outdoor ASA key holders ↗</Link><Link to="/shop/wine-holders">Wine holders &amp; bar ↗</Link><Link to="/shop/roses-hearts-gifts">Roses &amp; hearts gifts ↗</Link><Link to="/shop/console-stands">PS5 console stands ↗</Link><Link to="/shop/photo-frames">Personalized photo holders ↗</Link></div></div></section>
-    <UpcomingTeaserStrip />
+    <section className="section shop-collections-section" id="collections"><div className="container"><div className="section-heading"><div><p className="eyebrow">SHOP BY DEPARTMENT</p><h2>Home &amp; Décor, planters, pets &amp; gifts.</h2></div><p>Explore lamps &amp; photo keepsakes, cute planters, dog &amp; cat pet gifts, outdoor ASA key hiders, wine holders, and workspace docks.</p></div><CollectionTiles ids={[...merchandising.departments, ...collections.filter(c=>c.kind==="department"&&!merchandising.departments.includes(c.id)&&!originalCategoryIds.includes(c.id)&&(!["everyday","valentine"].includes(merchandising.activeSeason)||c.id!=="seasonal")).map(c=>c.id)]} /><div className="shop-collection-shortcuts"><Link to="/shop/all">Browse all {visibleEvergreenCount} products ↗</Link><Link to="/shop/photo-frames">Personalized photo holders ↗</Link><Link to="/shop/hidden-stash-decor">Outdoor ASA key holders ↗</Link><Link to="/shop/wine-holders">Wine holders &amp; bar ↗</Link><Link to="/shop/console-stands">PS5 console stands ↗</Link><Link to="/shop/upcoming">Upcoming 2027 preview ↗</Link></div></div></section>
     {merchandising.showBudgetGifts && budget.length > 0 && <section className="section shop-under-section"><div className="container"><div className="section-heading"><div><p className="eyebrow">LITTLE GIFTS / $25 & UNDER</p><h2>Small gifts. Easy choices.</h2></div><Link className="text-link" to="/shop/gifts-under-25">Explore gifts $25 & under →</Link></div><ProductGrid listed={budget} listId="shop_budget_gifts" /></div></section>}
+    <UpcomingTeaserStrip />
     {adminRows.filter(row=>row.enabled&&(!row.startAt||Date.now()>=Date.parse(row.startAt))&&(!row.endAt||Date.now()<Date.parse(row.endAt))).map(row=><section className="section" key={row.id}><div className="container"><div className="section-heading"><div><h2>{row.title}</h2><p>{row.description}</p></div></div>{row.kind!=="information"&&<ProductGrid listed={row.productIds.map(id => catalogProduct(id, products)).filter((p):p is Product=>Boolean(p))} listId={`admin_row_${row.id}`}/>}</div></section>)}
     {merchandising.showStudioProof && <StudioProof />}
-    <section className="container"><ShopBenefits /></section>
-    <section className="shop-how section"><div className="container detail-columns"><div><p className="eyebrow">FROM YOUR CART TO YOUR DOOR</p><h2>Simple from the first click.</h2><p>Choose your product and options, add to cart, then pay securely through Shopify. Your order goes directly to the studio.</p><Link className="text-link" to="/shipping-returns">Shipping & returns →</Link></div><div><h3>{mode === "pickup" ? "Pickup to suit your schedule." : "FREE tracked Canadian shipping."}</h3><p>{mode === "pickup" ? "Collect free in South Edmonton by appointment. We email the private address after ordering." : "Every ready-to-ship order includes FREE tracked shipping across Canadian provinces ($19.99 YT/NT/NU). Local South Edmonton pickup is free in your cart (+10% off your next order)."}</p><p>{content.productionTime.replace(/ready to ship/gi, mode === "pickup" ? "ready for pickup" : "ready to ship")}.</p><Link className="text-link" to="/contact">Need a custom colour or size? Ask us →</Link></div></div></section>
+    <section className="shop-how section"><div className="container detail-columns"><div><p className="eyebrow">FROM YOUR CART TO YOUR DOOR</p><h2>Simple from the first click.</h2><p>Choose your product and options, add to cart, then pay securely through Shopify. Your order goes directly to the studio.</p><Link className="text-link" to="/shipping-returns">Shipping & returns →</Link></div><div><h3>{mode === "pickup" ? "Pickup to suit your schedule." : "FREE tracked Canadian shipping."}</h3><p>{mode === "pickup" ? "Collect free in South Edmonton by appointment. We email the private address after ordering." : "Every ready-to-ship order includes FREE tracked shipping across Canadian provinces ($19.99 YT/NT/NU). Local South Edmonton pickup is free in your cart (+10% off your next order)."}</p><p>{content.productionTime.replace(/ready to ship/gi, mode === "pickup" ? "ready for pickup" : "ready to ship")}.</p><Link className="text-link" to="/contact?service=3d-printing&mode=personal">Need a custom colour or size? Ask us →</Link></div></div></section>
   </>;
 }
 
@@ -1230,7 +1299,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
   if (!product || archived.includes(product.id)) return <><ShopNav/><section className="section container"><h1>This item is unavailable.</h1><Link className="button" to="/shop">Browse the shop</Link></section></>;
   if (!previewCatalog && (!isProductVisibleInSeason(product.id, merchandising) || ("listingGroup" in product && product.listingGroup && !isProductVisibleInSeason(product.listingGroup, merchandising)))) return <Navigate to="/shop" replace />;
   if(product.purchaseOnly){const root=product.listingGroup || catalogProduct(product.variantOf || "")?.listingGroup;return <><ShopNav/><section className="section container"><h1>Choose the animals for your pack</h1><Link className="button" to={`/shop/${root || ""}`}>Build your pack →</Link></section></>;}
-  if (product.id === "lithophane-table-lamp") return <><ShopNav /><ShopNotice /><LithophaneProduct /></>;
+  if (product.id === "lithophane-table-lamp") return <div className="lithophane-dark-shell"><ShopNav showFulfillment={false} /><LithophaneProduct /></div>;
   const variants = variantsFor(product);
   const selectedVariant = catalogProduct(selectedVariantId || variants[0]?.id || product.id) || product;
   const mediaProduct = "groupedDesigns" in product ? catalogProduct(product.groupedDesigns?.find(design => design.optionIds.includes(selectedVariant.id))?.id || "") || selectedVariant : product;
@@ -1306,7 +1375,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
       <section className="section shop-detail-section">
         <div className="container">
           <div className="shop-pdp-topbar">
-            <nav className="breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link> <span aria-hidden="true">/</span> <Link to="/shop/">Gifts &amp; Décor</Link> <span aria-hidden="true">/</span> {product.category === "Planters & pots" && <><Link to="/shop/planters/">Planters &amp; Pots</Link> <span aria-hidden="true">/</span> </>}{isChristmasProduct && merchandising.activeSeason === "christmas" && <><Link to="/shop/christmas-special/">Christmas Special</Link> <span aria-hidden="true">/</span> <Link to="/shop/christmas/">Christmas</Link> <span aria-hidden="true">/</span> </>}{isValentineProduct && merchandising.activeSeason === "valentine" && <><Link to="/shop/valentine-special/">Valentine Special</Link> <span aria-hidden="true">/</span> </>}{"personalization" in product && <><Link to="/shop/personalized-gifts/">Lamps &amp; Personalized Gifts</Link> <span aria-hidden="true">/</span> <Link to="/shop/photo-frames/">Photo Holders</Link> <span aria-hidden="true">/</span> </>}{product.category === "PS5 console stands" && <><Link to="/shop/console-stands/">PS5 Console Stands</Link> <span aria-hidden="true">/</span> </>}{product.category === "Headphone stands" && <><Link to="/shop/headphone-stands/">Headphone Stands</Link> <span aria-hidden="true">/</span> </>}<span>{nameFor(product.id, product.name)}</span></nav>
+            <nav className="breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link> <span aria-hidden="true">/</span> <Link to="/shop/">Shop</Link> <span aria-hidden="true">/</span> {product.category === "Planters & pots" && <><Link to="/shop/planters/">Planters &amp; Pots</Link> <span aria-hidden="true">/</span> </>}{isChristmasProduct && merchandising.activeSeason === "christmas" && <><Link to="/shop/christmas-special/">Christmas Special</Link> <span aria-hidden="true">/</span> <Link to="/shop/christmas/">Christmas</Link> <span aria-hidden="true">/</span> </>}{isValentineProduct && merchandising.activeSeason === "valentine" && <><Link to="/shop/valentine-special/">Valentine Special</Link> <span aria-hidden="true">/</span> </>}{"personalization" in product && <><Link to="/shop/personalized-gifts/">Lamps &amp; Personalized Gifts</Link> <span aria-hidden="true">/</span> <Link to="/shop/photo-frames/">Photo Holders</Link> <span aria-hidden="true">/</span> </>}{product.category === "PS5 console stands" && <><Link to="/shop/console-stands/">PS5 Console Stands</Link> <span aria-hidden="true">/</span> </>}{product.category === "Headphone stands" && <><Link to="/shop/headphone-stands/">Headphone Stands</Link> <span aria-hidden="true">/</span> </>}<span>{nameFor(product.id, product.name)}</span></nav>
             {isChristmasProduct && merchandising.activeSeason === "christmas" && !previewCatalog && <Link className="shop-back-xmas-pill" to="/shop/christmas-special/">🎄 Explore All Christmas 3D Showcase ↗</Link>}
             {isValentineProduct && merchandising.activeSeason === "valentine" && !previewCatalog && <Link className="shop-back-xmas-pill" to="/shop/valentine-special/">💕 Explore Valentine 3D Showcase &amp; Gift Matcher ↗</Link>}
           </div>
@@ -1499,14 +1568,6 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                   </nav>
                 );
               })()}
-              <p className="lead">{product.description}</p>{"groupedDesigns" in product && <p className="small"><strong>{nameFor(mediaProduct.id, mediaProduct.name)}</strong> — {mediaProduct.description}</p>}
-              {"material" in product && typeof product.material === "string" && product.material.includes("ASA") && (
-                <div className="note-panel asa-material-callout" role="note">
-                  <strong>UV-Resistant Outdoor ASA Material (Not PLA or PETG)</strong>
-                  <p>Specially crafted in weather-resistant ASA plastic designed for outdoor sun, rain, and frost. <em>Note: Exact colours will not match sample photos identically — slight shade variations are normal.</em></p>
-                </div>
-              )}
-              {product.category === "Pet hats & costumes" && <div className="note-panel"><strong>Fully assembled · Standard size</strong><p>Costume elastic, straps and the pieces listed for your chosen design are included. Fit varies by pet; <a href="mailto:custombuildstudio@gmail.com?subject=Paw%20Couture%20fit%20question">ask us about fit before ordering</a> if unsure. For short, supervised photo moments.</p></div>}
               {(() => {
                 const parentPack = "listingGroup" in product && product.listingGroup ? catalogProduct(product.listingGroup) : null;
                 const useParentPhotoPack = Boolean(parentPack?.bundleOffers?.length && "personalization" in parentPack);
@@ -1629,6 +1690,14 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                 }
                 return <AddProduct product={product} variantId={selectedVariant.id} onVariantChange={chooseVariant} onColorSelect={selectColorAndPreview} activePreviewThumb={selectedImage ? { src: selectedImage.thumb || selectedImage.src, label: selectedDesign } : undefined} formId="product-purchase-form" />;
               })()}
+              <p className="lead">{product.description}</p>{"groupedDesigns" in product && <p className="small"><strong>{nameFor(mediaProduct.id, mediaProduct.name)}</strong> — {mediaProduct.description}</p>}
+              {"material" in product && typeof product.material === "string" && product.material.includes("ASA") && (
+                <div className="note-panel asa-material-callout" role="note">
+                  <strong>UV-Resistant Outdoor ASA Material (Not PLA or PETG)</strong>
+                  <p>Specially crafted in weather-resistant ASA plastic designed for outdoor sun, rain, and frost. <em>Note: Exact colours will not match sample photos identically — slight shade variations are normal.</em></p>
+                </div>
+              )}
+              {product.category === "Pet hats & costumes" && <div className="note-panel"><strong>Fully assembled · Standard size</strong><p>Costume elastic, straps and the pieces listed for your chosen design are included. Fit varies by pet; <a href="mailto:custombuildstudio@gmail.com?subject=Paw%20Couture%20fit%20question">ask us about fit before ordering</a> if unsure. For short, supervised photo moments.</p></div>}
               <ul className="shop-purchase-facts" aria-label="Purchase details">
                 <li>{previewOnly ? previewCatalog ? "Proposed price · FREE tracked Canadian shipping" : "Checkout setup pending" : mode === "pickup" ? "Free pickup in South Edmonton by appointment" : "FREE tracked Canadian shipping across provinces ($19.99 YT/NT/NU) — or free South Edmonton pickup in cart"}</li>
                 <li>{previewCatalog ? "Preparation and delivery timing to confirm before launch" : mode === "pickup" ? productionMessage : deliveryEstimate}</li>
@@ -1700,7 +1769,7 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
                 {"personalization" in product && <><dt>Photo & size guide</dt><dd>{product.notes} The photo print is included in the price. Upload a clear original image; we crop it for the holder and follow your notes where practical. Camera designs are decorative holders, not working cameras.</dd></>}
                 <dt>Timing & handoff</dt>
                 <dd>
-                  {previewOnly ? "Fulfillment is being prepared; checkout is not open yet." : `${productionMessage.replace(/\.$/, "")}. ${mode === "pickup" ? "Pickup by appointment in Southeast Edmonton. We email your private pickup details after ordering." : `${deliveryEstimate} ${productShippingFee(product.id) ? "${money(productShippingFee(product.id))} tracked shipping once per order across Canada." : "Free standard tracked shipping across Canada."}`}`}
+                  {previewOnly ? "Fulfillment is being prepared; checkout is not open yet." : `${productionMessage.replace(/\.$/, "")}. ${mode === "pickup" ? "Pickup by appointment in Southeast Edmonton. We email your private pickup details after ordering." : `${deliveryEstimate} ${productShippingFee(product.id) ? `${money(productShippingFee(product.id))} tracked shipping once per order across Canada.` : "Free standard tracked shipping across Canada."}`}`}
                 </dd>
                 <dt>Ordering & payment</dt>
                 <dd>Secure payment is handled through Shopify. Contact us before checkout for special requests.</dd>
@@ -1839,53 +1908,77 @@ export function ShopProduct({ previewCatalog, previewId }: { previewCatalog?: Pr
               </div>
             </section>
           )}
-          <aside className="shop-reference-note" aria-label="Related gifts">
-            <h2>More to explore</h2>
-            <div className="shop-filters">
-              {("listingGroup" in product && product.listingGroup
-                ? activeCatalog.filter(p => p.id !== product.id && "listingGroup" in p && p.listingGroup === product.listingGroup && !isVariant(p) && !p.purchaseOnly && isProductVisibleInSeason(p.id, merchandising)).slice(0, 4)
-                : []
-              ).map(p => (
-                <Link key={p.id} className="text-link" to={`/shop/${p.id}/`}>{nameFor(p.id, p.name)} · {money(priceFor(p.id, p.priceCents))} CAD →</Link>
-              ))}
-              {evergreenProducts.filter(p => p.id !== product.id && p.category === product.category && isProductVisibleInSeason(p.id, merchandising)).slice(0, 3).map(p => (
-                <Link key={p.id} className="text-link" to={`/shop/${p.id}/`}>{nameFor(p.id, p.name)} · {money(priceFor(p.id, p.priceCents))} CAD →</Link>
-              ))}
-              <Link to="/shop/">Browse all gifts & décor →</Link>
-            </div>
-            {product.searchKeywords && product.searchKeywords.length > 0 && (
-              <div className="product-search-tags" style={{ marginTop: "1.25rem" }}>
-                <p className="small" style={{ marginBottom: "0.5rem" }}><strong>Popular search &amp; gift tags:</strong></p>
-                <div className="design-direct-links-grid">
-                  {product.searchKeywords.slice(0, 10).map((tag) => (
-                    <Link key={tag} to={`/shop/all?q=${encodeURIComponent(tag)}#products`} className="design-direct-link-chip">
-                      #{tag}
-                    </Link>
-                  ))}
+          {(() => {
+            const relatedList = [
+              ...("listingGroup" in product && product.listingGroup
+                ? activeCatalog.filter(p => p.id !== product.id && "listingGroup" in p && p.listingGroup === product.listingGroup && !isVariant(p) && !p.purchaseOnly && isProductVisibleInSeason(p.id, merchandising))
+                : []),
+              ...evergreenProducts.filter(p => p.id !== product.id && p.category === product.category && isProductVisibleInSeason(p.id, merchandising)),
+            ].filter((p, idx, arr) => arr.findIndex(x => x.id === p.id) === idx).slice(0, 3);
+            return (
+              <aside className="shop-reference-note shop-related-section" aria-label="More to explore">
+                <div className="shop-related-header">
+                  <h2>More to explore</h2>
+                  <Link className="text-link" to="/shop/">Browse all products →</Link>
                 </div>
-              </div>
-            )}
-          </aside>
+                {relatedList.length > 0 && (
+                  <div className="shop-related-grid">
+                    {relatedList.map(p => {
+                      const img = p.images?.[0];
+                      const shortTitle = nameFor(p.id, p.name).split(/\s+—\s+/)[0];
+                      return (
+                        <Link key={p.id} className="shop-related-card" to={`/shop/${p.id}/`}>
+                          {img && <img src={img.thumb || img.src} alt={img.alt || shortTitle} width="160" height="160" loading="lazy" />}
+                          <div>
+                            <strong>{shortTitle}</strong>
+                            <span>{money(lowestProductPrice(p, priceFor))}&nbsp;CAD</span>
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </aside>
+            );
+          })()}
         </div>
       </section>
     </>
   );
 }
 function CartQuantity({id,name,quantity}:{id:string;name:string;quantity:number}) {
-  const {setQuantity,items,remainingFor}=useCart();
+  const {setQuantity,items}=useCart();
   const line=items.find(item=>(item.lineId || item.id)===id);
   const {stockLimitFor}=useShopifyCatalog();
-  const limit=Math.min(settings.maxQuantityPerProduct,line?Math.max(0,stockLimitFor(line.id)-items.filter(item=>(item.lineId || item.id)!==id&&item.id===line.id).reduce((n,item)=>n+item.quantity,0)):settings.maxQuantityPerProduct);
-  const [draft,setDraft]=useState(String(quantity));
-  useEffect(()=>setDraft(String(quantity)),[quantity]);
-  return <input aria-label={`Quantity for ${name}`} type="number" min="1" max={Math.max(1,limit)} step="1" value={draft}
-    onChange={event=>{const value=event.target.value;setDraft(value);const number=Number(value);if(Number.isInteger(number)&&number>=1&&number<=limit)setQuantity(id,number);}}
-    onBlur={()=>setDraft(String(quantity))}/>;
+  const limit=Math.max(1,Math.min(settings.maxQuantityPerProduct,line?Math.max(0,stockLimitFor(line.id)-items.filter(item=>(item.lineId || item.id)!==id&&item.id===line.id).reduce((n,item)=>n+item.quantity,0)):settings.maxQuantityPerProduct));
+  return (
+    <div className="cart-qty-control">
+      <div className="mini-cart-stepper cart-page-stepper" role="group" aria-label={`Quantity for ${name}`}>
+        <button
+          type="button"
+          aria-label={`Decrease quantity for ${name}`}
+          onClick={() => setQuantity(id, Math.max(0, quantity - 1))}
+        >
+          −
+        </button>
+        <span aria-live="polite">{quantity}</span>
+        <button
+          type="button"
+          aria-label={`Increase quantity for ${name}`}
+          disabled={quantity >= limit}
+          onClick={() => setQuantity(id, Math.min(limit, quantity + 1))}
+        >
+          +
+        </button>
+      </div>
+      {quantity >= limit && <small className="cart-qty-limit" role="status">Max {limit} available</small>}
+    </div>
+  );
 }
 export function ShopCart() {
   const navigate = useNavigate();
   const { mode, lock, pickupRequested, policy } = useFulfillment();
-  const { items, setQuantity, clear } = useCart();
+  const { items, setQuantity, clear, lastRemoved, undoRemove } = useCart();
   const { products } = useLiveCatalog();
   const { priceFor, nameFor, compareAtFor, refresh, catalogLoaded, catalogError } = useShopifyCatalog();
   const viewedCart = useRef("");
@@ -2029,6 +2122,12 @@ export function ShopCart() {
       <section className="section shop-cart-section">
         <div className="container shop-cart-layout">
           <div>
+            {lastRemoved && (
+              <div className="cart-undo-banner" role="status" aria-live="polite">
+                <span>Removed <strong>{lastRemoved.name}</strong> from your cart.</span>
+                <button type="button" className="cart-undo-btn" onClick={undoRemove}>Undo</button>
+              </div>
+            )}
             {!items.length ? (
               <div className="note-panel">
                 <h2>Your next favourite is waiting.</h2>
@@ -2120,6 +2219,7 @@ export function ShopCart() {
               {error && <p className="shop-checkout-error" role="alert">{error}</p>}
               {!catalogLoaded && <p role="status">{catalogError ? "Live prices could not load. Please retry before checkout." : "Checking current prices…"}</p>}
               {!catalogLoaded && catalogError && <button type="button" className="text-link" onClick={() => void refresh().catch(() => setError("Prices are temporarily unavailable. Please try again shortly."))}>Retry prices</button>}
+              {!shopifyConfigured && <p className="small" role="status">Secure checkout is being connected. Use local preview or contact us to order.</p>}
               <button
                 className="button shopify-checkout-button"
                 type="button"
@@ -2201,13 +2301,14 @@ export function Checkout() {
   const content = useSiteContent();
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
-  const fulfillmentFee = shippingFee(items, mode);
+  const isLocalPickup = (policy.active && pickupRequested) || mode === "pickup";
   const subtotal = items.reduce(
     (sum, item) =>
       sum +
       (() => { const product = products.find((p) => p.id === item.id); return product ? priceFor(product.id, product.priceCents) : 0; })() * item.quantity,
     0,
   );
+  const fulfillmentFee = isLocalPickup ? 0 : shippingFee(items, mode, subtotal);
 
   async function beginCheckout() {
     if (busy || !items.length || !catalogLoaded) return;

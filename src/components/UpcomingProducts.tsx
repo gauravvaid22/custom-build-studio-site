@@ -74,7 +74,7 @@ export function UpcomingTeaserStrip({
                 </div>
                 <div className="upcoming-teaser-body">
                   <strong>{item.name}</strong>
-                  <small>Tap to email me the price →</small>
+                  <small>Preview &amp; request price →</small>
                 </div>
               </Link>
             );

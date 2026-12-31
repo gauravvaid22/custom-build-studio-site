@@ -58,6 +58,22 @@ function productCategories(
   ) {
     matched.push("halloween-special");
   }
+  const categoryLower = (product.category || "").toLowerCase();
+  const primaryDepartmentId =
+    parentId === "lithophane-table-lamp" || categoryLower.includes("photo") || categoryLower.includes("lamp") || categoryLower.includes("personalized") ? "personalized-gifts"
+    : categoryLower.includes("planter") ? "planters"
+    : categoryLower.includes("pet") ? "pet-accessories"
+    : categoryLower.includes("ps5") || categoryLower.includes("headphone") || categoryLower.includes("gaming") || categoryLower.includes("desk") ? "gaming-desk"
+    : categoryLower.includes("home") || categoryLower.includes("décor") || categoryLower.includes("decor") ? "home-decor"
+    : null;
+  if (
+    primaryDepartmentId &&
+    !matched.includes(primaryDepartmentId) &&
+    links.some(link => link.id === primaryDepartmentId) &&
+    collections.some(collection => collection.id === primaryDepartmentId && collection.products.includes(parentId))
+  ) {
+    matched.push(primaryDepartmentId);
+  }
   for (const link of links) {
     if (
       !matched.includes(link.id) &&

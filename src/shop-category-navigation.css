@@ -1,7 +1,7 @@
 /* One shared scale for shop category navigation, including seasonal pages. */
 .shop-category-navigation {
-  --category-font-size: 1rem;
-  --category-height: 46px;
+  --category-font-size: 0.9375rem;
+  --category-height: 40px;
   --category-gap: 8px;
   --category-duration: 200ms;
   --category-ease: cubic-bezier(.2, .7, .2, 1);
@@ -93,6 +93,17 @@
   --category-active-text: #112936;
   --category-page: #080d12;
 }
+.lithophane-dark-shell .shop-category-navigation {
+  --category-surface: #241e1a;
+  --category-text: #ede3d7;
+  --category-border: rgba(245, 185, 113, 0.28);
+  --category-hover: #322822;
+  --category-accent: #f5b971;
+  --category-active: #f5b971;
+  --category-active-text: #181310;
+  --category-page: #161311;
+}
+.lithophane-dark-shell .shop-category-link[aria-current] > span { text-decoration-color: #181310; }
 .halloween-special .shop-category-link[aria-current] > span { text-decoration-color: #346f86; }
 .halloween-special .shop-nav .shop-nav-collections .shop-sale-nav-link:not([aria-current]) { color: #ffaf79 !important; }
 @media (hover: hover) and (pointer: fine) {

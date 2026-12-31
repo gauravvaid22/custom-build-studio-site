@@ -19,8 +19,10 @@
   --leading-body: 1.6;
 }
 p { font-size: var(--text-body); line-height: var(--leading-body); }
-h1, h2, h3 { font-weight: var(--weight-emphasis); }
+h1, h2, h3 { font-weight: var(--weight-emphasis); text-wrap: balance; }
 h3 { letter-spacing: 0; line-height: 1.25; }
+.lead, .section-description, .shop-campaign-copy p, .shop-how p, .plain-list li, .check-list li, .service-row p { text-wrap: pretty; }
+.shop-campaign-copy .lead, .shop-collections-section .section-heading p, .shop-how p { max-width: 65ch; }
 .hero h1, .shop-hero h1, .shop-collection-hero h1, .lithophane-summary h1,
 .halloween-special-hero h1, .shop-sale-hero h1, .page-intro h1 {
   font-size: var(--text-page-title); line-height: 1.15; letter-spacing: -.015em;

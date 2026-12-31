@@ -101,17 +101,113 @@ export function Brand() {
   );
 }
 
+type SiteSearchHit = {
+  id: string;
+  name: string;
+  subtitle: string;
+  url: string;
+  badge: string;
+  keywords: string;
+};
+
+const B2B_SEARCH_INDEX: SiteSearchHit[] = [
+  {
+    id: "svc-fdm",
+    name: "FDM Engineering 3D Printing",
+    subtitle: "PA6-CF, PA12-CF/GF, PC-FR, ASA-CF, PET-CF, PPS-CF · up to 305 × 305 × 400 mm",
+    url: "/services/fdm-3d-printing",
+    badge: "Service",
+    keywords: "fdm engineering 3d printing pa6-cf pa6cf pa12 pa12-cf pa12-gf pc-fr polycarbonate flame retardant asa-cf asa pet-cf pps-cf petg abs tpu pla carbon nylon filament polymer batch production prototype mro",
+  },
+  {
+    id: "svc-resin",
+    name: "MSLA High-Detail Resin Printing",
+    subtitle: "Smooth prototypes, micro-enclosures & master patterns · 223 × 126 × 230 mm",
+    url: "/services/resin-3d-printing",
+    badge: "Service",
+    keywords: "msla resin sla photopolymer high detail smooth prototype enclosure master pattern anycubic photon p1",
+  },
+  {
+    id: "svc-cad",
+    name: "CAD Design & DFM Engineering",
+    subtitle: "Parametric 3D modeling, tolerance review & STEP / IGES / STL prep",
+    url: "/services/cad-design",
+    badge: "Service",
+    keywords: "cad design modeling dfm parametric step iges stl 3mf engineering drawing enclosure bracket assembly",
+  },
+  {
+    id: "svc-scan",
+    name: "3D Scanning & Reverse Engineering",
+    subtitle: "Scan-to-CAD reconstruction for worn, broken or discontinued OEM parts",
+    url: "/services/3d-scanning",
+    badge: "Service",
+    keywords: "3d scanning reverse engineering scan to cad mesh oem replacement worn broken obsolete part replication",
+  },
+  {
+    id: "svc-pricing",
+    name: "Commercial Rates & Batch Pricing",
+    subtitle: "Starting rates for FDM, MSLA resin, CAD design & 3D scanning",
+    url: "/pricing",
+    badge: "Pricing",
+    keywords: "pricing rates cost hourly quote batch volume discount gst invoice",
+  },
+  {
+    id: "svc-find-model",
+    name: "Find a 3D Model to Print",
+    subtitle: "Pick a model online and send us the link for a printing quote",
+    url: "/find-a-3d-model",
+    badge: "Guide",
+    keywords: "find 3d model printables makerworld thingiverse stl link hobby custom print",
+  },
+  {
+    id: "svc-contact",
+    name: "Request a Custom Quote / RFQ",
+    subtitle: "Upload STEP/STL files, request an NDA, or share a model link",
+    url: "/contact",
+    badge: "Quote",
+    keywords: "quote rfq contact nda confidential upload file step stl estimate edmonton",
+  },
+  ...projects.map((p) => ({
+    id: `proj-${p.id}`,
+    name: p.title,
+    subtitle: `${p.material} · Commercial case study`,
+    url: `/work/${p.id}`,
+    badge: "Portfolio",
+    keywords: `${p.title} ${p.material} ${p.description} ${p.services.join(" ")} portfolio work case study`,
+  })),
+];
+
+function searchServicesIndex(query: string, limit = 4): SiteSearchHit[] {
+  const tokens = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if (!tokens.length) return [];
+  return B2B_SEARCH_INDEX.filter((entry) => {
+    const haystack = `${entry.name} ${entry.subtitle} ${entry.keywords}`.toLowerCase();
+    return tokens.every((tok) => haystack.includes(tok));
+  }).slice(0, limit);
+}
+
+function ChevronIcon() {
+  return (
+    <svg className="nav-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m4 6 4 4 4-4" />
+    </svg>
+  );
+}
+
 function HeaderSearch({
   mobileOpen = false,
   onCloseMobile,
-  placeholder = "Search gifts, planters, designs…",
+  placeholder = "Search products, services, polymers…",
+  preferB2B = false,
 }: {
   mobileOpen?: boolean;
   onCloseMobile?: () => void;
   placeholder?: string;
+  preferB2B?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const { priceFor, nameFor } = useShopifyCatalog();
@@ -119,9 +215,11 @@ function HeaderSearch({
   const merchandising = useShopMerchandising();
   const navigate = useNavigate();
   const location = useLocation();
+  const listboxId = "header-search-listbox";
 
   useEffect(() => {
     setIsOpen(false);
+    setActiveIndex(-1);
   }, [location.pathname, location.search]);
 
   useEffect(() => {
@@ -134,24 +232,54 @@ function HeaderSearch({
     function handleOutsideClick(event: MouseEvent) {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
         setIsOpen(false);
+        setActiveIndex(-1);
       }
     }
     document.addEventListener("mousedown", handleOutsideClick);
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, []);
 
-  const results = useMemo(
-    () => searchCatalogAutocomplete(query, priceFor, nameFor, 7, products, collections, merchandising),
+  const productResults = useMemo(
+    () => searchCatalogAutocomplete(query, priceFor, nameFor, 6, products, collections, merchandising),
     [query, priceFor, nameFor, products, collections, merchandising],
   );
+  const serviceResults = useMemo(
+    () => searchServicesIndex(query, preferB2B ? 5 : 3),
+    [query, preferB2B],
+  );
+
+  const flatOptions = useMemo(() => {
+    const svcOpts = serviceResults.map((s) => ({ key: s.id, url: s.url, kind: "service" as const, data: s }));
+    const prodOpts = productResults.map((p) => ({ key: p.id, url: p.url, kind: "product" as const, data: p }));
+    return preferB2B ? [...svcOpts, ...prodOpts] : [...prodOpts, ...svcOpts];
+  }, [serviceResults, productResults, preferB2B]);
+
+  useEffect(() => {
+    setActiveIndex(-1);
+  }, [query]);
+
+  const showDropdown = isOpen && query.trim().length > 0;
+  const activeOptionId = activeIndex >= 0 && activeIndex < flatOptions.length ? `header-search-opt-${activeIndex}` : undefined;
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
+    if (activeIndex >= 0 && flatOptions[activeIndex]) {
+      setIsOpen(false);
+      setActiveIndex(-1);
+      onCloseMobile?.();
+      navigate(flatOptions[activeIndex].url);
+      return;
+    }
     const trimmed = query.trim();
     setIsOpen(false);
+    setActiveIndex(-1);
     onCloseMobile?.();
     if (!trimmed) {
-      navigate("/shop/all#products");
+      navigate(preferB2B ? "/services" : "/shop/all#products");
+      return;
+    }
+    if (productResults.length === 0 && serviceResults.length > 0) {
+      navigate(serviceResults[0].url);
       return;
     }
     navigate(`/shop/all?q=${encodeURIComponent(trimmed)}#products`);
@@ -163,8 +291,13 @@ function HeaderSearch({
         <input
           ref={inputRef}
           type="search"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={showDropdown}
+          aria-controls={listboxId}
+          aria-activedescendant={activeOptionId}
           className="header-search-input"
-          aria-label="Search products and designs"
+          aria-label="Search shop products, services, and engineering polymers"
           placeholder={placeholder}
           value={query}
           onFocus={() => setIsOpen(true)}
@@ -173,8 +306,16 @@ function HeaderSearch({
             setIsOpen(true);
           }}
           onKeyDown={e => {
-            if (e.key === "Escape") {
+            if (e.key === "ArrowDown" && showDropdown && flatOptions.length > 0) {
+              e.preventDefault();
+              setActiveIndex((prev) => (prev + 1) % flatOptions.length);
+            } else if (e.key === "ArrowUp" && showDropdown && flatOptions.length > 0) {
+              e.preventDefault();
+              setActiveIndex((prev) => (prev <= 0 ? flatOptions.length - 1 : prev - 1));
+            } else if (e.key === "Escape") {
+              e.stopPropagation();
               setIsOpen(false);
+              setActiveIndex(-1);
               onCloseMobile?.();
             }
           }}
@@ -187,56 +328,97 @@ function HeaderSearch({
             onClick={() => {
               setQuery("");
               setIsOpen(false);
+              setActiveIndex(-1);
+              inputRef.current?.focus();
             }}
           >
             ×
           </button>
         )}
-        <button type="submit" className="header-search-submit" aria-label="Submit product search">
+        <button type="submit" className="header-search-submit" aria-label="Submit search">
           Go
         </button>
       </form>
-      {isOpen && query.trim().length > 0 && (
-        <div className="header-search-dropdown" role="region" aria-label="Product search results">
-          {results.length > 0 ? (
+      <span className="sr-only" aria-live="polite">
+        {showDropdown
+          ? flatOptions.length > 0
+            ? `${flatOptions.length} ${flatOptions.length === 1 ? "result" : "results"} available. Use up and down arrow keys to choose.`
+            : `No matches found for ${query.trim()}.`
+          : ""}
+      </span>
+      {showDropdown && (
+        <div className="header-search-dropdown" id={listboxId} role="listbox" aria-label="Search results">
+          {flatOptions.length > 0 ? (
             <>
               <div className="header-search-list">
-                {results.map(item => (
-                  <Link
-                    key={item.id}
-                    to={item.url}
-                    className="header-search-item"
-                    onClick={() => { setIsOpen(false); onCloseMobile?.(); }}
-                  >
-                    <img src={item.thumb} alt={item.alt} width={44} height={44} loading="lazy" />
-                    <span className="header-search-meta">
-                      <strong>{item.name}</strong>
-                      <small>
-                        {item.isDesignOption && item.parentName
-                          ? `Design in ${item.parentName}`
-                          : item.category}
-                      </small>
-                    </span>
-                    <span className="header-search-price">
-                      {item.hasPriceRange ? "From " : ""}
-                      {money(item.priceCents)}
-                    </span>
-                  </Link>
-                ))}
+                {flatOptions.map((opt, idx) => {
+                  const isActive = idx === activeIndex;
+                  if (opt.kind === "service") {
+                    const hit = opt.data;
+                    return (
+                      <Link
+                        key={hit.id}
+                        id={`header-search-opt-${idx}`}
+                        role="option"
+                        aria-selected={isActive}
+                        to={hit.url}
+                        className={`header-search-item header-search-service-item${isActive ? " is-active" : ""}`}
+                        onMouseEnter={() => setActiveIndex(idx)}
+                        onClick={() => { setIsOpen(false); setActiveIndex(-1); onCloseMobile?.(); }}
+                      >
+                        <span className="header-search-service-badge" aria-hidden="true">{hit.badge}</span>
+                        <span className="header-search-meta">
+                          <strong>{hit.name}</strong>
+                          <small>{hit.subtitle}</small>
+                        </span>
+                        <span className="header-search-price" aria-hidden="true">↗</span>
+                      </Link>
+                    );
+                  }
+                  const item = opt.data;
+                  return (
+                    <Link
+                      key={item.id}
+                      id={`header-search-opt-${idx}`}
+                      role="option"
+                      aria-selected={isActive}
+                      to={item.url}
+                      className={`header-search-item${isActive ? " is-active" : ""}`}
+                      onMouseEnter={() => setActiveIndex(idx)}
+                      onClick={() => { setIsOpen(false); setActiveIndex(-1); onCloseMobile?.(); }}
+                    >
+                      <img src={item.thumb} alt={item.alt} width={44} height={44} loading="lazy" />
+                      <span className="header-search-meta">
+                        <strong>{item.name}</strong>
+                        <small>
+                          {item.isDesignOption && item.parentName
+                            ? `Design in ${item.parentName}`
+                            : item.category}
+                        </small>
+                      </span>
+                      <span className="header-search-price">
+                        {item.hasPriceRange ? "From " : ""}
+                        {money(item.priceCents)}
+                      </span>
+                    </Link>
+                  );
+                })}
               </div>
-              <Link
-                to={`/shop/all?q=${encodeURIComponent(query.trim())}#products`}
-                className="header-search-view-all"
-                onClick={() => setIsOpen(false)}
-              >
-                View all results for “{query.trim()}” →
-              </Link>
+              {productResults.length > 0 && (
+                <Link
+                  to={`/shop/all?q=${encodeURIComponent(query.trim())}#products`}
+                  className="header-search-view-all"
+                  onClick={() => { setIsOpen(false); setActiveIndex(-1); onCloseMobile?.(); }}
+                >
+                  View all shop results for “{query.trim()}” →
+                </Link>
+              )}
             </>
           ) : (
             <div className="header-search-empty">
-              <span>No matching products for “{query.trim()}”.</span>
-              <Link to="/shop/all#products" onClick={() => setIsOpen(false)}>
-                Browse full catalog →
+              <span>No matches for “{query.trim()}”.</span>
+              <Link to={preferB2B ? "/contact" : "/shop/all#products"} onClick={() => { setIsOpen(false); onCloseMobile?.(); }}>
+                {preferB2B ? "Request a custom quote →" : "Browse full catalog →"}
               </Link>
             </div>
           )}
@@ -249,13 +431,38 @@ function HeaderSearch({
 const B2B_SUBNAV_LINKS = [
   { to: "/services", label: "Overview", exact: true },
   { to: "/services/3d-printing", label: "3D Printing" },
-  { to: "/services/fdm-3d-printing", label: "FDM Engineering" },
-  { to: "/services/resin-3d-printing", label: "MSLA Resin" },
   { to: "/services/cad-design", label: "CAD Design" },
   { to: "/services/3d-scanning", label: "3D Scanning" },
   { to: "/pricing", label: "Pricing" },
-  { to: "/work", label: "Portfolio" },
+  { to: "/work", label: "Our work" },
 ];
+
+export function B2BSubnav() {
+  const location = useLocation();
+  return (
+    <div className="b2b-subnav" role="navigation" aria-label="B2B Custom Services navigation">
+      <div className="container b2b-subnav-inner">
+        <span className="b2b-subnav-label">Custom Services</span>
+        {B2B_SUBNAV_LINKS.map((item) => {
+          const cleanPath = location.pathname.replace(/\/$/, "") || "/";
+          const active = item.exact
+            ? cleanPath === item.to
+            : cleanPath === item.to || cleanPath.startsWith(`${item.to}/`);
+          return (
+            <Link
+              key={item.to}
+              to={item.to}
+              className={active ? "b2b-subnav-link is-active" : "b2b-subnav-link"}
+              aria-current={active ? "page" : undefined}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export function Header({
   sectionType = "default",
@@ -269,6 +476,7 @@ export function Header({
   const [activePanel, setActivePanel] = useState<"shop" | "services" | null>(null);
   const location = useLocation();
   const toggle = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const merchandising = useShopMerchandising();
   const modelDiscovery = useModelDiscovery();
   const departments = merchandising.departments.map(id => collections.find(collection => collection.id === id)).filter((collection): collection is (typeof collections)[number] => Boolean(collection));
@@ -277,16 +485,27 @@ export function Header({
   useEffect(() => { setOpen(false); setSearchOpen(false); setActivePanel(null); }, [location.pathname, location.search]);
   useEffect(() => {
     const close = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && (open || searchOpen || activePanel !== null)) {
+        const wasMenuOpen = open;
         setOpen(false);
         setSearchOpen(false);
         setActivePanel(null);
-        toggle.current?.focus();
+        if (wasMenuOpen) toggle.current?.focus();
       }
     };
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
-  }, []);
+  }, [open, searchOpen, activePanel]);
+  useEffect(() => {
+    if (!activePanel) return;
+    const handleOutside = (event: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setActivePanel(null);
+      }
+    };
+    document.addEventListener("pointerdown", handleOutside);
+    return () => document.removeEventListener("pointerdown", handleOutside);
+  }, [activePanel]);
   return (
     <header
       className={searchOpen ? "site-header has-mobile-search" : "site-header"}
@@ -297,7 +516,8 @@ export function Header({
         <HeaderSearch
           mobileOpen={searchOpen}
           onCloseMobile={() => setSearchOpen(false)}
-          placeholder="Search shop products…"
+          preferB2B={isB2B}
+          placeholder={isB2B ? "Search services, polymers…" : "Search shop & services…"}
         />
         <div className="mobile-quick-paths" aria-label="Choose how to work with us">
           <NavLink to="/services" className={({ isActive }) => isActive || location.pathname.startsWith("/services/") ? "is-current" : ""}>Custom services</NavLink>
@@ -307,7 +527,7 @@ export function Header({
           <button
             type="button"
             className="mobile-search-toggle"
-            aria-label={searchOpen ? "Close search" : "Search products"}
+            aria-label={searchOpen ? "Close search" : "Search site"}
             aria-expanded={searchOpen}
             onClick={() => {
               setSearchOpen((prev) => !prev);
@@ -347,13 +567,32 @@ export function Header({
           </button>
         </div>
         <nav
+          ref={navRef}
           id="main-navigation"
           className={open ? "main-nav is-open" : "main-nav"}
           aria-label="Main navigation"
         >
-          <div className="nav-group">
-            <NavLink to="/services" className={location.pathname.startsWith("/services") ? "active" : ""}>Custom services</NavLink>
-            <button type="button" className="nav-group-toggle" aria-label="Show custom services" aria-expanded={activePanel === "services"} aria-controls="services-navigation-panel" onClick={() => setActivePanel(activePanel === "services" ? null : "services")}>⌄</button>
+          <div
+            className="nav-group"
+            onBlur={(event) => {
+              if (activePanel === "services" && !event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                setActivePanel(null);
+              }
+            }}
+          >
+            <NavLink
+              to="/services"
+              className={location.pathname.startsWith("/services") ? "active" : ""}
+              onClick={(event) => {
+                if (open && window.matchMedia("(max-width: 1050px)").matches) {
+                  event.preventDefault();
+                  setActivePanel(activePanel === "services" ? null : "services");
+                }
+              }}
+            >
+              Custom services
+            </NavLink>
+            <button type="button" className="nav-group-toggle" aria-label="Show custom services" aria-expanded={activePanel === "services"} aria-controls="services-navigation-panel" onClick={() => setActivePanel(activePanel === "services" ? null : "services")}><ChevronIcon /></button>
             <div id="services-navigation-panel" className={`nav-panel ${activePanel === "services" ? "is-open" : ""}`}>
               <Link to="/services">All B2B Services</Link>
               <Link to="/services/3d-printing">3D Printing · FDM &amp; Resin</Link>
@@ -364,9 +603,27 @@ export function Header({
               <Link to="/contact">Request a Quote</Link>
             </div>
           </div>
-          <div className="nav-group">
-            <NavLink to="/shop" className={location.pathname.startsWith("/shop") ? "active" : ""}>Shop</NavLink>
-            <button type="button" className="nav-group-toggle" aria-label="Show shop categories" aria-expanded={activePanel === "shop"} aria-controls="shop-navigation-panel" onClick={() => setActivePanel(activePanel === "shop" ? null : "shop")}>⌄</button>
+          <div
+            className="nav-group"
+            onBlur={(event) => {
+              if (activePanel === "shop" && !event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                setActivePanel(null);
+              }
+            }}
+          >
+            <NavLink
+              to="/shop"
+              className={location.pathname.startsWith("/shop") ? "active" : ""}
+              onClick={(event) => {
+                if (open && window.matchMedia("(max-width: 1050px)").matches) {
+                  event.preventDefault();
+                  setActivePanel(activePanel === "shop" ? null : "shop");
+                }
+              }}
+            >
+              Shop
+            </NavLink>
+            <button type="button" className="nav-group-toggle" aria-label="Show shop categories" aria-expanded={activePanel === "shop"} aria-controls="shop-navigation-panel" onClick={() => setActivePanel(activePanel === "shop" ? null : "shop")}><ChevronIcon /></button>
             <div id="shop-navigation-panel" className={`nav-panel ${activePanel === "shop" ? "is-open" : ""}`}>
               {merchandising.activeSeason === "valentine" ? (
                 <Link to="/shop/valentine-special" style={{ color: "#be123c", fontWeight: 700 }}>💕 Valentine Special</Link>
@@ -387,30 +644,15 @@ export function Header({
           <Link to="/shop/cart" className="nav-cart" aria-label={`Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}>Cart <span className="shop-cart-count">{cartCount}</span></Link>
         </nav>
       </div>
-      {isB2B && (
-        <div className="b2b-subnav" role="navigation" aria-label="B2B Custom Services navigation">
-          <div className="container b2b-subnav-inner">
-            <span className="b2b-subnav-label">B2B Custom Services</span>
-            {B2B_SUBNAV_LINKS.map((item) => {
-              const cleanPath = location.pathname.replace(/\/$/, "") || "/";
-              const active = item.exact
-                ? cleanPath === item.to
-                : cleanPath === item.to || cleanPath.startsWith(`${item.to}/`);
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={active ? "b2b-subnav-link is-active" : "b2b-subnav-link"}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-            <Link to="/contact" className="b2b-subnav-link b2b-subnav-cta">
-              Request RFQ ↗
-            </Link>
-          </div>
-        </div>
+      {open && (
+        <div
+          className="mobile-nav-backdrop"
+          aria-hidden="true"
+          onClick={() => {
+            setOpen(false);
+            setActivePanel(null);
+          }}
+        />
       )}
     </header>
   );

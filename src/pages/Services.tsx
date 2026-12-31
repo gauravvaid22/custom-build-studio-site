@@ -108,32 +108,32 @@ function CapabilitiesMatrix() {
             </thead>
             <tbody>
               <tr>
-                <td>FDM Engineering Printing</td>
-                <td className="b2b-spec-mono">{content.fdmBuildVolume}</td>
-                <td>PA6-CF, PA12-CF/GF, PC-FR, ASA-CF, PET-CF, PPS-CF, ASA, PETG, ABS, TPU</td>
-                <td>Functional prototypes, MRO parts, brackets, fixtures &amp; small-batch production</td>
-                <td className="b2b-spec-mono">From {wholeDollars(content.fdmStartingPriceCents)} CAD</td>
+                <td data-label="Capability">FDM Engineering Printing</td>
+                <td data-label="Envelope / Output" className="b2b-spec-mono">{content.fdmBuildVolume}</td>
+                <td data-label="Materials & Formats">PA6-CF, PA12-CF/GF, PC-FR, ASA-CF, PET-CF, PPS-CF, ASA, PETG, ABS, TPU</td>
+                <td data-label="Primary Commercial Use">Functional prototypes, MRO parts, brackets, fixtures &amp; small-batch production</td>
+                <td data-label="Starting Rate" className="b2b-spec-mono">From {wholeDollars(content.fdmStartingPriceCents)}&nbsp;CAD</td>
               </tr>
               <tr>
-                <td>MSLA Resin Printing</td>
-                <td className="b2b-spec-mono">{content.resinBuildVolume}</td>
-                <td>High-resolution photopolymer resins · 0.02–0.15 mm layer heights</td>
-                <td>Smooth appearance prototypes, micro-enclosures, master patterns &amp; scale models</td>
-                <td className="b2b-spec-mono">From {wholeDollars(content.resinStartingPriceCents)} CAD</td>
+                <td data-label="Capability">MSLA Resin Printing</td>
+                <td data-label="Envelope / Output" className="b2b-spec-mono">{content.resinBuildVolume}</td>
+                <td data-label="Materials & Formats">High-resolution photopolymer resins · 0.02–0.15 mm layer heights</td>
+                <td data-label="Primary Commercial Use">Smooth appearance prototypes, micro-enclosures, master patterns &amp; scale models</td>
+                <td data-label="Starting Rate" className="b2b-spec-mono">From {wholeDollars(content.resinStartingPriceCents)}&nbsp;CAD</td>
               </tr>
               <tr>
-                <td>CAD Design &amp; DFM</td>
-                <td className="b2b-spec-mono">Parametric 3D CAD</td>
-                <td>STEP, IGES, STL, 3MF · DFM optimization for print or machining</td>
-                <td>New enclosures, mechanical components, assembly fit-checks &amp; file prep</td>
-                <td className="b2b-spec-mono">{wholeDollars(content.cadHourlyRateCents)} CAD / hr</td>
+                <td data-label="Capability">CAD Design &amp; DFM</td>
+                <td data-label="Envelope / Output" className="b2b-spec-mono">Parametric 3D CAD</td>
+                <td data-label="Materials & Formats">STEP, IGES, STL, 3MF · DFM optimization for print or machining</td>
+                <td data-label="Primary Commercial Use">New enclosures, mechanical components, assembly fit-checks &amp; file prep</td>
+                <td data-label="Starting Rate" className="b2b-spec-mono">{wholeDollars(content.cadHourlyRateCents)}&nbsp;CAD&nbsp;/&nbsp;hr</td>
               </tr>
               <tr>
-                <td>3D Scanning &amp; Reverse Eng.</td>
-                <td className="b2b-spec-mono">Scan-to-CAD Pipeline</td>
-                <td>Mesh capture reconstructed to clean editable STEP / IGES solids</td>
-                <td>Obsolete OEM part replication, wear restoration &amp; retrofit bracket design</td>
-                <td className="b2b-spec-mono">{wholeDollars(content.scanningHourlyRateCents)} CAD / hr</td>
+                <td data-label="Capability">3D Scanning &amp; Reverse Eng.</td>
+                <td data-label="Envelope / Output" className="b2b-spec-mono">Scan-to-CAD Pipeline</td>
+                <td data-label="Materials & Formats">Mesh capture reconstructed to clean editable STEP / IGES solids</td>
+                <td data-label="Primary Commercial Use">Obsolete OEM part replication, wear restoration &amp; retrofit bracket design</td>
+                <td data-label="Starting Rate" className="b2b-spec-mono">{wholeDollars(content.scanningHourlyRateCents)}&nbsp;CAD&nbsp;/&nbsp;hr</td>
               </tr>
             </tbody>
           </table>
@@ -214,7 +214,6 @@ export function Services() {
           <p>Multiple capabilities or batch production requirements? <Link to="/contact">Submit an RFQ for direct technical review ↗</Link></p>
         </div>
       </section>
-      <PrintingLinks />
       <ModelDiscoveryTeaser placement="services" />
       <section className="section">
         <div className="container service-list">

@@ -6,7 +6,7 @@ import { useLiveCatalog } from "../lib/catalogAvailability";
 import { fetchPublicReviews } from "../lib/reviews";
 import discovery from "../../commerce/search-discovery.json";
 export default function Seo() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const { prices,stock,inventoryEnabled } = useShopifyCatalog();
   const { products, collections } = useLiveCatalog();
   const discoveryIds = useMemo(() => {
@@ -25,7 +25,19 @@ export default function Seo() {
     );
   }, [products, collections]);
   useEffect(() => {
-    const seo = getSeo(pathname, products, collections);
+    const baseSeo = getSeo(pathname, products, collections);
+    const params = new URLSearchParams(search);
+    const isPersonalContact =
+      pathname.replace(/\/$/, "") === "/contact" &&
+      (params.get("start") === "link" || params.get("mode") === "personal");
+    const seo = isPersonalContact
+      ? {
+          ...baseSeo,
+          title: "Custom 3D Print Quote from a Model Link — Custom Build Studio",
+          description:
+            "Paste a Printables, MakerWorld, or Thingiverse model link for a friendly 3D printing quote in Edmonton. No printer or CAD software required.",
+        }
+      : baseSeo;
     document.title = seo.title;
     let structured = document.getElementById("structured-data");
     if (!structured) {
@@ -92,7 +104,7 @@ export default function Seo() {
       document.head.appendChild(link);
     }
     link.href = seo.url;
-  }, [pathname, prices, stock, inventoryEnabled, products, collections]);
+  }, [pathname, search, prices, stock, inventoryEnabled, products, collections]);
   useEffect(() => {
     const cleanPath = pathname.replace(/\/$/, "");
     const isProductPage = cleanPath.startsWith("/shop/") && cleanPath.split("/").filter(Boolean).length === 2;

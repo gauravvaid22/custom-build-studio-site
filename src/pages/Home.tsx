@@ -35,7 +35,7 @@ export default function Home() {
       .filter(Boolean),
   ]
     .filter((product): product is (typeof products)[number] => Boolean(product))
-    .slice(0, 6);
+    .slice(0, 5);
   const tileDisplayName = (fullName: string, isMain: boolean) => {
     const trimmed = fullName.trim();
     if (isMain && trimmed.length <= 44) return trimmed;
@@ -99,13 +99,33 @@ export default function Home() {
                 +
               </span>
             </div>
-            <Link to="/work/gear-mount" className="hero-caption">
-              <div>
-                <span className="small">COMMERCIAL PROJECT · PA6-CF CARBON NYLON</span>
-                <strong>Gear &amp; motor mount assembly</strong>
-              </div>
-              <Arrow />
-            </Link>
+            <div className="hero-dual-captions">
+              {coverProduct && (
+                <Link to={`/shop/${coverProduct.id}/`} className="hero-caption hero-caption-shop">
+                  {coverProduct.images[0]?.thumb && (
+                    <img
+                      src={coverProduct.images[0].thumb}
+                      alt=""
+                      width="48"
+                      height="48"
+                      className="hero-caption-thumb"
+                    />
+                  )}
+                  <div>
+                    <span className="small">STUDIO SHOP · FREE CA SHIPPING</span>
+                    <strong>{tileDisplayName(nameFor(coverProduct.id, coverProduct.name), true)}</strong>
+                  </div>
+                  <Arrow />
+                </Link>
+              )}
+              <Link to="/work/gear-mount" className="hero-caption">
+                <div>
+                  <span className="small">COMMERCIAL B2B · PA6-CF NYLON</span>
+                  <strong>Gear &amp; motor mount assembly</strong>
+                </div>
+                <Arrow />
+              </Link>
+            </div>
           </div>
         </div>
         <div className="container hero-bottom">
@@ -250,15 +270,15 @@ export default function Home() {
             ))}
           </div>
           <div className="home-b2b-capabilities-strip" aria-label="Available engineering materials and capabilities">
-            <span>PA6-CF</span>
-            <span>PA12-CF / GF</span>
-            <span>PC-FR</span>
-            <span>ASA-CF</span>
-            <span>PET-CF</span>
-            <span>PPS-CF</span>
-            <span>305 × 305 × 400 mm FDM</span>
-            <span>MSLA High-Detail Resin</span>
-            <span>STEP / IGES / STL</span>
+            <Link to="/services/fdm-3d-printing#fdm-printing">PA6-CF</Link>
+            <Link to="/services/fdm-3d-printing#fdm-printing">PA12-CF / GF</Link>
+            <Link to="/services/fdm-3d-printing#fdm-printing">PC-FR</Link>
+            <Link to="/services/fdm-3d-printing#fdm-printing">ASA-CF</Link>
+            <Link to="/services/fdm-3d-printing#fdm-printing">PET-CF</Link>
+            <Link to="/services/fdm-3d-printing#fdm-printing">PPS-CF</Link>
+            <Link to="/services/fdm-3d-printing">305 × 305 × 400 mm FDM</Link>
+            <Link to="/services/resin-3d-printing">MSLA High-Detail Resin</Link>
+            <Link to="/services/cad-design">STEP / IGES / STL</Link>
           </div>
         </div>
       </section>

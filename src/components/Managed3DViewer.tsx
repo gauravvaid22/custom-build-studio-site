@@ -41,8 +41,8 @@ function EnabledManaged3DViewer(props:Props){
   if(props.modelId==='endless-swirling-tree')return <Christmas3DViewer {...props}/>;
   if(disabled)return props.poster?<img src={props.poster} alt={props.productName}/>:null;
   if(checking && !props.onlyUploaded) {
-    return props.poster ? <div className="managed-model-poster"><img src={props.poster} alt={props.productName}/></div> : <div className="managed-model-poster" role="status">Loading 3D preview…</div>;
+    return props.poster ? <div className="managed-model-poster"><img src={props.poster} alt={props.productName}/></div> : <div className="managed-model-poster" role="status">Loading 3D previewâ€¦</div>;
   }
   if(!model)return props.onlyUploaded?null:<Christmas3DViewer {...props}/>;
-  return <div className="managed-model"><Suspense fallback={<div className="managed-model-poster" role="status">Loading 3D preview…</div>}><Canvas url={model.url} label={`Interactive ${props.productName}`} warmLighting={props.warmLighting} compact={props.compact}/></Suspense></div>;
+  return <div className="managed-model"><Suspense fallback={<div className="managed-model-poster" role="status">Loading 3D previewâ€¦</div>}><Canvas url={model.url} label={`Interactive ${props.productName}`} warmLighting={props.warmLighting} compact={props.compact}/></Suspense></div>;
 }
