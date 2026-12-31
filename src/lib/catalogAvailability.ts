@@ -37,7 +37,7 @@ export type LiveCatalogState = {
 };
 
 const BAKED_REVISION = Number.isSafeInteger(bakedRevisionData?.revision) ? bakedRevisionData.revision : 0;
-const STORAGE_KEY = 'cbs-live-catalog-v1';
+const STORAGE_KEY = 'cbs-live-catalog-v2';
 const CHANNEL_NAME = 'cbs-catalog-sync';
 
 const defaultRows = (staticRows as unknown as CatalogRow[]) || [];

@@ -36,6 +36,26 @@ export function finalizePublicCatalog(rawSnapshot, baseline = defaultBaseline, a
     const base = baselineMap.get(p.id);
     if (base) {
       if (base.name && !p.name) p.name = base.name;
+      if (p.id === 'lithophane-table-lamp') {
+        const hasLegacyLampGallery = !Array.isArray(p.images) || !p.images.some(img => typeof img?.src === 'string' && img.src.includes('/v3-'));
+        if (hasLegacyLampGallery && Array.isArray(base.images) && base.images.length) {
+          p.images = structuredClone(base.images);
+        }
+        if (base.dimensions && /230 mm|170 mm/i.test(p.dimensions || '')) {
+          p.dimensions = base.dimensions;
+        }
+        if (base.notes) p.notes = base.notes;
+        if (!p.seoEdited) {
+          if (base.seoTitle) p.seoTitle = base.seoTitle;
+          if (base.seoDescription) p.seoDescription = base.seoDescription;
+        }
+        if (Array.isArray(base.searchKeywords) && base.searchKeywords.length) {
+          p.searchKeywords = base.searchKeywords;
+        }
+      }
+      if ((p.id === 'personalized-photo-holder-designs' || p.id === 'love-letters-photo-holder' || p.id === 'rose-garden-photo-holder') && Array.isArray(base.searchKeywords) && base.searchKeywords.length) {
+        p.searchKeywords = base.searchKeywords;
+      }
       if ((p.id === 'mini-safari-animal-figurines' || p.id === 'straw-topper-charm-designs' || p.id === 'personalized-photo-holder-designs' || p.id === 'can-holder-designs-ii') && base.bundleOffers?.length) {
         p.bundleOffers = structuredClone(base.bundleOffers);
         p.mixPackConfig = structuredClone(base.mixPackConfig);

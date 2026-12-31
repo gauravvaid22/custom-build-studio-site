@@ -266,7 +266,11 @@ export function createShop({
     const defaultLamp = defaultProductContent["lithophane-table-lamp"];
     const legacyConceptGallery = Array.isArray(savedLamp.images) && (
       (savedLamp.images.length === 2 && savedLamp.images.every((image) => image?.concept === true)) ||
-      savedLamp.images.some((image) => image?.id === "family-bedside-example" || image?.id === "real-lifestyle")
+      savedLamp.images.some((image) =>
+        image?.id === "family-bedside-example" ||
+        image?.id === "real-lifestyle" ||
+        (typeof image?.src === "string" && /\/media\/shop\/lithophane-table-lamp\/[1-7]-(?:1200|480)\.webp$/.test(image.src)),
+      )
     );
     const legacyDimensions = typeof savedLamp.details === "string" && (
       savedLamp.details.includes("Approximate height: 170 mm") ||
