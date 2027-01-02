@@ -62,6 +62,8 @@ export const publicRoutes = [
   "/contact",
   "/privacy",
   "/shipping-returns",
+  // Note: /nda is intentionally omitted from publicRoutes/sitemap.xml (noindex,follow)
+  // so it stays an unlisted B2B client utility linked across all Custom Services navigation.
 ];
 export function getSeo(
   path: string,

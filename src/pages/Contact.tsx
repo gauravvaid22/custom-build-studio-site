@@ -64,6 +64,7 @@ function normalizeExternalUrl(raw: string): string {
 
 export default function Contact() {
   const [params] = useSearchParams();
+  const fromNda = params.get("from") === "nda";
   const modelDiscovery = useModelDiscovery();
   const hasStartParam = params.get("start") === "link" || params.get("start") === "idea";
   const [startingPoint, setStartingPoint] = useState<"link" | "file" | "idea">(
@@ -326,7 +327,18 @@ export default function Contact() {
               </li>
               <li>
                 <strong>{isPersonalPrint ? "Colour, Size & Finish Help" : "Confidentiality & NDA Support"}</strong>
-                <span>{isPersonalPrint ? "Not sure about colour or strength? We’ll recommend the best fit for how you’ll use it." : "Request an NDA in the form prior to sending proprietary CAD assemblies."}</span>
+                <span>
+                  {isPersonalPrint ? (
+                    "Not sure about colour or strength? We’ll recommend the best fit for how you’ll use it."
+                  ) : (
+                    <>
+                      Need an NDA before sending CAD assemblies?{" "}
+                      <Link to="/nda" style={{ textDecoration: "underline", fontWeight: 600 }}>
+                        Fill &amp; sign our Mutual NDA online ↗
+                      </Link>
+                    </>
+                  )}
+                </span>
               </li>
               <li>
                 <strong>{isPersonalPrint ? "Clear CAD Pricing Upfront" : "Commercial Quotes & Volume Pricing"}</strong>
@@ -394,7 +406,12 @@ export default function Contact() {
             <div className="form-heading" id="quote-start">
               <h2>{isPersonalPrint ? "Request a custom 3D print quote" : "Request a B2B quote"}</h2>
               <p>Fields marked * are required. No payment is taken with this request.</p>
-              {restoredDraft && (
+              {fromNda && (
+                <p className="field-help" role="status" style={{ padding: "10px 12px", borderRadius: "6px", background: "#f5f7f8", border: "1px solid #d5dce0", color: "#171c20" }}>
+                  <strong>Mutual NDA details carried over.</strong> Attach your downloaded NDA PDF alongside your STEP/STL files in the upload section below.
+                </p>
+              )}
+              {restoredDraft && !fromNda && (
                 <p className="field-help" role="status">
                   Your previous draft was restored.{" "}
                   <button
@@ -571,7 +588,7 @@ export default function Contact() {
                 <label htmlFor="size-preference">Target dimensions / scale <span>(optional)</span><input id="size-preference" name="size-preference" maxLength={160} value={draft.sizePreference} onChange={(e) => updateField("sizePreference", e.target.value)} placeholder="e.g. As modeled (1:1), or target mm" /></label>
                 <label htmlFor="colour-preference">Finish / colour <span>(optional)</span><input id="colour-preference" name="colour-preference" maxLength={100} value={draft.colourPreference} onChange={(e) => updateField("colourPreference", e.target.value)} placeholder="e.g. Matte black, white, or not sure" /></label>
               </div>
-              <details className="optional-commercial-fields" open={!isPersonalPrint && !hasStartParam ? undefined : false}>
+              <details className="optional-commercial-fields" open={fromNda || draft.ndaRequested || (!isPersonalPrint && !hasStartParam) ? true : undefined}>
                 <summary>
                   <span>
                     {isPersonalPrint

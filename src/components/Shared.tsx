@@ -160,6 +160,14 @@ const B2B_SEARCH_INDEX: SiteSearchHit[] = [
     keywords: "find 3d model printables makerworld thingiverse stl link hobby custom print",
   },
   {
+    id: "svc-nda",
+    name: "Mutual NDA (Fill & Sign Online)",
+    subtitle: "3-page Alberta Mutual NDA for iPad, phone, or desktop · 100% private on-device",
+    url: "/nda",
+    badge: "NDA",
+    keywords: "nda mutual non-disclosure agreement confidential confidentiality ip sign apple pencil pdf alberta countersign",
+  },
+  {
     id: "svc-contact",
     name: "Request a Custom Quote / RFQ",
     subtitle: "Upload STEP/STL files, request an NDA, or share a model link",
@@ -435,6 +443,7 @@ const B2B_SUBNAV_LINKS = [
   { to: "/services/3d-scanning", label: "3D Scanning" },
   { to: "/pricing", label: "Pricing" },
   { to: "/work", label: "Our work" },
+  { to: "/nda", label: "Mutual NDA" },
 ];
 
 export function B2BSubnav() {
@@ -600,6 +609,7 @@ export function Header({
               <Link to="/services/3d-scanning">3D Scanning &amp; Reverse Engineering</Link>
               {modelDiscovery.enabled && modelDiscovery.placements.navigation && <Link to="/find-a-3d-model">Find a 3D model</Link>}
               <Link to="/pricing">Commercial Pricing</Link>
+              <Link to="/nda">Mutual NDA (Fill &amp; Sign)</Link>
               <Link to="/contact">Request a Quote</Link>
             </div>
           </div>
@@ -682,6 +692,7 @@ export function Footer() {
           <Link to="/services/3d-scanning">3D scanning &amp; reverse engineering</Link>
           <Link to="/work">Commercial portfolio</Link>
           <Link to="/pricing">Rates &amp; batch quoting</Link>
+          <Link to="/nda">Mutual NDA (Fill &amp; Sign)</Link>
           <Link to="/about">About the studio</Link>
         </div>
         <div>
@@ -912,7 +923,7 @@ export function FAQ() {
     ],
     [
       "How do you handle proprietary CAD files and NDAs?",
-      "Client files are used exclusively for quoting and manufacturing your project. If your organization requires an NDA prior to transferring proprietary CAD assemblies or drawings, check the NDA option on our quote form and we will coordinate before file exchange.",
+      "Client files are used exclusively for quoting and manufacturing your project. If your organization requires an NDA before sending proprietary CAD assemblies or drawings, you can fill and sign our 3-page Mutual NDA online at custombuildstudio.ca/nda or check the NDA option on our quote form.",
     ],
     [
       "Do you work with commercial clients outside Edmonton?",

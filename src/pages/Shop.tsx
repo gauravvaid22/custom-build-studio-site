@@ -56,6 +56,7 @@ const InventoryAdmin=lazy(()=>import("../components/InventoryAdmin").then(m=>({d
 const ProductManager=lazy(()=>import("../components/ProductManager").then(module=>({default:module.ProductManager})));
 const ReviewsAdmin=lazy(()=>import("../components/ReviewsAdmin").then(m=>({default:m.ReviewsAdmin})));
 const DeliveryAdmin=lazy(()=>import("../components/DeliveryAdmin").then(module=>({default:module.DeliveryAdmin})));
+const NdaAdminPanel=lazy(()=>import("../components/NdaAdminPanel"));
 import originalCategoryIds from "../../commerce/catalog-original-categories.json";
 import { useCatalogAvailability, useLiveCatalog, getCurrentLiveProducts } from "../lib/catalogAvailability";
 import { ProductDesignPicker } from "../components/ProductDesignPicker";
@@ -2602,6 +2603,7 @@ export function OrderConfirmation() {
   );
 }
 export function ShopAdmin() {
+  const [searchParams] = useSearchParams();
   const [excludeTests, setExcludeTests] = useState(analyticsTestMode);
   const publicContent = useSiteContent();
   const publicProductContent = useProductContent();
@@ -2613,8 +2615,14 @@ export function ShopAdmin() {
     [busy, setBusy] = useState(false),
     [content, setContent] = useState<SiteContent>(publicContent),
     [productContent, setProductContent] = useState<ProductContent>(publicProductContent),
-    [tab, setTab] = useState<"orders" | "website" | "products" | "lithophane" | "sales" | "display" | "delivery" | "models" | "inventory" | "product3d" | "reviews">("products"),
+    [tab, setTab] = useState<"orders" | "website" | "products" | "lithophane" | "sales" | "display" | "delivery" | "models" | "inventory" | "product3d" | "reviews" | "nda">("products"),
     [saved, setSaved] = useState("");
+  useEffect(() => {
+    const requestedTab = searchParams.get("tab");
+    if (requestedTab === "nda" || requestedTab === "orders" || requestedTab === "reviews" || requestedTab === "products" || requestedTab === "website") {
+      setTab(requestedTab);
+    }
+  }, [searchParams]);
   async function load() {
     try {
       if (key) {
@@ -2742,6 +2750,7 @@ export function ShopAdmin() {
                 <button aria-pressed={tab === "products"} className={tab === "products" ? "button" : "button button-dark"} onClick={() => setTab("products")}>Products & collections</button>
                 <button aria-pressed={tab === "sales"} className={tab === "sales" ? "button" : "button button-dark"} onClick={() => setTab("sales")}>Sales</button>
                 <button aria-pressed={tab === "reviews"} className={tab === "reviews" ? "button" : "button button-dark"} onClick={() => setTab("reviews")}>Reviews</button>
+                <button aria-pressed={tab === "nda"} className={tab === "nda" ? "button" : "button button-dark"} onClick={() => setTab("nda")}>NDAs (Send &amp; Vault)</button>
                 <button aria-pressed={tab === "lithophane"} className={tab === "lithophane" ? "button" : "button button-dark"} onClick={() => setTab("lithophane")}>Lithophane product</button>
                 <button
                   className="button button-dark"
@@ -2871,6 +2880,7 @@ export function ShopAdmin() {
               {tab === "delivery" && <Suspense fallback={<p>Loading pricing controls…</p>}><DeliveryAdmin /></Suspense>}
               {tab === "sales" && <SaleAdmin adminKey={key} />}
               {tab === "reviews" && <Suspense fallback={<p>Loading reviews…</p>}><ReviewsAdmin adminKey={key} /></Suspense>}
+              {tab === "nda" && <Suspense fallback={<p>Loading NDA Studio &amp; Vault…</p>}><NdaAdminPanel /></Suspense>}
               {tab === "display" && <ShopDisplayAdmin adminKey={key} />}</div></div>
             </>
           )}

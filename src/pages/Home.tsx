@@ -364,7 +364,13 @@ export default function Home() {
             <ul className="check-list">
               <li>Direct DFM and material consultation before production</li>
               <li>Engineering polymers matched to load, heat, and outdoor service</li>
-              <li>Confidential CAD handling with NDA available on request</li>
+              <li>
+                Confidential CAD handling with a{" "}
+                <Link to="/nda" style={{ textDecoration: "underline", fontWeight: 600 }}>
+                  Mutual NDA
+                </Link>{" "}
+                ready to sign online
+              </li>
             </ul>
             <div className="button-row">
               <QuoteLink>Request a B2B quote</QuoteLink>

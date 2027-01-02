@@ -111,7 +111,7 @@ export default function App() {
       : location.pathname === "/"
         ? "home"
         : !isPersonalContact &&
-            ["/services", "/pricing", "/work", "/about", "/contact"].some(
+            ["/services", "/pricing", "/work", "/about", "/contact", "/nda"].some(
               (prefix) =>
                 location.pathname === prefix ||
                 location.pathname.startsWith(`${prefix}/`),

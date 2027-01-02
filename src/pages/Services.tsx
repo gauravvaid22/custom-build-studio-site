@@ -367,8 +367,11 @@ export function ServiceDetail() {
           </p>
           <p>
             Manufactured in Edmonton, Alberta with local pickup and tracked
-            commercial shipping across Canada. NDA available on request prior to
-            sharing proprietary CAD assemblies.
+            commercial shipping across Canada.{" "}
+            <Link to="/nda" style={{ textDecoration: "underline", fontWeight: 600 }}>
+              Fill &amp; sign our Mutual NDA online
+            </Link>{" "}
+            before sharing proprietary CAD assemblies.
           </p>
         </div>
         <div className="container detail-columns">
