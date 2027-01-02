@@ -114,19 +114,6 @@ export function Pricing() {
       ],
       service: "cad-design",
     },
-    {
-      title: "CNC Woodworking",
-      price: `From ${wholeDollars(content.cncStartingPriceCents)}`,
-      label: "Project-based quotes · CAD",
-      description:
-        "Sheet stock, setup, routing time, and finishing determine the final commercial quote.",
-      items: [
-        "Commercial signage, panels & routing templates",
-        "MDF, plywood & hardwood projects",
-        "One-off fixtures & batch millwork",
-      ],
-      service: "cnc-woodworking",
-    },
   ];
   return (
     <>
@@ -143,7 +130,7 @@ export function Pricing() {
             to production.
           </p>
           <div className="pricing-grid">
-            {rates.filter(r => r.service !== "cnc-woodworking").map((r) => (
+            {rates.map((r) => (
               <article className="price-card" key={r.title}>
                 <h2>{r.title}</h2>
                 <p className="price">{r.price}</p>

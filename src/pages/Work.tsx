@@ -43,9 +43,7 @@ export function Work() {
                   ? "CAD Design"
                   : s.id === "3d-scanning"
                     ? "3D Scanning"
-                    : s.id === "3d-printing"
-                      ? "3D Printing"
-                      : "CNC Woodworking"}
+                    : "3D Printing"}
               </button>
             ))}
           </div>

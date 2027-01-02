@@ -18,12 +18,11 @@ import {
 } from "../data/landing";
 import { useSiteContent, wholeDollars } from "../components/SiteContent";
 
-function ServiceStartIcon({ type }: { type: "file" | "part" | "idea" | "wood" }) {
+function ServiceStartIcon({ type }: { type: "file" | "part" | "idea" }) {
   const paths = {
     file: <><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4M9 12h6M9 16h5"/></>,
     part: <><path d="m4 8 8-5 8 5v9l-8 5-8-5zM4 8l8 5 8-5M12 13v9"/><circle cx="12" cy="8" r="2"/></>,
     idea: <><path d="M8 14c-1.4-1.2-2-2.6-2-4.2a6 6 0 0 1 12 0c0 1.6-.6 3-2 4.2-.8.7-1 1.2-1 2H9c0-.8-.2-1.3-1-2ZM9 19h6M10 22h4"/></>,
-    wood: <><path d="M4 5h16v14H4zM8 5v14M15 5v14M4 11h16M11 8c1 1 1 2 0 3M18 13c-1 1-1 2 0 3"/></>,
   };
   return <svg className="service-start-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[type]}</svg>;
 }
@@ -230,9 +229,7 @@ export function Services() {
                     ? "CAD design"
                     : s.id === "3d-scanning"
                       ? "3D scanning"
-                      : s.id === "cnc-woodworking"
-                        ? "CNC woodworking"
-                        : "3D printing"}{" "}
+                      : "3D printing"}{" "}
                   <Arrow />
                 </Link>
               </div>
@@ -278,9 +275,7 @@ export function ServiceDetail() {
           ? `From ${wholeDollars(content.resinStartingPriceCents)} CAD per job`
           : s.id === "cad-design"
             ? `${wholeDollars(content.cadHourlyRateCents)} CAD / hour`
-            : s.id === "3d-scanning"
-              ? `${wholeDollars(content.scanningHourlyRateCents)} CAD / hour`
-              : `From ${wholeDollars(content.cncStartingPriceCents)} CAD per project`;
+            : `${wholeDollars(content.scanningHourlyRateCents)} CAD / hour`;
   return (
     <>
       <section className="page-intro service-intro">
@@ -323,22 +318,7 @@ export function ServiceDetail() {
                   tuned per geometry; discuss tolerance-critical features during quoting.
                 </p>
               </div>
-            ) : (
-              <div className="cnc-panel">
-                <span className="eyebrow">CNC ROUTER SERVICES</span>
-                <h2>Commercial routing to exact drawings</h2>
-                <div className="material-chips">
-                  <span>MDF</span>
-                  <span>Plywood</span>
-                  <span>Hardwood</span>
-                </div>
-                <p>
-                  Commercial Signage · Engraving · Templates
-                  <br />
-                  Architectural Panels · Fixtures · Millwork Components
-                </p>
-              </div>
-            )}
+            ) : null}
           </div>
         </div>
       </section>

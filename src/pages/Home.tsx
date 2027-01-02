@@ -177,13 +177,11 @@ export default function Home() {
                 <h3>{s.name}</h3>
                 <p>{s.description}</p>
                 <span className="service-card-bottom">
-                  {s.id === "cnc-woodworking"
-                    ? "SIGNS · PANELS · COMPONENTS"
-                    : s.id === "3d-scanning"
-                      ? "CAPTURE · RECONSTRUCT · REPRODUCE"
-                      : s.id === "cad-design"
-                        ? "PARAMETRIC CAD · DFM · STEP/IGES"
-                        : "PROTOTYPES · JIGS · BATCH RUNS"}
+                  {s.id === "3d-scanning"
+                    ? "CAPTURE · RECONSTRUCT · REPRODUCE"
+                    : s.id === "cad-design"
+                      ? "PARAMETRIC CAD · DFM · STEP/IGES"
+                      : "PROTOTYPES · JIGS · BATCH RUNS"}
                 </span>
               </Link>
             ))}

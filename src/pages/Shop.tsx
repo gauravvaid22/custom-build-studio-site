@@ -2650,7 +2650,6 @@ export function ShopAdmin() {
       resinStartingPriceCents: dollars("resinStartingPrice"),
       cadHourlyRateCents: dollars("cadHourlyRate"),
       scanningHourlyRateCents: dollars("scanningHourlyRate"),
-      cncStartingPriceCents: dollars("cncStartingPrice"),
       fdmBuildVolume: String(form.get("fdmBuildVolume") || ""),
       resinBuildVolume: String(form.get("resinBuildVolume") || ""),
       productionTime: String(form.get("productionTime") || ""),
@@ -2849,7 +2848,6 @@ export function ShopAdmin() {
                     <label>Resin minimum job price (CAD)<input name="resinStartingPrice" type="number" min="0" step="0.01" required defaultValue={(content.resinStartingPriceCents / 100).toFixed(2)} /></label>
                     <label>CAD hourly rate (CAD)<input name="cadHourlyRate" type="number" min="0" step="0.01" required defaultValue={(content.cadHourlyRateCents / 100).toFixed(2)} /></label>
                     <label>Scanning hourly rate (CAD)<input name="scanningHourlyRate" type="number" min="0" step="0.01" required defaultValue={(content.scanningHourlyRateCents / 100).toFixed(2)} /></label>
-                    <label>CNC minimum project price (CAD)<input name="cncStartingPrice" type="number" min="0" step="0.01" required defaultValue={(content.cncStartingPriceCents / 100).toFixed(2)} /></label>
                     <label>FDM maximum build volume<input name="fdmBuildVolume" maxLength={160} required defaultValue={content.fdmBuildVolume} /></label>
                     <label>Resin maximum build volume<input name="resinBuildVolume" maxLength={160} required defaultValue={content.resinBuildVolume} /></label>
                     <label>Production timing<input name="productionTime" maxLength={160} required defaultValue={content.productionTime} /></label>

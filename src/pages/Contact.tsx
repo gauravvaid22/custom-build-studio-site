@@ -75,11 +75,10 @@ export default function Contact() {
   );
   const requested = params.get("service") || "";
   const isInitialPersonal = params.get("start") === "link" || params.get("mode") === "personal";
-  const isHiddenLegacyService = requested === "cnc-woodworking";
   const initialService =
     params.get("start") === "link"
       ? "model-link-print"
-      : quoteServices.some((s) => s.id === requested) || isHiddenLegacyService
+      : quoteServices.some((s) => s.id === requested)
         ? requested
         : isInitialPersonal
           ? "model-link-print"
@@ -509,9 +508,6 @@ export default function Contact() {
                         {s.name}
                       </option>
                     ))}
-                    {isHiddenLegacyService && (
-                      <option value="cnc-woodworking">CNC Woodworking</option>
-                    )}
                     <option value="not-sure">
                       Not sure / multiple services (CAD + printing)
                     </option>

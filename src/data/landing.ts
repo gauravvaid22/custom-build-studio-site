@@ -163,20 +163,4 @@ export const serviceDetails: Record<
       ],
     ],
   },
-  "cnc-woodworking": {
-    heading: "CNC Woodworking & Router Services in Edmonton",
-    price: "From $100 CAD per project",
-    pricing:
-      "Sheet stock, dimensions, toolpaths, setup, and finishing determine the final quote for commercial signage, templates, panels, and millwork.",
-    faqs: [
-      [
-        "Do you handle both one-off fixtures and commercial batch routing?",
-        "Yes. Commercial signage, routing templates, display panels, and repeat millwork components are quoted around your drawings and quantity.",
-      ],
-      [
-        "Which sheet materials can be routed?",
-        "MDF, plywood, and hardwood stock can be quoted. Material grade, thickness, tooling access, and finishing are confirmed before cutting begins.",
-      ],
-    ],
-  },
 };

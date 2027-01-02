@@ -35,7 +35,6 @@ import projects from "./data/projects.json";
 import { allServices as services } from "./data/landing";
 function ValidService() {
   const { id } = useParams();
-  if (id === "cnc-woodworking") return <Navigate to="/services" replace />;
   return services.some((s) => s.id === id) ? <ServiceDetail /> : <NotFound />;
 }
 function ValidProject() {

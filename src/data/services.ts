@@ -72,34 +72,11 @@ const serviceCatalog = [
     outcome:
       "Physical part → 3D scan capture → parametric CAD reconstruction → DFM modifications → STEP files or manufactured replacement parts.",
   },
-  {
-    id: "cnc-woodworking",
-    number: "04",
-    name: "CNC Woodworking",
-    short: "Custom commercial routing & panel fabrication",
-    description:
-      "CNC router services for commercial signage, architectural panels, templates, fixtures, and custom millwork components.",
-    intro:
-      "Custom CNC routing in Edmonton for commercial clients, builders, designers, and fabricators requiring accurate signage, templates, panels, and small-batch wood components.",
-    applications: [
-      "Commercial signs, branding & precision engraving",
-      "Architectural wall & display panels",
-      "Cabinetry, millwork & fixture components",
-      "Production templates, patterns & jigs",
-    ],
-    materials:
-      "MDF, Baltic birch plywood, and hardwood sheet stock. Material grade, thickness, tooling access, and finishing scope are confirmed in your quote.",
-    bring:
-      "Vector files (DXF/SVG), CAD drawings, reference images, dimensions, material specifications, and installation environment.",
-    image: null,
-    alt: "",
-    outcome:
-      "A confirmed CAD/CAM routing plan and accurately machined panels, signage, or fixture components.",
-  },
 ];
-// Temporarily hidden at the owner’s request. Keep the service details for restoration.
-export const services = serviceCatalog.filter(service => service.id !== "cnc-woodworking");
-export type Service = (typeof serviceCatalog)[number];
+export const services = serviceCatalog;
+export type Service = Omit<(typeof serviceCatalog)[number], "image"> & {
+  image: string | null;
+};
 export const quoteServices = [
   { id: "cad-design", name: "3D Modeling / Functional CAD Design" },
   { id: "3d-printing", name: "3D Printing — FDM / Engineering Polymers" },
