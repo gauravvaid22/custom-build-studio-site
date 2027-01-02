@@ -21,7 +21,7 @@ const escape = (value) =>
       ],
   );
 const preview = process.env.CONTEXT && process.env.CONTEXT !== "production";
-for (const route of [...publicRoutes, "/thank-you", "/404", "/review", "/shop/sale", "/shop/cart", "/shop/checkout", "/shop/order", "/shop/admin", "/shop/photo"]) {
+for (const route of [...publicRoutes, "/thank-you", "/404", "/review", "/nda", "/shop/sale", "/shop/cart", "/shop/checkout", "/shop/order", "/shop/admin", "/shop/photo"]) {
   const seo = getSeo(route);
   const head = `<title>${escape(seo.title)}</title>
 <meta name="build-context" content="${preview ? "preview" : "production"}" />
@@ -93,6 +93,7 @@ const disallowLines = [
   "Disallow: /shop/order/",
   "Disallow: /shop/photo/",
   "Disallow: /thank-you/",
+  "Disallow: /nda/",
 ];
 const robotsContent = preview
   ? "User-agent: *\nDisallow: /\n"

@@ -663,7 +663,12 @@ export default function Contact() {
                     />
                     <span>
                       <strong>Confidential project — NDA requested prior to full file transfer</strong>
-                      <small>Check this box if your organization requires a signed NDA before uploading proprietary CAD assemblies.</small>
+                      <small>
+                        Check this box if your organization requires a signed NDA before uploading proprietary CAD assemblies.{" "}
+                        <Link to="/nda" style={{ textDecoration: "underline", fontWeight: 600 }}>
+                          Fill &amp; sign our 3-page Mutual NDA online ↗
+                        </Link>
+                      </small>
                     </span>
                   </label>
                 </div>

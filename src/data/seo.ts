@@ -168,6 +168,10 @@ export function getSeo(
       "Privacy Information",
       "How Custom Build Studio uses project enquiries, contact details, file uploads and website analytics.",
     ],
+    "/nda": [
+      "Mutual Non-Disclosure Agreement (Fill & Sign Online)",
+      "Fill and sign Custom Build Studio's 3-page Mutual NDA (CBS-MNDA-2027.2) directly on iPad, phone, or desktop with Apple Pencil, finger, mouse, or typed signature.",
+    ],
     "/thank-you": [
       "Thank You",
       "Thank you for contacting Custom Build Studio about your custom project.",
