@@ -27,6 +27,7 @@ type QuoteDraft = {
   material: string;
   deadline: string;
   location: string;
+  contactMethod: string;
   ndaRequested: boolean;
   notes: string;
 };
@@ -46,6 +47,7 @@ const EMPTY_DRAFT: QuoteDraft = {
   material: "",
   deadline: "",
   location: "",
+  contactMethod: "",
   ndaRequested: false,
   notes: "",
 };
@@ -73,10 +75,11 @@ export default function Contact() {
   );
   const requested = params.get("service") || "";
   const isInitialPersonal = params.get("start") === "link" || params.get("mode") === "personal";
+  const isHiddenLegacyService = requested === "cnc-woodworking";
   const initialService =
     params.get("start") === "link"
       ? "model-link-print"
-      : quoteServices.some((s) => s.id === requested)
+      : quoteServices.some((s) => s.id === requested) || isHiddenLegacyService
         ? requested
         : isInitialPersonal
           ? "model-link-print"
@@ -122,7 +125,10 @@ export default function Contact() {
       }
     } catch {}
   }, [draft]);
-  const isPersonalPrint = startingPoint === "link" || params.get("mode") === "personal";
+  const isPersonalPrint =
+    params.get("start") === "link" ||
+    params.get("mode") === "personal" ||
+    draft.service === "model-link-print";
   const updateField = <K extends keyof QuoteDraft>(key: K, value: QuoteDraft[K]) => {
     setDraft((prev) => ({ ...prev, [key]: value }));
     setFieldErrors((prev) => {
@@ -266,7 +272,17 @@ export default function Contact() {
       try {
         sessionStorage.removeItem(QUOTE_DRAFT_KEY);
       } catch {}
-      trackQuote();
+      const highTicket =
+        draft.service === "cad-design" ||
+        draft.service === "3d-scanning" ||
+        draft.projectType === "small-batch" ||
+        draft.projectType === "cad-reverse-eng" ||
+        startingPoint === "idea";
+      await trackQuote({
+        isCommercial: !isPersonalPrint,
+        valueCad: highTicket ? 150 : 65,
+        email: trimmedEmail,
+      });
       if (startingPoint === "link") trackModelDiscovery("model_quote_sent", { starting_point: "link" });
       navigate("/thank-you", { state: { submitted: true } });
     } catch {
@@ -401,13 +417,13 @@ export default function Contact() {
               <legend>Project input type</legend>
               <div className="quote-start-options">
                 {([
-                  ["file", "CAD / technical files", "Upload STEP, STL, IGES, DXF or PDF"],
-                  ["idea", "Design or reverse eng.", "Specs, sketch or physical part to scan"],
-                  ["link", "Model page or shared link", "Printables, MakerWorld, Drive or Dropbox"],
+                  ["idea", "Functional CAD or reverse eng.", "Sketch, specs, call or broken part to rebuild"],
+                  ["file", "CAD / technical files", "Upload STEP, STL, IGES, DXF or PDF (≤7 MB)"],
+                  ["link", isPersonalPrint ? "Model page or shared link" : "Shared CAD folder (>7 MB)", isPersonalPrint ? "Printables, MakerWorld, Drive or Dropbox" : "Google Drive, Dropbox or OneDrive link"],
                 ] as const).map(([value, title, description]) => <label className="quote-start-choice" key={value}>
                   <input type="radio" name="starting-point" value={value} checked={startingPoint === value} onChange={() => {
                     setStartingPoint(value);
-                    if (value === "link" && (!draft.service || draft.service === "3d-printing")) updateField("service", "model-link-print");
+                    if (value === "link" && isInitialPersonal && (!draft.service || draft.service === "3d-printing")) updateField("service", "model-link-print");
                     if (!started.current) { started.current = true; trackQuoteStart(); }
                     trackModelDiscovery("model_quote_start", { starting_point: value });
                   }}/><strong>{title}</strong><span>{description}</span>
@@ -488,16 +504,19 @@ export default function Contact() {
                     <option value="" disabled>
                       Select a service
                     </option>
-                    <option value="model-link-print">
-                      Custom 3D Print from a Model Link
-                    </option>
                     {quoteServices.map((s) => (
                       <option value={s.id} key={s.id}>
                         {s.name}
                       </option>
                     ))}
+                    {isHiddenLegacyService && (
+                      <option value="cnc-woodworking">CNC Woodworking</option>
+                    )}
                     <option value="not-sure">
-                      Not sure / multiple services
+                      Not sure / multiple services (CAD + printing)
+                    </option>
+                    <option value="model-link-print">
+                      Custom 3D Print from a Model Link
                     </option>
                   </select>
                   {fieldErrors.service && <span className="field-error" id="service-error" role="alert">{fieldErrors.service}</span>}
@@ -514,6 +533,23 @@ export default function Contact() {
                     onChange={(e) => updateField("phone", e.target.value)}
                   />
                 </label>
+                {!isPersonalPrint && (
+                  <div className="form-field">
+                    <label htmlFor="contact-method">Preferred Consultation Method <span>(optional)</span></label>
+                    <select
+                      id="contact-method"
+                      name="contact-method"
+                      value={draft.contactMethod}
+                      onChange={(e) => updateField("contactMethod", e.target.value)}
+                    >
+                      <option value="">Select preference (optional)</option>
+                      <option value="edmonton-in-person">Meet In-Person in South Edmonton (by appointment)</option>
+                      <option value="edmonton-onsite">On-Site Shop / Job-Site Visit (Edmonton · Nisku · Leduc · Acheson)</option>
+                      <option value="canada-call">Phone / Video Engineering Call (Canada-Wide)</option>
+                      <option value="email-quote">Email / Direct Written Quote</option>
+                    </select>
+                  </div>
+                )}
               </div>
               <label htmlFor="message">
                 {isPersonalPrint ? "Notes about how you’ll use it (optional)" : "Technical requirements & project overview *"}
@@ -608,7 +644,7 @@ export default function Contact() {
                       <input id="deadline" name="deadline" type="date" value={draft.deadline} onChange={(e) => updateField("deadline", e.target.value)} />
                     </label>
                     <label htmlFor="location">
-                      City / Shipping Destination <span>(optional)</span>
+                      Edmonton Meet-Up or Canadian City <span>(optional)</span>
                       <input
                         id="location"
                         name="location"
@@ -616,7 +652,7 @@ export default function Contact() {
                         maxLength={150}
                         value={draft.location}
                         onChange={(e) => updateField("location", e.target.value)}
-                        placeholder="Edmonton pickup or city/province"
+                        placeholder="South Edmonton appointment, or city & province"
                       />
                     </label>
                   </div>
@@ -727,9 +763,12 @@ export default function Contact() {
               </div>
             )}
             <p className="form-privacy">
-              Your details and files are used to review and respond to your
-              enquiry. Avoid including sensitive personal documents.{" "}
-              <Link to="/privacy">Privacy information</Link>.
+              <strong>Functional &amp; mechanical projects only:</strong> We
+              design and manufacture functional prototypes, enclosures, jigs,
+              and replacement parts (FDM from $35 CAD · CF/Resin from $45 CAD ·
+              CAD $75/hr). We do not quote organic figurines, tabletop
+              miniatures, or cosplay props. Your details and files are strictly
+              confidential. <Link to="/privacy">Privacy information</Link>.
             </p>
             {startingPoint === "link" && <p className="small">{modelDiscovery.permissionText}{modelDiscovery.responseTime && ` ${modelDiscovery.responseTime}`}</p>}
             <button

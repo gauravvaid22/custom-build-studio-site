@@ -129,12 +129,12 @@ export function getSeo(
       "Private customer-supplied production reference.",
     ],
     "/": [
-      "Custom 3D Printing, CAD, 3D Scanning & Free-Shipping Shop — Edmonton",
-      "Shop Edmonton-crafted photo lamps, planters, pet gifts & home décor with FREE tracked Canadian shipping — plus commercial B2B 3D printing, CAD design & 3D scanning.",
+      "Functional CAD Design, Rapid Prototyping & 3D Printing — Edmonton & Canada",
+      "Functional mechanical CAD modeling ($75/hr), PA6-CF/PC-FR/ASA engineering 3D printing (from $35 CAD), and reverse engineering in South Edmonton & shipped across Canada—plus our free-shipping gift shop.",
     ],
     "/services": [
-      "Commercial 3D Printing, CAD & Reverse Engineering Services in Edmonton",
-      "B2B FDM and MSLA resin 3D printing, parametric CAD design, and 3D scanning in Edmonton. Prototypes, MRO replacements, and low-volume production runs.",
+      "Functional CAD Design, Commercial 3D Printing & Reverse Engineering — Edmonton",
+      "Functional mechanical CAD modeling, engineering FDM & MSLA 3D printing, and broken-part reverse engineering. Meet in South Edmonton or ship tracked across Canada.",
     ],
     "/work": [
       "Commercial Fabrication & Engineering Portfolio",
@@ -145,8 +145,8 @@ export function getSeo(
       "Custom Build Studio connects parametric CAD design, 3D scanning, and engineering-grade additive manufacturing in Edmonton for Canadian businesses.",
     ],
     "/pricing": [
-      "Commercial 3D Printing, CAD & Scanning Pricing",
-      "Transparent baseline rates for industrial FDM printing (from $20 CAD), MSLA resin (from $30 CAD), CAD modeling & 3D scanning ($75/hr), and batch quoting.",
+      "Commercial 3D Printing, Functional CAD & Reverse Engineering Pricing",
+      "Transparent sweet-spot rates: functional FDM printing (from $35 CAD), MSLA resin & CF-nylon (from $45 CAD), functional CAD & 3D scanning ($75/hr), and fixed-scope prototype packages.",
     ],
     "/products": [
       "Studio-Designed Products",
@@ -694,7 +694,7 @@ export function getStructuredData(
         ],
         [
           "Do you offer high-detail resin 3D printing for commercial prototypes?",
-          "Yes. Our Anycubic Photon P1 MSLA resin system produces smooth-surface appearance prototypes, compact enclosures, fine-feature test assemblies, and master patterns within a 223 × 126 × 230 mm nominal envelope. Jobs start at $30 CAD.",
+          "Yes. Our Anycubic Photon P1 MSLA resin system produces smooth-surface appearance prototypes, compact enclosures, fine-feature test assemblies, and master patterns within a 223 × 126 × 230 mm nominal envelope. Jobs start at $45 CAD.",
         ],
         [
           "Can you reverse-engineer a worn, broken, or discontinued OEM component?",

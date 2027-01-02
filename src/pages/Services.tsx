@@ -4,9 +4,12 @@ import {
   CallToAction,
   Photo,
   Process,
+  ProjectCard,
   QuoteLink,
 } from "../components/Shared";
 import { services } from "../data/services";
+import projects from "../data/projects.json";
+import { business } from "../data/business";
 import {
   allServices,
   printingPages,
@@ -14,7 +17,6 @@ import {
   serviceDetails,
 } from "../data/landing";
 import { useSiteContent, wholeDollars } from "../components/SiteContent";
-import { ModelDiscoveryTeaser } from "../components/ModelDiscovery";
 
 function ServiceStartIcon({ type }: { type: "file" | "part" | "idea" | "wood" }) {
   const paths = {
@@ -68,12 +70,12 @@ function B2BSpecStrip() {
           <span>Reinforced, flame-retardant &amp; UV-stable filaments</span>
         </div>
         <div className="b2b-spec-item">
-          <strong>Qty 1 to 250+ Units</strong>
-          <span>Single validation prototypes &amp; repeatable batch runs</span>
+          <strong>Qty 1 to 100+ Units</strong>
+          <span>Single functional prototypes &amp; repeatable short runs</span>
         </div>
         <div className="b2b-spec-item">
-          <strong>Direct DFM · NDA Available</strong>
-          <span>Edmonton engineering review · Canada-wide shipping</span>
+          <strong>Edmonton In-Person · Ship CA</strong>
+          <span>Meet locally in South Edmonton or consult &amp; ship Canada-wide</span>
         </div>
       </div>
     </div>
@@ -207,14 +209,13 @@ export function Services() {
           <p className="eyebrow">PROJECT ENTRY POINTS</p>
           <h2 id="service-start-title">Select your starting point</h2>
           <div className="service-start-grid">
-            <Link to="/services/3d-printing"><ServiceStartIcon type="file"/><strong>CAD or production files</strong><small>STEP, STL, IGES or 3MF ready for DFM &amp; quoting</small><Arrow /></Link>
-            <Link to="/services/3d-scanning"><ServiceStartIcon type="part"/><strong>Physical part to replicate</strong><small>Worn, broken, or obsolete OEM components</small><Arrow /></Link>
-            <Link to="/services/cad-design"><ServiceStartIcon type="idea"/><strong>Technical spec or concept</strong><small>Parametric CAD modeling &amp; prototype validation</small><Arrow /></Link>
+            <Link to="/services/cad-design"><ServiceStartIcon type="idea"/><strong>Technical spec, sketch or idea</strong><small>Functional parametric CAD &amp; physical prototype test</small><Arrow /></Link>
+            <Link to="/services/3d-scanning"><ServiceStartIcon type="part"/><strong>Broken or obsolete part</strong><small>Edmonton drop-off or Canada-wide mail-in reverse eng.</small><Arrow /></Link>
+            <Link to="/services/3d-printing"><ServiceStartIcon type="file"/><strong>Ready STEP or STL files</strong><small>Engineering FDM (from $35) &amp; MSLA resin (from $45)</small><Arrow /></Link>
           </div>
-          <p>Multiple capabilities or batch production requirements? <Link to="/contact">Submit an RFQ for direct technical review ↗</Link></p>
+          <p>Functional &amp; mechanical components only (no organic figurines or miniatures). <Link to="/contact">Submit an RFQ for direct technical review ↗</Link> · <a href={`tel:${business.telephone}`}>Call {business.phone}</a></p>
         </div>
       </section>
-      <ModelDiscoveryTeaser placement="services" />
       <section className="section">
         <div className="container service-list">
           {services.map((s) => (
@@ -251,12 +252,23 @@ export function Services() {
     </>
   );
 }
+const SERVICE_CASE_STUDY_IDS: Record<string, string[]> = {
+  "cad-design": ["caliper-prototype", "heater-adapter", "gauge-pod", "hose-adapter"],
+  "3d-printing": ["gear-mount", "wire-routing", "dovetail-jigs", "caliper-prototype"],
+  "fdm-3d-printing": ["gear-mount", "wire-routing", "dovetail-jigs", "heater-adapter"],
+  "3d-scanning": ["hose-adapter", "door-numbers", "heater-adapter", "toy-car"],
+  "resin-3d-printing": ["mouse-shell", "custom-screw", "venturi-tube"],
+};
+
 export function ServiceDetail() {
   const content = useSiteContent();
   const { id } = useParams();
   const s = allServices.find((s) => s.id === id);
   if (!s) return null;
   const detail = serviceDetails[s.id];
+  const featuredProjects = (SERVICE_CASE_STUDY_IDS[s.id] || [])
+    .map((projId) => projects.find((p) => p.id === projId))
+    .filter((p): p is (typeof projects)[number] => Boolean(p));
   const displayedPrice =
     s.id === "3d-printing"
       ? `FDM from ${wholeDollars(content.fdmStartingPriceCents)} · Resin from ${wholeDollars(content.resinStartingPriceCents)} CAD`
@@ -278,10 +290,15 @@ export function ServiceDetail() {
           </Link>
           <div className="service-detail-grid">
             <div>
-              <p className="eyebrow">{s.number} / COMMERCIAL FABRICATION · EDMONTON, AB</p>
+              <p className="eyebrow">{s.number} / FUNCTIONAL ENGINEERING &amp; FABRICATION · EDMONTON &amp; CANADA-WIDE</p>
               <h1>{detail.heading}</h1>
               <p className="lead">{s.intro}</p>
-              <QuoteLink service={quoteServiceId(s.id)}>Request a B2B quote</QuoteLink>
+              <div className="button-row">
+                <QuoteLink service={quoteServiceId(s.id)}>Request a B2B quote</QuoteLink>
+                <a className="text-link" href={`tel:${business.telephone}`}>
+                  Call {business.phone} <Arrow />
+                </a>
+              </div>
             </div>
             {s.image ? (
               <div className="service-detail-photo">
@@ -326,8 +343,39 @@ export function ServiceDetail() {
         </div>
       </section>
       <B2BSpecStrip />
+      <section className="section">
+        <div className="container">
+          <div className="b2b-commercial-terms" aria-label="Local Edmonton and Canada-wide service options">
+            <article className="b2b-term-card">
+              <h3>Meet By Appointment or On-Site (Edmonton)</h3>
+              <p>
+                Local businesses, trades, and inventors across Edmonton, Nisku,
+                Leduc, Acheson, and Sherwood Park can meet by appointment in
+                South Edmonton (exact address shared privately after quoting) or
+                schedule an on-site shop visit to inspect assemblies in person.
+              </p>
+            </article>
+            <article className="b2b-term-card">
+              <h3>Canada-Wide Call, CAD &amp; Ship</h3>
+              <p>
+                Outside Edmonton? Book a phone/video discovery call (or mail in
+                your physical sample), review 3D CAD geometry remotely before we
+                print, and receive tested prototypes &amp; STEP files via tracked
+                courier anywhere in Canada.
+              </p>
+            </article>
+            <article className="b2b-term-card">
+              <h3>100% Functional Scope Only</h3>
+              <p>
+                Dedicated exclusively to technical mechanical parts, enclosures,
+                flush-labeled shop jigs, and MRO replacements—never organic
+                character sculpting, figurines, tabletop miniatures, or cosplay.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
       {s.id === "3d-printing" && <PrintingLinks />}
-      {["3d-printing", "fdm-3d-printing", "resin-3d-printing"].includes(s.id) && <ModelDiscoveryTeaser placement="printing" />}
       {(s.id === "3d-printing" || s.id === "fdm-3d-printing") && <FdmCapabilities />}
       <section className="section">
         <div className="container note-panel">
@@ -420,6 +468,35 @@ export function ServiceDetail() {
         </section>
       )}
       {s.id === "3d-printing" && <CapabilitiesMatrix />}
+      {featuredProjects.length > 0 && (
+        <section className="section work-section" aria-labelledby="service-work-title">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">PROVEN STUDIO BUILDS</p>
+                <h2 id="service-work-title">
+                  {s.id === "cad-design"
+                    ? "Recent functional CAD & prototype projects"
+                    : s.id === "3d-scanning"
+                      ? "Recent reverse-engineering & replacement builds"
+                      : "Recent commercial engineering components"}
+                </h2>
+                <p className="section-description">
+                  Real functional parts engineered and manufactured in our Edmonton studio—delivering clean STEP/IGES CAD and field-ready polymer hardware.
+                </p>
+              </div>
+              <Link to="/work" className="text-link">
+                View all 15 case studies <Arrow />
+              </Link>
+            </div>
+            <div className="project-grid">
+              {featuredProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       <section className="section">
         <div className="container">
           <h2>Technical project FAQ</h2>

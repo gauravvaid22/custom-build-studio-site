@@ -904,7 +904,7 @@ export function FAQ() {
     ],
     [
       "Do you offer high-detail resin 3D printing for commercial prototypes?",
-      "Yes. Our Anycubic Photon P1 MSLA resin system produces smooth-surface appearance prototypes, compact enclosures, fine-feature test assemblies, and master patterns within a 223 × 126 × 230 mm nominal envelope. Jobs start at $30 CAD.",
+      "Yes. Our Anycubic Photon P1 MSLA resin system produces smooth-surface appearance prototypes, compact enclosures, fine-feature test assemblies, and master patterns within a 223 × 126 × 230 mm nominal envelope. Jobs start at $45 CAD.",
     ],
     [
       "Can you reverse-engineer a worn, broken, or discontinued OEM component?",

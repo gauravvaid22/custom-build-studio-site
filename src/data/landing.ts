@@ -57,9 +57,9 @@ export const serviceDetails: Record<
 > = {
   "3d-printing": {
     heading: "Commercial 3D Printing in Edmonton",
-    price: "FDM from $20 · Resin from $30 CAD",
+    price: "FDM from $35 · Resin & CF-Polymers from $45 CAD",
     pricing:
-      "Process and polymer selection are matched to your part’s mechanical, thermal, and finish requirements. Final quotes reflect material, machine time, quantity breaks, and any DFM preparation.",
+      "Process and polymer selection are matched to your part’s mechanical, thermal, and finish requirements. Standard functional FDM jobs start at $35 CAD; carbon-fibre/high-temp polymers and MSLA resin start at $45 CAD.",
     faqs: [
       [
         "Should our part be produced via FDM or MSLA resin?",
@@ -81,9 +81,9 @@ export const serviceDetails: Record<
   },
   "fdm-3d-printing": {
     heading: "Industrial FDM 3D Printing in Edmonton",
-    price: "From $20 CAD per job",
+    price: "From $35 CAD per job",
     pricing:
-      "Polymer grade, build time, support strategy, and batch quantity determine the final quote. CAD revisions, hardware inserts, or extra finishing are itemized separately.",
+      "Standard functional polymers (PETG, ASA, ABS, TPU, PLA) start at $35 CAD; reinforced and flame-retardant grades (PA6-CF, PA12-CF, PC-FR, ASA-CF) start at $45 CAD. Batch runs include volume breaks.",
     faqs: [
       [
         "Can you print a replacement for a broken or obsolete OEM part?",
@@ -101,9 +101,9 @@ export const serviceDetails: Record<
   },
   "resin-3d-printing": {
     heading: "High-Detail MSLA Resin 3D Printing in Edmonton",
-    price: "From $30 CAD per job",
+    price: "From $45 CAD per job",
     pricing:
-      "Resin volume, build height, support density, washing, UV curing, and cleanup determine the quote. Specialty resins, CAD prep, and post-finishing are quoted transparently upfront.",
+      "Resin volume, build height, support density, IPA washing, UV post-curing, and cleanup are included in every quote starting from $45 CAD.",
     faqs: [
       [
         "What is the maximum resin build envelope?",
@@ -123,19 +123,23 @@ export const serviceDetails: Record<
     heading: "3D Modeling & CAD Design in Edmonton",
     price: "$75 CAD / hour",
     pricing:
-      "Engineering scope, revision rounds, and required CAD file formats are agreed before work begins. Simple parts may be quoted at a fixed fee; fabrication is quoted separately.",
+      "Engineering scope, revision rounds, and required CAD file formats are confirmed upfront (1-hour / $75 CAD minimum). Defined functional parts and prototype sprints can be quoted at a fixed flat fee before work begins.",
     faqs: [
       [
-        "Can you design directly from sketches, specs, or mating hardware?",
-        "Yes. Share dimensioned sketches, reference photos, or mating component specs. We clarify functional requirements and build parametric models for your review before any manufacturing.",
+        "What does a typical functional CAD + prototype project cost?",
+        "Simple functional brackets, caps, or adapters with a physical test print typically run $95–$185 CAD. Custom multi-part enclosures, mechanisms, or labeled shop-floor jigs typically run $245–$595 CAD, always quoted upfront before modeling starts.",
+      ],
+      [
+        "Can we meet in person in Edmonton, or work together remotely across Canada?",
+        "Yes to both. Edmonton and area clients can meet by appointment in South Edmonton with sketches, mating hardware, or broken parts. Clients anywhere in Canada connect via phone/video discovery call, review 3D CAD remotely, and receive tested physical prototypes via tracked courier.",
+      ],
+      [
+        "Do you design organic figurines, characters, or tabletop miniatures?",
+        "No. We focus 100% on functional mechanical CAD, technical enclosures, custom brackets, shop-floor jigs/fixtures, and industrial replacement parts. We do not accept organic character sculpting, figurines, miniatures, or cosplay projects.",
       ],
       [
         "Which CAD deliverable formats do we receive?",
-        "Standard deliverables include STEP, IGES, and manufacturing-ready STL/3MF files. Let us know if your team needs editable solid geometry for downstream CNC machining, tooling, or internal PLM archives.",
-      ],
-      [
-        "Do you review and optimize existing CAD files for 3D printing (DFM)?",
-        "Yes. We audit wall thicknesses, overhang geometry, fastener clearances, and print orientation to reduce part cost and improve structural performance prior to production.",
+        "Standard deliverables include editable STEP and IGES solid models alongside manufacturing-ready STL/3MF files for internal PLM archives, 3D printing, or downstream CNC machining.",
       ],
     ],
   },
@@ -143,7 +147,7 @@ export const serviceDetails: Record<
     heading: "3D Scanning & Reverse Engineering in Edmonton",
     price: "$75 CAD / hour",
     pricing:
-      "Scan capture and parametric CAD reconstruction depend on part complexity, surface finish, and required dimensional fidelity. Scope and deliverables are confirmed in advance.",
+      "Scan capture, caliper datum verification, and parametric CAD reconstruction are scoped upfront ($75 CAD/hr; common functional replacement parts typically run $135–$295 CAD including a test replacement print).",
     faqs: [
       [
         "Is a raw 3D scan immediately ready for manufacturing?",

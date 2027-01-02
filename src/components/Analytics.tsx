@@ -292,11 +292,40 @@ export function trackShopInteraction(event: "search" | "select_fulfillment" | "p
   window.gtag?.("event", event, { send_to: measurementId, ...details, page_location: campaignLocation() });
 }
 
-export function trackQuote() {
+async function sha256Hex(value: string): Promise<string | null> {
+  try {
+    const normalized = value.trim().toLowerCase();
+    if (!normalized || !window.crypto?.subtle) return null;
+    const encoded = new TextEncoder().encode(normalized);
+    const digest = await window.crypto.subtle.digest("SHA-256", encoded);
+    return Array.from(new Uint8Array(digest))
+      .map((byte) => byte.toString(16).padStart(2, "0"))
+      .join("");
+  } catch {
+    return null;
+  }
+}
+
+export async function trackQuote(options?: { isCommercial?: boolean; valueCad?: number; email?: string }) {
   if (!loadAnalytics()) return;
-  window.gtag?.("event", "generate_lead", { form_name: "contact" });
-  if (quoteConversionId)
-    window.gtag?.("event", "conversion", { send_to: quoteConversionId });
+  const isCommercial = options?.isCommercial !== false;
+  const valueCad = typeof options?.valueCad === "number" && options.valueCad > 0 ? options.valueCad : 75;
+  window.gtag?.("event", "generate_lead", {
+    form_name: "contact",
+    ...(isCommercial ? { value: valueCad, currency: "CAD" } : {}),
+  });
+  if (quoteConversionId && isCommercial) {
+    // Pass only a one-way SHA-256 hash for Google Enhanced Conversions—never plaintext PII.
+    const hashedEmail = options?.email ? await sha256Hex(options.email) : null;
+    if (hashedEmail) {
+      window.gtag?.("set", "user_data", { sha256_email_address: hashedEmail });
+    }
+    window.gtag?.("event", "conversion", {
+      send_to: quoteConversionId,
+      value: valueCad,
+      currency: "CAD",
+    });
+  }
 }
 
 export function trackQuoteStart() {

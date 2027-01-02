@@ -51,57 +51,64 @@ export default function Home() {
           <div className="hero-copy">
             <p className="eyebrow">
               <span className="orange-line" />
-              EDMONTON GIFT &amp; FABRICATION STUDIO · CANADA-WIDE
+              EDMONTON ENGINEERING &amp; 3D FABRICATION STUDIO · CANADA-WIDE
             </p>
             <h1 className="home-hero-title">
-              Personalized Gifts &amp;{" "}
-              <span>Custom 3D Fabrication</span>
+              Functional CAD Design,{" "}
+              <span>Prototyping &amp; 3D Printing</span>
             </h1>
             <p className="hero-description">
-              Thoughtful personalized gifts, birthday surprises, Valentine’s Day
-              keepsakes &amp; everyday finds with{" "}
-              <strong>FREE tracked Canadian shipping</strong>—plus commercial
-              3D printing, CAD design &amp; 3D scanning in Edmonton.
+              Technical mechanical CAD modeling, rapid functional prototypes,
+              reverse-engineered replacement parts &amp; short-run production in{" "}
+              <strong>PA6-CF, PC-FR, ASA &amp; PETG</strong>. Meet in-person in
+              South Edmonton—or consult by phone &amp; ship coast-to-coast across Canada.
             </p>
             <div className="hero-paths" aria-label="Choose what you need">
-              <Link className="hero-path hero-path-primary" to="/shop">
-                <span className="hero-path-icon" aria-hidden="true">◇</span>
+              <Link className="hero-path hero-path-primary" to="/services">
+                <span className="hero-path-icon" aria-hidden="true">✳</span>
                 <span>
-                  <strong>Studio Gift Shop</strong>
-                  <small>FREE Canadian shipping · Personalized, birthday &amp; Valentine’s gifts</small>
+                  <strong>Custom CAD, Prototyping &amp; Printing</strong>
+                  <small>Functional design ($75/hr), engineering polymers &amp; batch runs (from $35)</small>
                 </span>
                 <Arrow />
               </Link>
-              <Link className="hero-path" to="/services">
-                <span className="hero-path-icon" aria-hidden="true">✳</span>
+              <Link className="hero-path" to="/shop">
+                <span className="hero-path-icon" aria-hidden="true">◇</span>
                 <span>
-                  <strong>Custom Services (B2B)</strong>
-                  <small>Engineering polymers, CAD, 3D scanning &amp; batch runs</small>
+                  <strong>Studio Gift Shop</strong>
+                  <small>FREE Canadian shipping · Ready-made lamps, planters &amp; personalized gifts</small>
                 </span>
                 <Arrow />
               </Link>
             </div>
             <p className="hero-note">
-              Have STEP/STL files, sketches, or a broken part?{" "}
-              <Link to="/contact">Request a custom quote ↗</Link>
+              Have a sketch, broken part, or STEP/STL file?{" "}
+              <Link to="/contact">Request a functional CAD or print quote ↗</Link>
+              {" · "}
+              <a href={`tel:${business.telephone}`}>Call {business.phone}</a>
             </p>
           </div>
           <div className="hero-visual">
             <div className="hero-frame">
-              <img
-                src="/media/shop/_collections/roses-hearts-gifts-4x3-1440.webp"
-                alt="Sculpted crimson rose heart wine holder and personalized LOVE couple photo frame on sunlit oak"
-                width="1440"
-                height="1080"
-                decoding="async"
-                {...({ fetchpriority: "high" } as Record<string, string>)}
+              <Photo
+                src="/images/work/pa6cf-gear-mount-1.jpg"
+                alt="Functional 3D printed gear and motor mount assembly engineered in PA6-CF carbon-reinforced nylon"
+                priority
+                sizes="(max-width: 900px) 100vw, 48vw"
               />
-              <span className="frame-label">EDMONTON STUDIO · PERSONALIZED &amp; VALENTINE’S GIFTS</span>
+              <span className="frame-label">EDMONTON STUDIO · FUNCTIONAL CAD &amp; PA6-CF / PC-FR FABRICATION</span>
               <span className="frame-cross" aria-hidden="true">
                 +
               </span>
             </div>
             <div className="hero-dual-captions">
+              <Link to="/services/cad-design" className="hero-caption">
+                <div>
+                  <span className="small">EDMONTON IN-PERSON &amp; CANADA-WIDE</span>
+                  <strong>Functional Mechanical CAD &amp; Prototyping</strong>
+                </div>
+                <Arrow />
+              </Link>
               {coverProduct && (
                 <Link to={`/shop/${coverProduct.id}/`} className="hero-caption hero-caption-shop">
                   {coverProduct.images[0]?.thumb && (
@@ -114,26 +121,19 @@ export default function Home() {
                     />
                   )}
                   <div>
-                    <span className="small">STUDIO SHOP · FREE CA SHIPPING</span>
+                    <span className="small">STUDIO GIFT SHOP · FREE CA SHIPPING</span>
                     <strong>{tileDisplayName(nameFor(coverProduct.id, coverProduct.name), true)}</strong>
                   </div>
                   <Arrow />
                 </Link>
               )}
-              <Link to="/work/gear-mount" className="hero-caption">
-                <div>
-                  <span className="small">COMMERCIAL B2B · PA6-CF NYLON</span>
-                  <strong>Gear &amp; motor mount assembly</strong>
-                </div>
-                <Arrow />
-              </Link>
             </div>
           </div>
         </div>
         <div className="container hero-bottom">
-          <span>FREE CANADIAN SHIPPING ON SHOP ORDERS · B2B PROTOTYPING &amp; PRODUCTION</span>
-          <a href="#home-shop-title">
-            Browse priced bestsellers <span aria-hidden="true">↓</span>
+          <span>MEET LOCALLY IN SOUTH EDMONTON OR SHIP TRACKED ACROSS CANADA · FUNCTIONAL PARTS ONLY (NO FIGURINES)</span>
+          <a href="#capabilities">
+            Explore engineering capabilities <span aria-hidden="true">↓</span>
           </a>
         </div>
       </section>
@@ -142,14 +142,65 @@ export default function Home() {
           <Link to="/reviews">
             ★★★★★ {reviewSummary.rating} Rated · {reviewSummary.totalCount} Verified Google &amp; Etsy Reviews
           </Link>
-          <Link to="/shop">
-            FREE Tracked Canadian Shipping · Local Edmonton Pickup
+          <Link to="/services/cad-design">
+            Functional CAD &amp; Reverse Engineering · South Edmonton &amp; Canada-Wide
           </Link>
           <a href={business.googleProfile} target="_blank" rel="noreferrer">
             Read our Google reviews ↗
           </a>
         </div>
       </div>
+
+      {/* Commercial B2B Capabilities — Primary Track */}
+      <section id="capabilities" className="section">
+        <div className="container">
+          <SectionHeading
+            eyebrow="FUNCTIONAL DESIGN & DIGITAL MANUFACTURING (B2B)"
+            title="From rough sketch or broken part to tested functional hardware"
+            description="Meet face-to-face in South Edmonton or collaborate by phone/video anywhere in Canada. We design practical mechanical CAD models and manufacture functional prototypes, jigs, and MRO parts in-house."
+          >
+            <Link to="/services" className="text-link">
+              Explore B2B services <Arrow />
+            </Link>
+          </SectionHeading>
+          <div className="services-grid">
+            {services.map((s) => (
+              <Link
+                to={`/services/${s.id}`}
+                className="service-card"
+                key={s.id}
+              >
+                <div className="service-card-top">
+                  <span>{s.number} /</span>
+                  <Arrow />
+                </div>
+                <h3>{s.name}</h3>
+                <p>{s.description}</p>
+                <span className="service-card-bottom">
+                  {s.id === "cnc-woodworking"
+                    ? "SIGNS · PANELS · COMPONENTS"
+                    : s.id === "3d-scanning"
+                      ? "CAPTURE · RECONSTRUCT · REPRODUCE"
+                      : s.id === "cad-design"
+                        ? "PARAMETRIC CAD · DFM · STEP/IGES"
+                        : "PROTOTYPES · JIGS · BATCH RUNS"}
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div className="home-b2b-capabilities-strip" aria-label="Available engineering materials and capabilities">
+            <Link to="/services/cad-design">Functional CAD ($75/hr)</Link>
+            <Link to="/services/fdm-3d-printing#fdm-printing">PA6-CF</Link>
+            <Link to="/services/fdm-3d-printing#fdm-printing">PA12-CF / GF</Link>
+            <Link to="/services/fdm-3d-printing#fdm-printing">PC-FR</Link>
+            <Link to="/services/fdm-3d-printing#fdm-printing">ASA-CF</Link>
+            <Link to="/services/fdm-3d-printing#fdm-printing">Flush 4-Color Jig Labels</Link>
+            <Link to="/services/fdm-3d-printing">305 × 305 × 400 mm FDM</Link>
+            <Link to="/services/resin-3d-printing">MSLA Micro-Enclosures</Link>
+            <Link to="/services/3d-scanning">Scan-to-STEP</Link>
+          </div>
+        </div>
+      </section>
 
       {/* Elevated Dual-Track Studio Retail Showcase with Live CAD Prices */}
       <section className="home-shop-feature" aria-labelledby="home-shop-title">
@@ -239,57 +290,6 @@ export default function Home() {
           </div>
         </section>
       )}
-
-      {/* Commercial B2B Capabilities */}
-      <section id="capabilities" className="section">
-        <div className="container">
-          <SectionHeading
-            eyebrow="COMMERCIAL CAPABILITIES (B2B)"
-            title="Integrated digital manufacturing and engineering"
-            description="Functional prototypes, reverse-engineered MRO replacement parts, and repeatable small-batch production under one roof in Edmonton."
-          >
-            <Link to="/services" className="text-link">
-              Explore B2B services <Arrow />
-            </Link>
-          </SectionHeading>
-          <div className="services-grid">
-            {services.map((s) => (
-              <Link
-                to={`/services/${s.id}`}
-                className="service-card"
-                key={s.id}
-              >
-                <div className="service-card-top">
-                  <span>{s.number} /</span>
-                  <Arrow />
-                </div>
-                <h3>{s.name}</h3>
-                <p>{s.description}</p>
-                <span className="service-card-bottom">
-                  {s.id === "cnc-woodworking"
-                    ? "SIGNS · PANELS · COMPONENTS"
-                    : s.id === "3d-scanning"
-                      ? "CAPTURE · RECONSTRUCT · REPRODUCE"
-                      : s.id === "cad-design"
-                        ? "PARAMETRIC CAD · DFM · STEP/IGES"
-                        : "PROTOTYPES · END-USE PARTS · BATCH RUNS"}
-                </span>
-              </Link>
-            ))}
-          </div>
-          <div className="home-b2b-capabilities-strip" aria-label="Available engineering materials and capabilities">
-            <Link to="/services/fdm-3d-printing#fdm-printing">PA6-CF</Link>
-            <Link to="/services/fdm-3d-printing#fdm-printing">PA12-CF / GF</Link>
-            <Link to="/services/fdm-3d-printing#fdm-printing">PC-FR</Link>
-            <Link to="/services/fdm-3d-printing#fdm-printing">ASA-CF</Link>
-            <Link to="/services/fdm-3d-printing#fdm-printing">PET-CF</Link>
-            <Link to="/services/fdm-3d-printing#fdm-printing">PPS-CF</Link>
-            <Link to="/services/fdm-3d-printing">305 × 305 × 400 mm FDM</Link>
-            <Link to="/services/resin-3d-printing">MSLA High-Detail Resin</Link>
-            <Link to="/services/cad-design">STEP / IGES / STL</Link>
-          </div>
-        </div>
-      </section>
 
       {/* Verified Reviews Strip */}
       <section className="section home-reviews-section" aria-labelledby="home-reviews-title">

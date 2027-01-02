@@ -1,6 +1,6 @@
 {
-  "fdmStartingPriceCents": 2000,
-  "resinStartingPriceCents": 3000,
+  "fdmStartingPriceCents": 3500,
+  "resinStartingPriceCents": 4500,
   "cadHourlyRateCents": 7500,
   "scanningHourlyRateCents": 7500,
   "cncStartingPriceCents": 10000,

@@ -159,43 +159,49 @@ export function Pricing() {
             ))}
           </div>
           <div className="b2b-commercial-terms" aria-label="Commercial production and billing terms">
-            <article className="b2b-term-card">
-              <h3>Prototypes &amp; Validation (Qty 1–10)</h3>
-              <p>
-                Fast functional fit-checks before expensive CNC machining or
-                injection tooling. Validate assembly clearances, ergonomics, and
-                mounting geometry with zero tooling commitment.
-              </p>
-            </article>
-            <article className="b2b-term-card">
-              <h3>Low-Volume Batch Runs (Qty 10–250+)</h3>
-              <p>
-                Repeatable nested-bed production for jigs, cable-routing blocks,
-                brackets, and branded hardware. Batch efficiencies and repeat
-                reorder pricing are built directly into your quote.
-              </p>
-            </article>
-            <article className="b2b-term-card">
-              <h3>Commercial Invoicing &amp; Confidentiality</h3>
-              <p>
-                Formal CAD quotes with GST invoicing for business accounts.
-                Proprietary files stay strictly confidential, with NDA
-                coordination available prior to CAD transfer.
-              </p>
-            </article>
+              <article className="b2b-term-card">
+                <h3>Simple Part CAD + Test Print ($95–$185)</h3>
+                <p>
+                  Ideal for custom brackets, adapters, sensor mounts, and caps.
+                  Includes 1–2 hours of parametric CAD from your sketch or
+                  measurements plus a physical functional test print.
+                </p>
+              </article>
+              <article className="b2b-term-card">
+                <h3>Broken / Obsolete Part Rescue ($135–$295)</h3>
+                <p>
+                  Drop off in South Edmonton or mail in from anywhere in Canada.
+                  We 3D-scan/measure the damaged part, rebuild clean CAD
+                  (reinforcing weak points), and print a durable replacement.
+                </p>
+              </article>
+              <article className="b2b-term-card">
+                <h3>Enclosure, Jig or Short-Run Batch ($245–$595+)</h3>
+                <p>
+                  Multi-part electronics enclosures, brass heat-set insert
+                  assemblies, flush 4-color labeled shop-floor jigs, and
+                  repeatable 10–100+ unit production batches with GST invoicing
+                  &amp; NDA support.
+                </p>
+              </article>
           </div>
           <div className="note-panel" style={{ marginTop: "32px" }}>
-            <h2>How to get the fastest, most accurate RFQ</h2>
+            <h2>Functional scope, stocked polymers &amp; fast RFQ tips</h2>
             <p>
-              Include STEP/STL files or dimensions, target quantity, operating
-              environment (load, temperature, outdoor/UV exposure), critical
-              mating tolerances, and your target delivery date.
+              Include STEP/STL files, sketches, or dimensions, target quantity,
+              operating environment (load, heat, outdoor UV), and whether you
+              prefer South Edmonton pickup or tracked Canada-wide shipping.
+              Core industrial polymers (Matte Black/Grey PETG, ASA, PA6-CF,
+              PC-FR, 95A TPU, and Engineering Grey Resin) are stocked in-house;
+              specialty non-stocked colours carry a small sourcing fee on minor
+              orders.
             </p>
-            <h3>Need DFM consulting or polymer troubleshooting?</h3>
+            <h3>Dedicated strictly to functional &amp; mechanical parts</h3>
             <p>
-              We consult on polymer selection, orientation for mechanical load,
-              and print-vs-machining trade-offs. Engineering consultation is
-              scoped clearly alongside your project.
+              To maintain fast turnaround for commercial, trade, and inventor
+              clients, we focus exclusively on functional mechanical CAD and
+              technical fabrication—we do not quote organic sculpting,
+              figurines, tabletop miniatures, or cosplay props.
             </p>
           </div>
         </div>
